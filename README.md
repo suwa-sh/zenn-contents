@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (703)
+## Articles: 下書き (704)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -15,6 +15,7 @@
 | 2026-11-29 | [🛡️ Hugging FaceのGGUFファイルに混入した遠隔操作とテンプレート改変の仕組み](articles/hugging-face-gguf-windows-p1_20261129.md) | LLM, Security, HuggingFace, GGUF |
 | 2026-11-29 | [🍣 ChatGPTで寿司店が2位に挙がったとき、LLMOの効果をどう測るか](articles/oshidori-llmo-yanagioka_20261129.md) | ChatGPT, LLMO, SEO |
 | 2026-11-29 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
+| 2026-11-29 | [🔍 形式検証とは何を確かめることか。カウンターの反例で学ぶモデル検査とSMT](articles/research-8e8da07d9f_20261129.md) | FormalMethods, TLAPlus, Z3, SMT |
 | 2026-11-28 | [🏗️ 価格.comの960万行刷新、半年後の登壇が置いた判断](articles/960-speakerdeck-tkyowa-kakaku-p1_20261128.md) | AIAgent, Architecture, Python, Claude |
 | 2026-11-28 | [🗺️ AIで初めて何ができるのかを「4つの壁と8つの価値」で考える](articles/ai-only-value-four-walls-eight-k_20261128.md) | AI, 機械学習 |
 | 2026-11-28 | [🏛 コードを書くAIの時代に境界の最終判断を影響範囲で分ける](articles/ai-ryuzee-contents-14629-p4_20261128.md) | SoftwareArchitecture, AIAgent, Architecture, Governance |
