@@ -1,0 +1,57 @@
+source:
+  title: "既存の更新に業務イベントを足して変更を説明するイベントソーシング部分適用"
+  url: null
+  path: "notes/zenn/articles/es-kosui-workers-dev-p9_20261129.md"
+  primary:
+    - title: "もう他人ごとじゃないイベントソーシング：社会を支える既存システムへの部分適用（YAPC::Tokyo 2026 ハンズオン資料）"
+      url: "https://es.kosui.workers.dev/"
+    - title: "Martin Fowler, Event Sourcing (2005-12-12)"
+      url: "https://martinfowler.com/eaaDev/EventSourcing.html"
+    - title: "Microsoft Learn, Event Sourcing pattern"
+      url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+  retrieved_at: "2026-11-30"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "YAPC::Tokyo 2026 のハンズオンは、既存更新と同じトランザクションで変更理由を追記する手法です。"
+key_points:
+  - claim: "既存テーブルと更新処理を残したまま、出来事を追記する業務イベント表を追加し、誰が・いつ・何を・なぜを残す。"
+    evidence: "## 既存の更新に記録を足すイベントソーシング部分適用とは / ### 既存テーブルと追記テーブルの構造"
+    status: fact
+  - claim: "状態更新とイベント追記を同じトランザクションに収めることで、片方だけ成功する不整合を防ぐ。"
+    evidence: "### 同一トランザクションでの更新フロー / ### 同一トランザクションが保証すること、保証しないこと"
+    status: fact
+  - claim: "イベントからの状態再生は行わず、出来事の記録だけに範囲を絞る。"
+    evidence: "### 従来のイベントソーシングとの違いと範囲の線引き"
+    status: fact
+  - claim: "同じ業務イベント表を土台に、集計の差分検出・外部同期の記録・監査ログへの理由紐付けへ応用できる。"
+    evidence: "### 導入前データとの結合と 3 つの拡張パターン / ## 集計・外部同期・監査ログの 3 パターンをどう使い分けるか"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "既存更新と業務イベント追記を同一トランザクションで結び、説明用クエリで理由を引く"
+    reason_needed: "同一トランザクションの境界と、記録外の経路が NULL として残る構造を一目で把握するため"
+example:
+  description: "ハンズオンの架空の動物病院システムで、来院のキャンセル処理だけに業務イベント追記を組み込み、既存データと LEFT JOIN で結合して変更理由を確認する例。"
+  hypothetical: false
+  evidence: "### 既存テーブルと追記テーブルの構造 / ### 同一トランザクションでの更新フロー / ### 導入前データとの結合と 3 つの拡張パターン"
+applicability:
+  - "既存システムを作り直さず変更理由を残したい場面"
+  - "集計のズレをイベントから検証したい場面"
+  - "既存の監査ログへ業務上の理由を補いたい場面"
+decision_criteria:
+  - "答えたい業務上の問いを 1 つに絞ったか"
+  - "対象を単一トランザクションの更新 1 つに絞ったか"
+  - "記録が失敗したとき本体更新も戻してよいか"
+  - "記録されない経路を説明範囲外として合意したか"
+  - "業務ロジックからイベント表を読まない方針を決めたか"
+limitations:
+  - "過去データの理由は復元できず、未対応関数や直接 SQL の変更もイベントに残らない。"
+  - "同一トランザクションが保証するのは原子性のみで、操作者のなりすましや空理由、二重キャンセル、DB 上の書き換えは防げない。"
+  - "業務ロジックからイベント表を参照すると撤退しにくくなり、監査ログ併用時は全変更の対応まで二重管理が続く。"
+  - "原因特定が 2〜3 時間から 30 分以内になった数値は計測条件のない講演者の経験談である。"
+unknowns:
+  - "本番運用向けの認証主体との紐付け、索引設計、リードレプリカ遅延対策、payload のスキーマ進化（後方互換）は演習に含まれておらず未検証。"
+  - "説明・検証用クエリが「業務ロジックからのイベント表参照」に含まれるかは当日返信だけでは確定していない。"
+reviewed: true

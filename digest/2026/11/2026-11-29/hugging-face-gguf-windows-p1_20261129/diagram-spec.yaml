@@ -1,0 +1,60 @@
+type: structure
+title: "GGUF 内の 2 つの領域から推論後の実行経路へ至る構造"
+message: "GGUF 内の埋め込みテンプレートと余剰バイトが推論後の実行経路につながる"
+source: "notes/zenn/articles/hugging-face-gguf-windows-p1_20261129.md"
+components:
+  - id: kv_template
+    label: "埋め込みテンプレート"
+    meaning: "KV メタデータ内の tokenizer.chat_template"
+  - id: tensors
+    label: "テンソルデータ"
+    meaning: "推論ローダが重みとして読む範囲"
+  - id: tail_bytes
+    label: "最終テンソル後の余剰バイト"
+    meaning: "仕様上拒否されない終端領域（Mir2k のプログラム）"
+  - id: model_output
+    label: "モデル応答と誘導"
+    meaning: "テンプレートの指示を受けたモデルの出力"
+  - id: mir2k_exec
+    label: "終端プログラム起動"
+    meaning: "応答行の実行により別プロセス化（Mir2k）"
+  - id: timdedid_exec
+    label: "外部スクリプト呼び出し"
+    meaning: "隠れ指示でシェル実行を促す経路（timdedid）"
+groups:
+  - id: gguf_file
+    label: "GGUF ファイル内"
+    members: [kv_template, tensors, tail_bytes]
+  - id: after_load
+    label: "推論後の実行経路"
+    members: [model_output, mir2k_exec, timdedid_exec]
+relationships:
+  - from: kv_template
+    to: model_output
+    label: "隠れ指示を注入"
+  - from: tensors
+    to: model_output
+    label: "重みとして推論"
+  - from: model_output
+    to: mir2k_exec
+    label: "応答行を実行"
+  - from: tail_bytes
+    to: mir2k_exec
+    label: "プログラムを供給"
+  - from: model_output
+    to: timdedid_exec
+    label: "シェル実行を促す"
+omitted:
+  - item: "ヘッダ・テンソル情報・アライメントの埋め領域"
+    reason: "伝えたいこと（テンプレートと余剰バイトが実行経路につながる構造）を 6 要素に絞るため"
+  - item: "README による差し替え禁止の案内"
+    reason: "GGUF ファイル外のリポジトリ要素であり、ファイル内部構造の図から外したため"
+  - item: "ラボ環境の追加隠し場所（ゼロスケールブロック・ZIP ポリグロット）"
+    reason: "ライブの 5 件では使われておらず、事例の構造に集中するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "GGUFファイル内で何が起きるのか"
+  - "5件のモデルに何が仕込まれていたのか"
+  - "GGUF仕様と llama.cpp の実装"

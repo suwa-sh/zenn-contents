@@ -1,0 +1,55 @@
+type: structure
+title: "既存更新への業務イベント部分適用の構造"
+message: "既存更新と業務イベント追記を同一トランザクションで結び、説明用クエリで理由を引く"
+source: "notes/zenn/articles/es-kosui-workers-dev-p9_20261129.md"
+components:
+  - id: caller
+    label: "対象の更新処理"
+    meaning: "理由と操作者を受け取る更新関数（例: キャンセル処理）"
+  - id: existing_table
+    label: "既存テーブル"
+    meaning: "現在状態を保持するテーブル（UPDATE）"
+  - id: event_table
+    label: "業務イベント表"
+    meaning: "誰が・いつ・何を・なぜを追記するテーブル（INSERT）"
+  - id: query
+    label: "説明・検証クエリ"
+    meaning: "既存テーブルとイベント表を LEFT JOIN して理由を引く"
+  - id: untracked
+    label: "記録外の経路"
+    meaning: "導入前データ・未対応の更新関数・直接 SQL"
+groups:
+  - id: tx
+    label: "同一トランザクション（両方成功か両方ロールバック）"
+    members: [existing_table, event_table]
+relationships:
+  - from: caller
+    to: existing_table
+    label: "状態更新（UPDATE）"
+  - from: existing_table
+    to: event_table
+    label: "更新後の状態を取得し追記（INSERT）"
+  - from: existing_table
+    to: query
+    label: "現在状態を参照"
+  - from: event_table
+    to: query
+    label: "理由を結合（無い行は NULL）"
+  - from: untracked
+    to: existing_table
+    label: "イベントなしで更新"
+omitted:
+  - item: "完了済み時の例外とロールバック分岐"
+    reason: "構造の全体像に集中し、細かなエラー分岐を省くため"
+  - item: "集計テーブル・外部同期・監査ログの 3 拡張パターン"
+    reason: "伝えたいこと（同一トランザクション追記と抜け穴の構造）を 1 つに絞るため"
+  - item: "認証基盤やリードレプリカなどの本番構成要素"
+    reason: "演習コードに含まれない未解決事項であり、図の正確さを保つため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 既存テーブルと追記テーブルの構造"
+  - "### 同一トランザクションでの更新フロー"
+  - "### 導入前データとの結合と 3 つの拡張パターン"
+  - "### 導入後でも記録を通らない更新経路は残る"

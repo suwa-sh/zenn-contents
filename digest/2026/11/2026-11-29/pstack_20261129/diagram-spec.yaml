@@ -1,0 +1,56 @@
+type: behavior
+title: "pstackのバグ修正から検証までの流れ"
+message: "依頼に合う手順書を選び、修正前後の証拠をそろえてレビューへ渡す"
+source: "notes/zenn/articles/pstack_20261129.md"
+steps:
+  - id: request
+    label: "開発依頼"
+    meaning: "変更範囲と完了の観測基準を含む依頼"
+  - id: router
+    label: "手順書の選択"
+    meaning: "入口コマンドで依頼に合うプレイブックを選ぶ"
+  - id: worker
+    label: "再現と修正"
+    meaning: "作業担当が症状を再現し原因を絞って直す"
+  - id: verify
+    label: "再検証と確認"
+    meaning: "同じ条件での再検証とコメント確認を行う"
+  - id: review
+    label: "証拠付き報告とPR"
+    meaning: "修正前後の出力と差分を返しPR監視へつなぐ"
+groups:
+  - id: execution
+    label: "分担実行"
+    members: [worker, verify]
+transitions:
+  - from: request
+    to: router
+    label: "条件と完了基準"
+  - from: router
+    to: worker
+    label: "作業を割り当て"
+  - from: router
+    to: verify
+    label: "証拠基準を共有"
+  - from: worker
+    to: verify
+    label: "修正差分"
+  - from: verify
+    to: review
+    label: "修正前後の出力"
+omitted:
+  - item: "Cursor定義からClaude Code向け配布物を生成する仕組み"
+    reason: "依頼から検証までの実行の流れと別の配布構造のため"
+  - item: "判断ログの列定義（6列・9列）とモデル設定ファイル"
+    reason: "バグ修正と証拠提示の主経路を簡潔に保つため"
+  - item: "Shippingプレイブックによるマージ工程"
+    reason: "本図の焦点であるバグ修正と検証の証拠提示の外側にあるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "特徴"
+  - "構造 > コンポーネント図"
+  - "利用方法"
+  - "運用"
+  - "ベストプラクティス"

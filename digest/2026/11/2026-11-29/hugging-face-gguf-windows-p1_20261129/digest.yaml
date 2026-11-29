@@ -1,0 +1,61 @@
+source:
+  title: "Hugging FaceのGGUFファイルに混入した遠隔操作とテンプレート改変の仕組み"
+  url: null
+  path: "notes/zenn/articles/hugging-face-gguf-windows-p1_20261129.md"
+  primary:
+    - title: "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims"
+      url: "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    - title: "GGUF Specification (ggml-org/ggml docs/gguf.md)"
+      url: "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md"
+    - title: "ggml-org/llama.cpp"
+      url: "https://github.com/ggml-org/llama.cpp"
+    - title: "huggingface/safetensors"
+      url: "https://github.com/huggingface/safetensors"
+  retrieved_at: "2026-11-30"
+archetype:
+  primary: incident
+  secondary:
+    - architecture
+    - decision
+one_liner: "セキュリティ調査の Malspark が公表した悪意ある GGUF 5 件の混入構造と検証基準です。"
+key_points:
+  - claim: "GGUF 仕様と llama.cpp は、最終テンソル後の余剰バイトや埋め込みチャットテンプレートの内容を拒否しません。"
+    evidence: "なぜGGUFとランタイムは終端バイトやテンプレート改変を通すのか / GGUF仕様と llama.cpp の実装"
+    status: fact
+  - claim: "Mir2k の 2 件は最終テンソル後に Windows 遠隔操作プログラムを置き、テンプレートで応答先頭行の実行を促します。"
+    evidence: "Hugging Faceで見つかった悪意あるGGUFモデルとは / 5件のモデルに何が仕込まれていたのか"
+    status: fact
+  - claim: "timdedid の 3 件は終端を使わず、埋め込みテンプレートの隠れ指示でエージェントのシェル実行を促します。"
+    evidence: "Hugging Faceで見つかった悪意あるGGUFモデルとは / 5件のモデルに何が仕込まれていたのか"
+    status: fact
+  - claim: "ファイルを読み込んだだけでは起動せず、人やエージェントの実行が必要です。"
+    evidence: "注意点 / 起動の条件"
+    status: fact
+  - claim: "Safetensors は終端の余剰バイトを拒否しますが、同梱ファイルのテンプレート改変は防げません。"
+    evidence: "なぜGGUFとランタイムは終端バイトやテンプレート改変を通すのか / Safetensors や Hugging Face の走査範囲との違い"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "GGUF 内の余剰バイトと埋め込みテンプレートが、推論後の実行経路につながる構造"
+    reason_needed: "推論ローダが読む範囲と配布ファイルの範囲のずれ、および 2 つの攻撃経路の違いを一目で区別するため"
+example:
+  description: "Malspark が報告した 2 つのキャンペーン（Mir2k の 2 件と timdedid の 3 件）における仕掛けの位置と起動条件の比較。"
+  hypothetical: false
+  evidence: "5件のモデルに何が仕込まれていたのか"
+applicability:
+  - "Hugging Face から公開 GGUF を取得して使うときです。"
+  - "ローカルモデルをシェル実行可能なエージェントへ繋ぐときです。"
+  - "公開モデルの採用基準やローカル管理台帳を整備するときです。"
+decision_criteria:
+  - "発行者の固定リビジョンと全体 SHA-256 を照合しましたか。"
+  - "最終テンソル後や境界揃えの空きに非ゼロバイトが無いか確認しましたか。"
+  - "テンプレートを外部ファイルから明示的に渡しましたか。"
+limitations:
+  - "5 件は公開リポジトリ走査の結果であり、非公開・ゲート付きリポジトリや分割ファイルの見落としは母集団の外か検査が弱いです。"
+  - "5 件はアクセス停止済みですが、手元のコピーや Ollama 側の一覧は自動削除されません。"
+  - "Hugging Face の ClamAV 走査は 2 GB 未満が対象で、2 GB 以上の GGUF は対象外です。"
+unknowns:
+  - "公開カウンタは重複取得も数えるため、実際の感染端末数は不明です。"
+  - "timdedid の第二段階スクリプトは未回収で、実害の有無は分かっていません。"
+  - "コミット API が 401 のためテンプレート差し替え時系列の独立確認や、gguf-radar の第三者検証は未完了です。"
+reviewed: true

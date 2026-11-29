@@ -1,0 +1,61 @@
+source:
+  title: "Cursorのpstackでバグ修正を依頼してから検証するまで"
+  url: null
+  path: "notes/zenn/articles/pstack_20261129.md"
+  primary:
+    - title: "pstack README"
+      url: "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/README.md"
+    - title: "poteto-mode SKILL.md"
+      url: "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/poteto-mode/SKILL.md"
+    - title: "bug-fix プレイブック"
+      url: "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/skills/poteto-mode/playbooks/bug-fix.md"
+    - title: "pstack ガイド"
+      url: "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/docs/guide/README.md"
+  retrieved_at: "2026-11-30"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Cursor・Claude Code向けpstackで依頼・分担・修正前後の証拠提示まで進める仕組み。"
+key_points:
+  - claim: "入口コマンドが依頼に合う手順書を選び、実装・検証・コメント確認を複数担当へ分担する。"
+    evidence: "特徴 / 構造 > コンポーネント図"
+    status: fact
+  - claim: "バグ修正は症状の再現、原因特定、修正、同じ条件での再検証をそろえ、修正前後の出力を報告に含める。"
+    evidence: "特徴 / 利用方法"
+    status: fact
+  - claim: "長時間・無人の作業や記録指示では判断理由と証拠をローカルログに残し、数値改善では変更前後の値と採否も記録する。"
+    evidence: "データ > 概念モデル / データ > 情報モデル"
+    status: fact
+  - claim: "PR作成後はCIや未解決レビュースレッドを確認でき、状態照会から自動修正・返信まで段階的に使い分けられる。"
+    evidence: "運用"
+    status: fact
+  - claim: "Claude Code向け配布物はCursor向け定義から生成されるが、一部自動化は含まれず、画面操作用の別プラグインもマーケットプレイスにない。"
+    evidence: "構造 > コンテナ図 / 構築方法 / 注意点"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "依頼に合う手順書を選び、修正前後の証拠をそろえてレビューへ渡す"
+    reason_needed: "依頼から分担・再検証・PR報告までの流れと証拠の受け渡しをひと目で把握するため"
+example:
+  description: "操作せずに待つとスクロール位置がずれる不具合で、修正前に位置変化を記録し、修正後に同じ待ち時間で位置が保たれる出力を差分と照合して確認する。"
+  hypothetical: false
+  evidence: "利用方法"
+applicability:
+  - "再現条件と完了基準を書けるバグ修正を任せたいとき"
+  - "修正差分とあわせて検証証拠もPRで受け取りたいとき"
+  - "CIや未解決レビューの確認作業を効率化したいとき"
+decision_criteria:
+  - "再現条件と完了の観測基準を依頼文に書けますか。"
+  - "次の担当者が記録から修正の妥当性を確かめられますか。"
+  - "CursorかClaude Codeのどちらで使うか決まっていますか。"
+  - "画面操作が必要な場合、操作手段を用意できますか。"
+  - "PR監視ツールの直接実行にBunと認証済みGitHub CLIを用意できますか。"
+limitations:
+  - "画面操作の例はCursor向けで、Claude Code向けマーケットプレイスにはcursor-team-kitがなく別手段が必要。"
+  - "Cursor Automationsで報告を整理するBennyはClaude Code向け配布物に含まれない。"
+  - "PR監視ツールの直接実行にはBunと認証済みGitHub CLIが必要で、必須レビュー承認はGitHub画面で確認する。"
+  - "対象は2026年11月29日時点のバージョン0.15.49のソースに基づく。"
+unknowns:
+  - "実際のチーム運用での修正成功率やレビュー時間短縮の定量効果は記されていない。"
+reviewed: true

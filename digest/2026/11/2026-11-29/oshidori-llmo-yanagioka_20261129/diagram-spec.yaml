@@ -1,0 +1,47 @@
+type: behavior
+title: "店舗LLMOの効果を分けて測る流れ"
+message: "LLMOの効果は、掲載修正・AI回答・サイト操作・予約成立と売上に分けて測る"
+source: "notes/zenn/articles/oshidori-llmo-yanagioka_20261129.md"
+components:
+  - id: listing_fix
+    label: "掲載情報の修正"
+    meaning: "参照元の店名・住所・営業時間・予約先を修正し日付を記録"
+  - id: ai_answer
+    label: "AI回答の記録"
+    meaning: "同条件の一時チャットで出現回数・順位・参照元を記録"
+  - id: site_action
+    label: "サイト操作の計測"
+    meaning: "訪問数・予約クリック・電話操作を記録（成立は不明）"
+  - id: store_sales
+    label: "予約成立と会計売上"
+    meaning: "同じ支店・期間で成立予約・来店・売上額を集計"
+groups:
+  - id: web_side
+    label: "AI・サイト側の観測"
+    members: [listing_fix, ai_answer, site_action]
+  - id: store_side
+    label: "店舗・会計側の観測"
+    members: [store_sales]
+relationships:
+  - from: listing_fix
+    to: ai_answer
+    label: "修正反映を照合"
+  - from: ai_answer
+    to: site_action
+    label: "参照元から訪問（内訳は別集計）"
+  - from: site_action
+    to: store_sales
+    label: "成立と売上は会計で別計測"
+omitted:
+  - item: "6つの個別LLMO施策の詳細一覧"
+    reason: "伝えたいこと（効果計測を4段階に分けて混同を防ぐ構造）に絞るため"
+  - item: "未実施店舗との比較対照"
+    reason: "施策寄与の検証ステップは本文の限界・注意点で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "冒頭: 回答での紹介、サイト上の行動、店頭での売上をそれぞれ何で確かめられるか整理します"
+  - "注意点: 「2位」「約3.4倍」「1.4倍」は、それぞれ別のものを測った数字です"
+  - "次の1か月で何を記録するか: 1. 同じ条件で店名が出るか記録 / 2. 変更した店舗情報と日付を残す / 3. 予約リンクのクリック、成立した予約、実際の来店、売上額を同じ店舗・同じ期間で別々に集計"
+  - "まとめ: 効果の記録は「回答に出た回数」「予約が成立した件数」「会計上の売上額」に分ける"

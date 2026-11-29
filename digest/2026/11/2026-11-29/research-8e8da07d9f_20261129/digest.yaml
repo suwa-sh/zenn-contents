@@ -1,0 +1,64 @@
+source:
+  title: "形式検証とは何を確かめることか。カウンターの反例で学ぶモデル検査とSMT"
+  url: null
+  path: "notes/zenn/articles/research-8e8da07d9f_20261129.md"
+  primary:
+    - title: "TLA+ のツールとコマンドライン"
+      url: "https://github.com/tlaplus/tlaplus/blob/master/USE.md"
+    - title: "SMT-LIB の例"
+      url: "https://smt-lib.org/examples.shtml"
+    - title: "CBMC のループ展開"
+      url: "https://www.cprover.org/cprover-manual/cbmc/unwinding/"
+    - title: "CompCert の保証"
+      url: "https://compcert.org/man/manual001.html"
+    - title: "seL4 の仮定"
+      url: "https://sel4.systems/Verification/assumptions.html"
+  retrieved_at: "2026-11-29"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "形式検証では、モデル検査が違反までの経路を、SMT（論理式を解く手法）が境界の値を示します。"
+key_points:
+  - claim: "形式検証は、振る舞い（モデル）と保ちたい条件（不変条件）を分けて書き、違反の反例を機械的に探す。"
+    evidence: "形式検証とは"
+    status: fact
+  - claim: "モデル検査（TLC）は初期値から許される遷移をたどり、有限モデルで不変条件が破れるまでの状態列を示す。"
+    evidence: "手法ごとの特徴 / 検証の構造（TLC と Z3 の検証パイプライン） / 利用方法（TLC で上限を超えるまでの操作をたどる）"
+    status: fact
+  - claim: "SMT（Z3）は更新前後の制約式を直接解き、違反を起こす値の有無を判定する。初期状態からの到達経路は式に含めない限り調べない。"
+    evidence: "手法ごとの特徴 / 検証の構造（TLC と Z3 の検証パイプライン） / 利用方法（Z3 で境界の値を直接求める）"
+    status: fact
+  - claim: "並行操作の順序が気になる設計は小さいモデルで経路を追い、計算の前後関係は更新条件と違反条件を式にして調べる。"
+    evidence: "実践指針"
+    status: fact
+  - claim: "検証結果は調べた仕様・設定・前提の範囲でだけ成り立つ。整数モデルの加算はオーバーフローを含まず、ループ展開には未検査の経路が残り得る。"
+    evidence: "結果を読むためのデータ（情報モデル） / 運用で残す記録 / 注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "同じ誤りでも、TLCは初期状態からの経路をたどり、Z3は更新条件と違反の式を直接解く"
+    reason_needed: "モデル検査とSMTの入力と出力（状態列か、境界の値か）の違いをひと目で区別するため"
+example:
+  description: "上限2のカウンターで増加条件を count <= Limit と誤記した例。TLCは Limit=2 で状態列 0→1→2→3 を示し、Z3は非負整数の制約から count=0, limit=0 (sat) を直接返す。条件を count < Limit に直すと、TLCは探索完了、Z3は任意の非負整数で unsat になる。"
+  hypothetical: false
+  evidence: "利用方法（TLC で上限を超えるまでの操作をたどる / Z3 で境界の値を直接求める）"
+applicability:
+  - "並行操作の順序による不具合を設計段階で調べたい場面"
+  - "境界条件や更新前後の制約違反を網羅的に見つけたい場面"
+  - "CのループやRust関数の表明違反を実装レベルで探したい場面"
+decision_criteria:
+  - "調べる対象が操作の順序か、更新の前後関係か決めたか"
+  - "最初に意図的な誤りを入れ、検証器が見つけるか確かめたか"
+  - "仕様の版・設定・検査した性質と前提を結果と一緒に残したか"
+  - "固定幅整数のオーバーフローやループ展開回数の十分性を別に確認したか"
+  - "検証で置いた仮定と、保証の対象外になる性質を把握したか"
+limitations:
+  - "TLCでデッドロック検査を無効にすると、上限より手前で誤って停止しても検出できない"
+  - "整数を使ったZ3の例では加算に上限がなく、固定幅整数のオーバーフローは別に確かめる必要がある"
+  - "ループを一定回数だけ展開する有界モデル検査では、展開が十分だと示せないと先の反復に未検査の経路が残る"
+  - "ソルバーが unknown を返した場合は成否が未決定であり、未解決として扱う必要がある"
+  - "CompCertやseL4のような実績でも、実行時間・メモリ使用量やハードウェアの仮定など保証の境界がある"
+unknowns:
+  - "大規模な実設計での状態爆発や、ソルバーが unknown を返す具体的な規模の目安は元記事にない"
+reviewed: true
