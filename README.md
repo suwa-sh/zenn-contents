@@ -7,12 +7,14 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (706)
+## Articles: 下書き (708)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-11-30 | [🍳 Cookoutで人とAIエージェントが同じスレッドで仕事をする仕組み](articles/cookout_20261130.md) | AI, TypeScript, SQLite, ClaudeCode |
 | 2026-11-30 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
+| 2026-11-30 | [📅 MCP仕様の3月・9月定期リリースサイクルと実装追従の仕組み](articles/mcp-mcp-publickey1-jp-mcp39-p1_20261130.md) | MCP, AI, Protocol, Architecture |
+| 2026-11-30 | [🧱 4種のコーディングエージェント実験から読むルールファイルの境界と運用設計](articles/zenn-dev-matsushima-a-day-p2_20261130.md) | AIAgent, ClaudeCode, Codex, Security, Architecture |
 | 2026-11-29 | [📝 既存の更新に業務イベントを足して変更を説明するイベントソーシング部分適用](articles/es-kosui-workers-dev-p9_20261129.md) | EventSourcing, Architecture, Database, TypeScript, SQLite |
 | 2026-11-29 | [🛡️ Hugging FaceのGGUFファイルに混入した遠隔操作とテンプレート改変の仕組み](articles/hugging-face-gguf-windows-p1_20261129.md) | LLM, Security, HuggingFace, GGUF |
 | 2026-11-29 | [🍣 ChatGPTで寿司店が2位に挙がったとき、LLMOの効果をどう測るか](articles/oshidori-llmo-yanagioka_20261129.md) | ChatGPT, LLMO, SEO |
