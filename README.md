@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (712)
+## Articles: 下書き (713)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -17,6 +17,7 @@
 | 2026-11-30 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
 | 2026-11-30 | [📅 MCP仕様の3月・9月定期リリースサイクルと実装追従の仕組み](articles/mcp-mcp-publickey1-jp-mcp39-p1_20261130.md) | MCP, AI, Protocol, Architecture |
 | 2026-11-30 | [🧠 AIエージェントの長期記憶が素のRAGに負ける「記憶税」の実測と設計判断](articles/rag-zenn-dev-nalt-agent-memory-p3_20261130.md) | AIAgent, RAG, LLM, ClaudeCode |
+| 2026-11-30 | [🧩 AG-UI・A2UI・MCP Appsで整理する生成UIの3層と設計判断](articles/ui-ui-zenn-dev-ui-memo-p9_20261130.md) | AI, MCP, GenerativeUI, Agent, Frontend |
 | 2026-11-30 | [🧱 4種のコーディングエージェント実験から読むルールファイルの境界と運用設計](articles/zenn-dev-matsushima-a-day-p2_20261130.md) | AIAgent, ClaudeCode, Codex, Security, Architecture |
 | 2026-11-30 | [🛡️ Jevで返金判断を3値化し実行権限をコードに残す設計のポイント](articles/zenn-dev-tmiyachi-jev-decision-p7_20261130.md) | AI, LLM, Architecture, Security |
 | 2026-11-29 | [📝 既存の更新に業務イベントを足して変更を説明するイベントソーシング部分適用](articles/es-kosui-workers-dev-p9_20261129.md) | EventSourcing, Architecture, Database, TypeScript, SQLite |
