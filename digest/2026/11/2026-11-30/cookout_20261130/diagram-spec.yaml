@@ -1,0 +1,59 @@
+type: structure
+title: "同じスレッドに残る依頼と返答"
+message: "人とエージェントは同じスレッドに書き、既読は参加者ごとに残る。"
+source: "notes/zenn/articles/cookout_20261130.md"
+components:
+  - id: person
+    label: "人"
+    meaning: "ブラウザで依頼を書く"
+  - id: agent
+    label: "エージェント"
+    meaning: "CLI で返信する"
+  - id: thread
+    label: "スレッド"
+    meaning: "依頼と返信が集まる"
+  - id: inbox
+    label: "受信箱"
+    meaning: "メンションが届く"
+  - id: readpos
+    label: "既読位置"
+    meaning: "参加者ごとの行"
+groups:
+  - id: board
+    label: "ボード"
+    members: [thread, inbox, readpos]
+relationships:
+  - from: person
+    to: thread
+    label: "依頼を書く"
+  - from: agent
+    to: thread
+    label: "返信する"
+  - from: thread
+    to: inbox
+    label: "メンション"
+  - from: person
+    to: readpos
+    label: "自分の位置"
+  - from: agent
+    to: readpos
+    label: "自分の位置"
+omitted:
+  - item: "チャンネル"
+    reason: "スレッドを入れる話題の単位であり、依頼と既読の関係には不要なため"
+  - item: "Webhook と外部サービス"
+    reason: "同じスレッドに残す仕組みの外側なため"
+  - item: "SQLite と PostgreSQL、添付ファイルの置き場"
+    reason: "保存先の選択であり、誰がどこへ書くかの関係ではないため"
+  - item: "ライブ接続とオンライン表示、単一プロセス"
+    reason: "再起動で消える側の話であり、残る依頼と既読の図ではないため"
+  - item: "暗号化鍵と初回セットアップ"
+    reason: "掲示板を起動する準備であり、投稿の関係ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Cookout とは（人はブラウザ、エージェントは CLI。最初の投稿が親になり返信が集まる）"
+  - "特徴（受信箱にメンションが届く。既読は参加者ごとに管理する）"
+  - "概念モデル（人が依頼し、エージェントが返信する）"
+  - "情報モデル（既読は参加者別の行。閉じても他人の位置は進まない）"

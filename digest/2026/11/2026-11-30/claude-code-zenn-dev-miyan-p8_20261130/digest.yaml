@@ -1,0 +1,65 @@
+source:
+  title: "金融規制に合わせたClaude Codeの記述範囲の切り分けと許可表の設計"
+  url: null
+  path: "notes/zenn/articles/claude-code-zenn-dev-miyan-p8_20261130.md"
+  primary:
+    - title: "金融庁「AIディスカッションペーパー（第1.1版）」（2026年3月3日）"
+      url: "https://www.fsa.go.jp/news/r7/sonota/20260303/aidp_version1.1.pdf"
+    - title: "Anthropic: Zero data retention（Claude Code）"
+      url: "https://code.claude.com/docs/en/zero-data-retention"
+    - title: "Anthropic: Data residency"
+      url: "https://platform.claude.com/docs/en/manage-claude/data-residency"
+    - title: "Anthropic: Monitoring（OpenTelemetry）"
+      url: "https://code.claude.com/docs/en/monitoring-usage"
+    - title: "miyan「Claude Code を金融規制に合わせて使う」（Zenn）"
+      url: "https://zenn.dev/miyan/articles/claude-code-fintech-guardrails-2026"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "Claude Codeは、生成物を置く許可と本番で触れる許可を分けます。"
+key_points:
+  - claim: "書く許可は生成物を置くこと、本番実行の許可はデータや判断に触れることで、どちらも5行に当てる。"
+    evidence: "金融規制に合わせたClaude Codeの記述範囲の切り分けとは"
+    status: fact
+  - claim: "金融庁のAIディスカッションペーパー第1.1版は、実施の基準としては使えない。"
+    evidence: "注意点 / 金融庁「AIディスカッションペーパー」第1.1版の効力と読み方"
+    status: fact
+  - claim: "直販で指定できる推論地域は us か global で、ワークスペースで先に固定できるのは us だけで後から変えられない。"
+    evidence: "注意点 / ZDR・推論地域・OpenTelemetry・permissions.deny の仕様境界"
+    status: fact
+  - claim: "データ保持ゼロは契約で有効な直販の範囲に限られ、外部接続と他社クラウドは対象外である。"
+    evidence: "注意点 / ZDR・推論地域・OpenTelemetry・permissions.deny の仕様境界"
+    status: fact
+  - claim: "監査の正本は自組織へ送る記録であり、プロンプト本文を残すかは人が設定で決める。"
+    evidence: "運用で押さえるべき3つの基準 / OpenTelemetry の既定は本文を記録しない"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "規制条件を、書く許可と本番実行の許可の2列に分け、5つの行へ当てる"
+    reason_needed: "規制を禁止リストとして読まず、記述と実行を同じ行で見分けるため"
+example:
+  description: "データ境界、監査、生成するコードの3行について、書く許可と本番実行の許可を対比した表"
+  hypothetical: false
+  evidence: "2列の許可表で記述範囲と実行範囲を切り分ける"
+applicability:
+  - "社内の分析や顧客接点へ入れるとき"
+  - "用途のリスクで厳しさを分けるとき"
+  - "担当を開発、セキュリティとコンプライアンス、内部監査で分けるとき"
+decision_criteria:
+  - "金融情報システムセンターの安全対策基準第14版で項目番号を確認しましたか。"
+  - "契約で、保持ゼロの対象か確認しましたか。"
+  - "開発用プロンプトの保持年数を決めましたか。"
+  - "Claude Code の版を 2.0.65 以上に固定しましたか。"
+  - "外部への書き込みは人が承認してから動かしますか。"
+limitations:
+  - "残高や決済の中核は対象外である。"
+  - "拒否ルールはコマンド文字列の一致のときだけで、通信の遮断は実行を隔離する機能に書く。"
+  - "Claude Code の下限は 2.0.65 で、それ未満には接続先を偽のサーバへ向ける欠陥が残る。"
+  - "安全対策基準の項目番号は、公開資料だけでは確定しない。"
+unknowns:
+  - "FISC第14版の有料PDFに記載されたAI関連の基準小項目番号と、第13版からの変更点"
+  - "自社契約の保持ゼロの範囲と、原則30日保持の対象外モデルを使うか"
+  - "社内の監査規程で、開発用プロンプトを何年残すか"
+reviewed: true

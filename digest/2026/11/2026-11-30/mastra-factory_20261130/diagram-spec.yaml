@@ -1,0 +1,68 @@
+type: behavior
+title: "受理と計画承認は別の関門"
+message: "着手の受理と計画の承認は別で、会話は記録に、コードは作業環境に残る"
+source: "notes/zenn/articles/mastra-factory_20261130.md"
+components:
+  - id: issue
+    label: "GitHubの課題"
+    meaning: "取り込み元の課題。完了条件を書いておく"
+  - id: intake
+    label: "着手の受理"
+    meaning: "この課題に着手してよいかを、担当者が受理する"
+  - id: planning
+    label: "計画の承認"
+    meaning: "変更方針で進めてよいかを、担当者が承認する"
+  - id: building
+    label: "実装"
+    meaning: "エージェントが作業環境で変更を進める"
+  - id: review
+    label: "PRの確認"
+    meaning: "完了条件とGitHub上の差分を照合する"
+  - id: session
+    label: "会話の記録"
+    meaning: "計画や会話が残る共有のカード"
+  - id: sandbox
+    label: "作業中のコード"
+    meaning: "チェックアウトした作業環境のファイル"
+groups:
+  - id: kept
+    label: "残るもの"
+    members: [session, sandbox]
+relationships:
+  - from: issue
+    to: intake
+    label: "取り込む"
+  - from: intake
+    to: planning
+    label: "受理して進む"
+  - from: planning
+    to: building
+    label: "承認して進む"
+  - from: building
+    to: review
+    label: "PRを開く"
+  - from: planning
+    to: session
+    label: "計画を残す"
+  - from: building
+    to: sandbox
+    label: "変更を置く"
+omitted:
+  - item: "Factory Server、認証、データベース、モデルプロバイダ、Linear"
+    reason: "二つの判断と保存場所に関係しないため"
+  - item: "prepare、finalize、index.ts の起動処理"
+    reason: "導入の判断に使う流れではないため"
+  - item: "WorkItem、Source、BoardItem の分割と revision"
+    reason: "工程の流れを見せる図では、カード1枚にまとめたため"
+  - item: "実装の経過もカードの会話に残ること"
+    reason: "会話への矢印は計画の記録に代表させ、矢印を増やさないため"
+  - item: "配置3種、Triage、受理日時、作業環境の起動時期"
+    reason: "流れの図ではなく、本文の注意点に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "特徴: 着手は Intake、計画は Planning、マージは GitHub の PR"
+  - "使い方: Plan で Planning に進め、計画を承認してから差分をレビューする"
+  - "Mastra Factoryとは: 会話はセッション、コードの変更先は作業環境"
+  - "コンテナ図: データベースは会話と工程、サンドボックスは作業中のファイル"

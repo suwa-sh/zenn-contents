@@ -1,0 +1,58 @@
+source:
+  title: "AIエージェントのスキルを短くするとき、どの指示を残すか"
+  url: null
+  path: "notes/zenn/articles/agent-skill-memory-rsi-roundup-2_20261130.md"
+  primary:
+    - title: "EfficientSkill（手順書の圧縮を評価した実験）"
+      url: "https://arxiv.org/abs/2611.19823"
+    - title: "Self-Improvement Memory（編集理由と評価結果の引き継ぎ）"
+      url: "https://arxiv.org/abs/2611.18856"
+    - title: "GUARD（更新時に新しく壊れた振る舞いの検出）"
+      url: "https://arxiv.org/abs/2611.23476"
+    - title: "Safe Personal RSI（個人向けエージェントの更新前後の検査）"
+      url: "https://arxiv.org/abs/2611.23651"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "4本の研究から、解けた手順の成績を残して短くするときの見方をまとめます。"
+key_points:
+  - claim: "最初に残すのは、その仕事が解けた手順と成績である。短い手順は、選ぶときの成功率を基準に試す。"
+    evidence: "## どの版を短くするか / ## まとめ"
+    status: fact
+  - claim: "減ったのは実行中の出力量で、手順書の語数は別に測る。"
+    evidence: "## 注意点（何が短くなったかを区別します）"
+    status: fact
+  - claim: "同じモデルで、成功率は別に見る。Gemmaの表計算では短くする前が47.1%、あとが45.7%で、この差だけでは短くしたことが原因とは断定できない。"
+    evidence: "## 注意点（出力が減っても、成功率は別に確かめます。Gemma 4 26B、SpreadsheetBench、各条件280問）"
+    status: fact
+  - claim: "変更理由、予想、実測、評価条件を編集履歴に残す。次の担当者は、その条件で測り直せる。"
+    evidence: "## 消した一行の理由をどこに残すか / ## まとめ"
+    status: fact
+  - claim: "合計が同じでも、新しく通った項目と、以前通って落ちた項目を照らして採用を決める。"
+    evidence: "## 更新前に通った検査をどう使うか"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "解ける版を残してから短い候補を試し、成績と退行を見て理由を履歴に残す"
+    reason_needed: "まとめの順序（解ける版、短い候補、三つの比較、編集履歴）が、短くするときの判断手順そのものだから"
+example:
+  description: "Gemini 3.8 Flashの表計算で、候補は採用されず最小の指示へ戻ったときのテスト成功率は3.6%。先に解けた版を同じ課題で短くすると72.5%。"
+  hypothetical: false
+  evidence: "## どの版を短くするか（出発点を変えた実験、EfficientSkillの表4）"
+applicability:
+  - "Markdownの手順書を短くするとき"
+  - "正解を自動で確かめられる作業のとき"
+decision_criteria:
+  - "候補を選ぶ問題と、最後に確かめる問題を分けたか"
+limitations:
+  - "短い候補の下限は、候補を選ぶ課題での成功率の約9割であり、その課題で使う設定である。"
+  - "出力を減らす変更には、繰り返す処理を関数へ移すものも含む。文章を消すだけの効果は、この比較では分からない。"
+  - "別の試験へ移して10回改訂すると、手順だけより履歴も渡す方が、1回で解ける割合が平均2.36ポイント高い。別ファイルだけの効果は、この比較では不明である。"
+  - "個人のファイルや予定に触れる更新では、許可した操作も検査に含める。"
+  - "危険な指示の変更では、決めてよい範囲を広げる変更が、修正なしで採用された例がある。"
+unknowns:
+  - "履歴を別ファイルにすることだけの効果は、この比較からは分からない。"
+  - "表計算で短くする前の47.1%と短くしたあとの45.7%の差だけでは、圧縮が成功率低下の原因だとは断定できない。"
+reviewed: true

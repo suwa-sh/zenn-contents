@@ -1,0 +1,77 @@
+type: behavior
+title: "返金を呼ぶ条件"
+message: "返金を呼ぶのは、決め手の事実があるかの二択が明確な否でなく、受付候補で確率が足り、コードのゲートを通ったときだけ"
+source: "notes/zenn/articles/zenn-dev-tmiyachi-jev-decision-p7_20261130.md"
+steps:
+  - id: window
+    label: "期限の計算"
+    meaning: "返品期限内かを、注文データからコードが計算する"
+  - id: noul
+    label: "事実の二択"
+    meaning: "決め手となる事実があるかを、選択とは別の二択で聞く"
+  - id: choice
+    label: "受付の選択"
+    meaning: "受付候補か対象外かを、本命の候補だけから選ぶ"
+  - id: gate
+    label: "実行ゲート"
+    meaning: "注文照合と、判断とは別の権限確認をコードが行う"
+  - id: refund
+    label: "返金"
+    meaning: "照合と権限確認が通ったあとで返金処理を呼ぶ"
+  - id: hold
+    label: "未確定"
+    meaning: "人へ渡し、返金処理は呼ばない"
+  - id: guide
+    label: "規定案内"
+    meaning: "対象外である旨と規定を案内する"
+groups:
+  - id: code
+    label: "コード"
+    members: [window, gate]
+  - id: model
+    label: "判断モデル"
+    members: [noul, choice]
+  - id: outcomes
+    label: "結果"
+    members: [refund, hold, guide]
+transitions:
+  - from: window
+    to: gate
+    label: "期限内かを渡す"
+  - from: noul
+    to: hold
+    label: "明確な否"
+  - from: noul
+    to: choice
+    label: "それ以外"
+  - from: choice
+    to: hold
+    label: "しきい値未満"
+  - from: choice
+    to: gate
+    label: "受付候補"
+  - from: choice
+    to: guide
+    label: "対象外"
+  - from: gate
+    to: refund
+    label: "照合と権限が通る"
+omitted:
+  - item: "規定・注文・顧客文を別フィールドに分けること"
+    reason: "返金を呼ぶ条件の分岐と別の、入力の持ち方のため"
+  - item: "法定8日と店舗期限の違い、無回答時の閉じ方"
+    reason: "期限そのものはコードが計算する、という矢印に畳み、日数は図に置かないため"
+  - item: "同じ選択に担当者確認の候補を混ぜる落とし穴"
+    reason: "図は推奨する分岐だけを示し、混ぜた場合の確率の奪い合いは描かないため"
+  - item: "後段の自律エージェントがツールを持つと境界が戻ること"
+    reason: "返金へ入る矢印が実行ゲートから1本、という図の主張に含めないため"
+  - item: "公開ベンチマークの件数と較正実験の数値"
+    reason: "返金を呼ぶ条件の流れとは別の、数値の読み方のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "返金判断の3値化と実行権限の分離とは（期限内はコード、対象外は規定案内、実行はコード）"
+  - "companion Noul と行動別の確率しきい値（明確な否なら選択を捨てる。行動のしきい値未満は未確定）"
+  - "期限はコードが所有し、人は見えない事実だけを埋める"
+  - "実務で導入するときの設計指針 2 と 3（未確定はコードが作る。高確率でも照合と権限確認のあとで返金する）"

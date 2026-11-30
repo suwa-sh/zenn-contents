@@ -1,0 +1,61 @@
+source:
+  title: "Jevで返金判断を3値化し実行権限をコードに残す設計のポイント"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-tmiyachi-jev-decision-p7_20261130.md"
+  primary:
+    - title: "みやっち「Jevを企業案件に入れる理由。AIの自由回答を3択にして返金権限を分ける」"
+      url: "https://zenn.dev/tmiyachi/articles/jev-decision-boundary"
+    - title: "TypeSafe Docs: Companion Noul"
+      url: "https://docs.typesafe.ai/patterns/companion-noul.md"
+    - title: "TypeSafe Docs: Routing by probability"
+      url: "https://docs.typesafe.ai/patterns/probability-routing.md"
+    - title: "e-Gov 法令 API: 特定商取引に関する法律（法令ID 351AC0000000057）"
+      url: "https://laws.e-gov.go.jp/api/1/lawdata/351AC0000000057"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Jev（判断だけを返すモデル）はラベルを返し、返金を呼ぶかはコードが決めます。"
+key_points:
+  - claim: "候補から選ぶ質問は、渡した候補の1つを必ず返します。"
+    evidence: "返金判断の3値化と実行権限の分離とは / Choice"
+    status: fact
+  - claim: "決め手の事実があるかの二択が明確な否なら、候補の選択は使わず未確定にします。"
+    evidence: "情報不足への対処（companion Noul）。明確な否なら Choice を無視して未確定"
+    status: fact
+  - claim: "コードは、実行に使う候補の確率がその操作のしきい値未満なら未確定にします。"
+    evidence: "実務で導入するときの設計指針 2"
+    status: fact
+  - claim: "返品期限内か、金額、注文番号の一致はコードが計算します。担当者は、注文から見えない事実だけを埋めます。"
+    evidence: "期限はコードが所有し、人は見えない事実だけを埋める"
+    status: fact
+  - claim: "受付候補で確率が高くても、注文照合と、判断とは別の権限確認が通るまで返金は呼びません。"
+    evidence: "実務で導入するときの設計指針 3"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "返金を呼ぶのは、決め手の事実があるかの二択が明確な否でなく、受付候補で確率が足り、コードのゲートを通ったときだけ"
+    reason_needed: "未確定に落とす条件と、返金へ進む唯一の矢印を分けて見るため"
+example:
+  description: "設計説明用の靴の通販で、「箱を開けた」だけでは返金を呼ばない。規定を無視して受付と指示する文は、権限確認を越えて進まない。"
+  hypothetical: false
+  evidence: "最初に書くべき2つのテスト / 情報不足のテスト、指示上書きへの耐性テスト"
+applicability:
+  - "返金のように、操作の危険度が違う業務です。"
+  - "決め手の事実が顧客の文に欠け得る業務です。"
+  - "人へ渡す理由を状態名として残す業務です。"
+decision_criteria:
+  - "規定と注文と顧客文を、別の欄に分けていますか。"
+  - "未確定が期限を超えたら、期限到来として閉じますか。"
+limitations:
+  - "人へ渡す候補を同じ一覧に入れると、事実が一部しかない文では、両方の確率がしきい値を下回り得ます。"
+  - "公開されている正答の成績は、返金窓口の誤返金率ではありません。"
+  - "手がかりが無い入力でも高い確率が付く偏りは、現行版では未測定です。"
+  - "通信販売の引渡しから8日の撤回は、特約の表示が足りるときだけ止まります。足りなければ、店舗期限と別に残り得ます。"
+  - "「箱を開けた」だけの確率は、現行モデルでは公表されていません。"
+unknowns:
+  - "手がかりの無い選択の偏りが現行の jev-1.14.0 でも残るかは未測定です。"
+  - "「箱を開けた」だけを現行モデルと二択の組み合わせで測った確率は公表されていません。"
+  - "顧客が無回答のとき、店舗期限と法定の8日のどちらで閉じるかは、実装前に業務規則として決める必要があります。"
+reviewed: true

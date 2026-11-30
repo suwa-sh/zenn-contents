@@ -1,0 +1,55 @@
+type: behavior
+title: "未完成の提案は次の回へ送る"
+message: "未完成の提案は次の回へ送り、公開日は動かさない"
+source: "notes/zenn/articles/mcp-mcp-publickey1-jp-mcp39-p1_20261130.md"
+components:
+  - id: plan
+    label: "計画"
+    meaning: "公開に向けた作業の開始"
+  - id: review
+    label: "レビュー"
+    meaning: "提案を審査する期間"
+  - id: soft
+    label: "範囲の確定"
+    meaning: "その回に入れる提案を確定し、以後は修正と明確化に絞る"
+  - id: hard
+    label: "最終停止"
+    meaning: "緊急の欠陥以外の変更を止める"
+  - id: publish
+    label: "公開"
+    meaning: "予定の日に仕様を出す"
+  - id: next
+    label: "次の回"
+    meaning: "未完成の提案の送り先"
+relationships:
+  - from: plan
+    to: review
+    label: "審査を始める"
+  - from: review
+    to: soft
+    label: "完成分を残す"
+  - from: soft
+    to: hard
+    label: "修正と明確化"
+  - from: hard
+    to: publish
+    label: "予定日に出す"
+  - from: soft
+    to: next
+    label: "未完成を送る"
+omitted:
+  - item: "各区切りの月数"
+    reason: "図の主張は未完成提案の行き先であり、月数は本文の核心ポイントに残す"
+  - item: "最終停止後の緊急修正と記録投票"
+    reason: "公開日を動かさない主張に対し、緊急時の入場条件は本文の注意点に残す"
+  - item: "SDKのベータ、拡張、リリースマネージャ"
+    reason: "未完成提案の行き先には直接使わない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+  branch: "次の回は範囲の確定の下に置く"
+evidence:
+  - "特徴「8 か月サイクルの 7 つの区切り」計画開始、レビュー開始、ソフトフリーズ、ハードフリーズ、公開"
+  - "特徴「ソフトフリーズの完了条件」入れる SEP は Final かつマージ済み。以後は不具合修正と明確化"
+  - "特徴「未完成提案の次サイクル送り」未完成は次のサイクルへ送り、公開日は延期しない"
+  - "コンテナ図「公開」安定版が遅れても仕様の日付は動かない"

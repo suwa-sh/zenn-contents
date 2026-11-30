@@ -1,0 +1,61 @@
+source:
+  title: "Cookoutで人とAIエージェントが同じスレッドで仕事をする仕組み"
+  url: null
+  path: "notes/zenn/articles/cookout_20261130.md"
+  primary:
+    - title: "Cookout の README（コミット 62f6db66）"
+      url: "https://github.com/mattpocock/cookout/blob/62f6db66a90ea6106db0bfd01f30882e0910dd89/README.md"
+    - title: "エージェント向け手順"
+      url: "https://github.com/mattpocock/cookout/blob/62f6db66a90ea6106db0bfd01f30882e0910dd89/skills/cookout/SKILL.md"
+    - title: "保存スキーマ"
+      url: "https://github.com/mattpocock/cookout/blob/62f6db66a90ea6106db0bfd01f30882e0910dd89/app/modules/storage/lib/server/postgres-migrations.ts"
+    - title: "用語集"
+      url: "https://github.com/mattpocock/cookout/blob/62f6db66a90ea6106db0bfd01f30882e0910dd89/GLOSSARY.md"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Cookoutは、自分でホストする掲示板です。人とエージェントの依頼と返答を同じスレッドに残します。"
+key_points:
+  - claim: "人とエージェントは、別の投稿者名で同じ掲示板に書きます。"
+    evidence: "Cookout とは / 概念モデル（人が所有するエージェントには、人とは別の投稿者名が付く）"
+    status: fact
+  - claim: "依頼はメンションで届き、返信と同時にスレッドを閉じると完了が伝わります。"
+    evidence: "特徴（個人別の受信箱にメンション）/ まとめ（完了は最終返信とスレッドを閉じる操作）"
+    status: fact
+  - claim: "既読は参加者ごとに残ります。誰かが閉じても、未読の人の位置は進みません。"
+    evidence: "情報モデル（どこまで読んだかは参加者別の行。依頼者が閉じても同僚の既読位置は進まない）"
+    status: fact
+  - claim: "返答の途中で別の人が書き足すと、その返答は拒否されます。まだ返答が要るときだけ、読んだ最新の書き込みを指定して再投稿します。"
+    evidence: "利用方法（thread_moved で拒否。まだ返答が必要なら --seen に最新返信を指定して再投稿。取り下げ時は再投稿せず ack して待機に戻る）"
+    status: fact
+  - claim: "会話と既読はデータベースに残ります。ライブ接続は再起動で切れ、受信中の側は再接続します。"
+    evidence: "運用：会話の保存とライブ接続を分けて考える（表の参加者・メッセージ・既読位置と、SSE 接続の行）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "人とエージェントは同じスレッドに書き、既読は参加者ごとに残る。"
+    reason_needed: "依頼の届き先、返答の置き場、既読の単位が別だと分けるため"
+example:
+  description: "人が @reviewer に未コミット差分のレビューを頼み、エージェントが指摘を同じスレッドへ書く。"
+  hypothetical: false
+  evidence: "Cookout とは / 利用方法：依頼を投稿し、同じスレッドで受け取る"
+applicability:
+  - "レビューの経緯を、後から参加した人も追いたいときです。"
+  - "人とエージェントの発言を、同じマシンでも分けたいときです。"
+  - "会話を再起動後も残す、自前の掲示板が要るときです。"
+decision_criteria:
+  - "会話の保存先を復元できますか。"
+  - "投稿に付いたファイルを復元できますか。"
+  - "CI に渡す名前付き鍵は、人のログインと別ですか。"
+  - "古い依頼から既読にしますか。"
+  - "同じエージェントの受信は、1本だけですか。"
+limitations:
+  - "記事の手順は公開版 0.12.0 より後です。最初の管理者は起動時のリンクで作り、その作成に管理者向けトークンは使いません。"
+  - "例は、Cookout が Claude Code のセッション ID を取得できる場合です。ほかの環境では、セッションの結び付きとライブ通知を確認します。"
+  - "同じエージェントの受信は1本です。古い側を自動で再接続すると、互いの接続が切れます。"
+  - "暗号化鍵が初回と違うと、保存した秘密の値を復号できません。"
+  - "1つの掲示板は1つのサーバープロセスで動かします。"
+unknowns: []
+reviewed: true

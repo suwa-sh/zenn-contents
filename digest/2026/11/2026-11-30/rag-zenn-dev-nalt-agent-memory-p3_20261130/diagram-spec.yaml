@@ -1,0 +1,63 @@
+type: structure
+title: "記憶税を抑える二層保存と併用検索（src-aug）"
+message: "長期記憶だけでは欠落や検索漏れが起きるため、索引と生履歴を併用して並べ替える"
+source: "notes/zenn/articles/rag-zenn-dev-nalt-agent-memory-p3_20261130.md"
+components:
+  - id: raw_history
+    label: "生の会話履歴・根拠ファイル"
+    meaning: "元の発言や数値・コマンドをそのまま残す正本"
+  - id: memory_index
+    label: "記憶ユニット・索引"
+    meaning: "履歴から構築した要約・構造化記憶や案内役"
+  - id: raw_search
+    label: "生履歴の検索"
+    meaning: "元の履歴を直接検索するハイブリッド検索"
+  - id: memory_search
+    label: "記憶の検索"
+    meaning: "構築した記憶ユニットから候補を引く検索"
+  - id: rerank
+    label: "まとめて並べ替え"
+    meaning: "両方の検索結果を統合して再ランクする工程"
+  - id: answer_model
+    label: "回答モデル"
+    meaning: "上位候補を受け取って回答を生成するモデル"
+groups:
+  - id: storage
+    label: "二層の保存先"
+    members: [raw_history, memory_index]
+  - id: retrieval
+    label: "質問時の併用検索（src-aug）"
+    members: [raw_search, memory_search, rerank]
+relationships:
+  - from: raw_history
+    to: memory_index
+    label: "構築（欠落リスク）"
+  - from: raw_history
+    to: raw_search
+    label: "直接検索"
+  - from: memory_index
+    to: memory_search
+    label: "検索（届かないリスク）"
+  - from: raw_search
+    to: rerank
+    label: "生履歴の候補"
+  - from: memory_search
+    to: rerank
+    label: "記憶の候補"
+  - from: rerank
+    to: answer_model
+    label: "上位候補を渡す"
+omitted:
+  - item: "質問ノードの独立表示"
+    reason: "「質問時の併用検索（src-aug）」の枠ラベルで表現し、要素数を6個に絞ったため"
+  - item: "recursive（過去の質問と検索結果を記憶へ取り込む拡張）"
+    reason: "伝えたいことである併用検索（src-aug）の核心から外れるため"
+  - item: "経験記憶の生軌跡RAG"
+    reason: "対話記憶のハイブリッド検索とは別方式であり、1枚で伝える内容を絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 記憶の構築・検索と併用方式の構造"
+  - "### 構築時の欠落だけでなく「残っているのに届かない」失敗がある"
+  - "### 案内（索引）と根拠ファイルを分ける二層運用"

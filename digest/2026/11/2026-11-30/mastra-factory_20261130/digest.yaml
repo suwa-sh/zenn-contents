@@ -1,0 +1,51 @@
+source:
+  title: "Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする"
+  url: null
+  path: "notes/zenn/articles/mastra-factory_20261130.md"
+  primary:
+    - title: "課題の受理、計画承認、PRの違い"
+      url: "https://factory.mastra.ai/using/work-and-approvals"
+    - title: "Mastra Factory のセットアップと最初の課題"
+      url: "https://factory.mastra.ai/"
+    - title: "パッケージのデータモデル"
+      url: "https://github.com/mastra-ai/mastra/blob/05cad114ab838c3248e21dd8673203c636611cb1/mastracode/factory/README.md"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: architecture
+  secondary: [decision]
+one_liner: "Mastra Factoryは、課題の受理と計画の承認を分け、会話とコードの置き場を残します。"
+key_points:
+  - claim: "計画の承認のあと、Mastra Factoryがコードを変え、PRを開きます。"
+    evidence: "使い方"
+    status: fact
+  - claim: "着手の受理はIntake（着手の列）、計画の承認はPlanning（計画の列）です。"
+    evidence: "特徴"
+    status: fact
+  - claim: "会話と計画は共有のカードに残り、作業中のコードは作業環境に残ります。"
+    evidence: "Mastra Factoryとは / コンテナ図"
+    status: fact
+  - claim: "マージの判断は、課題の完了条件とGitHub上の差分を照合して行います。"
+    evidence: "特徴 / 使い方"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "着手の受理と計画の承認は別で、会話は記録に、コードは作業環境に残る"
+    reason_needed: "二つの人の判断と、会話とコードの保存場所が、導入を試すときの確認箇所だから"
+example:
+  description: "READMEに実行例を1つ足す課題を、着手の列で受理します。計画では追加先と例文を承認します。PRでは、その例を完了条件と照合します。"
+  hypothetical: false
+  evidence: "Mastra Factoryとは / 使い方"
+applicability:
+  - "既存のリポジトリへ、課題を1件流して導入を確かめるときです。"
+  - "別の担当者が、カードの会話からPRの判断を追うときです。"
+decision_criteria:
+  - "着手の受理と計画の承認を、別の操作にしていますか。"
+  - "完了条件を、計画とPRの差分の両方で見ていますか。"
+  - "カードの数を、完了件数とみなす前にPRの対応を見ましたか。"
+limitations:
+  - "Triage（事前調査）の列は、古いプロジェクトに残ることがあります。"
+  - "受理日時が空でも、未受理とは限りません。受理は工程の履歴で見ます。"
+  - "標準ボードでは、着手の列から実装へ直接は移せません。"
+  - "人は計画の列から実装へ手動で移せます。承認は、列と会話の両方で見ます。"
+  - "作成元の課題が見つからないPRは、独立したカードになります。"
+reviewed: true

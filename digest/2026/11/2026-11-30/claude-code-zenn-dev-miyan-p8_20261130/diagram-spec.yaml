@@ -1,0 +1,51 @@
+type: structure
+title: "金融規制に合わせた Claude Code の2列"
+message: "規制条件を、書く許可と本番実行の許可の2列に分け、5つの行へ当てる"
+source: "notes/zenn/articles/claude-code-zenn-dev-miyan-p8_20261130.md"
+components:
+  - id: write
+    label: "書く許可"
+    meaning: "生成したコードや設定を、レビュー前提でリポジトリへ置いてよいか"
+  - id: prod
+    label: "本番実行の許可"
+    meaning: "本番のデータや本番の業務判断に、エージェントが触れてよいか"
+  - id: data
+    label: "データ境界"
+    meaning: "保持ゼロの対象、推論の地域、個人情報を載せてよい範囲"
+  - id: audit
+    label: "監査"
+    meaning: "自組織の送信先へ何を残し、何年持つか"
+  - id: code
+    label: "生成するコード"
+    meaning: "情報系・チャネル系を条件付きにし、勘定系は対象外にする"
+  - id: config
+    label: "設定と承認"
+    meaning: "設定・Hooks・外部接続の変更は人が見てから入れる"
+  - id: role
+    label: "役割"
+    meaning: "開発、管理、内部監査で所有を分ける"
+groups:
+  - id: columns
+    label: "許可の列"
+    members: [write, prod]
+  - id: rows
+    label: "5つの行"
+    members: [data, audit, code, config, role]
+relationships:
+  - from: write
+    to: rows
+    label: "基準を当てる"
+  - from: prod
+    to: rows
+    label: "制限を当てる"
+omitted:
+  - item: "規制文書の条件という起点の箱"
+    reason: "要素を7個に収めるため。2列が規制条件の受け口であることは message に残す"
+  - item: "説明可能性の4観点、CVE、版番号、推論地域の値"
+    reason: "この図は2列と5行の対応だけを示す。値と例外は本文に残す"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "金融規制に合わせたClaude Codeの記述範囲の切り分けとは（2列と5つのガードレール、mermaid）"
+  - "2列の許可表で記述範囲と実行範囲を切り分ける"

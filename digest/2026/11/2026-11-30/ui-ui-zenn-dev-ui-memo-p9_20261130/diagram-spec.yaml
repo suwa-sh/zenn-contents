@@ -1,0 +1,59 @@
+type: structure
+title: "生成UI 3仕様の役割と境界"
+message: "画面の部品と実行環境をどこまで渡すかで3仕様を使い分ける"
+source: "notes/zenn/articles/ui-ui-zenn-dev-ui-memo-p9_20261130.md"
+components:
+  - id: agui_app
+    label: "自社アプリ"
+    meaning: "既知画面のUI部品と同意・実行制御を持つ"
+  - id: agui_agent
+    label: "エージェント"
+    meaning: "ツール名と引数をイベント列で返す"
+  - id: a2ui_json
+    label: "宣言的JSON"
+    meaning: "エージェントが画面の部品構成とデータを記述"
+  - id: a2ui_renderer
+    label: "自社部品レンダラ"
+    meaning: "カタログ内の自社部品で画面を描画"
+  - id: mcp_server
+    label: "MCPサーバ"
+    meaning: "HTML画面をツールに同梱して提供"
+  - id: mcp_host
+    label: "他社ホスト"
+    meaning: "隔離されたiframe内でHTML画面を表示"
+groups:
+  - id: agui
+    label: "AG-UI（通信経路・既知画面）"
+    members: [agui_app, agui_agent]
+  - id: a2ui
+    label: "A2UI（宣言的JSON・未知構成）"
+    members: [a2ui_json, a2ui_renderer]
+  - id: mcpapps
+    label: "MCP Apps（同梱HTML・他社ホスト）"
+    members: [mcp_server, mcp_host]
+relationships:
+  - from: agui_app
+    to: agui_agent
+    label: "入力を送信"
+  - from: agui_agent
+    to: agui_app
+    label: "イベント列を返却"
+  - from: a2ui_json
+    to: a2ui_renderer
+    label: "JSONを渡す"
+  - from: mcp_server
+    to: mcp_host
+    label: "HTML画面を提供"
+omitted:
+  - item: "A2UIのMCP Apps埋め込み経路やAG-UIとの標準バインディング"
+    reason: "3仕様それぞれの単体での役割と所有境界を1つのメッセージに絞るため"
+  - item: "AG-UIのbackend toolやA2UIのaction.functionCallなどの詳細分岐"
+    reason: "要素数を6個に保ち、まず3層の全体像を把握できるようにするため"
+  - item: "MCP Appsのsandbox proxyと内側Viewの二層iframe構造"
+    reason: "細部の隔離設計は本文の限界・注意点と元記事へ委ねるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "各仕様の基本構造と特徴（Mermaid図および各仕様の説明）"
+  - "デザインシステムとの境界から選ぶ3層の使い分け"

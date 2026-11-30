@@ -1,0 +1,60 @@
+source:
+  title: "AIエージェントの長期記憶が素のRAGに負ける「記憶税」の実測と設計判断"
+  url: null
+  path: "notes/zenn/articles/rag-zenn-dev-nalt-agent-memory-p3_20261130.md"
+  primary:
+    - title: "Memory Tax: Dissecting the Net Value of Agent Memory (arXiv:2610.34073v1)"
+      url: "https://arxiv.org/pdf/2610.34073"
+    - title: "Claude Code 公式ドキュメント: Memory"
+      url: "https://code.claude.com/docs/en/memory"
+    - title: "Claude Code 公式ドキュメント: Settings reference"
+      url: "https://code.claude.com/docs/en/settings-reference"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: research
+  secondary:
+    - decision
+    - architecture
+one_liner: "論文「Memory Tax」の実測から、長期記憶の失敗経路と索引と根拠の分け方を示す"
+key_points:
+  - claim: "記憶税とは、履歴を1回探すハイブリッドRAGなら正解できるのに、長期記憶を使うと外す割合である。"
+    evidence: "## 記憶税（Memory Tax）とは / ### 実験の比較対象とベンチマーク構成"
+    status: fact
+  - claim: "記憶税は構築時の情報欠落だけでなく、事実が残っていても言い換えや断片化で検索順位が落ちて届かない失敗でも生じる。"
+    evidence: "### 構築時の欠落だけでなく「残っているのに届かない」失敗がある"
+    status: fact
+  - claim: "記憶と生の会話履歴を合わせて並べ替える併用方式（src-aug）は、計測した6セルすべてで記憶税を下げるが、ゼロにはならない。"
+    evidence: "### 生履歴と記憶を併用する src-aug の効果と限界"
+    status: fact
+  - claim: "少ない履歴で足りる質問では、記憶だけではハイブリッド検索の2回に負けることが多い。"
+    evidence: "### 課題タイプ別の向き不向きと「何も注入しない」が強い場面"
+    status: fact
+  - claim: "コーディングエージェントでは MEMORY.md などの索引を案内役に留め、数値やコマンドの根拠はリポジトリ内のファイルに残す二層運用が有効である。"
+    evidence: "### 案内（索引）と根拠ファイルを分ける二層運用"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "長期記憶だけでは欠落や検索漏れが起きるため、索引と生履歴を併用して並べ替える"
+    reason_needed: "生の会話履歴から記憶を構築する経路と、質問時に生履歴と記憶の両方を検索して並べ替える併用構造（src-aug）の対比が一目で分かるため"
+example:
+  description: "LongMemEval-s × Qwen3.6-27B の記憶だけの正解率と src-aug 併用後正解率。2回のハイブリッド検索は 81.4%。"
+  hypothetical: false
+  evidence: "### 検索しやすい想起では 2 round のハイブリッドRAGが強い / ### 生履歴と記憶を併用する src-aug の効果と限界"
+applicability:
+  - "長期対話や作業履歴をエージェントへ渡す設計を見直すとき"
+  - "コーディングエージェントの記憶ファイル運用を決めるとき"
+  - "外部の専用記憶製品を導入するか判断するとき"
+decision_criteria:
+  - "対話の比較対象をハイブリッド検索に宣言したか"
+  - "結果を見る前に評価用の質問集合を固定したか"
+  - "索引は先頭200行または25KBの早い方までに収まっているか"
+  - "長期に残す根拠をリポジトリへコミットしたか"
+  - "併用方式が検索単体を上回る課題か確かめたか"
+limitations:
+  - "実験は静的・オフライン・英語環境が中心で、回答モデルに GPT-5.6 Luna（low）より強い上位モデルは含まれない。"
+  - "WebShop のように過去履歴の注入自体が精度を下げる課題では、何も足さない方が有利になる。"
+  - "Claude Code CLI のセッション記録は既定30日で自動削除される。v2.1.248 以降、Desktop や Cowork で開始または継続した記録は、既定では30日を過ぎても残ることがある。"
+unknowns:
+  - "src-aug 併用時のトークン数と待ち時間の増分は論文の Table 4 から算出できない。"
+  - "著者リポジトリの再現コード公開は 2026-11-30 時点で未了であり、追試による確認は未実施。"
+reviewed: true

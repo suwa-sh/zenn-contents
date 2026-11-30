@@ -1,0 +1,47 @@
+type: behavior
+title: "手順を短くするときの順序"
+message: "解ける版を残してから短い候補を試し、成績と退行を見て理由を履歴に残す"
+source: "notes/zenn/articles/agent-skill-memory-rsi-roundup-2_20261130.md"
+steps:
+  - id: baseline
+    label: "解ける版を残す"
+    meaning: "対象の仕事が解ける手順と、その成功率を先に測る"
+  - id: candidate
+    label: "短い候補を動かす"
+    meaning: "同じモデルで、短い手順を試す"
+  - id: compare
+    label: "成功率、出力量、退行"
+    meaning: "成功率、出力量、以前通った項目の失敗を見る"
+  - id: history
+    label: "理由を履歴に残す"
+    meaning: "採用理由、予想、実測、評価条件を残す"
+transitions:
+  - from: baseline
+    to: candidate
+    label: "成績を基準に"
+  - from: candidate
+    to: compare
+    label: "同じモデルで"
+  - from: compare
+    to: history
+    label: "採用するとき"
+omitted:
+  - item: "許可した操作の検査"
+    reason: "個人のファイルに触れる更新の追加確認であり、まとめが示す短縮の順序には入れないため"
+  - item: "成功率の下限が基準の約9割であること"
+    reason: "検証用課題で候補を選ぶ設定値であり、順序の関係には不要なため"
+  - item: "12通り中11通り、3.6%と72.5%、47.1%から45.7%、2.36ポイント、21回中1回"
+    reason: "数値は本文の要点と具体例に残し、図は順序だけを示すため"
+  - item: "繰り返し処理を関数へ移す変更"
+    reason: "何が短くなったかの注意であり、採否の順序とは別のため"
+  - item: "4本の論文名"
+    reason: "各段階の役割で足り、図のラベルを増やさないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## まとめ（解ける版と成績を残し、同じモデルで短い候補を動かし、成功率、出力量、以前通った項目を見て、理由と評価条件を履歴に残す）"
+  - "## どの版を短くするか（先に仕事を解ける版を作り、その検証用の成功率を基準に短い候補を試す）"
+  - "## 注意点（実行中の出力量と、成功率は別に確かめる）"
+  - "## 消した一行の理由をどこに残すか（変更理由、予想、実測、評価条件を残す）"
+  - "## 更新前に通った検査をどう使うか（編集後に新しく壊れた項目を見て採用を決める）"

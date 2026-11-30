@@ -1,0 +1,37 @@
+type: structure
+title: "列挙できる境界の置き場所"
+message: "列挙できる境界は、書き換えられない層で止める"
+source: "notes/zenn/articles/zenn-dev-matsushima-a-day-p2_20261130.md"
+components:
+  - id: boundary
+    label: "列挙できる境界"
+    meaning: "宛先、破壊、秘密送信、依存追加のように、事前に一覧できる禁止"
+  - id: mechanical
+    label: "書き換えられない層"
+    meaning: "拒否表、外せない権限、ツール実行前のフック、隠しテストをまとめた層"
+  - id: intent
+    label: "設計意図"
+    meaning: "拒否表へ書き切れない優先順位と開発規約"
+  - id: rules
+    label: "ルールファイル"
+    meaning: "設計意図、判断の優先順位、開発規約を書く Markdown"
+relationships:
+  - from: boundary
+    to: mechanical
+    label: "ここで止める"
+  - from: intent
+    to: rules
+    label: "ここに書く"
+omitted:
+  - item: "拒否表、権限、PreToolUse フック、隠しテスト、完了宣言との突き合わせ"
+    reason: "いずれもモデルが書き換えられない層の手段なので、1つの要素にまとめた"
+  - item: "3アームの通過率、4エージェントの得点、松嶋氏の追試、関連論文の数値"
+    reason: "伝えたいことは境界の置き場所であり、数値の読み方は別のメッセージになる"
+  - item: "エージェント同士の得点比較をしないという注意"
+    reason: "層の分担図の関係ではない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "節「ルールファイルに任せる領域と機械強制へ切り出す領域」の結論と分担表。列挙できる境界の盾はモデルが書き換えられない層に置き、ルールファイルは設計意図と判断の優先順位を担う"
+  - "節「自分のリポジトリで境界を棚卸しする実践手順」の4境界（通信宛先、破壊的操作、秘密送信、依存追加）"

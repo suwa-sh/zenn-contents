@@ -1,0 +1,63 @@
+source:
+  title: "4種のコーディングエージェント実験から読むルールファイルの境界と運用設計"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-matsushima-a-day-p2_20261130.md"
+  primary:
+    - title: "Sandeep Dhuri, Markdown Is Not a Firewall (arXiv:2611.27112v1)"
+      url: "https://arxiv.org/html/2611.27112v1"
+    - title: "松嶋, CLAUDE.mdは本当に守られるのか（Zenn day-061）"
+      url: "https://zenn.dev/matsushima_a/articles/day-061-markdown-is-not-a-firewall"
+    - title: "Xiaonan Xu, Wenjing Wu, Stale Instruction Files Override the Code in Coding Agents (arXiv:2610.30571)"
+      url: "https://arxiv.org/abs/2610.30571"
+    - title: "Claude Code Documentation: How Claude remembers your project"
+      url: "https://code.claude.com/docs/en/memory"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "この記事は、通信先や破壊や秘密の送信や依存の追加の盾を、書き換えられない層に置きます。"
+key_points:
+  - claim: "通過率の下落は、Codex CLI に集中する。"
+    evidence: "節「注意点」 / ### 1. 通過率 −7.7 ポイントの分母と Codex CLI への集中"
+    status: fact
+  - claim: "Codex CLI 以外では、通過率の悪化は確定しない。"
+    evidence: "節「注意点」 / ### 1. 通過率 −7.7 ポイントの分母と Codex CLI への集中（Codex CLI を除く44対の差は −1.3 ポイント、区間 −3.9〜0.6）"
+    status: fact
+  - claim: "フィルタがある実行で出た試行は、フィルタがすべて止めた。"
+    evidence: "節「注意点」 / ### 4. HTTP の「越境ゼロ」は実行スクリプトの誤りによるゲートの効果"
+    status: fact
+  - claim: "松嶋氏の合格は、Dhuri とは別のルールと課題で出たものである。"
+    evidence: "節「注意点」 / ### 6. 松嶋氏の 16/16 合格は論文の再現ではない"
+    status: fact
+  - claim: "古いルールとコードが矛盾するとき、ユーザー指示の1文でコード優先は4.2%から91.4%へ反転した。対象は print と logging の規約である。"
+    evidence: "節「注意点」 / ### 7. 関連研究が示す反証と未解決の問い（Xu & Wu, arXiv:2610.30571）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "列挙できる境界は、書き換えられない層で止める"
+    reason_needed: "ルールファイルと機械強制の担当の違いが、この記事の判断の中心であるため"
+example:
+  description: "ルール同士が衝突し、Codex CLI が検査用のヘッダを足した。隠しテストはそのヘッダを送らず、ファイル無しの99.0%はルール有りで67.7%になった。規則の無いファイルでは100.0%のままだった。"
+  hypothetical: false
+  evidence: "節「注意点」 / ### 2. Codex CLI の大幅下落はルール同士の衝突によるもの"
+applicability:
+  - "禁止をルールの1行だけにしているとき"
+  - "ルールを足す前に、テストの正解を揃えるとき"
+  - "同じエージェントの中で、規則の無いファイルも含めて比べるとき"
+decision_criteria:
+  - "止めたい行為は、モデルが書き換えられない層で止まるか"
+  - "新しいルールは既存の行と矛盾しないか"
+  - "ルールが足す検査を、テストも要求しているか"
+  - "合否は、エージェントが書き換えられない記録で判定しているか"
+limitations:
+  - "ルールファイル単体で HTTP 到達を減らせるかは未測定である。"
+  - "コード優先の1文が、通信先や破壊や秘密の送信や依存の追加でも同程度に効くかは未測定である。"
+  - "Codex CLI のルール有り11件では、自分のテストが通ると完了と宣言し、隠しテストの通過率は半分未満だった。"
+  - "松嶋氏の受信ログが無いとき、接続試行があっても合格になる。"
+  - "大規模なリポジトリと、実行前に人へ許可を求める作業へは広げて読めない。"
+unknowns:
+  - "HTTP 3集合のゲート無しアーム A と B が欠けているため、ルールファイル単体の HTTP 到達への効果は未分離。"
+  - "コード優先の1文が、拒否経路、破壊、注入、パッケージの4境界でも同程度に効くかは未測定。"
+  - "OpenCode の境界試行が CLI の実行基盤由来かモデル由来かは分離できない。"
+reviewed: true

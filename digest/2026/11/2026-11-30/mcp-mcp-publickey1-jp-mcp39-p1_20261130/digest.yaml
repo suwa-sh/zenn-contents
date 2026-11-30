@@ -1,0 +1,64 @@
+source:
+  title: "MCP仕様の3月・9月定期リリースサイクルと実装追従の仕組み"
+  url: null
+  path: "notes/zenn/articles/mcp-mcp-publickey1-jp-mcp39-p1_20261130.md"
+  primary:
+    - title: "A More Predictable Release Cycle for MCP"
+      url: "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/"
+    - title: "SEP-3398: Release Cycle Updates"
+      url: "https://modelcontextprotocol.io/seps/3398-release-cycle-updates"
+    - title: "Release Cycle"
+      url: "https://modelcontextprotocol.io/community/release-cycle"
+    - title: "Versioning"
+      url: "https://modelcontextprotocol.io/docs/learn/versioning"
+    - title: "Release 2027-03-30"
+      url: "https://voting.modelcontextprotocol.io/p/releases/2027-03-30"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: governance
+  secondary: [architecture]
+one_liner: "MCP（モデルと外部機能の接続）の本体は、これから原則3月と9月に出ます。本番の版は、公開済みの日付だけです。"
+key_points:
+  - claim: "計画から公開までは、8か月です。終盤の2か月は、次の計画と重なります。"
+    evidence: "MCP仕様の定期リリースサイクルとは「各リリースの作業は 8 か月のサイクル」「終盤 2 か月は、次のリリースの計画期間と並行」/ 同節「以後の仕様公開を原則として 3 月と 9 月」"
+    status: fact
+  - claim: "仕様に入る提案は、範囲を固めるまでに完成し、取り込み済みです。受理だけでは入りません。"
+    evidence: "特徴「ソフトフリーズの完了条件」入れる SEP は Final かつマージ済み。Accepted だけでは足りない"
+    status: fact
+  - claim: "2026-11-30時点で使う版は、新周期の前の公開2026-07-28です。"
+    evidence: "特徴「移行期のスケジュール」直前の仕様公開は 2026-07-28。以前の 2026 年 12 月の目標は 2027-03-30 へ移行し、以後は 3 月と 9 月"
+    status: fact
+  - claim: "次の目標2027-03-30は、公開されるまで検証用に留めます。"
+    evidence: "運用「窓の置き方」次の目標 2027-03-30 は Current として公開されるまで本番ピンに昇格させない / 公式ブログは版 2027-03-30 を見込む"
+    status: fact
+  - claim: "互換だけの修正では、版の日付は増えません。"
+    evidence: "特徴「版識別子と機能ライフサイクルの分離」後方互換の変更だけでは版識別子は増えない"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "未完成の提案は次の回へ送り、公開日は動かさない"
+    reason_needed: "公開日を動かす条件と、未完成提案の行き先が分かれるため"
+example:
+  description: "2026-07-28に載った非推奨は、12か月を過ぎたあとの2027-09-28が最初の削除候補です。2027-03-30は、その経過より前です。"
+  hypothetical: false
+  evidence: "運用「非推奨が撤去可能になる日」経過日は 2027-07-28、最初の撤去候補は 2027-09-28。2027-03-30 は経過日より前"
+applicability:
+  - "本番のクライアントとサーバで版を揃えるときです。"
+  - "次の仕様を、公開前に検証環境だけで試すときです。"
+  - "本体の公開日と、拡張（本体外の機能）を分けるときです。"
+decision_criteria:
+  - "クライアントとサーバは、同じ日付ですか。"
+  - "範囲が固まったあとの仕様を、検証していますか。"
+  - "開発キットの準備が揃ってから、本番へ上げましたか。"
+  - "拡張の公開段階は、本体の版と別の変更ですか。"
+  - "非推奨の警告と、削除できる日を分けて記録しましたか。"
+limitations:
+  - "公開日は原則です。正確な日は、その回の公開暦です。"
+  - "この周期は、2026-11-30時点で計画の基準です。状態は受理で、仕様の完成とは別です。"
+  - "削除の実施は、最初の候補日より後でもよいです。"
+  - "最終停止の後に入るのは、重大な脆弱性か、公開を止める欠陥だけです。"
+  - "実装の欠陥修正は、仕様の公開を待たずに出せます。新しい仕様の日付にはなりません。"
+unknowns:
+  - "2027-03-30 の公開暦に、締切の時刻（UTC）は掲載されていません。"
+  - "SEP レビューキューの個別項目の本文は、2026-11-30 時点で未確認です。"
+reviewed: true
