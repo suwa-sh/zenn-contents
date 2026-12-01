@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (713)
+## Articles: 下書き (712)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -23,7 +23,6 @@
 | 2026-11-29 | [📝 既存の更新に業務イベントを足して変更を説明するイベントソーシング部分適用](articles/es-kosui-workers-dev-p9_20261129.md) | EventSourcing, Architecture, Database, TypeScript, SQLite |
 | 2026-11-29 | [🛡️ Hugging FaceのGGUFファイルに混入した遠隔操作とテンプレート改変の仕組み](articles/hugging-face-gguf-windows-p1_20261129.md) | LLM, Security, HuggingFace, GGUF |
 | 2026-11-29 | [🍣 ChatGPTで寿司店が2位に挙がったとき、LLMOの効果をどう測るか](articles/oshidori-llmo-yanagioka_20261129.md) | ChatGPT, LLMO, SEO |
-| 2026-11-29 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
 | 2026-11-29 | [🔍 形式検証とは何を確かめることか。カウンターの反例で学ぶモデル検査とSMT](articles/research-8e8da07d9f_20261129.md) | FormalMethods, TLAPlus, Z3, SMT |
 | 2026-11-28 | [🏗️ 価格.comの960万行刷新、半年後の登壇が置いた判断](articles/960-speakerdeck-tkyowa-kakaku-p1_20261128.md) | AIAgent, Architecture, Python, Claude |
 | 2026-11-28 | [🗺️ AIで初めて何ができるのかを「4つの壁と8つの価値」で考える](articles/ai-only-value-four-walls-eight-k_20261128.md) | AI, 機械学習 |
@@ -725,10 +724,11 @@
 | 2025-05-29 | [🚀 技術調査 - Vercel](articles/vercel_20250529.md) | Vercel, フロントエンド, デプロイ, Next.js, パフォーマンス |
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 
-## Articles: 公開済み (211)
+## Articles: 公開済み (212)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-01 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
 | 2026-11-28 | [🎨 デジタル庁デザインシステムは導入先のローカル仕様を定義してから使う](articles/digital-agency-go-jp-2026-p9_20261127.md) | DesignSystem, Accessibility, Figma, UI |
 | 2026-11-26 | [🧩 MCPのSkillsとTasksでエージェント間の作業を調整する](articles/anthropic-mcp-skills-tasks-p6_20261125.md) | MCP, Claude, AIAgent, AgentSkills |
 | 2026-11-24 | [🗺️ AIによるコード解析を一過性の回答から再利用できる情報資産へ - as-built-atlas](articles/as-built-atlas_20261123.md) | AI, MCP, LegacyCode, CodeAnalysis, OSS |
