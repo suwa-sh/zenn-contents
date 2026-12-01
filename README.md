@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (716)
+## Articles: 下書き (717)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-01 | [🛡️ Falcoの実行時アラートをKyvernoの修正マージリクエストへつなぐエージェント](articles/falco-kyverno-cncf-io-2026-p7_20261201.md) | Falco, Kyverno, Kubernetes, GitOps, Security |
 | 2026-12-01 | [🔎 GitHub Copilot code review は指摘を揃えてからノイズを捨てる](articles/github-copilot-github-ai-p2_20261201.md) | GitHubCopilot, CodeReview, AIAgent, LLM |
 | 2026-12-01 | [📐 NL2SQLデータエージェントをADKの3つの指標で採点する](articles/google-nl2sql-adk-cloud-google-p3_20261201.md) | GoogleCloud, LLM, Python, BigQuery, AIAgent |
 | 2026-12-01 | [🧭 OpenAIが公開した、人が制御を残す共通安全基準の起点](articles/openai-openai-index-people-p5_20261201.md) | AI, LLM, Safety, Governance |
