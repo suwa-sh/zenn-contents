@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (717)
+## Articles: 下書き (719)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-02 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
+| 2026-12-02 | [🔍 AWS Project C2の仕組みと読み方 Leanによる並行性バグ検証の現在地と導入判断](articles/aws-lean-project-c2-publickey1-p2_20261202.md) | AWS, Lean, FormalVerification, Concurrency, AIAgent |
 | 2026-12-01 | [🛡️ Falcoの実行時アラートをKyvernoの修正マージリクエストへつなぐエージェント](articles/falco-kyverno-cncf-io-2026-p7_20261201.md) | Falco, Kyverno, Kubernetes, GitOps, Security |
 | 2026-12-01 | [🔎 GitHub Copilot code review は指摘を揃えてからノイズを捨てる](articles/github-copilot-github-ai-p2_20261201.md) | GitHubCopilot, CodeReview, AIAgent, LLM |
 | 2026-12-01 | [📐 NL2SQLデータエージェントをADKの3つの指標で採点する](articles/google-nl2sql-adk-cloud-google-p3_20261201.md) | GoogleCloud, LLM, Python, BigQuery, AIAgent |
