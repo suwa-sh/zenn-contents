@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (712)
+## Articles: 下書き (714)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-01 | [🔎 GitHub Copilot code review は指摘を揃えてからノイズを捨てる](articles/github-copilot-github-ai-p2_20261201.md) | GitHubCopilot, CodeReview, AIAgent, LLM |
+| 2026-12-01 | [📐 NL2SQLデータエージェントをADKの3つの指標で採点する](articles/google-nl2sql-adk-cloud-google-p3_20261201.md) | GoogleCloud, LLM, Python, BigQuery, AIAgent |
 | 2026-11-30 | [📏 AIエージェントのスキルを短くするとき、どの指示を残すか](articles/agent-skill-memory-rsi-roundup-2_20261130.md) | AI, LLM, AIAgent, Markdown |
 | 2026-11-30 | [🏦 金融規制に合わせたClaude Codeの記述範囲の切り分けと許可表の設計](articles/claude-code-zenn-dev-miyan-p8_20261130.md) | ClaudeCode, Fintech, Security, Governance |
 | 2026-11-30 | [🍳 Cookoutで人とAIエージェントが同じスレッドで仕事をする仕組み](articles/cookout_20261130.md) | AI, TypeScript, SQLite, ClaudeCode |
