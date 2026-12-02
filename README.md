@@ -7,12 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (726)
+## Articles: 下書き (727)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-03 | [🧭 AWS Continuum for agentsの概要と3クラウドAIエージェント管理の注意点](articles/aws-continuum-azure-google-p2_20261203.md) | AWS, AIAgent, Security, MultiCloud, Governance |
 | 2026-12-03 | [🚦 AWS Greenlightの自動推論と実行時ゲートで決める禁止ルールの置き場](articles/aws-greenlight-xtech-nikkei-p1_20261203.md) | AWS, AIAgent, Bedrock, Security, Cedar |
+| 2026-12-03 | [🤝 AWSとOpenAIの共同FDEで発注側が確認すべき4つの契約と境界](articles/aws-openai-fde-publickey1-p5_20261203.md) | AWS, OpenAI, Bedrock, AI, Enterprise |
 | 2026-12-03 | [🛡️ みずほFGのAIエージェント接続管理に見る権限設計とLLM費用の制御単位](articles/fg-llm-atmarkit-itmedia-co-p3_20261203.md) | AIAgent, Kong, LLMOps, Security, Architecture |
 | 2026-12-03 | [🔎 Kafkaのローリング再起動で書き込みが止まる理由をRedditのDNS調査から読み解く](articles/kafka-rolling-restart-availabili_20261203.md) | Kafka, Kubernetes, DNS, Strimzi |
 | 2026-12-02 | [🍫 ロッテの商品開発を支える6つのAIエージェントと事業部門・ICTの分担構造](articles/ai-kn-itmedia-co-jp-2612-p8_20261202.md) | AIAgent, GoogleCloud, DX, EnterpriseAI |
