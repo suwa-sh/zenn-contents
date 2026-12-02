@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (722)
+## Articles: 下書き (724)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-03 | [🧭 AWS Continuum for agentsの概要と3クラウドAIエージェント管理の注意点](articles/aws-continuum-azure-google-p2_20261203.md) | AWS, AIAgent, Security, MultiCloud, Governance |
+| 2026-12-03 | [🚦 AWS Greenlightの自動推論と実行時ゲートで決める禁止ルールの置き場](articles/aws-greenlight-xtech-nikkei-p1_20261203.md) | AWS, AIAgent, Bedrock, Security, Cedar |
 | 2026-12-02 | [🍫 ロッテの商品開発を支える6つのAIエージェントと事業部門・ICTの分担構造](articles/ai-kn-itmedia-co-jp-2612-p8_20261202.md) | AIAgent, GoogleCloud, DX, EnterpriseAI |
 | 2026-12-02 | [🏭 日立の設計製造ナレッジプラットフォームの効果を三つに分けて読む](articles/ai-monoist-itmedia-co-jp-p10_20261202.md) | 生成AI, 製造業, Ontology, EnterpriseAI |
 | 2026-12-02 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
