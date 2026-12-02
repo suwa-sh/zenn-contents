@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (723)
+## Articles: 下書き (722)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -25,7 +25,6 @@
 | 2026-11-30 | [📏 AIエージェントのスキルを短くするとき、どの指示を残すか](articles/agent-skill-memory-rsi-roundup-2_20261130.md) | AI, LLM, AIAgent, Markdown |
 | 2026-11-30 | [🏦 金融規制に合わせたClaude Codeの記述範囲の切り分けと許可表の設計](articles/claude-code-zenn-dev-miyan-p8_20261130.md) | ClaudeCode, Fintech, Security, Governance |
 | 2026-11-30 | [🍳 Cookoutで人とAIエージェントが同じスレッドで仕事をする仕組み](articles/cookout_20261130.md) | AI, TypeScript, SQLite, ClaudeCode |
-| 2026-11-30 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
 | 2026-11-30 | [📅 MCP仕様の3月・9月定期リリースサイクルと実装追従の仕組み](articles/mcp-mcp-publickey1-jp-mcp39-p1_20261130.md) | MCP, AI, Protocol, Architecture |
 | 2026-11-30 | [🧠 AIエージェントの長期記憶が素のRAGに負ける「記憶税」の実測と設計判断](articles/rag-zenn-dev-nalt-agent-memory-p3_20261130.md) | AIAgent, RAG, LLM, ClaudeCode |
 | 2026-11-30 | [🧩 AG-UI・A2UI・MCP Appsで整理する生成UIの3層と設計判断](articles/ui-ui-zenn-dev-ui-memo-p9_20261130.md) | AI, MCP, GenerativeUI, Agent, Frontend |
@@ -735,10 +734,11 @@
 | 2025-05-29 | [🚀 技術調査 - Vercel](articles/vercel_20250529.md) | Vercel, フロントエンド, デプロイ, Next.js, パフォーマンス |
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 
-## Articles: 公開済み (212)
+## Articles: 公開済み (213)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-03 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
 | 2026-12-01 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
 | 2026-11-28 | [🎨 デジタル庁デザインシステムは導入先のローカル仕様を定義してから使う](articles/digital-agency-go-jp-2026-p9_20261127.md) | DesignSystem, Accessibility, Figma, UI |
 | 2026-11-26 | [🧩 MCPのSkillsとTasksでエージェント間の作業を調整する](articles/anthropic-mcp-skills-tasks-p6_20261125.md) | MCP, Claude, AIAgent, AgentSkills |

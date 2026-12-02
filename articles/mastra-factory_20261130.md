@@ -3,7 +3,8 @@ title: "Mastra FactoryでGitHubの課題を取り込み、計画を承認してP
 emoji: "🏭"
 type: "tech"
 topics: ["Mastra", "GitHub", "TypeScript", "AI"]
-published: false
+published: true
+published_at: 2026-12-03
 ---
 
 GitHub の課題をエージェントに任せるとき、着手してよいという判断と、提案された実装方針で進めてよいという判断は別々に発生します。Mastra Factory は、その二つの判断を共有ボード上の課題カードと、その会話に残せる開発環境です。小さな課題を一つ取り込む例に沿って、人が確認する箇所と、コードや会話が保存される場所を見ていきます。
