@@ -14,6 +14,9 @@ Marc Köhlbrugge さんは自分の開発工程を Claude に図示させ、ほ�
 
 ここでいう software factory は、変更の依頼を受け取り、AI が作業し、人が判断し、変更を届けるまでの仕組みです。同じテストに通った PR（プルリクエスト）でも、Steven Irby さんは全件を自分でレビューしてマージします。Jankees さんは、影響が広い変更や元に戻しにくい変更のマージを自分で引き受け、承認と検査を通った通常の PR のマージを自動化しています。
 
+![Marc Köhlbrugge さんの開発工程図。課題の受け付けから本番反映までの流れと、本人の判断を待つ箇所が描かれている。](/images/software-factory-thread-variatio_20261204/marc-software-factory.jpg)
+*Marc Köhlbrugge さんが Claude で可視化した自身の開発工程。[原寸の図](https://pbs.twimg.com/media/HYpGB2VWsAAeDP-.jpg?name=orig) ／ [X の元投稿](https://x.com/marckohlbrugge/status/2128590853317026109)*
+
 ## 7例の特徴
 
 図を追うときは「AI がどんな環境・分担で作業するか」「どの判断が人に戻るか」の2列を見ると、似た形の図でも運用の違いが見えてきます。
