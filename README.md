@@ -11,6 +11,7 @@
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-05 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
 | 2026-12-04 | [🌿 Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約](articles/aurora-postgresql-publickey1-p10_20261204.md) | AWS, Aurora, PostgreSQL, Database |
 | 2026-12-04 | [🏭 AWS AI FactoriesでClaudeとOpenAIを施設内推論する仕組みと発注前の確認事項](articles/aws-ai-factories-claude-openai-p3_20261204.md) | AWS, AmazonBedrock, Claude, OpenAI, AI |
@@ -24,7 +25,6 @@
 | 2026-12-03 | [📐 OpenAIが示したフロンティア推論需要の3つの測り方](articles/openai-openai-index-demand-p7_20261203.md) | OpenAI, ChatGPT, LLM, Enterprise |
 | 2026-12-02 | [🍫 ロッテの商品開発を支える6つのAIエージェントと事業部門・ICTの分担構造](articles/ai-kn-itmedia-co-jp-2612-p8_20261202.md) | AIAgent, GoogleCloud, DX, EnterpriseAI |
 | 2026-12-02 | [🏭 日立の設計製造ナレッジプラットフォームの効果を三つに分けて読む](articles/ai-monoist-itmedia-co-jp-p10_20261202.md) | 生成AI, 製造業, Ontology, EnterpriseAI |
-| 2026-12-02 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
 | 2026-12-02 | [🔍 AWS Project C2の仕組みと読み方 Leanによる並行性バグ検証の現在地と導入判断](articles/aws-lean-project-c2-publickey1-p2_20261202.md) | AWS, Lean, FormalVerification, Concurrency, AIAgent |
 | 2026-12-02 | [📄 BigQueryの文書解析とチャンク化をSQL検索に載せる条件](articles/bigquery-pdf-sql-rag-cloud-p9_20261202.md) | BigQuery, GoogleCloud, RAG, SQL |
 | 2026-12-02 | [🏭 Warp Factory Blueprintsでエージェントの開発フローをfactory.yamlに宣言する方法](articles/warp-factory-blueprints_20261202.md) | Warp, AIAgent, YAML, Workflow, DevOps |
@@ -746,10 +746,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (213)
+## Articles: 公開済み (214)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-05 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
 | 2026-12-03 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
 | 2026-12-01 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
 | 2026-11-28 | [🎨 デジタル庁デザインシステムは導入先のローカル仕様を定義してから使う](articles/digital-agency-go-jp-2026-p9_20261127.md) | DesignSystem, Accessibility, Figma, UI |

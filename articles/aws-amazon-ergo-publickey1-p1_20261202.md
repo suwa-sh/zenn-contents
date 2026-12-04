@@ -3,7 +3,8 @@ title: "Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び�
 emoji: "⚙️"
 type: "tech"
 topics: ["AWS", "Bedrock", "LLM", "AIAgent", "OpenWeight"]
-published: false
+published: true
+published_at: 2026-12-05
 ---
 
 AWS は 2026 年 12 月 1 日、ソフトウェア開発とエージェント作業向けのオープンウェイト基盤モデル **Amazon Ergo-1.0** の提供開始を告知しました。Amazon Bedrock からのマネージド API 利用に加えて、Hugging Face 上で公開されている重みを自前の計算機やクラウド環境で動かすこともできます。
