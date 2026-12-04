@@ -31,6 +31,35 @@ Marc Köhlbrugge さんは自分の開発工程を Claude に図示させ、ほ�
 | [Cameron Duff](https://x.com/Camerxnduff/status/2128650141179752639)・返信、本文のみ | 1台のマシンで複数の Grok を動かす | クレーンの運転席からスマホで危険を伴う案件の可否を決める |
 | [Aaron Delasy](https://x.com/aarondelasy/status/2128617781490770252)・引用投稿で試用向けの構成を紹介 | 振り分け役が、課題対応・レビューなどの担当エージェントにつなぐ | 添付図には人の承認箇所の記載なし |
 
+### 返信に添付された工程図
+
+**Jankees さん**
+
+![WBSO.ai の工程図。課題ごとに仮想マシンを用意し、レビューを経てマージする。](/images/software-factory-thread-variatio_20261204/jankees.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpSxFjXQAAcltp.jpg?name=orig) ／ [X の返信](https://x.com/jankeesvw/status/2128604789709647950)*
+
+**Steven Irby さん**
+
+![Build Lane の工程図。隔離環境で実装した変更を本人がレビューしてマージする。](/images/software-factory-thread-variatio_20261204/steven-irby.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpqCOOXwAEIPSp.jpg?name=orig) ／ [X の返信](https://x.com/StevenIrby/status/2128630604895842559)*
+
+**Chuck Blake さん**
+
+![作業ディレクトリごとに実装を進め、検査後のマージと本人によるデプロイを分けた工程図。](/images/software-factory-thread-variatio_20261204/chuck-blake.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpz-kpXEAApqf1.jpg?name=orig) ／ [X の返信](https://x.com/chuckblake/status/2128641306050380034)*
+
+**Dan Peguine さん**
+
+![Button Box OS の工程図。担当セッションへの振り分けと、判断が必要なときのスマホ通知を示す。](/images/software-factory-thread-variatio_20261204/dan-peguine.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYp4ZDpWMAAskNf.jpg?name=orig) ／ [X の返信](https://x.com/danpeguine/status/2128646329354113325)*
+
+### 引用投稿で紹介された構成図
+
+**Aaron Delasy さん**
+
+![引用投稿で紹介された構成図。中央の振り分け役から課題対応やレビューの担当につながる。](/images/software-factory-thread-variatio_20261204/aaron-delasy.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpREVFWAAA-jJN.jpg?name=orig) ／ [X の引用投稿](https://x.com/aarondelasy/status/2128617781490770252)*
+
 ## 開発工程の構造
 
 ### Marc さんの工程の位置づけと出荷後の確認
