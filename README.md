@@ -7,12 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (731)
+## Articles: 下書き (732)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
 | 2026-12-04 | [🏭 AWS AI FactoriesでClaudeとOpenAIを施設内推論する仕組みと発注前の確認事項](articles/aws-ai-factories-claude-openai-p3_20261204.md) | AWS, AmazonBedrock, Claude, OpenAI, AI |
+| 2026-12-04 | [🧭 ChatGPTの常時稼働エージェントdotsのPlus拡大と権限・操作記録の設計](articles/chatgpt-dots-plus-openai-p6_20261204.md) | ChatGPT, OpenAI, AIAgent, Security, Salesforce |
 | 2026-12-03 | [🧭 AWS Continuum for agentsの概要と3クラウドAIエージェント管理の注意点](articles/aws-continuum-azure-google-p2_20261203.md) | AWS, AIAgent, Security, MultiCloud, Governance |
 | 2026-12-03 | [🚦 AWS Greenlightの自動推論と実行時ゲートで決める禁止ルールの置き場](articles/aws-greenlight-xtech-nikkei-p1_20261203.md) | AWS, AIAgent, Bedrock, Security, Cedar |
 | 2026-12-03 | [🤝 AWSとOpenAIの共同FDEで発注側が確認すべき4つの契約と境界](articles/aws-openai-fde-publickey1-p5_20261203.md) | AWS, OpenAI, Bedrock, AI, Enterprise |
