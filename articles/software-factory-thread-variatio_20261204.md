@@ -14,9 +14,6 @@ Marc Köhlbrugge さんは自分の開発工程を Claude に図示させ、ほ�
 
 ここでいう software factory は、変更の依頼を受け取り、AI が作業し、人が判断し、変更を届けるまでの仕組みです。同じテストに通った PR（プルリクエスト）でも、Steven Irby さんは全件を自分でレビューしてマージします。Jankees さんは、影響が広い変更や元に戻しにくい変更のマージを自分で引き受け、承認と検査を通った通常の PR のマージを自動化しています。
 
-![Marc Köhlbrugge さんの開発工程図。課題の受け付けから本番反映までの流れと、本人の判断を待つ箇所が描かれている。](/images/software-factory-thread-variatio_20261204/marc-software-factory.jpg)
-*Marc Köhlbrugge さんが Claude で可視化した自身の開発工程。[原寸の図](https://pbs.twimg.com/media/HYpGB2VWsAAeDP-.jpg?name=orig) ／ [X の元投稿](https://x.com/marckohlbrugge/status/2128590853317026109)*
-
 ## 7例の特徴
 
 図を追うときは「AI がどんな環境・分担で作業するか」「どの判断が人に戻るか」の2列を見ると、似た形の図でも運用の違いが見えてきます。
@@ -31,43 +28,19 @@ Marc Köhlbrugge さんは自分の開発工程を Claude に図示させ、ほ�
 | [Cameron Duff](https://x.com/Camerxnduff/status/2128650141179752639)・返信、本文のみ | 1台のマシンで複数の Grok を動かす | クレーンの運転席からスマホで危険を伴う案件の可否を決める |
 | [Aaron Delasy](https://x.com/aarondelasy/status/2128617781490770252)・引用投稿で試用向けの構成を紹介 | 振り分け役が、課題対応・レビューなどの担当エージェントにつなぐ | 添付図には人の承認箇所の記載なし |
 
-### 返信に添付された工程図
-
-**Jankees さん**
-
-![WBSO.ai の工程図。課題ごとに仮想マシンを用意し、レビューを経てマージする。](/images/software-factory-thread-variatio_20261204/jankees.jpg)
-*[原寸の図](https://pbs.twimg.com/media/HYpSxFjXQAAcltp.jpg?name=orig) ／ [X の返信](https://x.com/jankeesvw/status/2128604789709647950)*
-
-**Steven Irby さん**
-
-![Build Lane の工程図。隔離環境で実装した変更を本人がレビューしてマージする。](/images/software-factory-thread-variatio_20261204/steven-irby.jpg)
-*[原寸の図](https://pbs.twimg.com/media/HYpqCOOXwAEIPSp.jpg?name=orig) ／ [X の返信](https://x.com/StevenIrby/status/2128630604895842559)*
-
-**Chuck Blake さん**
-
-![作業ディレクトリごとに実装を進め、検査後のマージと本人によるデプロイを分けた工程図。](/images/software-factory-thread-variatio_20261204/chuck-blake.jpg)
-*[原寸の図](https://pbs.twimg.com/media/HYpz-kpXEAApqf1.jpg?name=orig) ／ [X の返信](https://x.com/chuckblake/status/2128641306050380034)*
-
-**Dan Peguine さん**
-
-![Button Box OS の工程図。担当セッションへの振り分けと、判断が必要なときのスマホ通知を示す。](/images/software-factory-thread-variatio_20261204/dan-peguine.jpg)
-*[原寸の図](https://pbs.twimg.com/media/HYp4ZDpWMAAskNf.jpg?name=orig) ／ [X の返信](https://x.com/danpeguine/status/2128646329354113325)*
-
-### 引用投稿で紹介された構成図
-
-**Aaron Delasy さん**
-
-![引用投稿で紹介された構成図。中央の振り分け役から課題対応やレビューの担当につながる。](/images/software-factory-thread-variatio_20261204/aaron-delasy.jpg)
-*[原寸の図](https://pbs.twimg.com/media/HYpREVFWAAA-jJN.jpg?name=orig) ／ [X の引用投稿](https://x.com/aarondelasy/status/2128617781490770252)*
-
 ## 開発工程の構造
 
+各投稿の原図に続く簡略図は、本文で取り上げた工程を抜き出したものです。
+
 ### Marc さんの工程の位置づけと出荷後の確認
+
+![Marc Köhlbrugge さんの開発工程図。課題の受け付けから本番反映までの流れと、本人の判断を待つ箇所が描かれている。](/images/software-factory-thread-variatio_20261204/marc-software-factory.jpg)
+*Marc Köhlbrugge さんが Claude で可視化した自身の開発工程。[原寸の図](https://pbs.twimg.com/media/HYpGB2VWsAAeDP-.jpg?name=orig) ／ [X の元投稿](https://x.com/marckohlbrugge/status/2128590853317026109)*
 
 Marc さんの例では、顧客や監視サービスから届いた報告が作業の起点です。本番に出したあとにも、後日ログを確認する課題を作れます。出荷後の観察までが次の仕事につながります。
 
 ```mermaid
-flowchart LR
+flowchart TD
   request["顧客や監視サービスからの報告"] --> issue["課題"]
   issue -->|本人が割り当てる| queue["Bridge の待ち行列"]
   follow -->|確認期日が来る| queue
@@ -79,7 +52,10 @@ flowchart LR
 
 ### Jankees さんの作業環境の構成要素と修正の引き継ぎ
 
-ここでは実行環境ごとに箱を分けます。Jankees さんの例では、PR にコメントが付いたり検査が失敗したりすると、新しい仮想マシンが続きを担当します。引き継ぎの中心にあるのは PR です。
+![WBSO.ai の工程図。課題ごとに仮想マシンを用意し、レビューを経てマージする。](/images/software-factory-thread-variatio_20261204/jankees.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpSxFjXQAAcltp.jpg?name=orig) ／ [X の返信](https://x.com/jankeesvw/status/2128604789709647950)*
+
+原図の PR から仮想マシンへ戻る矢印に注目してください。Jankees さんの例では、PR にコメントが付いたり検査が失敗したりすると、新しい仮想マシンが続きを担当します。引き継ぎの中心にあるのは PR です。
 
 ```mermaid
 flowchart LR
@@ -91,6 +67,9 @@ flowchart LR
 
 ### Steven さんのレビューのパイプラインと質問への回答
 
+![Build Lane の工程図。隔離環境で実装した変更を本人がレビューしてマージする。](/images/software-factory-thread-variatio_20261204/steven-irby.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpqCOOXwAEIPSp.jpg?name=orig) ／ [X の返信](https://x.com/StevenIrby/status/2128630604895842559)*
+
 Steven さんの工程では、人が返す答えによって作業の行き先が変わります。質問への回答と再実行は実線で描かれています。本人が戻すまで課題への再着手を止める棚上げ機能には、実装予定を示す「NEXT」が付いています。
 
 ```mermaid
@@ -100,6 +79,57 @@ flowchart TD
   question -.-> shelf["棚上げ（実装予定）"]
   pr["PR を人が読む"] --> merge["マージ"]
   pr --> comment["コメントで実装担当へ"]
+```
+
+### Chuck Blake さんはマージとデプロイを別の担当にする
+
+![作業ディレクトリごとに実装を進め、検査後のマージと本人によるデプロイを分けた工程図。](/images/software-factory-thread-variatio_20261204/chuck-blake.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpz-kpXEAApqf1.jpg?name=orig) ／ [X の返信](https://x.com/chuckblake/status/2128641306050380034)*
+
+原図では、検査済みの変更を取り込む「Verified merge」と、本番に届ける「Release and deploy」が別の段階です。前者を自動で進める経路でも、デプロイは Chuck さんが引き受けます。
+
+```mermaid
+flowchart TD
+  checks["検査に通る"] --> merge["ランナーがマージ"]
+  merge --> release["タグを push"]
+  release --> deploy["本人がデプロイ"]
+```
+
+### Dan Peguine さんは取り消せない操作の前で判断する
+
+![Button Box OS の工程図。担当セッションへの振り分けと、判断が必要なときのスマホ通知を示す。](/images/software-factory-thread-variatio_20261204/dan-peguine.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYp4ZDpWMAAskNf.jpg?name=orig) ／ [X の返信](https://x.com/danpeguine/status/2128646329354113325)*
+
+原図で人に判断が戻る条件は、操作を取り消せるかどうかです。署名・送信・支出・リリースでは作業が止まり、本人はスマホに届いたカードから返答できます。
+
+```mermaid
+flowchart TD
+  task["次の操作"] -->|取り消せる| go["そのまま進める"]
+  task -->|署名・送信・支出・リリース| card["判断カードをスマホに通知"]
+  card --> reply["本人が回答"]
+```
+
+### Cameron Duff さんは運転席から可否を返す（本文のみ）
+
+Cameron さんは、1台のマシンで複数の Grok を動かし、リスクのある案件をクレーンの運転席からスマホで承認すると説明しています。下図はその投稿文をもとにした要約です。[X の返信](https://x.com/Camerxnduff/status/2128650141179752639)
+
+```mermaid
+flowchart TD
+  grok["1台のマシンで複数の Grok が作業"] --> risk["リスクのある案件が判断を待つ"]
+  risk --> phone["本人がスマホで可否を返す"]
+```
+
+### Aaron Delasy さんの引用投稿は担当の分け方を示す
+
+![引用投稿で紹介された構成図。中央の振り分け役から課題対応やレビューの担当につながる。](/images/software-factory-thread-variatio_20261204/aaron-delasy.jpg)
+*[原寸の図](https://pbs.twimg.com/media/HYpREVFWAAA-jJN.jpg?name=orig) ／ [X の引用投稿](https://x.com/aarondelasy/status/2128617781490770252)*
+
+試用向けの構成を紹介したこの図では、中央の Dispatcher が振り分け役です。左右の担当のうち、下図には課題対応と PR レビューの2役を抜き出しました。人がいつ承認するかは原図からは読み取れません。
+
+```mermaid
+flowchart TD
+  dispatcher["Dispatcher（振り分け役）"] --> worker["Issue Worker（課題対応）"]
+  dispatcher --> reviewer["PR Reviewer（レビュー）"]
 ```
 
 ## 図のデータをどう読むか
