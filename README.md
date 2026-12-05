@@ -7,11 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (736)
+## Articles: 下書き (738)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-05 | [🔍 エージェント事故108件の対照実験で防御の効きと再発率を分ける](articles/108-itmedia-co-jp-2612-p6_20261205.md) | AIAgent, Security, LLM, Governance |
 | 2026-12-05 | [🔐 耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする](articles/cloud-google-products-identity-p1_20261205.md) | PQC, Security, TLS, GoogleCloud, Cryptography |
+| 2026-12-05 | [🧰 コーディングエージェントのハーネスFreehandがモデルに返すものと環境に残すもの](articles/freehand-zenn-dev-matsushima-p3_20261205.md) | AIAgent, LLM, ClaudeCode, OpenAI |
 | 2026-12-05 | [🧭 Gemini のコンテキスト層に Neo4j の知識グラフを足す公式構成](articles/gemini-neo4j-cloud-google-p2_20261205.md) | Neo4j, Gemini, GoogleCloud, KnowledgeGraph, AIAgent |
 | 2026-12-05 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
