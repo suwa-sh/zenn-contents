@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (738)
+## Articles: 下書き (739)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -16,6 +16,7 @@
 | 2026-12-05 | [🧰 コーディングエージェントのハーネスFreehandがモデルに返すものと環境に残すもの](articles/freehand-zenn-dev-matsushima-p3_20261205.md) | AIAgent, LLM, ClaudeCode, OpenAI |
 | 2026-12-05 | [🧭 Gemini のコンテキスト層に Neo4j の知識グラフを足す公式構成](articles/gemini-neo4j-cloud-google-p2_20261205.md) | Neo4j, Gemini, GoogleCloud, KnowledgeGraph, AIAgent |
 | 2026-12-05 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
+| 2026-12-05 | [🛡️ 楽天証券が公表した検証環境の未加工本番データとWAFを通らない経路](articles/waf-rakuten-sec-co-jp-web-p7_20261205.md) | Security, WAF, Database, Privacy |
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
 | 2026-12-04 | [🌿 Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約](articles/aurora-postgresql-publickey1-p10_20261204.md) | AWS, Aurora, PostgreSQL, Database |
 | 2026-12-04 | [🏭 AWS AI FactoriesでClaudeとOpenAIを施設内推論する仕組みと発注前の確認事項](articles/aws-ai-factories-claude-openai-p3_20261204.md) | AWS, AmazonBedrock, Claude, OpenAI, AI |
