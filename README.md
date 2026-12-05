@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (739)
+## Articles: 下書き (740)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-06 | [📋 実装途中で増えた要件を仕様と実装の両方へ戻す追跡表の設計と運用](articles/zenn-dev-edash-tech-p2_20261206.md) | Requirements, Specification, ADR, SoftwareDesign, Testing |
 | 2026-12-05 | [🔍 エージェント事故108件の対照実験で防御の効きと再発率を分ける](articles/108-itmedia-co-jp-2612-p6_20261205.md) | AIAgent, Security, LLM, Governance |
 | 2026-12-05 | [🔐 耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする](articles/cloud-google-products-identity-p1_20261205.md) | PQC, Security, TLS, GoogleCloud, Cryptography |
 | 2026-12-05 | [🧰 コーディングエージェントのハーネスFreehandがモデルに返すものと環境に残すもの](articles/freehand-zenn-dev-matsushima-p3_20261205.md) | AIAgent, LLM, ClaudeCode, OpenAI |
@@ -21,7 +22,7 @@
 | 2026-12-04 | [🌿 Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約](articles/aurora-postgresql-publickey1-p10_20261204.md) | AWS, Aurora, PostgreSQL, Database |
 | 2026-12-04 | [🏭 AWS AI FactoriesでClaudeとOpenAIを施設内推論する仕組みと発注前の確認事項](articles/aws-ai-factories-claude-openai-p3_20261204.md) | AWS, AmazonBedrock, Claude, OpenAI, AI |
 | 2026-12-04 | [🧭 ChatGPTの常時稼働エージェントdotsのPlus拡大と権限・操作記録の設計](articles/chatgpt-dots-plus-openai-p6_20261204.md) | ChatGPT, OpenAI, AIAgent, Security, Salesforce |
-| 2026-12-04 | [🏭 AIに任せる開発工程を7人の図と投稿で比べる](articles/software-factory-thread-variatio_20261204.md) | ClaudeCode, GitHub, AI |
+| 2026-12-04 | [🏭 Software Factoryの仕組みを比べる](articles/software-factory-thread-variatio_20261204.md) | ClaudeCode, GitHub, AI |
 | 2026-12-03 | [🧭 AWS Continuum for agentsの概要と3クラウドAIエージェント管理の注意点](articles/aws-continuum-azure-google-p2_20261203.md) | AWS, AIAgent, Security, MultiCloud, Governance |
 | 2026-12-03 | [🚦 AWS Greenlightの自動推論と実行時ゲートで決める禁止ルールの置き場](articles/aws-greenlight-xtech-nikkei-p1_20261203.md) | AWS, AIAgent, Bedrock, Security, Cedar |
 | 2026-12-03 | [🤝 AWSとOpenAIの共同FDEで発注側が確認すべき4つの契約と境界](articles/aws-openai-fde-publickey1-p5_20261203.md) | AWS, OpenAI, Bedrock, AI, Enterprise |
