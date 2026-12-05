@@ -1,5 +1,5 @@
 ---
-title: "AIに任せる開発工程を7人の図と投稿で比べる"
+title: "Software Factoryの仕組みを比べる"
 emoji: "🏭"
 type: "idea"
 topics: ["ClaudeCode", "GitHub", "AI"]
