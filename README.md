@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (734)
+## Articles: 下書き (736)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-05 | [🔐 耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする](articles/cloud-google-products-identity-p1_20261205.md) | PQC, Security, TLS, GoogleCloud, Cryptography |
+| 2026-12-05 | [🧭 Gemini のコンテキスト層に Neo4j の知識グラフを足す公式構成](articles/gemini-neo4j-cloud-google-p2_20261205.md) | Neo4j, Gemini, GoogleCloud, KnowledgeGraph, AIAgent |
 | 2026-12-05 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
 | 2026-12-04 | [🌿 Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約](articles/aurora-postgresql-publickey1-p10_20261204.md) | AWS, Aurora, PostgreSQL, Database |
