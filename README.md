@@ -7,12 +7,14 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (746)
+## Articles: 下書き (748)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-07 | [🧭 AIのUI生成に渡す入力は生の声と整理済みUX知見で分かれる](articles/ai-ui-ux-ui-zenn-dev-motogram-p5_20261207.md) | AI, UX, UI |
+| 2026-12-07 | [📁 CodexとAntigravityで共有できる指示と二重管理になる指示](articles/codex-antigravity-cli-zenn-p8_20261207.md) | Codex, AIAgent, AgentSkills, MCP |
 | 2026-12-07 | [🧭 Speeeの基盤チームが繰り返す依頼をSkillへ残し投資割合が約4割から6割近くになった](articles/speee-skill-tech-speee-jp-p2_20261207.md) | ClaudeCode, AIAgent, SRE, SoftwareDesign, Governance |
+| 2026-12-07 | [📒 エージェント記憶の訂正は当時の入力と訂正後の値を分けて残す](articles/zenn-dev-atopos-ai-memory-p9_20261207.md) | SQLite, Python, Database |
 | 2026-12-06 | [🧱 RDRAで要件を組み立てるブラウザツールAgenticRDRAの構造と使い方](articles/agenticrdra_20261206.md) | RDRA, Requirements, LLM, AI, SoftwareDesign |
 | 2026-12-06 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
 | 2026-12-06 | [🧭 OpenAIのアライメント評価3手法とテストを見抜く問題への向き合い方](articles/openai-itmedia-co-jp-2612-p8_20261206.md) | OpenAI, AI, Alignment, Evaluation, LLM |
