@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (740)
+## Articles: 下書き (741)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-06 | [📁 MCPサーバーを読み取り専用ファイルシステムにするOpenAI mcpfsの構造と運用](articles/openai-mcp-mcpfs-mcp-github-p1_20261206.md) | MCP, OpenAI, FUSE, Rust, Linux |
 | 2026-12-06 | [📋 実装途中で増えた要件を仕様と実装の両方へ戻す追跡表の設計と運用](articles/zenn-dev-edash-tech-p2_20261206.md) | Requirements, Specification, ADR, SoftwareDesign, Testing |
 | 2026-12-05 | [🔍 エージェント事故108件の対照実験で防御の効きと再発率を分ける](articles/108-itmedia-co-jp-2612-p6_20261205.md) | AIAgent, Security, LLM, Governance |
 | 2026-12-05 | [🔐 耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする](articles/cloud-google-products-identity-p1_20261205.md) | PQC, Security, TLS, GoogleCloud, Cryptography |
