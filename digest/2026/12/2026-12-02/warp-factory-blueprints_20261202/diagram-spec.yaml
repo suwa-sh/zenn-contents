@@ -1,0 +1,62 @@
+type: behavior
+title: "Warp Factory Blueprint の実行フロー"
+message: "宣言された段階・ゲート・条件遷移に沿って依頼から引き渡しまで進める"
+source: "notes/zenn/articles/warp-factory-blueprints_20261202.md"
+steps:
+  - id: intake
+    label: "依頼の取り込み"
+    meaning: "GitHub 課題や Slack などから 1 件の依頼を受け取る"
+  - id: plan
+    label: "計画段階"
+    meaning: "調整役が同じ会話で計画を作る"
+  - id: gate
+    label: "承認ゲート"
+    meaning: "人の回答が条件を満たすまで一時停止する"
+  - id: implement
+    label: "実装段階"
+    meaning: "別ワーカーの子実行で実装し下書き PR を作る"
+  - id: review
+    label: "独立レビュー"
+    meaning: "別ワーカーが差分と証拠を検査する"
+  - id: handoff
+    label: "人への引き渡し"
+    meaning: "結果と証拠を提示し、マージは人が判断する"
+groups:
+  - id: blueprint
+    label: "factory.yaml の Blueprint"
+    members: [plan, gate, implement, review]
+transitions:
+  - from: intake
+    to: plan
+    label: "入口条件で選択"
+  - from: plan
+    to: gate
+    label: "計画を提示"
+  - from: gate
+    to: plan
+    label: "改訂要求"
+  - from: gate
+    to: implement
+    label: "承認"
+  - from: implement
+    to: review
+    label: "下書き PR を渡す"
+  - from: review
+    to: implement
+    label: "修正が必要"
+  - from: review
+    to: handoff
+    label: "問題なし"
+omitted:
+  - item: "トリアージ段階と計画を省略して実装へ直接入る分岐"
+    reason: "伝えたいこと（計画承認とレビュー差し戻しの基本ループ）に要素を絞るため"
+  - item: "計測ダッシュボード・Scorer・ベンチマークの改善ループ"
+    reason: "1 枚の図で実行時の流れに集中するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "構造 > コンポーネント図（課題からプルリクエストまでの典型的な通り道）"
+  - "利用方法 > ステージを宣言する（plan / implement / review の YAML 断片）"
+  - "利用方法 > 入口と遷移を書く（レビューから実装への差し戻し条件）"
+  - "ベストプラクティス > マージはリポジトリ権限に残す"

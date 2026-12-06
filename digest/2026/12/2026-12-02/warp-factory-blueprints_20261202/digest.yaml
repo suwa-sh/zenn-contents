@@ -1,0 +1,61 @@
+source:
+  title: "Warp Factory Blueprintsでエージェントの開発フローをfactory.yamlに宣言する方法"
+  url: null
+  path: "notes/zenn/articles/warp-factory-blueprints_20261202.md"
+  primary:
+    - title: "Factory Blueprints (Warp Docs)"
+      url: "https://docs.warp.dev/factories/blueprints/"
+    - title: "Factory Blueprints announcement (Warp Blog)"
+      url: "https://www.warp.dev/blog/factory-blueprints-a-new-format-for-defining-software-factories-as-code"
+    - title: "factory.schema.json v1alpha1"
+      url: "https://app.warp.dev/api/v1/factory-files/schemas/v1alpha1/factory.schema.json"
+    - title: "warpdotdev/warp-factory-examples"
+      url: "https://github.com/warpdotdev/warp-factory-examples"
+  retrieved_at: "2026-12-02"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "Warp が公開した、AI 開発の手順・遷移・人の確認点を factory.yaml に宣言する仕組みです。"
+key_points:
+  - claim: "段階ごとの手順は Blueprint に書き、モデルや実行環境はワーカー定義に分ける。同じワーカーの段階は同じ会話で続き、別ワーカーは子実行になる。"
+    evidence: "特徴 / 構造 > コンポーネント図 / 利用方法 > ワーカーとハーネスを分ける"
+    status: fact
+  - claim: "次の段階への遷移は散文の条件で書き、調整役のワーカーが先着順で選ぶ。合う条件が無ければ黙って終わらず人に尋ねる。"
+    evidence: "Warp Factory Blueprint とは / 特徴 / 利用方法 > 入口と遷移を書く"
+    status: fact
+  - claim: "ゲートは決められた回答が返るまで段階を一時停止する。承認はフロー上の決定であり、リポジトリのマージ権限にはならない。"
+    evidence: "特徴 / 利用方法 > ゲートを置く / ベストプラクティス > マージはリポジトリ権限に残す"
+    status: fact
+  - claim: "定義の変更は適用後に始まる新しい実行から効く。進行中の実行とフォローアップは開始時の定義を保持する。"
+    evidence: "特徴 / 運用 > 定義の適用と既存ラン"
+    status: fact
+  - claim: "計測はダッシュボード、採点、ベンチマーク、改善提案に分かれ、1 段階だけを対象にモデルや実行環境を比較できる。"
+    evidence: "特徴 / 運用 > Scorer とベンチマーク"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "宣言された段階・ゲート・条件遷移に沿って依頼から引き渡しまで進める"
+    reason_needed: "計画の承認ループとレビューからの差し戻しループ、人の確認点と引き渡し位置を一目で示すため"
+example:
+  description: "公式演習ガイド（課題から PR まで）の 7 段階フロー。仕様をコミットして承認ゲートで人の確認を待ち、実装ワーカーが同じ下書き PR を更新し、独立レビューを経て引き渡しで人が判断する。"
+  hypothetical: false
+  evidence: "構築方法 > 演習用リポジトリのピン / 利用方法 > 課題から PR までの演習"
+applicability:
+  - "課題から PR までの定常手順をコードで管理したいときです。"
+  - "DB 変更など条件付きで人の確認を挟みたいときです。"
+  - "1 段階だけを対象にモデルや実行環境を比べたいときです。"
+decision_criteria:
+  - "対象チームの画面で Blueprint が使えるか確認しましたか。"
+  - "マージ権限をブランチ保護で人に残す設定がありますか。"
+  - "実装と独立レビューで別のワーカーを割り当てる設計ですか。"
+limitations:
+  - "スキーマに「全デプロイでは未提供」とあり、全チームで使えるとは限らない。ローカル検証の終了コード 0 では提供有無を判定できない。"
+  - "散文の条件が全分岐を覆っているか、権限やシークレットが有効かはローカル検証で確認できない。"
+  - "投稿・ドキュメント・スキーマ・例リポジトリの main に食い違いがある（空の Blueprint や継承機能の手順未整備など）。"
+  - "第三者ハーネスは Scale / Enterprise 向けで、推論コストは各プロバイダへ別請求され Warp 側のコスト要約にすべては載らない。"
+unknowns:
+  - "継承参照（extends）でチームが使える共有テンプレートの範囲と適用手順は未確認。"
+  - "公開スキーマに列挙された gemini ハーネスを実行できるプランや環境は未確認。"
+reviewed: true

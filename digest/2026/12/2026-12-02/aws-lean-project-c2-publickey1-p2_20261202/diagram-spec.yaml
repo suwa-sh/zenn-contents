@@ -1,0 +1,59 @@
+type: behavior
+title: "AWS Project C2の検証フローと分岐"
+message: "コードから意図をLean化し、照合の不一致時だけ修正か再現テストへ分岐する"
+source: "notes/zenn/articles/aws-lean-project-c2-publickey1-p2_20261202.md"
+steps:
+  - id: input
+    label: "入力"
+    meaning: "コードのリンクと探したいバグの1〜2文"
+  - id: lean_gen
+    label: "意図をLeanで記述"
+    meaning: "AIがコードや文書から意図を推定して書く"
+  - id: bmc
+    label: "実装と照合"
+    meaning: "範囲を絞ったモデル検査で振る舞いを比べる"
+  - id: fix_lean
+    label: "Leanを修正"
+    meaning: "意図の誤解と判断したとき"
+  - id: repro_test
+    label: "再現テストと修正"
+    meaning: "実装側の実バグと判断したとき"
+  - id: pass_blindspot
+    label: "一致して通過"
+    meaning: "弱い仕様を弾く手順は未記載"
+groups:
+  - id: c2_loop
+    label: "Project C2の検証ループ"
+    members: [lean_gen, bmc, fix_lean]
+transitions:
+  - from: input
+    to: lean_gen
+    label: "意図を推定"
+  - from: lean_gen
+    to: bmc
+    label: "照合を実行"
+  - from: bmc
+    to: fix_lean
+    label: "不一致：意図の誤解"
+  - from: fix_lean
+    to: bmc
+    label: "再照合"
+  - from: bmc
+    to: repro_test
+    label: "不一致：実バグ"
+  - from: bmc
+    to: pass_blindspot
+    label: "一致"
+omitted:
+  - item: "AWS Greenlight（アクション実行前の規則検査）"
+    reason: "役割が異なる別サービスであり、Project C2の動作フローに関係しないため"
+  - item: "今後の計画（回帰テスト統合・バグ不在証明）"
+    reason: "現行プレビューの動作範囲に絞るため"
+  - item: "社内適用・OSS約800件の発見事例"
+    reason: "動作の分岐構造を伝える目的に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "動作の流れと概念構造"
+  - "生成された Lean は作業物であり、仕様の正本とは位置づけられていない"

@@ -1,0 +1,61 @@
+source:
+  title: "BigQueryの文書解析とチャンク化をSQL検索に載せる条件"
+  url: null
+  path: "notes/zenn/articles/bigquery-pdf-sql-rag-cloud-p9_20261202.md"
+  primary:
+    - title: "Document intelligence in BigQuery: Parse, chunk, and search（Google Cloud Blog、2026年12月）"
+      url: "https://cloud.google.com/blog/products/data-analytics/document-intelligence-in-bigquery-with-parse-chunk-and-search/"
+    - title: "AI.PARSE_DOCUMENT"
+      url: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-parse-document"
+    - title: "AI.CHUNK_DOCUMENT"
+      url: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-chunk-document"
+    - title: "AI.SEARCH"
+      url: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-search"
+    - title: "自律埋め込み"
+      url: "https://docs.cloud.google.com/bigquery/docs/autonomous-embedding-generation"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "BigQuery の文書解析と SQL 検索は、版・失敗・実行主体を SQL で説明できる文書群だけ正本にできます。"
+key_points:
+  - claim: "AI.PARSE_DOCUMENT と AI.CHUNK_DOCUMENT が一般提供され、非同期の生成埋め込み列と AI.SEARCH で SQL 検索を組めます。"
+    evidence: "BigQueryの文書解析とチャンク化とは / 埋め込みと検索"
+    status: fact
+  - claim: "URI 文字列の入力は利用者認証が必須のため、サービスアカウントの定期実行では接続付きの外部テーブルや参照を使います。"
+    evidence: "入力と認証 / 実行主体を取り込みと検索で揃える"
+    status: fact
+  - claim: "chunk_id は文書内の通番であり、公式ブログの例は版や設定を保存しません。オブジェクトの版・MD5・チャンク長・モデル名を同じ行に残します。"
+    evidence: "版とチャンク番号を同じ行に残す / チャンク行を BigQuery に置く条件"
+    status: fact
+  - claim: "埋め込みが欠損した行は AI.SEARCH がスキップします。失敗行を別表へ残し、埋め込みの完了割合を確かめてから検索します。"
+    evidence: "失敗を検索ゼロ件と分けて残す / チャンク行を BigQuery に置く条件"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "成功行と失敗行を分け、版と実行主体を揃えて SQL 検索へつなぐ流れ"
+    reason_needed: "取り込み・失敗分離・非同期埋め込み・検索の権限と状態遷移が正本化条件の核心であるため"
+example:
+  description: "チャンク化失敗・埋め込み欠損・本来のゼロ件という 3 つの状態が、表の残り方と検索結果の見え方でどう分かれるかを示す。"
+  hypothetical: false
+  evidence: "失敗を検索ゼロ件と分けて残す"
+applicability:
+  - "検索結果と業務テーブルを SQL で直接結合したい場面"
+  - "埋め込みの非同期完了を待ってから検索できる業務"
+decision_criteria:
+  - "検索主体を行アクセスポリシーの対象にできるか"
+  - "自前の正解データで検索精度を測れるか"
+limitations:
+  - "AI.PARSE_DOCUMENT の上限は 130 ページで、ページ範囲指定は非対応"
+  - "対象リージョンは US・EU のマルチリージョンと、US・EU の単一リージョン（europe-west2 と europe-west6 を除く）に限定"
+  - "生成埋め込み列を持つテーブルは列レベルのポリシータグに非対応"
+  - "組み込み埋め込みモデル embeddinggemma-300m は 128 トークン以下の短文向けで、長文チャンク時の精度低下幅は未記載"
+  - "AI.SEARCH の mode 引数はプレビューであり、検索の再現率・適合率の公式値はない"
+unknowns:
+  - "自動作成プロセッサ bq-created-layout-parser が使うレイアウトパーサーの版"
+  - "AI.CHUNK_DOCUMENT がオンライン（15 ページ上限）かバッチ（500 ページ上限）のどちらの経路か、130 ページを拒むか"
+  - "保存済み raw-docai の再チャンクが 0.02 USD / 1,000 ページか、BigQuery 経由の失敗が非課金か"
+  - "AI.SEARCH で近傍選択前に行アクセスポリシーが適用されるか"
+  - "PARSE と CHUNK 専用のクォータとサービス水準の数値"
+reviewed: true

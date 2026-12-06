@@ -1,0 +1,56 @@
+type: structure
+title: "設計製造ナレッジプラットフォームの構成と現在・将来の境界"
+message: "既存データを2つの因果型で知識化し、生成AIの探索で人の判断を支援する（自律制御は将来）"
+source: "notes/zenn/articles/ai-monoist-itmedia-co-jp-p10_20261202.md"
+components:
+  - id: sources
+    label: "既存システムのデータ"
+    meaning: "設計書・部品表・不具合情報・保守記録などを段階的に収集"
+  - id: templates
+    label: "2つの関係テンプレート"
+    meaning: "現象-原因-影響-対策 と 仕様-機能-部品-工程"
+  - id: ontology
+    label: "統合オントロジー"
+    meaning: "意味と因果をネットワーク状に一元管理する知識構造"
+  - id: genai
+    label: "生成AIの探索・推論"
+    meaning: "知識ネットワークを横断し関連部品や工程を特定"
+  - id: human
+    label: "人の影響把握・対策立案"
+    meaning: "設計変更や不具合への対策立案を支援"
+  - id: future
+    label: "今後の展開"
+    meaning: "業務別AIエージェント・フィジカルAI・Data Fabric連携"
+groups:
+  - id: current_scope
+    label: "現在の提供範囲"
+    members: [sources, templates, ontology, genai, human]
+relationships:
+  - from: sources
+    to: templates
+    label: "段階的に収集"
+  - from: templates
+    to: ontology
+    label: "因果を構造化"
+  - from: ontology
+    to: genai
+    label: "横断探索"
+  - from: genai
+    to: human
+    label: "判断を支援"
+  - from: ontology
+    to: future
+    label: "将来の拡張先"
+omitted:
+  - item: "収集元の個別種別（設計書・BOM・FMEA・不具合情報・保守記録）の独立ノード化"
+    reason: "要素数を6個以内に収め、現在の流れと将来の境界を明確にするため"
+  - item: "効果の3つの数値（14時間/月、約10%、約50%）と別製品の比較"
+    reason: "構成と提供範囲の境界に伝えたいことを1つに絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "設計製造ナレッジプラットフォームとは"
+  - "知識ネットワークがたどる因果"
+  - "既存システムから段階的に広げる"
+  - "発表が置いている構成"

@@ -1,0 +1,57 @@
+type: behavior
+title: "BigQuery文書検索で版・失敗・主体を揃える流れ"
+message: "成功行と失敗行を分け、版と実行主体を揃えて SQL 検索へつなぐ"
+source: "notes/zenn/articles/bigquery-pdf-sql-rag-cloud-p9_20261202.md"
+components:
+  - id: gcs
+    label: "Cloud Storageの文書"
+    meaning: "PDFなどの元ファイル。版とハッシュを持つ"
+  - id: ingest
+    label: "解析・チャンク化"
+    meaning: "接続のサービスアカウントで実行する取り込み処理"
+  - id: chunk_table
+    label: "チャンク検索表"
+    meaning: "成功行の本文・版・チャンク長・モデル名を保存"
+  - id: error_table
+    label: "失敗テーブル"
+    meaning: "statusが非空の失敗行やerrorsを別保存"
+  - id: embedding
+    label: "非同期の生成埋め込み列"
+    meaning: "バックグラウンドで本文をベクトル化"
+  - id: search
+    label: "SQL検索（AI.SEARCH）"
+    meaning: "行制限対象の主体で近いチャンクを返す"
+groups:
+  - id: storage_split
+    label: "成功と失敗の分離"
+    members: [chunk_table, error_table]
+relationships:
+  - from: gcs
+    to: ingest
+    label: "外部テーブルや参照で入力"
+  - from: ingest
+    to: chunk_table
+    label: "成功行を保存"
+  - from: ingest
+    to: error_table
+    label: "失敗行を分離"
+  - from: chunk_table
+    to: embedding
+    label: "本文から非同期生成"
+  - from: embedding
+    to: search
+    label: "完了率を確認して検索"
+omitted:
+  - item: "AI.PARSE_DOCUMENT の layout-v1 と raw-docai のスキーマ分岐"
+    reason: "伝えたいこと（成功と失敗の分離、版と主体の管理）に絞るため"
+  - item: "業務テーブルとの uri 結合"
+    reason: "検索後の利用手順であり、正本化条件の核心ではないため"
+  - item: "ML.PROCESS_DOCUMENT など既存関数との比較"
+    reason: "構成比較であり、取り込みから検索までの流れではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "埋め込みと検索: AI.CHUNK_DOCUMENT → 生成埋め込み列 → AI.SEARCH の処理の並び"
+  - "実行主体を取り込みと検索で揃える: 定期取り込みは接続のサービスアカウントと外部テーブル/参照、検索は行アクセスポリシー対象の主体"
+  - "版とチャンク番号を同じ行に残す / 失敗を検索ゼロ件と分けて残す: 成功行に版・設定を残し、失敗行を別表に分離する条件"

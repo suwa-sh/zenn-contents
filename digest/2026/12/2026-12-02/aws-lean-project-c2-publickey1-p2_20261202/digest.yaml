@@ -1,0 +1,55 @@
+source:
+  title: "AWS Project C2の仕組みと読み方 Leanによる並行性バグ検証の現在地と導入判断"
+  url: null
+  path: "notes/zenn/articles/aws-lean-project-c2-publickey1-p2_20261202.md"
+  primary:
+    - title: 'AWS, "Project C2"'
+      url: "https://aws.amazon.com/ai/agentic-ai/c2/"
+    - title: 'Marc Brooker, Soonho Kong, "AWS Project C2 finds the bugs AI models miss", About Amazon (2026-11-30)'
+      url: "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss"
+    - title: 'AWS Events, "AWS re:Invent 2026 - Developer Keynote" (YouTube)'
+      url: "https://www.youtube.com/watch?v=4AiKCcx825g"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "AWS Project C2は、コードから意図を推定し数理検証で並行性バグを探し再現テストを作る限定プレビューです。"
+key_points:
+  - claim: "コードへのリンクと1〜2文の説明から、AIが意図をLean（定理証明言語）で書き、範囲を絞ったモデル検査で実装と照合します。"
+    evidence: "対象範囲と始め方 / 動作の流れと概念構造"
+    status: fact
+  - claim: "不一致時は、意図の誤解ならLeanを直し、実バグなら再現テストと修正を作ります。"
+    evidence: "動作の流れと概念構造"
+    status: fact
+  - claim: "生成したLeanは検証用の作業物であり、人が維持する形式仕様を入力正本にする手順は未公開です。"
+    evidence: "動作の流れと概念構造 / 導入や評価にあたって押さえるべき3つの判断軸"
+    status: fact
+  - claim: "現行の到達点は再現テストの生成までで、バグ不在証明は今後の計画です。"
+    evidence: "「バグが無いことの証明」は現行保証ではなく今後の計画として語られている"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "コードから意図をLean化し、照合の不一致時だけ修正か再現テストへ分岐する"
+    reason_needed: "入力から照合・分岐・再実行の流れと、一致通過時の盲点を1枚で把握できるため"
+example:
+  description: "OSSでの発見例として、Rustの性能プロファイリングライブラリで9件のスレッド安全性バグが報告されました。うち1件は報告スレッドのpanicと後続データの喪失です。プロジェクト名は非公開です。"
+  hypothetical: false
+  evidence: "「約800件」のバグ報告は母集団の文言が出典ごとに割れている"
+applicability:
+  - "並行処理や分散処理の稀なバグを探したい場面です。"
+  - "見つかったバグを手元の再現テストで確かめたい場面です。"
+  - "限定プレビューの検証を既存CIと分けて試せる場面です。"
+decision_criteria:
+  - "証明で守りたい性質のリストを、人が先に作りましたか。"
+  - "不一致時に仕様・コード・Leanのどれを直すか決めましたか。"
+  - "CIで回す回帰テストと証明で守る性質の台帳を分けましたか。"
+  - "CIの合否判定をこのツールに置き換えない前提ですか。"
+limitations:
+  - "一致して通った仕様が弱すぎないか検査する手順は未記載です。"
+  - "AWS発表の約800件のバグと22件のOSSは自己申告で、対象名やPR・重大度内訳は非公開です。"
+  - "社内適用の公開コミット、修正のマージ率、偽陽性率は不明です。"
+unknowns:
+  - "料金・SLA・対応言語・公開APIなどの製品仕様は未公開です。"
+  - "修正コードの正しさの確認が、範囲を絞ったモデル検査にとどまるかは未公開です。"
+reviewed: true

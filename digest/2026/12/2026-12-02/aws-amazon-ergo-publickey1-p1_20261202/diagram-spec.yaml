@@ -1,0 +1,63 @@
+type: structure
+title: "Amazon Ergo-1.0の推論先3経路と制御層の分離"
+message: "公開重みから推論先3経路を選び、ツール拒否は外側の制御層で担う"
+source: "notes/zenn/articles/aws-amazon-ergo-publickey1-p1_20261202.md"
+components:
+  - id: weights
+    label: "公開重み (最小626GB)"
+    meaning: "Hugging Face公開の1.1Tパラメータ重み（MXFP4形式が最小）"
+  - id: bedrock
+    label: "Bedrock API"
+    meaning: "マネージド配信。従量課金だが単一リージョン固定は非対応"
+  - id: cloud_self
+    label: "クラウド自前サーブ"
+    meaning: "顧客が選んだリージョンに固定し、GPU常駐で運用"
+  - id: airgap
+    label: "閉域での自前実行"
+    meaning: "重みを閉域環境へ持ち込み、保管主体を自己完結"
+  - id: greenlight
+    label: "AWS Greenlight"
+    meaning: "ツール呼び出しの制御規則を作成・検査する独立サービス"
+  - id: gateway
+    label: "外部の実行制御層"
+    meaning: "AgentCore GatewayやStrands Boxが実際の呼び出し拒否を実行"
+  - id: tools
+    label: "ツール呼び出し"
+    meaning: "制御層を経由して実行される外部ツール操作"
+groups:
+  - id: inference_paths
+    label: "推論先3パターン (モデル選択)"
+    members: [bedrock, cloud_self, airgap]
+  - id: tool_control
+    label: "独立したツール制御層"
+    members: [greenlight, gateway]
+relationships:
+  - from: weights
+    to: bedrock
+    label: "従量課金・単一リージョン不可"
+  - from: weights
+    to: cloud_self
+    label: "リージョン固定・GPU常駐"
+  - from: weights
+    to: airgap
+    label: "閉域管理・GPU常駐"
+  - from: greenlight
+    to: gateway
+    label: "規則を作成・検査"
+  - from: gateway
+    to: tools
+    label: "呼び出しを拒否・制御"
+omitted:
+  - item: "Amazon SageMaker AI（微調整とホスト）"
+    reason: "推論先3パターンの比較とツール制御層の分離に絞るため"
+  - item: "Vercel AI Gateway"
+    reason: "Bedrockの手前に挟む仲介経路であり独立した推論元ではないため"
+  - item: "ZDR / ZOAとinvocation loggingの詳細"
+    reason: "データ保管条件の詳細は本文と注意点で扱うため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "全体構造"
+  - "推論先 3 パターンの比較と判断基準"
+  - "AWS Greenlight for Agents との役割分担"

@@ -1,0 +1,67 @@
+type: structure
+title: "ロッテ商品開発AIの分担と検証構造"
+message: "6工程をAIに分け、ルール検証と人の判断を挟み、事業とICTが並走する"
+source: "articles/ai-kn-itmedia-co-jp-2612-p8_20261202.md"
+components:
+  - id: depts
+    label: "事業部門（6部署）"
+    meaning: "マーケ・研究・営業・品証・SCM・工場。題目設定と現場採否を主導"
+  - id: workflow_ai
+    label: "全体ワークフロー管理AI"
+    meaning: "スケジュールを軸に全工程を接続"
+  - id: task_ais
+    label: "5つの作業AI"
+    meaning: "商品開発・表示相談・規格書確認・計算・版下照合を実行"
+  - id: rule_check
+    label: "Pythonルール検証・証跡"
+    meaning: "規格書確認でAI解析後に約200項目を検査しスプレッドシートへ記録"
+  - id: human
+    label: "人の判断・承認"
+    meaning: "作業AI出力の最終判断とルール改善案の承認"
+  - id: ict
+    label: "グループICT・共通基盤"
+    meaning: "認証・DB・基盤整備と個別プロトタイプ実装を並走"
+groups:
+  - id: ai_agents
+    label: "6つのAIエージェントと検証"
+    members: [workflow_ai, task_ais, rule_check]
+relationships:
+  - from: depts
+    to: workflow_ai
+    label: "各部署の業務を接続"
+  - from: workflow_ai
+    to: task_ais
+    label: "日程で各工程を連携"
+  - from: task_ais
+    to: rule_check
+    label: "規格書の解析結果を渡す"
+  - from: rule_check
+    to: human
+    label: "検証結果と証跡を提示"
+  - from: task_ais
+    to: human
+    label: "作業出力を提示"
+  - from: human
+    to: rule_check
+    label: "ルール改善を承認"
+  - from: ict
+    to: task_ais
+    label: "共通基盤と実装を並走"
+  - from: depts
+    to: ict
+    label: "現場の期待を還流"
+omitted:
+  - item: "5つの作業AIの個別名称の箱展開"
+    reason: "要素数を6個に保ち、全体構造と検証・体制の関係を見やすくするため"
+  - item: "共通基盤の3層（UI層・AI層・データ層）と検討中部品"
+    reason: "2026年10月時点で検討中要素が多く、分担構造の主題から外れるため"
+  - item: "取引先への再依頼文の下書き作成"
+    reason: "原料規格書確認AIの個別機能であり、具体例で説明するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 6つのAIエージェントの境界と全体構造"
+  - "### 原料規格書確認AIの仕組みと2つのフィードバックループ"
+  - "### 推進体制と役割分担"
+  - "### 事業部門とICTの分担を単純化しない"
