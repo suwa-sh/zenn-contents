@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (742)
+## Articles: 下書き (743)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-06 | [🧱 RDRAで要件を組み立てるブラウザツールAgenticRDRAの構造と使い方](articles/agenticrdra_20261206.md) | RDRA, Requirements, LLM, AI, SoftwareDesign |
 | 2026-12-06 | [🧭 OpenAIのアライメント評価3手法とテストを見抜く問題への向き合い方](articles/openai-itmedia-co-jp-2612-p8_20261206.md) | OpenAI, AI, Alignment, Evaluation, LLM |
 | 2026-12-06 | [📁 MCPサーバーを読み取り専用ファイルシステムにするOpenAI mcpfsの構造と運用](articles/openai-mcp-mcpfs-mcp-github-p1_20261206.md) | MCP, OpenAI, FUSE, Rust, Linux |
 | 2026-12-06 | [📋 実装途中で増えた要件を仕様と実装の両方へ戻す追跡表の設計と運用](articles/zenn-dev-edash-tech-p2_20261206.md) | Requirements, Specification, ADR, SoftwareDesign, Testing |
