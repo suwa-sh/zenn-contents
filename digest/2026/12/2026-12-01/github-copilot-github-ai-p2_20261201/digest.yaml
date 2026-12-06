@@ -1,0 +1,61 @@
+source:
+  title: "GitHub Copilot code review は指摘を揃えてからノイズを捨てる"
+  url: null
+  path: "articles/github-copilot-github-ai-p2_20261201.md"
+  primary:
+    - title: "More agents, fewer blind spots: inside GitHub Copilot code review"
+      url: "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+    - title: "ReviewBench: an open benchmark for AI code review"
+      url: "https://github.blog/ai-and-ml/github-copilot/reviewbench-an-open-benchmark-for-ai-code-review/"
+    - title: "Copilot code review の操作"
+      url: "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/copilot-code-review"
+    - title: "モデルと料金"
+      url: "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "GitHub Copilot code review は同じ入力で複数指摘を出し、投票か照合でノイズを捨てます。"
+key_points:
+  - claim: "すべての指摘役は差分と規約・指示の同じ入力を受け取る。担当ごとに条件を崩すと後段で同じ指摘をまとめられない。"
+    evidence: "GitHub Copilot code review とは > すべての段が読むもの / 自分のレビューに写す配置"
+    status: fact
+  - claim: "ノイズは指摘が揃ったあとで捨てる。Lite は投票のしきい値で落とし、Balanced と Max は差分の外も読める照合役が落とす。"
+    evidence: "GitHub Copilot code review とは > effort の 3 段"
+    status: fact
+  - claim: "段を上げると recall と費用は上がるが、precision は Max (73%) が Balanced (75%) より低く単調には上がらない。"
+    evidence: "注意点 > オンライン実験の数値と定義"
+    status: fact
+  - claim: "修正を書く役は指摘役の外に置く。人が提案を適用するか別の cloud agent に任せ、承認は設定時だけ同じレビューが出す。"
+    evidence: "GitHub Copilot code review とは > 指摘が残ったあとの操作 / 自分のレビューに写す配置"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "同じ入力で複数の指摘を出し、後段の投票か照合で1件のレビューにまとめる"
+    reason_needed: "入力共有、段ごとの絞り込み方式の違い、修正役の分離という全体の流れを一目で把握できるため"
+example:
+  description: "オンライン実験における Lite / Balanced / Max のまとめ方、precision・recall、費用の中央値の比較表。"
+  hypothetical: false
+  evidence: "注意点 > オンライン実験の数値と定義"
+applicability:
+  - "複数の AI レビュアーで網羅性とノイズ抑制を両立したい場面"
+  - "費用と待ち時間に応じてレビューの深さを切り替えたい場面"
+  - "指摘の生成と修正コードの作成を分離して安全に運用したい場面"
+decision_criteria:
+  - "規約と指示をリポジトリ内で1か所に揃え、全指摘役へ渡せるか"
+  - "費用と待ち時間の増加に見合う見落とし削減を Balanced や Max に求めるか"
+  - "却下した誤指摘の理由を返信欄ではなく照合役が読める場所へ残せるか"
+  - "修正の適用や承認を指摘役と分けて運用する設計にするか"
+limitations:
+  - "レビュースレッドへの人間の返信は Copilot に渡らず、却下後も同じ誤指摘が繰り返され得る"
+  - "2026-11-30 記事のモデル名と体数はその日のスナップショットで、本番は自動選択かつ非開示"
+  - "実験の recall は既存の指摘や issue との比較推定で、誰も書いていない見落としや黙って無視した偽陽性は測定に含まれない"
+  - "全体 140 万件の実験と内部 3 万件の Max 試験は母集団が異なり、外部リポジトリでの Max 単体の効果は分離できない"
+unknowns:
+  - "本番の Lite が何票未満を落とすか"
+  - "オンライン実験の窓 (September 16–October 7 / October 2–7) の年"
+  - "繰り返し見つかる誤りがどのファイルやメモリからレビューへ入るか"
+  - "モデル混合の改善が 4.9 ポイントか 4.70 ポイントか"
+  - "レビュー専用のレート制限回数・同時実行数・完了時間の SLA"
+reviewed: true

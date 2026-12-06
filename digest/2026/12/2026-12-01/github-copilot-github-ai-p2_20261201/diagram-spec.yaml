@@ -1,0 +1,64 @@
+type: behavior
+title: "GitHub Copilot code review の指摘生成と絞り込みの流れ"
+message: "同じ入力で複数の指摘を出し、後段の投票か照合で1件のレビューにまとめる"
+source: "articles/github-copilot-github-ai-p2_20261201.md"
+components:
+  - id: input
+    label: "共通の入力"
+    meaning: "PRの差分とリポジトリの規約・指示"
+  - id: reviewers
+    label: "複数の指摘役"
+    meaning: "同じ入力で並列に指摘候補を出す"
+  - id: vote
+    label: "投票で絞る（Lite）"
+    meaning: "重複を除き票数で誤指摘を落とす"
+  - id: verify
+    label: "照合役が絞る（Balanced / Max）"
+    meaning: "差分の外も読み食い違いと誤指摘を落とす"
+  - id: review
+    label: "1件のレビュー"
+    meaning: "残った指摘をまとめて出力する"
+  - id: action
+    label: "採用と修正"
+    meaning: "人が適用するか別の修正エージェントへ渡す"
+groups:
+  - id: filter
+    label: "後段の絞り込み（選んだ1段のみ実行）"
+    members:
+      - vote
+      - verify
+relationships:
+  - from: input
+    to: reviewers
+    label: "同じ内容を渡す"
+  - from: reviewers
+    to: vote
+    label: "Lite のとき"
+  - from: reviewers
+    to: verify
+    label: "Balanced / Max のとき"
+  - from: vote
+    to: review
+    label: "しきい値以上を残す"
+  - from: verify
+    to: review
+    label: "正確さを確認し残す"
+  - from: review
+    to: action
+    label: "修正役は外に分離"
+omitted:
+  - item: "各段の具体的なモデル名と体数"
+    reason: "2026-11-30時点のスナップショットであり固定仕様ではないため"
+  - item: "Adaptive による段選択と将来の dynamic review"
+    reason: "伝えたい『入力共有→複数指摘→後段絞り込み→修正分離』の本流から外れるため"
+  - item: "承認有効時の Approve 出力"
+    reason: "設定を有効にしたときだけの追加挙動であり主経路ではないため"
+  - item: "REST / GraphQL の起動入口"
+    reason: "内部の絞り込み構造の理解に直接関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "GitHub Copilot code review とは > effort の 3 段"
+  - "GitHub Copilot code review とは > 見える単位は候補生成と 1 つの統合"
+  - "自分のレビューに写す配置"

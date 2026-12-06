@@ -1,0 +1,51 @@
+type: behavior
+title: "開発環境から本番への到達経路"
+message: "開発環境の管理用ページに残った認証情報から本番へ到達した"
+source: "notes/zenn/articles/zozotown-594-itmedia-co-jp-p4_20261201.md"
+components:
+  - id: actor
+    label: "第三者"
+    meaning: "不正アクセスを行った攻撃者"
+  - id: devdb
+    label: "開発環境のDB"
+    meaning: "マスク済みの過去本番コピーを保存"
+  - id: admin
+    label: "管理用ページ"
+    meaning: "本番クラウドの認証情報を保持"
+  - id: cloud
+    label: "クラウド上の本番"
+    meaning: "ギフト画像保管領域と別の認証情報を保持"
+  - id: onprem
+    label: "自社サーバーのDB"
+    meaning: "本番の一部。1人の閲覧・取得を確認"
+groups:
+  - id: dev_zone
+    label: "ZOZOTOWN開発環境"
+    members: [devdb, admin]
+  - id: prod_zone
+    label: "本番環境"
+    members: [cloud, onprem]
+relationships:
+  - from: actor
+    to: devdb
+    label: "脆弱性で閲覧・取得"
+  - from: actor
+    to: admin
+    label: "本番クラウドの認証情報を取得"
+  - from: admin
+    to: cloud
+    label: "取得した認証情報で侵入"
+  - from: cloud
+    to: onprem
+    label: "別の認証情報で閲覧・取得"
+omitted:
+  - item: "WEAR by ZOZO検証環境への別の到達経路"
+    reason: "開発環境から本番環境へつながる1本の経路に絞って伝えるため"
+  - item: "2026年11月20日のKARTE不正アクセス"
+    reason: "外部サービス経由の別件であり、本図の開発環境経路と混ぜないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "ZOZOTOWNの開発環境とは（開発環境の脆弱性・管理用ページから本番クラウドと自社サーバーへ到達）"
+  - "開発環境から本番への到達（到達経路のフロー図と補足）"

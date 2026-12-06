@@ -1,0 +1,59 @@
+type: behavior
+title: "検知から人のマージ経由で適用する流れ"
+message: "AI の提案をコードで検証し、人のマージを経てクラスタへ適用する"
+source: "notes/zenn/articles/falco-kyverno-cncf-io-2026-p7_20261201.md"
+components:
+  - id: detect
+    label: "検知・ノイズ除去"
+    meaning: "Falco が実行時アラートを出し、決定的なコードがノイズ・重複・予算超過を落とす"
+  - id: score_draft
+    label: "AI 採点・修正案作成"
+    meaning: "エージェントが危険度と確度を採点し、条件通過分について Kyverno ポリシーと硬化案を書く"
+  - id: cli_verify
+    label: "3条件の事前検証"
+    meaning: "Kyverno CLI が実クラスタ資源に対し、現行違反・硬化版合格・他へ影響なしを検証する"
+  - id: mr_review
+    label: "人のレビュー・マージ"
+    meaning: "GitLab のマージリクエストで人が差分を確認し、必要ならコメントしてマージする"
+  - id: gitops_apply
+    label: "クラスタ適用・強制"
+    meaning: "CI や Argo CD・Flux が変更を反映し、Kyverno が拒否または記録で効かせる"
+groups:
+  - id: read_only
+    label: "クラスタ読み取り専用（提案と検証）"
+    members: [detect, score_draft, cli_verify]
+  - id: human_gate
+    label: "人の承認ゲート（GitLab）"
+    members: [mr_review]
+  - id: cluster_write
+    label: "クラスタ書き込み（既存経路）"
+    members: [gitops_apply]
+relationships:
+  - from: detect
+    to: score_draft
+    label: "残ったインシデント"
+  - from: score_draft
+    to: cli_verify
+    label: "ポリシーと硬化案"
+  - from: cli_verify
+    to: score_draft
+    label: "不合格なら再生成（最大3回）"
+  - from: cli_verify
+    to: mr_review
+    label: "合格した差分を提出"
+  - from: mr_review
+    to: gitops_apply
+    label: "マージ後に反映"
+omitted:
+  - item: "採点後のコードによる閾値（risk 0.8・confidence 0.7）とプラットフォーム名前空間の除外ゲート"
+    reason: "要素を 5 個に絞り、権限境界と検証ループの理解を優先したため（本文の核心ポイントに記載）"
+  - item: "人のレビューコメントを受けてエージェントが再検証コミットを push する折り返し"
+    reason: "人の承認ゲート内のやり取りとして集約し、全体の流れを簡潔に保つため"
+  - item: "Falcosidekick と k8saudit プラグインの接続位置"
+    reason: "元記事でも検知から採点までのどこに入るか未記載のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Falco の実行時アラートを Kyverno のマージリクエストへつなぐ構成とは（本文および mermaid フロー図、決定の所有者表）"
+  - "エージェントが閉じてよい段（読み取り専用権限と Git 経由の境界）"

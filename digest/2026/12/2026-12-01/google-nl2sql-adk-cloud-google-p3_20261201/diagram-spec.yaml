@@ -1,0 +1,62 @@
+type: structure
+title: "ADKによるNL2SQLエージェントの3層採点"
+message: "1つの評価ケースをツール順・結果表・要約の3指標に分けて個別に採点する"
+source: "notes/zenn/articles/google-nl2sql-adk-cloud-google-p3_20261201.md"
+components:
+  - id: eval_case
+    label: "評価ケース"
+    meaning: "期待する会話・結果表と実際の実行記録"
+  - id: trajectory
+    label: "1. ツール順の採点"
+    meaning: "引数を無視し、ツール名の並びだけを見る"
+  - id: sql_match
+    label: "2. 結果表の採点"
+    meaning: "最後のSQL結果から列名・行順を除いて比べる"
+  - id: rubric
+    label: "3. 最終要約の採点"
+    meaning: "別モデルが返った行の要約品質を判定する"
+  - id: verdict
+    label: "指標ごとの合否"
+    meaning: "各指標が個別に合格・不合格を返す"
+groups:
+  - id: three_metrics
+    label: "3つの独立した採点指標"
+    members:
+      - trajectory
+      - sql_match
+      - rubric
+relationships:
+  - from: eval_case
+    to: trajectory
+    label: "ツール名の列"
+  - from: eval_case
+    to: sql_match
+    label: "最後のSQL結果の行"
+  - from: eval_case
+    to: rubric
+    label: "最終回答とツール応答"
+  - from: trajectory
+    to: verdict
+    label: "順序の合否"
+  - from: sql_match
+    to: verdict
+    label: "行一致の合否"
+  - from: rubric
+    to: verdict
+    label: "要約品質の合否"
+omitted:
+  - item: "効率指標（回数・トークン・所要時間）"
+    reason: "常時報告される参考値であり、合否を決める3指標の切り分けという主題に関係しないため"
+  - item: "ADK既定のresponse_match_score"
+    reason: "推奨構成から外されているため"
+  - item: "ツール引数ごとの部分点（tool_parameter_match）"
+    reason: "ブログの構成では使われていないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "ADKのNL2SQL評価とは"
+  - "1件の評価が通る経路"
+  - "結果表を比べる関数"
+  - "rubric が証拠にするもの"
+  - "指標が固定する単位"

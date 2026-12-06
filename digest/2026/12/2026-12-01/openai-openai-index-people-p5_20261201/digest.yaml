@@ -1,0 +1,62 @@
+source:
+  title: "OpenAIが公開した、人が制御を残す共通安全基準の起点"
+  url: null
+  path: "notes/zenn/articles/openai-openai-index-people-p5_20261201.md"
+  primary:
+    - title: "People must remain in control of the future"
+      url: "https://openai.com/index/people-must-remain-in-control-of-the-future"
+    - title: "Perplexity and Intelligence"
+      url: "https://openai.com/index/perplexity-and-intelligence/"
+    - title: "Managing frontier AI risk: From training to deployment"
+      url: "https://openai.com/index/managing-frontier-ai-risk/"
+    - title: "Towards safety cases for frontier AI training"
+      url: "https://openai.com/index/towards-safety-cases-for-frontier-ai-training/"
+    - title: "White House Accord on Super Intelligence"
+      url: "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence"
+  retrieved_at: "2026-12-02"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "OpenAIの11月30日投稿は共通安全基準の提案です。数値や停止手順は別文書のため、自社の運用と分けて使います。"
+key_points:
+  - claim: "11月30日の本文にあるのは2原則、設計の3条件、能力指標の候補、初回越境時の監視重視までで、罰則・署名・合格点は含まれない。"
+    evidence: "## 「人が制御を残す」提案とは / ## 本文から取り出せる項目"
+    status: fact
+  - claim: "2原則は、人に対する相対的な賢さの更新可能な上限と、しきい値を越える前の安全策実証であり、慎重な側が競争で不利にならない共通基準を狙う。"
+    evidence: "### 2つの原則"
+    status: fact
+  - claim: "能力指標の候補は予測の難しさを測る指標（perplexity）だが、具体的な数値は11月22日の別投稿にある社内評価の自己申告で、社外再現は未確認である。"
+    evidence: "### 測り方と、しきい値を越えるときの重点 / ### perplexity の数値は自己申告である"
+    status: fact
+  - claim: "9月の学習・評価停止は9月20日から10月1日の自社判断であり、10月1日に強化学習と内部推論を再開しているため、共通基準の適用例ではない。"
+    evidence: "### 9月の停止には期間がある / ### 自社が上乗せするもの"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "11月30日の共通提案と、数値・自社運用・別合意の境界を分ける"
+    reason_needed: "11月30日の本文にある原則・条件と、別日付の数値・停止手順・協定を混同しやすいため、領域の境界を1枚で示す必要がある。"
+example:
+  description: "自社のAI学習停止ルールを設計する際、共通提案の表（2原則と設計条件）と、自社の上乗せ表（停止条件・拒否権の役職・35秒以内に止める停止機構など）を2枚に分けて管理する。"
+  hypothetical: false
+  evidence: "## 共通提案と自社の上乗せを分ける"
+applicability:
+  - "AI開発の安全基準を社内で設計するとき"
+  - "OpenAIの安全提案を経営や監査へ説明するとき"
+  - "業界標準と自社の停止権限を切り分けたいとき"
+decision_criteria:
+  - "業界共通の原則と自社の停止手順を別表で分けましたか。"
+  - "学習や配備を止める条件と責任者を自社で決めましたか。"
+  - "モデルの思考過程を監視する合格点を自社基準で補いましたか。"
+limitations:
+  - "本文は提案と推奨にとどまり、署名・法令・罰則や運用チェックリストは存在しない。"
+  - "perplexityはラボ横断比較が難しく、事前学習外の進歩を測れず、下限も未知である。"
+  - "監視可能性（monitorability）の測り方と合格点は未定義で、能力向上や強化学習で監視が難しくなる傾向がある。"
+  - "他ラボの非公開採択の有無、社内log-perplexityの他社換算精度、9月29日協定の法令化は未解決である。"
+unknowns:
+  - "他ラボが非公開で2原則を採択しているか"
+  - "10月1日以降に個別の評価ジョブが再び停止していないか"
+  - "OpenAI社内のlog-perplexityを他社が同じ判断に使える精度で換算できるか"
+  - "監視可能性の合格点を誰がどの試験で決めるか"
+  - "9月29日のホワイトハウス協定の4層が将来の法令に取り込まれるか"
+reviewed: true

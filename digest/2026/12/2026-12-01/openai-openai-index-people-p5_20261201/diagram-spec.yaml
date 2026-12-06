@@ -1,0 +1,66 @@
+type: structure
+title: "11月30日の共通提案と別文書の境界"
+message: "共通提案の本文と、数値・自社運用・別合意を分けて扱う"
+source: "notes/zenn/articles/openai-openai-index-people-p5_20261201.md"
+components:
+  - id: principles
+    label: "2つの原則"
+    meaning: "相対能力の更新上限と、しきい値前の安全策実証"
+  - id: design
+    label: "設計の3条件"
+    meaning: "技術差の許容、悪用機会の削減、適用の統一"
+  - id: yardstick
+    label: "物差しと重視点"
+    meaning: "perplexity等の候補と、初回越境時の監視重視"
+  - id: numbers
+    label: "数値の自己申告"
+    meaning: "11月22日別投稿の社内評価値（合格線なし）"
+  - id: internal
+    label: "自社の停止運用"
+    meaning: "拒否権・自動停止・9月停止と再開（別文書）"
+  - id: accord
+    label: "別の合意と契約"
+    meaning: "9月29日協定と11月16日評価者契約（別文書）"
+groups:
+  - id: proposal_body
+    label: "11月30日の共通提案（本文にある範囲）"
+    members:
+      - principles
+      - design
+      - yardstick
+  - id: external_docs
+    label: "本文の外にある別文書（自社運用と別合意）"
+    members:
+      - numbers
+      - internal
+      - accord
+relationships:
+  - from: principles
+    to: design
+    label: "基準の書き方を規定"
+  - from: design
+    to: yardstick
+    label: "測り方の候補を提示"
+  - from: yardstick
+    to: numbers
+    label: "具体値は別投稿に分離"
+  - from: principles
+    to: internal
+    label: "停止手順は自社で上乗せ"
+  - from: principles
+    to: accord
+    label: "署名・契約は別文書"
+omitted:
+  - item: "Dario Amodei「We Must Pace the Frontier, Part 2」"
+    reason: "立法を求める対照文書であり、OpenAI提案の境界整理という主題から外れるため"
+  - item: "9月20日のDNSインシデントの詳細時系列"
+    reason: "停止運用の背景事例であり、文書の境界関係という主題には不要なため"
+  - item: "log-perplexity の各モデル別数値表"
+    reason: "11月22日別投稿の詳細値であり、構造図の要素数上限を超えるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 「人が制御を残す」提案とは / ### 本文が示す3層"
+  - "## 11月30日より前にある別の合意"
+  - "## 共通提案と自社の上乗せを分ける"

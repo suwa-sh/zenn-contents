@@ -1,0 +1,57 @@
+source:
+  title: "Falcoの実行時アラートをKyvernoの修正マージリクエストへつなぐエージェント"
+  url: null
+  path: "notes/zenn/articles/falco-kyverno-cncf-io-2026-p7_20261201.md"
+  primary:
+    - title: "From runtime alert to merge request: an AI agent that mitigates Kubernetes threats with Falco and Kyverno (Anna Cyganik, Software Mind, CNCF Blog, 2026-11-30)"
+      url: "https://www.cncf.io/blog/2026/11/30/from-runtime-alert-to-merge-request-an-ai-agent-that-mitigates-kubernetes-threats-with-falco-and-kyverno/"
+  retrieved_at: "2026-12-01"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+    - decision
+one_liner: "Falco の実行時警告を AI が Kyverno ポリシーと設定修正案にし、人のマージで適用する構成です。"
+key_points:
+  - claim: "AI が採点と修正案を担い、決定的なコードがノイズ除去と事前検証を担い、人がマージで最終決定する。"
+    evidence: "Falco の実行時アラートを Kyverno のマージリクエストへつなぐ構成とは（決定の所有者表）"
+    status: fact
+  - claim: "緩和へ進むのは、危険度 0.8 以上、確度 0.7 以上、偽陽性らしくない、基盤名前空間の外の 4 条件を満たす場合のみ。"
+    evidence: "Falco の実行時アラートを Kyverno のマージリクエストへつなぐ構成とは"
+    status: fact
+  - claim: "Kyverno CLI が実クラスタ資源に対し、現行は違反・硬化版は合格・他ワークロードへ影響なしの 3 条件を検証し、不合格時は最大 3 回再生成する。"
+    evidence: "Falco の実行時アラートを Kyverno のマージリクエストへつなぐ構成とは"
+    status: fact
+  - claim: "エージェントのクラスタ権限は読み取り専用に限られ、変更は GitLab のマージリクエストと人のマージ、既存 CI/GitOps 経路を通る。"
+    evidence: "Falco の実行時アラートを Kyverno のマージリクエストへつなぐ構成とは / エージェントが閉じてよい段"
+    status: fact
+  - claim: "影響範囲は検証時点で拒否される他の実行中ワークロードで切り、適用後は警告 0 だけでなく意図した制限の効きを再試験する。"
+    evidence: "影響範囲は今ある他のワークロードで切る / 採用するなら足す条件"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "AI の提案をコードで検証し、人のマージを経てクラスタへ適用する"
+    reason_needed: "検知から適用までの 5 段階、最大 3 回の検証ループ、および読み取り専用・人の承認・クラスタ書き込みの権限境界を一目で示すため"
+example:
+  description: "3 ノード試験クラスタの OS コマンドインジェクションを持つ demo-shop でのライブテスト。初回マージリクエストまで 1 分 45 秒、他ワークロードへの影響 0 件。適用後は非 root 強制と読み取り専用化が効いたが、コードの欠陥自体は残る（自己申告の 1 シナリオ）。"
+  hypothetical: false
+  evidence: "注意点（ライブテストの自己申告結果と再試験コマンド結果）"
+applicability:
+  - "実行時の検知から設定修正までを Git の審査に載せたいときです。"
+  - "AI にクラスタ変更権限を渡さず、採点と提案だけ任せたいときです。"
+decision_criteria:
+  - "エージェントの修正コミット追加時に、既存の承認を外す設定を入れましたか。"
+  - "CLI 検証と実クラスタの動作差を、別の確認で補えますか。"
+  - "適用後に残る侵害済み Pod を、人が再起動する手順はありますか。"
+  - "適用後に、警告 0 だけでなく制限が効くか再試験できますか。"
+limitations:
+  - "公開実装や閾値 0.8・0.7 の較正データはなく、ライブテストの数値は 1 シナリオの自己申告で本番の平均ではない。"
+  - "Kyverno のポリシーは新規作成と更新を検査するため、既に動いている侵害済み Pod は停止せず、アプリのコード欠陥も残る。"
+  - "Kyverno CLI の事前検証は admission webhook と同一ではなく、UPDATE 時の挙動や user-info、API group 違いの差が残る。"
+  - "クラスタ権限が読み取り専用でもエージェントは Git ブランチへ push するため、コミット追加時の承認解除などの保護設定が別途必要（GitLab 有料機能）。"
+unknowns:
+  - "危険度 0.8 と確度 0.7 の算出根拠や偽陽性率、不確実時の深掘り・高リスク時の投票手順。"
+  - "試験で使用した Kyverno の版と記法（classic の Enforce か CEL の Deny か）。"
+  - "GitLab の版・ブランチ保護・承認解除設定と、エージェントのトークン権限。"
+  - "適用後に動いている侵害済み Pod を誰が再起動するか。"
+reviewed: true
