@@ -1,0 +1,67 @@
+source:
+  title: "AWS AI FactoriesでClaudeとOpenAIを施設内推論する仕組みと発注前の確認事項"
+  url: null
+  path: "notes/zenn/articles/aws-ai-factories-claude-openai-p3_20261204.md"
+  primary:
+    - title: "AWS What's New: AWS AI Factories now offers frontier models from Anthropic and OpenAI on premises (2026-12-02)"
+      url: "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+    - title: "AWS AI Factories FAQ"
+      url: "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/"
+    - title: "Anthropic: Run Claude on-premises via AWS AI Factories (2026-12-02)"
+      url: "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories"
+    - title: "OpenAI: OpenAI and AWS re:Invent 2026 (2026-12-01)"
+      url: "https://openai.com/index/openai-aws-reinvent-2026/"
+    - title: "OpenAI: ChatGPT Enterprise on AWS Marketplace (2026-11-09)"
+      url: "https://openai.com/index/chatgpt-enterprise-aws-marketplace/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+    - governance
+one_liner: "AWS AI Factoriesは施設内で推論し、管理の入口は親リージョン（顧客が選ぶリージョン）に残します。"
+key_points:
+  - claim: "顧客が建屋と電力を出し、AWSがその施設の工場を構築して運用する。"
+    evidence: "AWS AI Factoriesとは / 主な特徴 / 設置場所と役割分担"
+    status: fact
+  - claim: "プロンプトと入出力を処理する場所は、顧客の施設内である。"
+    evidence: "主な特徴 / 施設内での推論とデータ処理"
+    status: fact
+  - claim: "工場でも、リージョンのAmazon Bedrockと同じ形式でモデルを呼び出す。"
+    evidence: "主な特徴 / リージョンと同じAPIと呼び出し入口"
+    status: fact
+  - claim: "ChatGPT Enterpriseは、AWS Marketplaceで購入する別の製品である。"
+    evidence: "注意点 / 対象製品の切り分け、およびリージョンのBedrock・ChatGPT Enterpriseとの違い"
+    status: fact
+  - claim: "AWSも第三者のモデル提供者も、顧客データをモデルの学習に使わない。"
+    evidence: "主な特徴 / SLAとデータ保護方針"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "推論は顧客施設の工場で行い、管理の入口は親リージョンに残る"
+    reason_needed: "施設内推論と、管理や回線が親リージョンに残ることを、同じ図で分けて見るため"
+example:
+  description: "リージョンのBedrock、工場のBedrock、ChatGPT Enterpriseを、推論の場所・顧客が出すもの・向く条件で比べる。"
+  hypothetical: false
+  evidence: "リージョンのBedrock・ChatGPT Enterpriseとの違い（比較表）"
+applicability:
+  - "施設の中でClaudeやOpenAIのモデルを推論する場面です。"
+  - "プロンプト処理が施設内で足りる場面です。"
+decision_criteria:
+  - "モデルを置ける地域は、自社が許す地域と一致しますか。"
+  - "親リージョンと切れたあとの推論継続は要件と一致しますか。"
+  - "終了時の消去主体と証明は契約にありますか。"
+  - "モデルの版を上げる主体は工場向け仕様に書かれていますか。"
+limitations:
+  - "ログと管理通信の保管場所は、施設の外である可能性を残す。"
+  - "親リージョンと切れたあとの推論は、公開資料の範囲外である。"
+  - "終了時の消去主体と証明は、公開資料にはない。"
+  - "データの保存期間は、工場向け文書だけで判断する。"
+  - "モデルを終える規則は、工場向け文書だけで判断する。"
+unknowns:
+  - "ログ、管理API、不正利用の判定用コピーの保管場所"
+  - "親リージョンとの接続断時に推論が継続するか"
+  - "契約終了時の撤去、重みの削除、消去証明"
+  - "リージョン版の30日保持、人間レビュー、モデル寿命の工場への適用"
+  - "工場に入るOpenAIのモデルID"
+reviewed: true

@@ -1,0 +1,44 @@
+type: structure
+title: "テスト通過後に人がマージする範囲"
+message: "テスト通過後に人がマージする範囲で、工程が分かれる"
+source: "notes/zenn/articles/software-factory-thread-variatio_20261204.md"
+components:
+  - id: tested_pr
+    label: "テスト済みPR"
+    meaning: "同じテストに通った変更"
+  - id: all_review
+    label: "全件を人がマージ"
+    meaning: "すべてのPRを人が読んでからマージする"
+  - id: wide_only
+    label: "広い変更と戻しにくい変更だけ人がマージ"
+    meaning: "影響が広い変更と元に戻しにくい変更だけ人がマージする"
+groups:
+  - id: human_return
+    label: "人がマージする範囲"
+    members: [all_review, wide_only]
+relationships:
+  - from: tested_pr
+    to: all_review
+    label: "Stevenの例"
+  - from: tested_pr
+    to: wide_only
+    label: "Jankeesの例"
+omitted:
+  - item: "Danの取り消せない操作の前で止まる判断"
+    reason: "テスト済みPRのマージ範囲とは別の問いなので、図の分岐に入れない"
+  - item: "Marc、Chuck、Cameron、Aaronの工程"
+    reason: "この図はテスト通過後のマージ範囲だけを示すため"
+  - item: "AIの作業環境（使い捨てVM、worktree、複数セッション）"
+    reason: "この図の主張は人の戻り位置であり、作業環境の違いではないため"
+  - item: "判断のあと本番へ届く矢印"
+    reason: "マージと本番デプロイは別の判断なので、図は人が戻る位置だけを示す"
+  - item: "通常PRの自動マージ"
+    reason: "広い変更の箱から出る矢印にすると、その変更まで自動に読めるため。表に残す"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Software factory とは"
+  - "7例の特徴"
+  - "自分の工程に取り入れるときの実践指針"
+  - "まとめ"

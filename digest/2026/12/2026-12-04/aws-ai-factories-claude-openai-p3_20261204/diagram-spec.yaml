@@ -1,0 +1,62 @@
+type: structure
+title: "工場で推論し、管理は親リージョン"
+message: "推論は顧客施設の工場で行い、管理の入口は親リージョンに残る"
+source: "notes/zenn/articles/aws-ai-factories-claude-openai-p3_20261204.md"
+components:
+  - id: customer
+    label: "顧客"
+    meaning: "建屋と電力を出す主体"
+  - id: facility
+    label: "施設"
+    meaning: "顧客が所有するデータセンター、またはコロケーション"
+  - id: factory
+    label: "工場"
+    meaning: "施設の中のAI基盤。Amazon BedrockでClaudeとOpenAIを推論する"
+  - id: aws
+    label: "AWS"
+    meaning: "工場の基盤を構築し運用する主体"
+  - id: providers
+    label: "モデル提供者"
+    meaning: "AnthropicとOpenAI。ClaudeとOpenAIのモデルを工場へ出す"
+  - id: parent
+    label: "親リージョン"
+    meaning: "工場を紐づけて管理する、顧客が選んだAWSリージョン。コンソールとAPIの入口"
+relationships:
+  - from: customer
+    to: facility
+    label: "建屋と電力を出す"
+  - from: facility
+    to: factory
+    label: "中に工場を置く"
+  - from: aws
+    to: factory
+    label: "基盤を構築し運用する"
+  - from: providers
+    to: factory
+    label: "モデルを提供する"
+  - from: parent
+    to: factory
+    label: "管理の画面を見せる"
+  - from: factory
+    to: parent
+    label: "回線でつなぐ"
+omitted:
+  - item: "管理の入口としてのAPIという語"
+    reason: "元記事の矢印はコンソールとAPI。モデルを呼び出すAPIと紛れるため、図は管理の画面だけにした"
+  - item: "AWS Global Network という名称"
+    reason: "工場と親リージョンの接続の役割は回線。図の説明と同じ語にした"
+  - item: "AnthropicとOpenAIを別々の箱にすること"
+    reason: "両者は別主体だが、図の主張は推論場所と管理入口の分離なので、提供主体は1つにまとめた"
+  - item: "AWS Direct Connect、TrainiumやGPUの型番、SageMaker、複数組織での共有"
+    reason: "推論が工場にあり管理が親リージョンに残る、という主張の関係に直接要らない"
+  - item: "DynamoDBやAuroraなど親リージョン側のサービス"
+    reason: "工場から親リージョンへ到達できる例であり、管理入口と推論場所の分離そのものではない"
+  - item: "冷却を顧客提供に含める記述"
+    reason: "Anthropicの記事にあり、AWSのFAQの範囲とはずれているため、矢印のラベルに入れない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "AWS AI Factoriesとは / 主な特徴（設置場所と役割分担、リージョンと同じAPIと呼び出し入口、ネットワーク接続）"
+  - "構成と主体の関係（mermaidの矢印）"
+  - "リージョンのBedrock・ChatGPT Enterpriseとの違い（管理の入口と接続は親リージョン側に残る）"

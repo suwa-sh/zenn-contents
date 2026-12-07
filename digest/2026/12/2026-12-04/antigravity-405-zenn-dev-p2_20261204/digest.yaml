@@ -1,0 +1,64 @@
+source:
+  title: "Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計"
+  url: null
+  path: "notes/zenn/articles/antigravity-405-zenn-dev-p2_20261204.md"
+  primary:
+    - title: "Antigravity で始めるエージェントスウォーム開発（後編） — 佐藤一憲"
+      url: "https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part2"
+    - title: "Antigravity で始めるエージェントスウォーム開発（前編） — 佐藤一憲"
+      url: "https://zenn.dev/google_cloud_jp/articles/antigravity-agent-swarm-part1"
+    - title: "kazunori279/agy-swarm-playbook"
+      url: "https://github.com/kazunori279/agy-swarm-playbook"
+    - title: "Swarm (/swarm) — Google Antigravity"
+      url: "https://antigravity.google/docs/swarm"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "Antigravity（エージェント実行環境）の12時間実験は、作業者より先に main への入れ方を固定します。"
+key_points:
+  - claim: "公式の機能は会話の進行役が作業者を連携させ、issue の確保と main への push はその外側のスクリプトが行う。"
+    evidence: "## Antigravityの/swarmとagy swarm playbookとは / ### agy swarm playbook の仕組み"
+    status: fact
+  - claim: "素の並列マージは 84 回のうち 47 回が衝突したと報告される。再計算できる生ログは公開されていない。"
+    evidence: "### 405 行消失と主要数値の裏付け範囲"
+    status: unverified
+  - claim: "405 行という報告は、基準値としては扱わない。"
+    evidence: "### 405 行消失と主要数値の裏付け範囲"
+    status: interpretation
+  - claim: "land.sh は衝突時に push を中断するため、main に壊れたマージは入らない。"
+    evidence: "### 「衝突 0」と「main を壊さなかった」の違い"
+    status: fact
+  - claim: "外側のスクリプト付きの並列が単体より短いのは、同じ操作を通した点数が 80 に達するまでの時間である。"
+    evidence: "### 3 構成の比較と段階的な改善 / ### 単体ループ（`/goal`）を「遅い失敗」として捨てない"
+    status: unverified
+mental_models:
+  - type: structure
+    key_message: "ワーカーはマージせず、着地スクリプトが衝突時は push を拒否して main を守る"
+    reason_needed: "体数を増やす前に固定する着地契約が、会話とスクリプトのどこで分かれるかを一目で示すため"
+example:
+  description: "単体は同じ操作が 80 点まで 9 時間 20 分で issue あたり 1.0 倍。外側のスクリプト付き並列は 2 時間 49 分で 8.4 倍。そこに連携と起票を足すと 3 時間 10 分で 10.1 倍。"
+  hypothetical: false
+  evidence: "### 3 構成の比較と段階的な改善"
+applicability:
+  - "同じリポジトリを複数の作業者で書く前"
+  - "衝突の報告を導入の基準にする前"
+  - "時間を急がない作業で単体を残す判断"
+decision_criteria:
+  - "衝突時に push しない入れ方を先に固定しましたか。"
+  - "入れた件数と別に、入らなかった件数を数えますか。"
+  - "衝突の回数を main の削除行と別に数えますか。"
+  - "呼び出した作業者数と、待ちを含む作業者数を並べますか。"
+  - "誤差内の点差を、並列の根拠にしていませんか。"
+limitations:
+  - "405 行は、衝突で捨てた行か、main の正味の減か、作業コピーごと消えた行かが未定義です。"
+  - "外側のスクリプトの後もマージ試行 239 回のうち 69 回は衝突し、rebase と再テストが残ります。"
+  - "費用の倍率は、総額か 1 件あたりかで分かれます。"
+  - "同じ操作を通した点数は自動採点で、2〜3 点未満は誤差です。テスト、課題の書き方、採点手順が期間中に変わっています。"
+  - "作業場所は共有フォルダか隔離した作業コピーか、公式文書とブログで記述が割れています。"
+unknowns:
+  - "405 行の算出ログと、削除行・正味の減・作業コピー消失のどれに当たるか"
+  - "実行時に作業フォルダ共有になるか、git worktree の隔離になるか"
+  - "コンシューマープランで外部プログラムから agy を自動実行できるか"
+reviewed: true

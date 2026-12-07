@@ -1,0 +1,57 @@
+source:
+  title: "Software Factoryの仕組みを比べる"
+  url: null
+  path: "notes/zenn/articles/software-factory-thread-variatio_20261204.md"
+  primary:
+    - title: "Marc Köhlbrugge さんが開発工程の図を募ったスレッド"
+      url: "https://x.com/marckohlbrugge/status/2128590853317026109"
+    - title: "Steven Irby さんの手動レビューの説明と図"
+      url: "https://x.com/StevenIrby/status/2128630604895842559"
+    - title: "Jankees さんの工程図"
+      url: "https://x.com/jankeesvw/status/2128604789709647950"
+    - title: "Dan Peguine さんの工程図"
+      url: "https://x.com/danpeguine/status/2128646329354113325"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary: [architecture]
+one_liner: "開発工程は、テスト済み変更のマージ担当と、人が答えるまで止める操作で分かれます。"
+key_points:
+  - claim: "同じテストに通った変更でも、全件を人がマージする例と、影響が広い変更や戻しにくい変更だけ人がマージする例があります。"
+    evidence: "Software factory とは"
+    status: fact
+  - claim: "人に戻る判断は、作業中の取り消せない操作の直前に集まる例があります。"
+    evidence: "7例の特徴 / Dan Peguine さんは取り消せない操作の前で判断する"
+    status: fact
+  - claim: "新しい環境で続けるなら、コメントと検査結果が次の担当から見える必要があります。"
+    evidence: "構築時に決める作業の単位"
+    status: fact
+  - claim: "マージと本番デプロイは別の判断です。検査済みの取り込みを自動化しても、デプロイは人が担う例があります。"
+    evidence: "Chuck Blake さんはマージとデプロイを別の担当にする / まとめ"
+    status: fact
+  - claim: "直近の変更で、テスト通過後に誰が何を確認したかを書くと、どの例に近いか比べられます。"
+    evidence: "自分の工程に取り入れるときの実践指針"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "テスト通過後に人がマージする範囲で、工程が分かれる"
+    reason_needed: "同じテスト済みの変更でも、全件を人がマージする例と、広い変更と戻しにくい変更だけ人がマージする例があるため"
+example:
+  description: "人がマージする範囲の2例。全件はSteven、広い変更と戻しにくい変更はJankees。"
+  hypothetical: false
+  evidence: "自分の工程に取り入れるときの実践指針 / 7例の特徴"
+applicability:
+  - "テスト通過後のマージ担当を決めたいときです。"
+  - "新しい環境で作業を再開するときです。"
+  - "判断を通知で届けるかを決めたいときです。"
+decision_criteria:
+  - "テスト通過後に誰がマージするか決まっていますか。"
+  - "人が答えるまで止める操作を書き出しましたか。"
+  - "マージと本番デプロイを別の判断にしていますか。"
+  - "新しい環境で続けるとき、コメントと検査結果が見えますか。"
+  - "判断を届ける通知だけで、その場で答えられますか。"
+limitations:
+  - "工程を読み取れた投稿だけを比べています。返信の全件ではありません。"
+unknowns:
+  - "取得中に返信の表示件数が変わりました。ここに無い返信の工程は比べていません。"
+reviewed: true

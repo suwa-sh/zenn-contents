@@ -1,0 +1,62 @@
+source:
+  title: "ChatGPTの常時稼働エージェントdotsのPlus拡大と権限・操作記録の設計"
+  url: null
+  path: "notes/zenn/articles/chatgpt-dots-plus-openai-p6_20261204.md"
+  primary:
+    - title: "Bringing dots to more people in ChatGPT"
+      url: "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+    - title: "Getting started with your dot"
+      url: "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"
+    - title: "System card: Expanding Dots to ChatGPT Plus"
+      url: "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "OpenAIのdotsは、人が許可した種類の作業だけを不在中に進めます。"
+key_points:
+  - claim: "OpenAIは2026年12月2日、会話の合間も作業を続ける個人向けエージェントdotsをChatGPT Plusへ広げた。"
+    evidence: "冒頭 / 「提供の経緯と対象プラン」"
+    status: fact
+  - claim: "継続するのは委任した作業、スケジュール、先回り調査である。先回り調査は調べて知らせるだけで、送信、アプリの変更、コンピュータやブラウザの操作をしない。"
+    evidence: "「主な機能と料金の扱い」先回り調査の制約 / 「注意点」常時稼働の行"
+    status: fact
+  - claim: "送金とパスワード変更は利用者本人が実行する。購入の毎回承認は、米国の対象Plus・Proがdotとの会話内でWalletを使う場合に限る。"
+    evidence: "「概念構造と承認の流れ」の対応表 / 「発表内容・数値の読み分け」ChatGPT Walletの行"
+    status: fact
+  - claim: "事後に見える中心はActivityの進行、完了、予定、結果である。Activityは全操作の台帳ではない。"
+    evidence: "「概念構造と承認の流れ」の対応表 Activity 行 / 「注意点」Activityの行"
+    status: fact
+  - claim: "Plusの日次上限に達すると別スレッドの新規作業は始まらない。進行中の背景調査や監視を止めるには、明示的な一時停止が必要である。"
+    evidence: "「不在時間の操作を承認してよい条件」の3"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "不在中も続ける作業は、操作の種類ごとに実行するか人へ返す"
+    reason_needed: "不在時間を一括で許可する読みと、操作の種類で分岐する流れの違いを1枚で示すため"
+example:
+  description: "接続したアプリごとに読取と送信を分けられ、メールは読めても送れない。"
+  hypothetical: false
+  evidence: "「主な機能と料金の扱い」アプリごとの読取・送信の分離"
+applicability:
+  - "不在中の作業を任せる前"
+  - "資格情報を接続する前"
+  - "業務記録を更新させる前"
+decision_criteria:
+  - "操作の種類ごとの許可を表にしましたか。"
+  - "業務記録の更新を、参照と分けましたか。"
+  - "端末上の作業と、クラウドの作業を分けましたか。"
+limitations:
+  - "Activityは利用者向けの作業ビューであり、全操作の台帳ではない。"
+  - "高い重大度の不適切操作は、意図的に敵対的な評価試行の0.41%であり、本番の事故率ではない。"
+  - "時短の引用は自己申告である。金額の引用は、dots利用開始の文とは別の既存パイプラインの可視化であり、自己申告である。"
+  - "1Passwordの承認はクラウドブラウザでのログイン自動入力であり、30日で失効する。対象ボルトはPersonalまたはPrivateに限る。"
+  - "Plusの展開率、日次上限の整数、Enterpriseの料金表は一次資料に明示がない。"
+unknowns:
+  - "Plus段階展開の地域別・アカウント別の展開率"
+  - "Plusの日次上限の整数とリセット時刻"
+  - "ChatGPT Goでのdots利用可否"
+  - "2027年1月14日以降のEnterprise向けdots料金表"
+  - "1Passwordの30日承認が期間中の都度確認か継続付与か"
+reviewed: true

@@ -1,0 +1,61 @@
+type: structure
+title: "データベースブランチが親と共有し、別に持つもの"
+message: "作成直後は親のデータを共有し、変更分と実行環境と期限はブランチが持つ"
+source: "notes/zenn/articles/aurora-postgresql-publickey1-p10_20261204.md"
+components:
+  - id: parent
+    label: "親クラスタ"
+    meaning: "分岐元の Aurora PostgreSQL クラスタ"
+  - id: pages
+    label: "共有するデータ"
+    meaning: "作成直後に親と共有するデータページ"
+  - id: branch
+    label: "データベースブランチ"
+    meaning: "読み書きできる別環境"
+  - id: delta
+    label: "変更したデータ"
+    meaning: "ブランチ上の書き込みで増えた差分"
+  - id: runtime
+    label: "実行環境と接続先"
+    meaning: "負荷で伸縮する実行環境と、読み書きの接続先"
+  - id: ttl
+    label: "期限で自動削除"
+    meaning: "作成時に決めた期限に達すると消える"
+groups:
+  - id: parent_side
+    label: "親側"
+    members: [parent, pages]
+  - id: branch_side
+    label: "ブランチ側"
+    members: [branch, delta, runtime, ttl]
+relationships:
+  - from: parent
+    to: pages
+    label: "作成直後に共有"
+  - from: pages
+    to: branch
+    label: "出発点"
+  - from: branch
+    to: delta
+    label: "変更分を保持"
+  - from: branch
+    to: runtime
+    label: "ブランチ固有"
+  - from: branch
+    to: ttl
+    label: "期限で削除"
+omitted:
+  - item: "親から引き継ぐ暗号化・利用者・ネットワーク・パラメータ"
+    reason: "データの共有と、ブランチが別に持つ要素の境界に絞るため"
+  - item: "読み書きの接続先を実行環境と分けた箱"
+    reason: "どちらもブランチ固有なので、1つの要素にまとめた"
+  - item: "子ブランチ"
+    reason: "階層は1段までだが、基本構造の主題から外れるため"
+  - item: "複製・過去時刻の復元・本番切替との使い分け"
+    reason: "構造の関係ではなく、本文の具体例で示すため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## Amazon Aurora PostgreSQLのデータベースブランチとは"
+  - "### 基本構造と引き継ぐ設定 の図（親クラスタ、共有するデータページ、ブランチ、Serverless コンピュート、読み書きエンドポイント、変更されたデータ、TTL）"

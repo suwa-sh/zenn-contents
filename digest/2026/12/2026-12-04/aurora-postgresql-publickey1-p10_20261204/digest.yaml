@@ -1,0 +1,59 @@
+source:
+  title: "Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約"
+  url: null
+  path: "notes/zenn/articles/aurora-postgresql-publickey1-p10_20261204.md"
+  primary:
+    - title: "Announcing database branching for Amazon Aurora PostgreSQL (Preview)"
+      url: "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+    - title: "How database branches work - Amazon Aurora User Guide"
+      url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-how-it-works.html"
+    - title: "Branch capabilities, limitations, and quotas - Amazon Aurora User Guide"
+      url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-limitations.html"
+    - title: "Choosing among branches, Blue/Green Deployments, and clones - Amazon Aurora User Guide"
+      url: "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching-choosing.html"
+    - title: "CreateBranch - Amazon RDS API Reference"
+      url: "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateBranch.html"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Amazon Aurora PostgreSQL のブランチは、時点を指定しない短命テスト向けです。"
+key_points:
+  - claim: "作成直後は親のデータを共有し、変更した分だけを別に持ちます。"
+    evidence: "## Amazon Aurora PostgreSQLのデータベースブランチとは"
+    status: fact
+  - claim: "実行環境の大きさは、負荷に応じて増減するだけです。"
+    evidence: "### 基本構造と引き継ぐ設定"
+    status: fact
+  - claim: "2026年12月4日時点の対象は、PostgreSQL 17以上と Ohio、Frankfurt、Mumbai です。"
+    evidence: "### 基本構造と引き継ぐ設定"
+    status: fact
+  - claim: "ブランチは期限が来ると自動で削除されます。親から作るときの指定は1時間から90日で、もう一段作ったものは親の残り期限です。"
+    evidence: "### 基本構造と引き継ぐ設定"
+    status: fact
+  - claim: "データベースに入る利用者は親と同じで、親のネットワークの中に作られます。"
+    evidence: "### 基本構造と引き継ぐ設定"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "作成直後は親のデータを共有し、変更分と実行環境と期限はブランチが持つ"
+    reason_needed: "共有するデータと、ブランチ側が別に持つ要素の境界が、使い分けの前提になるため"
+example:
+  description: "時点を指定しない短命テストはブランチ、最新の復元可能時点の長期検証は消すまで残る別環境、指定した過去時刻はその時刻の丸ごとの復元を選ぶ。"
+  hypothetical: false
+  evidence: "## クローンやBlue/Greenデプロイとの使い分け"
+decision_criteria:
+  - "親は利用可能ですか。"
+  - "テストを動かす側に、本番の接続情報を残していませんか。"
+  - "完了時に削除する手順を入れましたか。"
+  - "作る前に、匿名化したデータをブランチの元にするか決めましたか。"
+limitations:
+  - "2026年12月4日時点のプレビューで、本番の利用は推奨されません。"
+  - "作成時点が一貫した取引の境界か、異常終了直後相当かは未確認です。"
+  - "親の障害や削除がブランチへ与える影響は未確認です。"
+  - "取り出した結果の見え方を変えても、保存された個人情報は残ります。"
+  - "本番切替の予行は、Blue/Green の手続きを使います。"
+unknowns:
+  - "親の障害や削除が、データを共有するブランチへどこまで影響するかは未確認です。"
+reviewed: true

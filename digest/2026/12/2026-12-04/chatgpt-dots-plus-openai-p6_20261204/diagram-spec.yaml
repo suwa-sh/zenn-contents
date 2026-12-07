@@ -1,0 +1,68 @@
+type: behavior
+title: "不在時間の作業は操作の種類で分かれる"
+message: "不在中も続ける作業は、操作の種類ごとに実行するか人へ返す"
+source: "notes/zenn/articles/chatgpt-dots-plus-openai-p6_20261204.md"
+states:
+  - id: permit
+    label: "事前許可"
+    meaning: "人が操作の種類と条件を許可する"
+  - id: cloud
+    label: "クラウド作業"
+    meaning: "dotのクラウドコンピュータが、委任された作業を会話の合間も続ける"
+  - id: look
+    label: "先回り調査"
+    meaning: "読取と通知だけを行い、送信もアプリの変更もしない"
+  - id: human
+    label: "人へ返す"
+    meaning: "送金とパスワード変更は本人が実行する。購入は毎回の承認で、米国の対象Plus・Proがdotの会話で使う場合に限る"
+  - id: run
+    label: "許可した実行"
+    meaning: "事前に許可した種類の操作だけを実行する"
+  - id: view
+    label: "Activity"
+    meaning: "進行、完了、予定、結果を表示する"
+groups:
+  - id: away
+    label: "不在時間"
+    members: [cloud, look, run]
+transitions:
+  - from: permit
+    to: cloud
+    label: "委任した作業"
+  - from: cloud
+    to: look
+    label: "読取と通知だけ"
+  - from: cloud
+    to: human
+    label: "購入・送金・パスワード"
+  - from: cloud
+    to: run
+    label: "許可した種類"
+  - from: look
+    to: view
+    label: "結果"
+  - from: human
+    to: view
+    label: "結果"
+  - from: run
+    to: view
+    label: "結果"
+omitted:
+  - item: "Salesforceの参照権限と更新権限の分離"
+    reason: "操作の種類で人へ返すか実行するか、という1枚の流れに直接要らないため"
+  - item: "1Passwordの30日失効と対象ボルト"
+    reason: "資格情報の失効条件は本文の注意に残し、流れの分岐にはしないため"
+  - item: "ChatGPT Walletの米国・年齢・カード条件"
+    reason: "購入を人へ返すことだけが図の分岐で、利用条件は本文に残すため"
+  - item: "ローカル端末とクラウドの境界、Enterpriseの監査とCompliance API"
+    reason: "不在時間の分岐ではなく、境界と記録の違いのため"
+  - item: "カスタムルールの4段階とAuto-review"
+    reason: "人へ返す分岐の内側の制御で、図の1メッセージを増やすため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「概念構造と承認の流れ」の図と対応表"
+  - "「不在時間の操作を承認してよい条件」の1と2"
+  - "「操作の種類ごとに分ける権限と事後記録」の先回り調査・購入・資格情報の行"
+  - "「主な機能と料金の扱い」のパスワード変更・送金は利用者へ返す、購入は毎回承認"

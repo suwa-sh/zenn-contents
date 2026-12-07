@@ -1,0 +1,59 @@
+type: structure
+title: "並列マージの着地契約"
+message: "ワーカーはマージせず、着地スクリプトが衝突時は push を拒否して main を守る"
+source: "notes/zenn/articles/antigravity-405-zenn-dev-p2_20261204.md"
+components:
+  - id: issue
+    label: "GitHub issue"
+    meaning: "未完了タスクの台帳。優先度と依存が書いてある"
+  - id: claim
+    label: "確保スクリプト"
+    meaning: "ready.sh と claim.sh。未完了でブロックの無い issue を優先度順に出し、重複確保は 1 体に解消する"
+  - id: worker
+    label: "ワーカー"
+    meaning: "issue ごとのブランチで作業する。自分ではマージしない"
+  - id: review
+    label: "レビュー担当"
+    meaning: "コードを書かない確認役。仕様、捏造データ、画面データの取得元を見てから着地へ渡す"
+  - id: land
+    label: "着地スクリプト"
+    meaning: "land.sh。ロックの外で rebase と全体テストを行い、衝突なら push せず中断する"
+  - id: main
+    label: "origin/main"
+    meaning: "衝突が無いときだけ、flock の中で 1 件ずつ push される共有ブランチ"
+groups:
+  - id: contract
+    label: "会話の外で固定する着地"
+    members: [claim, land]
+relationships:
+  - from: issue
+    to: claim
+    label: "優先度順に出す"
+  - from: claim
+    to: worker
+    label: "重複確保を解消"
+  - from: worker
+    to: review
+    label: "完了を渡す"
+  - from: review
+    to: land
+    label: "確認して着地"
+  - from: land
+    to: main
+    label: "衝突なら中断"
+omitted:
+  - item: "まとめ役の会話と共有の掲示板"
+    reason: "公式 /swarm の連携であり、図が示す着地契約の境界から外れるため"
+  - item: "flock を着地スクリプトと別の箱にすること"
+    reason: "直列 push は land.sh のロック内処理であり、衝突時中断と同じスクリプトにまとめたため"
+  - item: "UX 監査・費用倍率・405 行などの実験数値"
+    reason: "着地の構造ではなく、判断に使う報告値のため。図に数値を入れない"
+  - item: "ready.sh と claim.sh の分割"
+    reason: "どちらもタスク確保であり、着地契約の 1 要素としてまとめたため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### `agy swarm playbook` の仕組み"
+  - "### 「衝突 0」と「main を壊さなかった」の違い"
+  - "## 並列スウォームを導入するときの着地契約と計測設計"
