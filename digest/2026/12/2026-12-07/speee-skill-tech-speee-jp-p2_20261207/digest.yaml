@@ -1,0 +1,58 @@
+source:
+  title: "Speeeの基盤チームが繰り返す依頼をSkillへ残し投資割合が約4割から6割近くになった"
+  url: null
+  path: "notes/zenn/articles/speee-skill-tech-speee-jp-p2_20261207.md"
+  primary:
+    - title: "業務理解をSkill化し、二度と考えなくてよい状態へ。開発投資に充てる割合を50%増やした話"
+      url: "https://tech.speee.jp/entry/solve-once-never-again"
+    - title: "検証環境復旧チャート"
+      url: "https://tech.speee.jp/entry/test-env-recovery-workflow"
+    - title: "GCPの権限追加に関するトイル削減事例について、課題解決の一連の流れを紹介"
+      url: "https://tech.speee.jp/entry/identifying-sre-toil"
+    - title: "Extend Claude with skills"
+      url: "https://code.claude.com/docs/en/skills"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "Speee の基盤チームが繰り返す依頼を Skill（AI 用手順書）に残し、単発依頼は人が到達点を決める運用事例です。"
+key_points:
+  - claim: "繰り返す依頼は基盤チームが AI で操作して Skill に残し、次回は探して実行する。対象は依頼全体の半分ほど。"
+    evidence: "業務理解を Skill に残すとは / 繰り返す依頼 / 割合が動く前に並んでいたやり方"
+    status: fact
+  - claim: "対処から考える単発依頼は人が目的と到達点を決める。設計文書には成果物の形と機能を書き、実装手順は固定しない。"
+    evidence: "単発の依頼 / 依頼の分かれ方"
+    status: fact
+  - claim: "単発依頼の実装・PR・リリース手順の作成とリリース実行は AI が担い、レビューと手順逸脱時の判断は人が行う。全工程の自動化は捨てている。"
+    evidence: "単発の依頼 / 割合が動く前に並んでいたやり方"
+    status: fact
+  - claim: "仕事の内訳で基盤の価値を増やす開発投資の割合は、依頼件数が 2025 年夏ごろの倍のまま約 4 割から 6 割近くへ移った。"
+    evidence: "定常業務と投資 / 50%の分母"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "繰り返す依頼は Skill 化して再実行し、単発依頼は人の判断と AI の実行を分けて進める"
+    reason_needed: "事業部からの依頼を 2 つの処理経路に分ける境界と、人と AI の担当分担を一目で把握するため"
+example:
+  description: "繰り返す依頼の例は権限付与と一時的に頻発する障害復旧で、操作後に Skill へ残して次回から同じ検討を省く。増えた投資時間は検証環境を低費用で増やす仕組みの試行などに充てている。"
+  hypothetical: false
+  evidence: "繰り返す依頼 / 単発の依頼"
+applicability:
+  - "複数サービスのインフラや権限依頼を少人数で受けるチーム"
+  - "繰り返す依頼と単発の依頼が混在する運用現場"
+decision_criteria:
+  - "Skill の外に残す例外業務を先に決めたか"
+  - "Skill を更新する担当を作成者と別に名指ししたか"
+  - "Skill の正本をリポジトリなど一か所に決めたか"
+  - "単発依頼の設計文書から実装手順を外せるか"
+  - "割合を目標にする前に分類規則と時点を固定したか"
+limitations:
+  - "約 4 割から 6 割近くへの変化は当事者ブログの自己申告であり、計算式は未公開"
+  - "役割分担の見直しなども重なり、先行の権限自動化の影響時期も不明なため、Skill 単独の効果は切り出せない"
+  - "設計文書から実装手順を削る運用は単発依頼の話であり、Skill 本文の運用ではない"
+unknowns:
+  - "約 4 割と 6 割近くは時間・件数・体感のどれで測ったか、人数と総労働時間は変わったか"
+  - "2025 年末の約 4 割は BigQuery 権限の仕組み化の前か後か"
+  - "Skill の継続更新担当や正本の置き場所をどう管理しているか"
+reviewed: true

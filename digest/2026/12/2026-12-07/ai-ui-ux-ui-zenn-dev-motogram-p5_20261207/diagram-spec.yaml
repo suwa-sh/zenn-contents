@@ -1,0 +1,57 @@
+type: structure
+title: "UI 生成の 2 段階構成と調査入力の経路"
+message: "調査入力は計画モデルの設計仕様を経由してだけ画面に届く"
+source: "notes/zenn/articles/ai-ui-ux-ui-zenn-dev-motogram-p5_20261207.md"
+components:
+  - id: raw
+    label: "生コメント"
+    meaning: "ツイートやレビューなどの未整理の声"
+  - id: findings
+    label: "整理済みの知見と設計推奨"
+    meaning: "問題・支持件数・設計推奨の組"
+  - id: fixed
+    label: "固定条件"
+    meaning: "同じ課題指示とデザイン規則"
+  - id: planner
+    label: "計画モデル"
+    meaning: "調査資料を読み設計仕様を書く"
+  - id: spec
+    label: "設計仕様"
+    meaning: "調査内容が画面へ届く唯一の経路"
+  - id: builder
+    label: "実装モデル"
+    meaning: "仕様だけを見て HTML 画面を生成"
+groups:
+  - id: research_inputs
+    label: "比較した調査入力"
+    members: [raw, findings]
+  - id: generation_stages
+    label: "2 段階の画面生成"
+    members: [planner, spec, builder]
+relationships:
+  - from: raw
+    to: planner
+    label: "いずれかを渡す"
+  - from: findings
+    to: planner
+    label: "いずれかを渡す"
+  - from: fixed
+    to: planner
+    label: "全条件で共通"
+  - from: planner
+    to: spec
+    label: "設計仕様を作成"
+  - from: spec
+    to: builder
+    label: "仕様だけを渡す"
+omitted:
+  - item: "Level 0（リサーチなし）、Level 2a（ペルソナ PNG）、Level 4（知見と生コメントの併用）"
+    reason: "主な対比と 2 段階経路の理解に絞るため"
+  - item: "人間採点と LLM 補助採点による評価工程"
+    reason: "調査入力が画面に届く経路に焦点を絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "AIの画面生成に渡す調査入力とは（計画モデルとビルダーの 2 段構成、固定条件、6 水準の定義）"
+  - "公開対比を画面の採否に使う範囲（リサーチが画面に届く経路は計画モデルの仕様に限られる）"

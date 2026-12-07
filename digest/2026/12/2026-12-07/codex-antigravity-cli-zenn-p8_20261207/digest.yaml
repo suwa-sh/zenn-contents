@@ -1,0 +1,63 @@
+source:
+  title: "CodexとAntigravityで共有できる指示と二重管理になる指示"
+  url: null
+  path: "notes/zenn/articles/codex-antigravity-cli-zenn-p8_20261207.md"
+  primary:
+    - title: "Codex, Custom instructions with AGENTS.md"
+      url: "https://learn.chatgpt.com/docs/agent-configuration/agents-md.md"
+    - title: "Codex, Build skills"
+      url: "https://learn.chatgpt.com/docs/build-skills.md"
+    - title: "Antigravity, Customization discovery"
+      url: "https://antigravity.google/docs/customization-discovery"
+    - title: "Antigravity, Migrate from Codex"
+      url: "https://antigravity.google/docs/migration/codex"
+  retrieved_at: "2026-12-08"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "OpenAIのCodexとGoogleのAntigravityで、共有できる指示と別管理の設定を公式仕様で分けます。"
+key_points:
+  - claim: "共有の正本は、開いたフォルダからリポジトリルートまでの AGENTS.md と .agents/skills の2つです。"
+    evidence: "## 共有の正本は経路上の指示とスキルである"
+    status: fact
+  - claim: "開いたフォルダより下の指示は両方とも自動で読みません。そのフォルダか子孫を開いたときだけ経路に入ります。"
+    evidence: "## CodexとAntigravityの指示の読み方とは > ### 自動で探す範囲"
+    status: fact
+  - claim: "同じ段に AGENTS.override.md があると、Codex は AGENTS.md を無視します。Antigravity は override を読みません。"
+    evidence: "## 注意点 > ### ルートに集約しても完全共有にはならない"
+    status: fact
+  - claim: "MCP・Rules・個人ホームの指示・承認モードは形式や意味が別のため、ファイルを分けて管理します。"
+    evidence: "## CodexとAntigravityの指示の読み方とは > ### MCP、Rules、承認 / ## 共有の正本は経路上の指示とスキルである"
+    status: fact
+  - claim: "プロジェクトスキルは .agents/skills で共有できますが、起動記号と同名時の扱いは両者で異なります。"
+    evidence: "## CodexとAntigravityの指示の読み方とは > ### プロジェクトスキル"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "経路上のAGENTS.mdとスキルだけを共有し、他は分ける"
+    reason_needed: "両ツールが共通で読む設定と、形式や意味が異なり別管理になる設定の境界を一目で示すため"
+example:
+  description: "repo/ のルートだけを開いたとき、ルートの AGENTS.md と .agents/skills/review/SKILL.md は両方の経路に入りますが、src/routes/AGENTS.md は両方とも自動では読みません。"
+  hypothetical: false
+  evidence: "## CodexとAntigravityの指示の読み方とは > ### 自動で探す範囲"
+applicability:
+  - "同じリポジトリで Codex と Antigravity を併用するときです。"
+  - "AGENTS.md やスキルの置き場所をチームで決めるときです。"
+  - "MCP や Rules の設定を共有できるか判断するときです。"
+decision_criteria:
+  - "共通指示を普段開くフォルダか祖先の AGENTS.md に置きましたか。"
+  - "AGENTS.override.md と共通指示を同じ段に混在させていませんか。"
+  - "子フォルダの指示を使うとき、そのフォルダを開いていますか。"
+  - "MCP・Rules・承認モードを両ツール別ファイルで管理していますか。"
+limitations:
+  - "根拠は2026-12-07時点の公式文書で、実セッションの読込検証ではありません。"
+  - "共有ファイル内の見出し単位で片方だけ読み飛ばす保証は公式にありません。"
+  - "サイズ上限は Codex の結合上限と Antigravity の単体・合計上限で異なり、残る量が変わります。"
+  - "Antigravity の Rules は trigger の frontmatter が無いと黙って捨てられます。"
+  - "個人スキルのパスやサイズ上限の適用単位など、公式ページ間で記述が割れる箇所が残ります。"
+unknowns:
+  - "Antigravity でプロジェクト内に同名スキルがあるとき、どの段が勝つかは発見の説明に書かれていません。"
+  - "Antigravity CLI の --add-dir で足したフォルダの親まで読むかは、確認した発見の説明にありません。"
+  - "Codex の ~/.codex/skills や Antigravity の ~/.agents/skills がそれぞれの発見表に載るかは未解決・未確認です。"
+reviewed: true

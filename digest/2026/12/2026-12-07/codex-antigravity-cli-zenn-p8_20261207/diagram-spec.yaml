@@ -1,0 +1,62 @@
+type: structure
+title: "CodexとAntigravityの設定の切り分け"
+message: "経路上のAGENTS.mdとスキルだけを共有し、他は分ける"
+source: "notes/zenn/articles/codex-antigravity-cli-zenn-p8_20261207.md"
+components:
+  - id: codex
+    label: "Codex (OpenAI)"
+    meaning: "OpenAIのコーディングエージェント"
+  - id: antigravity
+    label: "Antigravity (Google)"
+    meaning: "Googleのコーディングエージェント"
+  - id: shared_agents
+    label: "経路上の AGENTS.md"
+    meaning: "開いたフォルダからリポジトリルートまでの共通指示"
+  - id: shared_skills
+    label: "経路上の .agents/skills"
+    meaning: "開いたフォルダからリポジトリルートまでの手順書"
+  - id: codex_separate
+    label: "Codex専用ファイル"
+    meaning: "override・TOMLのMCP・コマンド許可・ホーム設定"
+  - id: ag_separate
+    label: "Antigravity専用ファイル"
+    meaning: "GEMINI.md・JSONのMCP・条件付き指示・ホーム設定"
+groups:
+  - id: shared
+    label: "共有する設定（開いた場所〜ルート）"
+    members: [shared_agents, shared_skills]
+  - id: separate
+    label: "別管理にする設定"
+    members: [codex_separate, ag_separate]
+relationships:
+  - from: codex
+    to: shared_agents
+    label: "自動読込"
+  - from: antigravity
+    to: shared_agents
+    label: "自動読込"
+  - from: codex
+    to: shared_skills
+    label: "$名前で呼出"
+  - from: antigravity
+    to: shared_skills
+    label: "/名前で呼出"
+  - from: codex
+    to: codex_separate
+    label: "独自読込"
+  - from: antigravity
+    to: ag_separate
+    label: "独自読込"
+omitted:
+  - item: "開いたフォルダより下の AGENTS.md"
+    reason: "共有と別管理の切り分けに絞るため（本文と具体例で説明）"
+  - item: "個人スキルのパス差異（changelogと発見表の食い違い）"
+    reason: "共有の正本ではないため（限界・注意点で説明）"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## CodexとAntigravityの指示の読み方とは > ### 自動で探す範囲"
+  - "## CodexとAntigravityの指示の読み方とは > ### プロジェクトスキル"
+  - "## CodexとAntigravityの指示の読み方とは > ### MCP、Rules、承認"
+  - "## 共有の正本は経路上の指示とスキルである"

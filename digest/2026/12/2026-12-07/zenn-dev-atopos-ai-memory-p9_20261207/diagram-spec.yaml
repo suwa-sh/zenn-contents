@@ -1,0 +1,43 @@
+type: structure
+title: "訂正後も過去と現在を辿れる3テーブル構造"
+message: "主張の版・記録時点・渡した文を分けると、訂正後も過去の値と入力を辿れる"
+source: "notes/zenn/articles/zenn-dev-atopos-ai-memory-p9_20261207.md"
+components:
+  - id: commits
+    label: "記録時点 (recorded_commits)"
+    meaning: "コミット番号と記録日時を保持"
+  - id: assertions
+    label: "主張の版 (assertions)"
+    meaning: "値・対象期間・記録区間を保持"
+  - id: run_inputs
+    label: "渡した文 (run_inputs)"
+    meaning: "実行IDごとに渡した文字列を保存"
+  - id: query
+    label: "問い合わせ"
+    meaning: "対象日とコミット番号で版を1件取得"
+groups:
+  - id: tables
+    label: "分離して残す3つのテーブル"
+    members: [commits, assertions, run_inputs]
+relationships:
+  - from: commits
+    to: assertions
+    label: "記録区間を参照"
+  - from: assertions
+    to: run_inputs
+    label: "版IDを紐づけ"
+  - from: assertions
+    to: query
+    label: "対象日と記録時点で1件取得"
+omitted:
+  - item: "単一テーブルの上書き更新との比較"
+    reason: "3テーブルの分離構造という1つのメッセージに絞るため"
+  - item: "SQL:2011・XTDB・SQL Server との仕様比較"
+    reason: "学習用サンプルのテーブル関係に絞るため"
+  - item: "記憶税 (Memory Tax) との違い"
+    reason: "記録構造の理解に直接関わらないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## エージェント記憶の訂正とは（テーブル定義・Mermaid図・lookup関数）"

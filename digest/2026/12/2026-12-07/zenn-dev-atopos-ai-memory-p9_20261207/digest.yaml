@@ -1,0 +1,61 @@
+source:
+  title: "エージェント記憶の訂正は当時の入力と訂正後の値を分けて残す"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-atopos-ai-memory-p9_20261207.md"
+  primary:
+    - title: "AIメモリの訂正を設計する：SQLiteで「当時の記録」と「訂正後の記録」を分ける"
+      url: "https://zenn.dev/atopos/articles/ai-memory-temporal-corrections"
+    - title: "Temporal features in SQL:2011"
+      url: "https://sigmodrecord.org/publications/sigmodRecord/1209/pdfs/07.industry.kulkarni.pdf"
+    - title: "Time in XTDB"
+      url: "https://docs.xtdb.com/about/time-in-xtdb.html"
+    - title: "But bitemporality always introduces complexity!"
+      url: "https://xtdb.com/blog/but-bitemporality-always-introduces-complexity"
+  retrieved_at: "2026-12-08"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "AtoposDB公開のSQLite教材で、エージェント記憶の訂正後に過去の入力と現在値を分けて残す設計を説明します。"
+key_points:
+  - claim: "記憶する値（主張の版）・記録時点・実行へ渡した文の3つを分けます。単一の最新行を上書きすると、過去の値や入力を復元できません。"
+    evidence: "## エージェント記憶の訂正とは"
+    status: fact
+  - claim: "版には値が当てはまる対象期間と、コミット番号の記録区間を持ちます。どちらも開始を含み終了を含まない区間です。"
+    evidence: "## エージェント記憶の訂正とは"
+    status: fact
+  - claim: "必要な記録は問いで決まります。今の値だけなら最新行の更新、過去の値の復元なら記録履歴、対象日と記録日が違うなら対象期間を足します。"
+    evidence: "## どの問いには、どの記録が要るか"
+    status: fact
+  - claim: "実行へ渡した文は版とは別テーブルで残します。渡した文を残しても、再実行で同じ出力が返る保証にはなりません。"
+    evidence: "## 渡した文字列は、出力の再現とは別です"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "主張の版・記録時点・渡した文を分けると、訂正後も過去の値と入力を辿れる"
+    reason_needed: "3つのテーブルの参照関係と、対象日・記録時点での問い合わせ経路をひと目で把握するため"
+example:
+  description: "6月予測を50,000件から5,000件へ訂正した架空のサンプル。コミット1の記録時点では50,000件、コミット2では5,000件が返り、訂正前の実行IDには50,000件を含む当時の文が残る。"
+  hypothetical: true
+  evidence: "## エージェント記憶の訂正とは"
+applicability:
+  - "訂正後に過去の記録時点の値を説明したい場面です。"
+  - "対象期間と記録日が異なる予測や予定を扱う場面です。"
+  - "再実行で当時の入力と現在値を選び分けたい場面です。"
+decision_criteria:
+  - "最新の値だけで足りる問いに履歴を足していませんか。"
+  - "対象期間と記録日が別になる問いがありますか。"
+  - "過去の実行へ渡した文を説明する要件がありますか。"
+  - "再実行時に当時の入力か現在値かを指定できますか。"
+  - "日付の比較を文字列の辞書順に頼っていませんか。"
+limitations:
+  - "教材は単一プロセスのメモリDBで動く検証用サンプルです。本番の同時訂正・改ざん耐性・権限管理は範囲外です。"
+  - "アプリ側で記録終了時点や渡した文を上書きできます。改ざん防止にはエンジン側の履歴機能か追記ログが必要です。"
+  - "SQLiteの文字列比較はゼロ埋めを外した日付で順序が崩れます。SQLiteでは整数、日付専用型を持つDBではその型で比較します。"
+  - "SQLiteの外部キーは接続ごとに既定で無効です。書き込み前に有効化しないと孤立行を防げません。"
+unknowns:
+  - "複数の書き手が同時に同じ版を閉じるときのコミット番号の権威の置き場"
+  - "相反する出典が同じ対象期間に重なるときの扱い（例外・併記・採用規則）"
+  - "配送記録に文字列以外の実行条件をどこまで同じ行に残すか"
+  - "古い記録を現在の権限がない相手へ返さない制御の実装場所"
+reviewed: true

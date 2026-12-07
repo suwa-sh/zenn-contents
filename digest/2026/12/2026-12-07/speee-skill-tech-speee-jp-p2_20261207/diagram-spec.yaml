@@ -1,0 +1,56 @@
+type: behavior
+title: "事業部依頼の 2 経路と人と AI の分担"
+message: "繰り返す依頼は Skill 化して再実行し、単発依頼は人の判断と AI の実行を分ける"
+source: "notes/zenn/articles/speee-skill-tech-speee-jp-p2_20261207.md"
+steps:
+  - id: request
+    label: "事業部からの依頼"
+    meaning: "複数サービスから開発基盤グループへ届く依頼"
+  - id: skill_save
+    label: "AI 操作後に Skill 化"
+    meaning: "Claude Code でコマンド操作し終了後に Skill へ残す"
+  - id: skill_reuse
+    label: "次回は Skill を再実行"
+    meaning: "同じ検討をせず Skill を探して実行する"
+  - id: human_spec
+    label: "人が目的と到達点を決定"
+    meaning: "依頼者が目的を整理し、人が設計と確認計画を決める"
+  - id: ai_build
+    label: "AI が実装と手順を作成"
+    meaning: "実装・PR・リリース手順を AI が出す"
+  - id: review_ship
+    label: "人がレビュー後に AI がリリース"
+    meaning: "人が AI を使ってレビューし、AI がリリース。逸脱時は人が判断"
+groups:
+  - id: repeat_flow
+    label: "繰り返す依頼"
+    members: [skill_save, skill_reuse]
+  - id: oneoff_flow
+    label: "単発の依頼"
+    members: [human_spec, ai_build, review_ship]
+transitions:
+  - from: request
+    to: skill_save
+    label: "毎回同じ・小判断"
+  - from: skill_save
+    to: skill_reuse
+    label: "次回以降"
+  - from: request
+    to: human_spec
+    label: "対処から考える単発"
+  - from: human_spec
+    to: ai_build
+    label: "設計・確認計画を渡す"
+  - from: ai_build
+    to: review_ship
+    label: "PR と手順を提出"
+omitted:
+  - item: "単発依頼のリリース逸脱時に人が判断する分岐矢印"
+    reason: "6 要素に収め、2 経路の大きな分かれ方を見やすく保つため"
+  - item: "依頼者と基盤グループの役割細分（目的・何を実現するか・どう実現するか）"
+    reason: "伝えたいこと（繰り返す依頼と単発依頼の処理境界）に集中するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "業務理解を Skill に残すとは / 繰り返す依頼 / 単発の依頼 / 依頼の分かれ方"

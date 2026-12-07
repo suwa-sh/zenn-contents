@@ -1,0 +1,60 @@
+source:
+  title: "AIのUI生成に渡す入力は生の声と整理済みUX知見で分かれる"
+  url: null
+  path: "notes/zenn/articles/ai-ui-ux-ui-zenn-dev-motogram-p5_20261207.md"
+  primary:
+    - title: "Can AI Generate Good Designs from Raw User Data? (Nielsen Norman Group)"
+      url: "https://www.nngroup.com/articles/raw-data-vs-synthesized-data/"
+    - title: "How Research Context Affects AI-Generated Interfaces: Methodology (Nielsen Norman Group)"
+      url: "https://www.nngroup.com/articles/context-study-methodology/"
+    - title: "結果の棒グラフ (Nielsen Norman Group)"
+      url: "https://media.nngroup.com/media/editor/2026/11/20/bar-chart.png"
+    - title: "motogram「AIに渡すのは『ユーザーの声』か『整理されたUX知見』か？」(Zenn)"
+      url: "https://zenn.dev/motogram/articles/f468d763a83ca4"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "Nielsen Norman Group の UI 生成実験では整理済み知見が有利です。生コメントと分けて管理します。"
+key_points:
+  - claim: "整理済み知見を含む条件群は、同じ課題とデザイン規則で基準を平均 77.9% 満たしました。生コメントの 69.5% を 8.4 ポイント上回ります。"
+    evidence: "注意点"
+    status: fact
+  - claim: "生成は 2 段階です。計画モデルだけが調査資料を読んで仕様を書き、画面を作る実装モデルはその仕様だけを受け取ります。"
+    evidence: "AIの画面生成に渡す調査入力とは"
+    status: fact
+  - claim: "2 課題とも整理済みが上回り、差は航空便で 11.4 ポイント、EC で 5.5 ポイントです。"
+    evidence: "注意点"
+    status: fact
+  - claim: "整理済みの知見 1 項目は、利用者の問題、支持コメント数、人が決めた設計推奨をまとめたものです。"
+    evidence: "AIの画面生成に渡す調査入力とは / 生成前に入力を二つに分ける"
+    status: fact
+  - claim: "別条件のペルソナは、2 課題間の効果差が有意だったため、77.9% の比較から外れています。"
+    evidence: "AIの画面生成に渡す調査入力とは / 知見カードが残さないもの"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "調査入力は計画モデルの設計仕様を経由してだけ画面に届く"
+    reason_needed: "生コメントと整理済み知見の分岐、および実装モデルが調査資料を直接見ない 2 段階構成を一目で示すため"
+example:
+  description: "航空便の再予約フォームで、生コメントにマイルへの不満がありました。生コメント条件では 0 画面でしたが、整理済み条件では全画面に反映されました。"
+  hypothetical: false
+  evidence: "生コメントが画面の情報にならなかった例"
+applicability:
+  - "計画モデルが仕様を書き、別モデルが画面を実装する 2 段階構成のときです。"
+  - "デザイン規則を揃えたうえで、調査入力の渡し方を整理したいときです。"
+decision_criteria:
+  - "生コメントの選別条件と件数を記録しましたか。"
+  - "整理済みの知見に問題、支持件数、推奨、採否者を揃えましたか。"
+  - "生成結果のレビュー記録に、計画モデルへ渡した入力を書きましたか。"
+  - "整理済みの知見の設計推奨が仕様と画面にあるか確認しましたか。"
+  - "知見から外した不満について、除外理由を残しましたか。"
+limitations:
+  - "測定したのは事前基準の充足率です。実利用者のタスク成功率や操作時間は測っていません。"
+  - "1 つのモデルが調査から画面まで直接書く 1 段階構成では、同じ差が出るとは限りません。"
+  - "入力は各課題約 100 件の短い公開コメントです。インタビュー全文や業務システムの権限と例外は対象外です。"
+unknowns:
+  - "77.9% の集計に、整理済み知見と生コメントを併用した条件が入るかは未記載です。"
+  - "知見の整理と設計推奨をセットで渡したため、どちらが向上に効いたかは不明です。"
+reviewed: true
