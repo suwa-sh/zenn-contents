@@ -1,0 +1,66 @@
+type: structure
+title: "Remocoの再開性と共有権限の分離構造"
+message: "会話の保存・実行環境・権限を分け、障害からの再開と安全な共有を両立する"
+source: "notes/zenn/articles/ubie-remoco-uvin-cloud-agents.md"
+components:
+  - id: entry
+    label: "Slack・Webの依頼"
+    meaning: "医師や開発者など複数人が同じスレッドで依頼し結果を見る入口"
+  - id: session
+    label: "セッション管理と保存"
+    meaning: "会話と途中状態のチェックポイントをDBに記録し、中断後に再開する"
+  - id: vm
+    label: "専用仮想マシンと作業ディスク"
+    meaning: "シェルやファイル操作を実行し、作業ファイルを保持する"
+  - id: proxy
+    label: "検査プロキシ"
+    meaning: "仮想マシンからの外部通信の宛先と操作を検査し、許可した要求に資格情報を付ける"
+  - id: team_auth
+    label: "情報区分とチーム権限"
+    meaning: "参加者の閲覧範囲に応じた情報区分に対応するサービスアカウントを使う"
+  - id: external
+    label: "コード・文書・外部サービス"
+    meaning: "エージェントが読み書きするリポジトリや社内文書などの対象"
+groups:
+  - id: resilience
+    label: "再開性を担う分離"
+    members: [session, vm]
+  - id: governance
+    label: "権限を統制する境界"
+    members: [proxy, team_auth]
+relationships:
+  - from: entry
+    to: session
+    label: "依頼をセッション化"
+  - from: session
+    to: vm
+    label: "シェル・ファイル操作"
+  - from: vm
+    to: proxy
+    label: "外部通信を送信"
+  - from: proxy
+    to: external
+    label: "許可した操作のみ通す"
+  - from: session
+    to: team_auth
+    label: "閲覧範囲から区分を適用"
+  - from: team_auth
+    to: external
+    label: "チーム権限で読み書き"
+omitted:
+  - item: "定時実行や外部イベントからの起動経路"
+    reason: "共有スレッドでの依頼と権限・再開の関係に絞るため"
+  - item: "LLM Gatewayとモデル提供先への接続"
+    reason: "障害再開と権限統制の境界に絞るため"
+  - item: "個人セッションでのOAuth権限の経路"
+    reason: "共有セッションのチーム権限設計に焦点を絞るため"
+  - item: "Temporal・Pi Durable・AlloyDB・unabaの個別製品名"
+    reason: "製品名ではなく役割の分離構造を伝えるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "特徴"
+  - "構造（システムコンテキスト図・コンテナ図・コンポーネント図）"
+  - "データ（概念モデル・情報モデル）"
+  - "構築方法を公開部品から読む"

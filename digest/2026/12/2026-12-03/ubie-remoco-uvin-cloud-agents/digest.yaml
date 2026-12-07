@@ -1,0 +1,55 @@
+source:
+  title: "UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計"
+  url: null
+  path: "notes/zenn/articles/ubie-remoco-uvin-cloud-agents.md"
+  primary:
+    - title: "UbieによるRemocoとUvinの設計・運用事例"
+      url: "https://zenn.dev/ubie_dev/articles/45501469c9c044"
+    - title: "Pi Durableのチェックポイントと再実行"
+      url: "https://earendil.com/posts/pi-durable/"
+    - title: "TemporalのEntity Workflowパターン"
+      url: "https://docs.temporal.io/design-patterns/entity-workflow"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: architecture
+  secondary: [decision]
+one_liner: "UbieのRemoco基盤は、会話と作業環境を分けて再開し、共有の場では見せてよい範囲のアカウントで読み書きします。"
+key_points:
+  - claim: "会話と途中状態はDBに残し、コマンド実行は専用の仮想マシンと作業ディスクへ分離します。"
+    evidence: "特徴 / 構造（コンテナ図） / 構築方法を公開部品から読む"
+    status: fact
+  - claim: "ツール呼び出しを自動でやり直すのは、ツール定義でやり直してよいと宣言したものだけです。"
+    evidence: "運用"
+    status: fact
+  - claim: "共有の場では、参加者の閲覧範囲に合う情報の範囲を決め、その範囲のサービスアカウントで読み書きします。"
+    evidence: "データ（概念モデル・情報モデル） / 利用方法"
+    status: fact
+  - claim: "仮想マシンからの外部通信はプロキシが宛先と操作を検査し、許可した要求にだけ資格情報を付けます。"
+    evidence: "構造（コンポーネント図）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "会話の保存・実行環境・権限を分け、障害からの再開と安全な共有を両立する"
+    reason_needed: "セッション管理、専用仮想マシン、プロキシ、チーム権限の役割分担と境界を一目で把握するため"
+example:
+  description: "医師がSlackに画面画像を貼って開発を依頼し、Remoco上の開発エージェントUvinが作業した結果をエンジニアが同じスレッドで確認します。"
+  hypothetical: false
+  evidence: "冒頭 / 構造（システムコンテキスト図）"
+applicability:
+  - "複数職種が同じスレッドでAIに依頼する社内運用"
+  - "実行環境が途中で止まったあと、同じ作業を再開したい場面"
+  - "外部サービスへの書き込み権限を最小限に統制したい場面"
+decision_criteria:
+  - "仮想マシンを失ったとき、会話に加えてファイルも残すか決めましたか。"
+  - "共有スレッドの参加者全員に見せてよい情報の範囲を決めましたか。"
+  - "仮想マシン内のシェル操作が直接外部へ書き込めない構成にしましたか。"
+limitations:
+  - "会話のチェックポイントだけでは、応答保存前に完了した外部書き込みの成否は判定できません。"
+  - "作業ディスクが削除されると、会話は続いても前回生成したファイルは参照できなくなります。"
+  - "途中状態の保存形式や作業ディスクの保持日数は公開事例から特定できず、自社で設計が必要です。"
+  - "Slackの参加者が変わったときの権限再判定のタイミングは公開されていません。"
+unknowns:
+  - "チェックポイントの具体的な保存形式"
+  - "作業ディスクの保持日数"
+  - "Slackチャンネルの参加者が変わったときの権限再判定時刻"
+reviewed: true

@@ -1,0 +1,57 @@
+source:
+  title: "みずほFGのAIエージェント接続管理に見る権限設計とLLM費用の制御単位"
+  url: null
+  path: "notes/zenn/articles/fg-llm-atmarkit-itmedia-co-p3_20261203.md"
+  primary:
+    - title: "@IT（news038、2026-12-02）: みずほFG、数千体のエージェントを見据え権限とLLM費用の管理を整備"
+      url: "https://atmarkit.itmedia.co.jp/ait/articles/2612/02/news038.html"
+    - title: "Kong 日本（PR TIMES、2026-11-04）: みずほFGへの Kong AI Gateway 提供発表"
+      url: "https://prtimes.jp/main/html/rd/p/000000083.000129151.html"
+    - title: "みずほフィナンシャルグループ（PR TIMES、2026-03-31）: AI エージェント本格展開の発表"
+      url: "https://prtimes.jp/main/html/rd/p/000000003.000177612.html"
+    - title: "Kong Docs: AI Cost Management - Budgets"
+      url: "https://developer.konghq.com/ai-cost-management/budgets/"
+    - title: "Kong Docs: AI Rate Limiting Advanced"
+      url: "https://developer.konghq.com/plugins/ai-rate-limiting-advanced/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "みずほFGがAPI管理基盤のKongで進めるAIエージェント接続管理をもとに、権限とLLM費用の制御単位を整理します。"
+key_points:
+  - claim: "複数基盤のエージェントは共通ゲートウェイで接続権限を適用し、アプリと使う人のトークン消費を把握する。"
+    evidence: "## みずほFGのAIエージェント接続管理基盤とは"
+    status: fact
+  - claim: "報道の「数千体」は将来の構想や候補の数である。"
+    evidence: "### 「数千体」は稼働数ではなく構想や候補の規模"
+    status: fact
+  - claim: "Kongの仕様上、予算機能は観測と通知のみであり、通信を止めるにはHTTP 429を返すレート制限を別に設定する必要がある。"
+    evidence: "### 予算機能は通信を止めない（製品ドキュメント上の仕様と未確認点）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "分散開発したAIエージェントを共通ゲートウェイに集約し、接続権限の適用とトークン計測を一元化する"
+    reason_needed: "開発基盤の分散と共通ゲートウェイによる統制・計測の役割分担を一覧で理解するため"
+example:
+  description: "図の配置とは別に、管理単位を棚卸し、接続と可視化、配賦と強制停止の3層に分ける。"
+  hypothetical: false
+  evidence: "### 1. 管理単位を 3 段階に分けて持つ"
+applicability:
+  - "複数部門でAIエージェント開発が進み始めた組織"
+  - "LLM費用の把握と上限管理の設計を見直す場面"
+decision_criteria:
+  - "開発基盤をまたぐ共通ゲートウェイを置けるか"
+  - "予算通知と通信遮断の仕組みを分けて設計したか"
+  - "権限と費用の上限の単位を、1体か業務の流れかで決めたか"
+limitations:
+  - "みずほFGの本番稼働中のエージェント体数は公表されていない"
+  - "同時期に発表された予算機能のみずほFGでの採用は未確認"
+  - "トークン数はLLM応答後に確定するため、並列実行時は上限を一時超過し得る"
+  - "予算機能はオンプレミス非対応の表示であり、実行部だけ自社に置く構成でこの機能を使えるかは断定できない"
+  - "採用バージョンと契約価格は非公開"
+unknowns:
+  - "制御をKonnectに置いて実行部だけ自社に置く構成で予算機能を使えるか"
+  - "みずほFGの採用バージョン、適用SLA、契約価格、および権限と費用上限を掛ける単位"
+reviewed: true

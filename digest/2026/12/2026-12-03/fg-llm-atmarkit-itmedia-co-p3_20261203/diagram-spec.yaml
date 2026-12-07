@@ -1,0 +1,64 @@
+type: structure
+title: "みずほFGのAIエージェント接続管理構成"
+message: "分散開発したエージェントを共通ゲートウェイに集約し、権限とトークン量を一元管理する"
+source: "notes/zenn/articles/fg-llm-atmarkit-itmedia-co-p3_20261203.md"
+components:
+  - id: dify
+    label: "業務部門 (Dify)"
+    meaning: "ローコード基盤でエージェントを開発"
+  - id: agentcore
+    label: "内製開発ラボ (AgentCore)"
+    meaning: "AWS基盤でエージェントを開発"
+  - id: agents
+    label: "AIエージェント群"
+    meaning: "複数部門で分散開発されるエージェント"
+  - id: konnect
+    label: "管理基盤 (Kong Konnect)"
+    meaning: "設定と統合管理を担う"
+  - id: gateway
+    label: "共通ゲートウェイ (Kong AI Gateway)"
+    meaning: "接続権限を適用しトークン消費を集計"
+  - id: biz
+    label: "業務システム"
+    meaning: "エージェントの接続先システム"
+  - id: llm
+    label: "LLM"
+    meaning: "トークン利用量の計測対象"
+groups:
+  - id: dev_layer
+    label: "分散する開発基盤"
+    members: [dify, agentcore]
+  - id: control_layer
+    label: "共通の接続管理層"
+    members: [konnect, gateway]
+relationships:
+  - from: dify
+    to: agents
+    label: "開発"
+  - from: agentcore
+    to: agents
+    label: "開発"
+  - from: agents
+    to: gateway
+    label: "通信を集約"
+  - from: konnect
+    to: gateway
+    label: "設定・管理"
+  - from: gateway
+    to: biz
+    label: "権限適用し接続"
+  - from: gateway
+    to: llm
+    label: "トークン量計測"
+omitted:
+  - item: "みずほWiz Baseと他IT基盤の配置関係"
+    reason: "伝えたいこと（分散開発から共通ゲートウェイへの集約と役割分担）に直接関係しない配置詳細のため"
+  - item: "MCP・A2A・セマンティックルーティング"
+    reason: "元記事で将来の支援対象とされており稼働中ではないため"
+  - item: "AI Cost Management・Token Vault・HTTP 429レート制限"
+    reason: "同週の別製品発表であり、みずほFGでの採用が未確認のため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## みずほFGのAIエージェント接続管理基盤とは"
