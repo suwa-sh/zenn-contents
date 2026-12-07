@@ -1,0 +1,59 @@
+source:
+  title: "AWS Greenlightの自動推論と実行時ゲートで決める禁止ルールの置き場"
+  url: null
+  path: "notes/zenn/articles/aws-greenlight-xtech-nikkei-p1_20261203.md"
+  primary:
+    - title: "AWS Documentation: What is AWS Greenlight for Agents?"
+      url: "https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html"
+    - title: "AWS Documentation: Limitations (AWS Greenlight)"
+      url: "https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html"
+    - title: "AWS Service Terms"
+      url: "https://aws.amazon.com/service-terms/"
+    - title: "IEEE Spectrum: AWS Greenlight formal logic agents (2026-12-01)"
+      url: "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents"
+  retrieved_at: "2026-12-03"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "AWS Greenlight はエージェントの禁止規則を自動推論（形式論理の検証）で検査し、実行時に制御します。"
+key_points:
+  - claim: "案作成はコーディングエージェント、有効化前の自動推論検査は Greenlight、実行時の許否は実行時ゲートが担います。"
+    evidence: "全体構造と処理の流れ / 自然言語の検証は3つの主体に分かれる"
+    status: fact
+  - claim: "遮断の単位はツール呼び出し要求です。スキーマ上の引数と同一セッションの過去履歴で許否を決めます。"
+    evidence: "遮断の単位はツール呼び出し要求とアクション"
+    status: fact
+  - claim: "引数や履歴で表せる禁止は実行時ゲートを正本にします。SQL 等の自由文やエージェントの自己申告はツールの構造化や人の確認へ残します。"
+    evidence: "規則の種類ごとの置き場"
+    status: interpretation
+  - claim: "2026年12月時点は東京リージョン未対応、SLA なし、機微データ非推奨のため、本番の金融規制用途は見送りです。"
+    evidence: "金融規制ワークロードと採用見送り条件 / プレビュー契約と未確認事項"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "有効化前の自動推論検査と、実行時の許否判定は別の主体が担う"
+    reason_needed: "自然言語を自動推論が実行時に直接検証するという誤解を防ぎ、3主体の境界と責任分担を示すため"
+example:
+  description: "500ドル超の返金は同一セッション内の管理者承認まで拒否する規則。有効化前に承認なし返金の経路を自動推論で探索し、実行時は金額引数と承認履歴で判定する。"
+  hypothetical: false
+  evidence: "有効化前の5種類の検査と判定ステータス / 遮断の単位はツール呼び出し要求とアクション"
+applicability:
+  - "金額や回数を引数とセッション履歴で判定できる場合に向きます。"
+  - "評価用アカウントで非機微データを試す場合に向きます。"
+  - "観察モードを持つゲートで誤遮断を確認後に強制したい場合に向きます。"
+decision_criteria:
+  - "禁止条件をツール引数とセッション履歴で表せますか。"
+  - "拒否時は承認ツールなど後続の呼び出しで業務を再開できますか。"
+  - "ゲート外からの直接 API 呼び出しを IAM で防げますか。"
+  - "対応リージョンで使えますか。"
+limitations:
+  - "自動推論はポリシーとスキーマの前提だけを見ます。SQL 等の自由文の意味や、エージェントの申告ねつ造は防げません。"
+  - "拒否された呼び出しをボタン一つで再開する機能はありません。"
+  - "ゲート外の直接通信は制御外です。セッション ID を変えると過去履歴が初期化されます。"
+  - "実行時ゲートの一部では比較前に金額が小数 4 桁へ丸められます。境界のずれを防ぐには以上条件や整数を使います。"
+unknowns:
+  - "Greenlight 自体の単価、SLA、クォータ、GA 時期、API リファレンス、IAM アクション一覧は 2026-12-03 時点で未公表（公式ページが HTTP 404 または非公開）"
+  - "実行時のライブ呼び出し内部でソルバが再実行されるかは未確認"
+reviewed: true

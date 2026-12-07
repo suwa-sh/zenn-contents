@@ -1,0 +1,60 @@
+type: behavior
+title: "古いIPキャッシュで書き込みが止まる流れ"
+message: "Pod交換後も古いIPのDNSキャッシュが残ると、複製や生存通知が滞り同期数が割れる"
+source: "notes/zenn/articles/kafka-rolling-restart-availabili_20261203.md"
+components:
+  - id: pod_replace
+    label: "Pod交換"
+    meaning: "同じDNS名のまま新しいIPで再起動"
+  - id: dns_cache
+    label: "DNSキャッシュ"
+    meaning: "JVMとノード上に残る古いIP"
+  - id: broker_path
+    label: "ブローカーへの複製要求"
+    meaning: "フォロワーが古いIPへ送り同期から外れる"
+  - id: controller_path
+    label: "コントローラーへの生存通知"
+    meaning: "古いIPへ送り複数パーティションで同期が縮む"
+  - id: under_min_isr
+    label: "最小同期数を下回る"
+    meaning: "同期済み複製が必要数2未満になる"
+  - id: write_fail
+    label: "書き込みが失敗し得る"
+    meaning: "全同期確認の書き込みが通らなくなる"
+groups:
+  - id: stale_paths
+    label: "古いIPへ向かう2つの経路"
+    members: [broker_path, controller_path]
+relationships:
+  - from: pod_replace
+    to: dns_cache
+    label: "IP変更後も古いIPが残る"
+  - from: dns_cache
+    to: broker_path
+    label: "ブローカー交換時"
+  - from: dns_cache
+    to: controller_path
+    label: "コントローラー交換時"
+  - from: broker_path
+    to: under_min_isr
+    label: "複製が追いつかない"
+  - from: controller_path
+    to: under_min_isr
+    label: "生存期限が切れる"
+  - from: under_min_isr
+    to: write_fail
+    label: "必要数を割る"
+omitted:
+  - item: "ログ切り詰め時のロック待ちによる複製遅延"
+    reason: "主因である古いIPのDNSキャッシュ経路に絞るため"
+  - item: "JVM TTL=0および固定仮想IPの対策"
+    reason: "対策ではなく障害の因果構造を1枚で示すため"
+  - item: "KRaftメタデータログとHubbleによる観測"
+    reason: "計測手段であり障害発生の因果経路ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Kafka のローリング再起動中の可用性とは"
+  - "障害の特徴は交換するサーバーによって変わる"
+  - "再起動と名前解決の構造 / コンテナ図"

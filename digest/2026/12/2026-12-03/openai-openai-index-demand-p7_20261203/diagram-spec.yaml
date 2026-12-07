@@ -1,0 +1,55 @@
+type: structure
+title: "フロンティア推論需要の3つの測り方と自社判断"
+message: "OpenAIの3指標は別々の量であり、自社の上限配分は役割別ログで判断する"
+source: "notes/zenn/articles/openai-openai-index-demand-p7_20261203.md"
+components:
+  - id: post
+    label: "OpenAI調査投稿"
+    meaning: "ChatGPT BusinessとEnterpriseの利用集計"
+  - id: index
+    label: "週次リクエスト指数"
+    meaning: "利用者あたり件数の推移（大型推論 3.50）"
+  - id: share
+    label: "部門・業界の比率"
+    meaning: "平均利用者比の大型推論割合の差"
+  - id: gdpval
+    label: "GDPvalとの対応"
+    meaning: "業務評価の伸びと利用伸びの相関（0.34）"
+  - id: confounders
+    label: "未分離の製品変更"
+    meaning: "自動切替・新機能・設定変更・席枠の混在"
+  - id: own_logs
+    label: "自社ログの役割別比率"
+    meaning: "上限を分ける判断の直接根拠"
+groups:
+  - id: metrics
+    label: "OpenAIの3つの測り方"
+    members: [index, share, gdpval]
+relationships:
+  - from: post
+    to: index
+    label: "件数の伸びを計測"
+  - from: post
+    to: share
+    label: "部門間の差を計測"
+  - from: post
+    to: gdpval
+    label: "能力差と伸びを比較"
+  - from: confounders
+    to: index
+    label: "切り分けずに影響"
+  - from: share
+    to: own_logs
+    label: "同じ断面を自社で確認"
+omitted:
+  - item: "リードの3倍と本文3.5倍の差、週の開始日と製品発表日の対応"
+    reason: "3指標の構造と自社判断への接続という1つのメッセージに絞るため"
+  - item: "20部門・20業界の個別数値と19部門散布図のラベル差"
+    reason: "要素数を7個以内に抑え、詳細は本文と元記事へ委ねるため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「フロンティア推論の需要とは」「3つの測り方は別の量」"
+  - "「注意点」「指数に残り得る製品側の変更」"
+  - "「役割で上限を分けるときに見る量」「自社のログで先に見る3点」"

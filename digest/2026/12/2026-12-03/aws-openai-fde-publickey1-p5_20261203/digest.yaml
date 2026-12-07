@@ -1,0 +1,64 @@
+source:
+  title: "AWSとOpenAIの共同FDEで発注側が確認すべき4つの契約と境界"
+  url: null
+  path: "notes/zenn/articles/aws-openai-fde-publickey1-p5_20261203.md"
+  primary:
+    - title: "OpenAI and AWS expand partnership at re:Invent (2026-12-01)"
+      url: "https://openai.com/index/openai-aws-reinvent-2026"
+    - title: "AWS and OpenAI partner to help enterprises secure, build, and scale AI (2026-12-01)"
+      url: "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai"
+    - title: "AWS FDE Preview Terms"
+      url: "https://aws.amazon.com/legal/fde_terms/"
+    - title: "OpenAI Services Agreement - Amazon Bedrock (Version June 2026)"
+      url: "https://aws.amazon.com/legal/bedrock/third-party-models/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "AWSとOpenAIの共同FDE（顧客環境に入る導入支援）は4契約に分かれます。署名前に境界確認が必要です。"
+key_points:
+  - claim: "共同FDEの費用・本番権限・利用停止権・成果物の帰属は1枚にまとまらず、4つの契約文書に分かれます。"
+    evidence: "## 発注前に確認すべき4つの契約と役割分担"
+    status: fact
+  - claim: "アカウント管理とモデル停止権限は別契約です。OpenAIは滞納や規約違反時にAWSへ利用停止を求められます。"
+    evidence: "### Bedrock 契約で押さえるべき停止権限と用途制限"
+    status: fact
+  - claim: "AWS人員の個別合意書でAWS FDE規約を使う場合、顧客専用成果物は顧客に帰属し、AWS既存ツールの利用は契約期間中だけです。"
+    evidence: "## 発注前に確認すべき4つの契約と役割分担"
+    status: fact
+  - claim: "AWS人員の個別合意書とOpenAI側人員の契約は発表文に未添付で、OpenAI側の成果物帰属や権限解除は未確定です。"
+    evidence: "## 発注前に確認すべき4つの契約と役割分担 / ### 公開情報における限界と未解決事項"
+    status: fact
+  - claim: "発表にあるAWSクレジットはモデル利用の補助であり、4つの契約書や人員費用の代わりにはなりません。"
+    evidence: "### クレジットや別商品の条件との混同 / ## 実務での確認手順と見積依頼に盛るべき項目"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "発注側は公開済みの2契約に加え、発表文に未添付の2契約を署名前に書面で確認する"
+    reason_needed: "権限・停止権・成果物帰属が4契約に分散し、うち2つが公開情報で空欄である構造を一目で把握するため"
+example:
+  description: "単一事業者なら1枚の見積書で閉じる終了後の運用確認が、共同FDEでは置き場の権限はAWSアカウント契約、出力の帰属やモデル利用の継続はBedrock契約というように文書ごとに分かれます。"
+  hypothetical: false
+  evidence: "## 単一FDE事業者への発注確認項目との違い"
+applicability:
+  - "AWSとOpenAIの共同FDEを検討するとき"
+  - "複数社が入るAI本番導入の契約を整理するとき"
+  - "見積依頼や法務確認の項目を作るとき"
+decision_criteria:
+  - "4つの契約文書の有無と適用関係を書面で確認しましたか。"
+  - "発表文の稼働継続とは別に数値の終了基準を決めましたか。"
+  - "AWS人員とOpenAI側人員の権限解除手順を分けましたか。"
+  - "Bedrock契約で書面承認が要る第三者向け用途か確認しましたか。"
+  - "提示された期間が共同案件か一般のAWS FDEの条件か確認しましたか。"
+limitations:
+  - "2026年12月3日時点の公開資料に基づく整理で、非公開の個別合意書で統合される可能性があります。"
+  - "共同案件の期間・人数・料金・常駐日数・SLAは公開資料に記載がありません。"
+  - "OpenAI側人員の雇用主体、成果物帰属、終了後の権限解除手順は公開資料で未確定です。"
+  - "一般のAWS FDEの45日定額条件が今回の共同案件にそのまま適用されるかは明記されていません。"
+  - "Bedrock契約9.4条の残存条項番号と本文見出しのずれなど、契約書面での個別確認が必要です。"
+unknowns:
+  - "共同案件がFDE Sprint Letterを使うか、規約とどちらが優先するか"
+  - "OpenAIおよびOpenAI Deployment Company人員の成果物帰属と権限解除手順"
+  - "共同案件の期間・人数・料金・物理的な常駐日数・SLA"
+reviewed: true

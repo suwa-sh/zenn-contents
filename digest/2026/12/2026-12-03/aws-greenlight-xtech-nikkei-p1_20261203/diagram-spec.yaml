@@ -1,0 +1,59 @@
+type: structure
+title: "AWS Greenlightの有効化前検査と実行時制御の分離"
+message: "有効化前の自動推論検査と、実行時の許否判定は別の主体が担う"
+source: "notes/zenn/articles/aws-greenlight-xtech-nikkei-p1_20261203.md"
+components:
+  - id: inputs
+    label: "手順書・ルール・呼び出し履歴"
+    meaning: "ポリシー案の作成に使う入力元"
+  - id: coding_agent
+    label: "コーディングエージェント"
+    meaning: "入力からポリシー案を作成するLLM"
+  - id: greenlight
+    label: "Greenlight サービス"
+    meaning: "有効化前に自動推論で規則を検査する"
+  - id: human
+    label: "人の承認と適用"
+    meaning: "版を承認し、観察または強制モードで適用する"
+  - id: ai_agent
+    label: "AI エージェント"
+    meaning: "実行時にツール呼び出しを要求する"
+  - id: runtime_gate
+    label: "実行時ゲート"
+    meaning: "適用済みポリシーで呼び出しを許可または拒否する"
+groups:
+  - id: pre_activation
+    label: "有効化前（作成・検査・承認）"
+    members: [inputs, coding_agent, greenlight, human]
+  - id: runtime
+    label: "実行時（モデル外の強制）"
+    members: [ai_agent, runtime_gate]
+relationships:
+  - from: inputs
+    to: coding_agent
+    label: "入力"
+  - from: coding_agent
+    to: greenlight
+    label: "ポリシー案を送信"
+  - from: greenlight
+    to: human
+    label: "検査結果を返す"
+  - from: human
+    to: runtime_gate
+    label: "承認済み版を適用"
+  - from: ai_agent
+    to: runtime_gate
+    label: "呼び出し要求（許可／拒否）"
+omitted:
+  - item: "AgentCore Gateway と Strands Box の個別分岐"
+    reason: "伝えたいこと（有効化前の検査と実行時制御の分離）に絞るため、両者を実行時ゲートにまとめた"
+  - item: "AWS Context からの検索経路"
+    reason: "入力元の1つであり、手順書・ルール・呼び出し履歴に代表させたため"
+  - item: "有効化前の5種類の検査と6ステータス"
+    reason: "要素を6個に抑え、主体の分離に焦点を絞るため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "全体構造と処理の流れ"
+  - "自然言語の検証は3つの主体に分かれる"

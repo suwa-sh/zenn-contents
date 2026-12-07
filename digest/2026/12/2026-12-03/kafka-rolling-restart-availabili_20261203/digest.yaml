@@ -1,0 +1,58 @@
+source:
+  title: "Kafkaのローリング再起動で書き込みが止まる理由をRedditのDNS調査から読み解く"
+  url: null
+  path: "notes/zenn/articles/kafka-rolling-restart-availabili_20261203.md"
+  primary:
+    - title: "Reddit Engineering によるローリング再起動試験"
+      url: "https://www.reddit.com/r/RedditEng/comments/1xnu8t4/"
+    - title: "Apache Kafka 4.0 の KRaft メタデータ調査ツール"
+      url: "https://kafka.apache.org/40/operations/kraft/"
+    - title: "Strimzi 0.49.1 の設定リファレンス"
+      url: "https://strimzi.io/docs/operators/0.49.1/configuring"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: incident
+  secondary: [architecture]
+one_liner: "RedditのKafka再起動障害は、古いIPのDNSキャッシュで書き込みに必要な同期数が割れるのが主因でした。"
+key_points:
+  - claim: "Pod交換後も古いIPへ通信が続き、ブローカーでは複製が、コントローラーでは生存通知が滞ります。"
+    evidence: "障害の特徴は交換するサーバーによって変わる"
+    status: fact
+  - claim: "複製3個・最小同期数2でも、交換中にもう1台が同期から外れると書き込みが失敗し得ます。"
+    evidence: "Kafka のローリング再起動中の可用性とは"
+    status: fact
+  - claim: "JVMの名前解決キャッシュTTLを0にすると、ブローカー交換の同期不足は0件になりました。"
+    evidence: "検証環境の構築方法 / メタデータログの利用方法と試験結果"
+    status: fact
+  - claim: "コントローラー交換の同期不足は、TTLを0にしても残り、固定の仮想IPを置く試作で0件になりました。"
+    evidence: "メタデータログの利用方法と試験結果"
+    status: fact
+  - claim: "古いIPへの通信記録と、同期数が割れた時間の記録を突き合わせると、原因と改善効果を測れます。"
+    evidence: "運用で見る三つの記録 / まとめ"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "Pod交換後も古いIPのDNSキャッシュが残ると、複製や生存通知が滞り同期数が割れる"
+    reason_needed: "同じDNSキャッシュ問題でもブローカー交換とコントローラー交換で経由する通信が異なるため"
+example:
+  description: "Redditの20回試験（48パーティション）では、JVMのTTLを0に変更するとブローカー交換の同期不足は延べ28件から0件、コントローラー交換は延べ21件から7件へ減りました。"
+  hypothetical: false
+  evidence: "メタデータログの利用方法と試験結果"
+applicability:
+  - "Kubernetes上でKafkaをローリング再起動しているときです。"
+  - "再起動中に書き込み失敗や遅延が起き、原因を切り分けたいときです。"
+  - "DNSキャッシュ設定変更の効果を、再起動試験で比べたいときです。"
+decision_criteria:
+  - "複製数が最小同期数より1以上大きく設定されていますか。"
+  - "交換対象ごとの同期不足区間を、クラスタ状態の記録で数えましたか。"
+  - "交換後も古いIPへ送られた通信を、ネットワーク記録で確認しましたか。"
+  - "JVMのセキュリティ設定がTTL変更より優先されていませんか。"
+  - "ノード上のDNSキャッシュの保持設定もあわせて確認しましたか。"
+limitations:
+  - "JVMのTTLを0にしても、ノード上のDNSキャッシュ層は残ります。"
+  - "Podごとの固定仮想IP方式は、検証時のKafka運用ツールでは改変が必要でした。"
+  - "パーティションのデータログ切り詰め時のロック待ちでも、複数の複製開始が遅れ得ます。"
+  - "同期数を満たした時間の割合だけでは、クライアントの送信成功率は分かりません。"
+unknowns:
+  - "条件ごとの総観測時間は公開されておらず、他環境との単純比較はできません。"
+reviewed: true

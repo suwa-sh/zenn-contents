@@ -1,0 +1,61 @@
+source:
+  title: "AWS Continuum for agentsの概要と3クラウドAIエージェント管理の注意点"
+  url: null
+  path: "notes/zenn/articles/aws-continuum-azure-google-p2_20261203.md"
+  primary:
+    - title: "Introducing AWS Continuum for agents (Gated Preview)"
+      url: "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/"
+    - title: "AWSContinuumForAgentsServiceRolePolicy"
+      url: "https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSContinuumForAgentsServiceRolePolicy.html"
+    - title: "AWS Service Terms (2.1–2.6, 50.3)"
+      url: "https://aws.amazon.com/service-terms/"
+    - title: "Quarantining workloads in AWS Agent Registry"
+      url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html"
+    - title: "AWS WAF AI Security"
+      url: "https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-ai-security.html"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+    - decision
+one_liner: "AWS Continuum for agentsは、3クラウドのAIエージェントを台帳化し過剰アクセスを検知します。"
+key_points:
+  - claim: "事前登録やコード変更なしでAWS・Azure・Google CloudのAIエージェントを台帳化し、身元・権限・モデル・ツールを根拠付きで可視化する。"
+    evidence: "AWS Continuum for agentsとは / 主な特徴と仕組み"
+    status: fact
+  - claim: "Continuum for agentsの担当は台帳化と過剰アクセス検知までであり、セッション停止・資格情報検疫・導入前遮断・通信検査は別のAWS機能が担う。"
+    evidence: "隣接機能を含めた概念構造 / 「見つける」と「止める」は別の主体が担う"
+    status: fact
+  - claim: "公式ブログではread-onlyと説明されるが、サービスリンクロールにはEBSスナップショット作成・削除やkms:Decryptなどの権限が含まれる。"
+    evidence: "主な特徴と仕組み / 注意点 2. 「read-only」の表記とIAMポリシーの書き込み権限の乖離"
+    status: fact
+  - claim: "AWS Agent Registryへの自動公開対象として公式が名指ししているのはAmazon EKS上のエージェントであり、Registryの検疫はAgentCore Runtimeの自動検出レコードのみを対象とする。"
+    evidence: "注意点 3. AWS Agent Registryへの自動公開範囲とラベル要件 / 「見つける」と「止める」は別の主体が担う"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "発見と台帳化はContinuum for agents、停止や遮断は別のAWS機能が担う"
+    reason_needed: "野良AIエージェント対策で「見つける機能」と「止める・防ぐ機能」の境界と担当主体を一目で区別するため"
+example:
+  description: "除外タグ ContinuumForAgentsExcluded=true はEC2インスタンス（スナップショット作成拒否）、スナップショット（ブロック読み取り拒否）、KMSキー（復号拒否）に個別に適用され、EBSボリューム単体への付与は作成拒否にならない。"
+  hypothetical: false
+  evidence: "主な特徴と仕組み / 注意点 2. 「read-only」の表記とIAMポリシーの書き込み権限の乖離"
+applicability:
+  - "3クラウドのAIエージェント台帳を評価アカウントで試したい場面"
+  - "発見と執行の責任分界を前提にガバナンス体制を組む場面"
+  - "機微データを除いた環境でプレビュー機能を検証できる場面"
+decision_criteria:
+  - "除外タグをEC2・スナップショット・KMSキーへ設計したか"
+  - "サービス改善向けのリージョン外保存を拒否設定したか"
+  - "評価アカウントから機微データを切り分けたか"
+  - "実行停止とIAM権限削除の手順を別々に決めたか"
+limitations:
+  - "限定プレビューのためSLA対象外で、機微データの処理は推奨されず一般提供の保証もない。"
+  - "AWS Agent Registryのセッション停止は実行ロールや資格情報を失効させず、対象もAgentCore Runtimeの自動検出レコードのみである。"
+  - "EBSスナップショット取得はHDD系ボリュームや同一ボリュームでの複数pending時に性能低下を起こし得る。"
+unknowns:
+  - "Azure・Google Cloud側の公式な権限設定手順と検出対象地理の範囲は未公開である。"
+  - "過剰アクセスの判定規則・しきい値・偽陽性の定義、料金体系、一般提供の時期は未公開である。"
+  - "開発者のローカル端末上のコーディングエージェントが対象内か対象外かは明記されていない。"
+reviewed: true

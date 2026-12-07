@@ -1,0 +1,64 @@
+type: structure
+title: "AIエージェント管理の役割分担"
+message: "発見と台帳化はContinuum for agents、停止や遮断は別のAWS機能が担う"
+source: "notes/zenn/articles/aws-continuum-azure-google-p2_20261203.md"
+components:
+  - id: agents
+    label: "Continuum for agents"
+    meaning: "3クラウドの台帳化と過剰アクセス検知"
+  - id: clouds
+    label: "3クラウドの稼働環境"
+    meaning: "AWS・Azure・Google Cloud"
+  - id: registry
+    label: "AWS Agent Registry"
+    meaning: "一覧表示・所有権引取・Runtime検疫"
+  - id: threats
+    label: "Continuum for threats"
+    meaning: "侵害IAM資格情報の検疫・EC2隔離"
+  - id: supply
+    label: "Continuum for software supply chain"
+    meaning: "接続済み導入経路のパッケージ・MCP評価"
+  - id: waf
+    label: "AWS WAF AI Security"
+    meaning: "公開LLM・MCP・A2Aエンドポイント検査"
+  - id: aws_targets
+    label: "AWSの実行・資格情報・導入・通信"
+    meaning: "AWS側の停止・検疫・遮断・検査の対象"
+groups:
+  - id: discovery
+    label: "見つける（台帳化）"
+    members: [agents]
+  - id: enforcement
+    label: "止める・防ぐ（AWS側の別機能）"
+    members: [registry, threats, supply, waf]
+relationships:
+  - from: agents
+    to: clouds
+    label: "自動検出・台帳化"
+  - from: agents
+    to: registry
+    label: "EKS検出分を公開"
+  - from: registry
+    to: aws_targets
+    label: "Runtimeセッション停止"
+  - from: threats
+    to: aws_targets
+    label: "侵害IAM検疫・EC2隔離"
+  - from: supply
+    to: aws_targets
+    label: "導入前に悪性MCP等を遮断"
+  - from: waf
+    to: aws_targets
+    label: "公開エンドポイントを検査"
+omitted:
+  - item: "コンテナやサンドボックスによる実行プロセスの隔離"
+    reason: "AWS Continuum外の既存基盤であり、AWS機能間の役割分担に絞るため"
+  - item: "AWS Agent RegistryのObservabilityタブによる推定コスト表示"
+    reason: "発見と執行の分離という主メッセージに関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "隣接機能を含めた概念構造"
+  - "「見つける」と「止める」は別の主体が担う"
+  - "コーディングエージェントとMCPの権限管理はどこまで任せられるか"

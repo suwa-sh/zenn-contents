@@ -1,0 +1,53 @@
+type: structure
+title: "AWS×OpenAI共同FDEで発注側が確認する4つの契約"
+message: "発注側は公開済みの2契約に加え、発表文に未添付の2契約を署名前に書面で確認する"
+source: "notes/zenn/articles/aws-openai-fde-publickey1-p5_20261203.md"
+components:
+  - id: buyer
+    label: "発注側"
+    meaning: "署名前に4契約の整合と境界を確認する主体"
+  - id: aws_account
+    label: "AWSアカウント契約"
+    meaning: "本番権限・請求の器・セキュリティ統制を定める契約"
+  - id: openai_bedrock
+    label: "OpenAIのBedrock契約"
+    meaning: "モデル利用権・利用停止権限・出力の帰属を定める契約"
+  - id: aws_fde
+    label: "AWS人員の個別合意書"
+    meaning: "AWS専用成果物の帰属や本番権限取消を定めるSprint Letter"
+  - id: openai_people
+    label: "OpenAI側人員の契約"
+    meaning: "成果物帰属・期間・権限解除が公開情報で未確定の契約"
+groups:
+  - id: published_terms
+    label: "公開規約あり"
+    members: [aws_account, openai_bedrock]
+  - id: unattached_terms
+    label: "発表文に未添付（要書面確認）"
+    members: [aws_fde, openai_people]
+relationships:
+  - from: buyer
+    to: aws_account
+    label: "アカウントと権限を管理"
+  - from: buyer
+    to: openai_bedrock
+    label: "モデル利用と停止条件を契約"
+  - from: buyer
+    to: aws_fde
+    label: "AWS人員の成果物と権限を確認"
+  - from: buyer
+    to: openai_people
+    label: "OpenAI人員の帰属と権限を確認"
+omitted:
+  - item: "Daybreak クレジット"
+    reason: "4つの契約の代わりにならない別枠の利用補助であり、契約境界の全体像を簡潔に保つため"
+  - item: "AI Factories"
+    reason: "顧客データセンター向けの別構成であり、契約境界の主題から外れるため"
+  - item: "AWS ProServe や OpenAI Deployment Company などの個別組織名"
+    reason: "人員構成の詳細であり、契約の切り分けに絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 発注前に確認すべき4つの契約と役割分担"
+  - "## 実務での確認手順と見積依頼に盛るべき項目"

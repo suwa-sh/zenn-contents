@@ -1,0 +1,56 @@
+source:
+  title: "OpenAIが示したフロンティア推論需要の3つの測り方"
+  url: null
+  path: "notes/zenn/articles/openai-openai-index-demand-p7_20261203.md"
+  primary:
+    - title: "The demand for frontier intelligence"
+      url: "https://openai.com/index/the-demand-for-frontier-intelligence/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "OpenAIの大型推論需要3指標の定義と限界、自社ログ優先の判断基準を整理。"
+key_points:
+  - claim: "OpenAIの調査投稿はChatGPT BusinessとEnterpriseの大型推論モデル需要を、週次リクエスト指数・部門と業界の比率・GDPvalとの対応の3つの別の量で測っている。"
+    evidence: "「フロンティア推論の需要とは」「3つの測り方は別の量」"
+    status: fact
+  - claim: "2026年4月20日週を1とした活動利用者あたり指数は11月16日週に大型推論が3.50、全リクエストが1.43になったが、基準週の構成比が無く期末の割合は出せない。"
+    evidence: "「週次のリクエスト指数」「3つの測り方は別の量」"
+    status: fact
+  - claim: "指数の3.5倍には自動切替・エージェント機能・モデル設定変更・5倍枠の席種が切り分けられずに残っており、利用者の選択だけとは読めない。"
+    evidence: "「注意点」「指数に残り得る製品側の変更」「この投稿が支える読み」"
+    status: interpretation
+  - claim: "部門別の大型推論比率はEngineeringが1.305、Human Resourcesが0.846と開く一方、GPT-5.5期比の伸びは19部門とも1.180〜1.285に寄り、GDPval伸びとの相関も0.34にとどまる。"
+    evidence: "「部門と業界のメッセージ比率」「断面の高さと、伸びの高さは別の並び」「相関 0.34 の幅」"
+    status: fact
+  - claim: "役割ごとに利用上限を分ける判断には、GDPval順位や3.5倍ではなく、自社の利用ログで役割別の大型推論比率の偏りを確認する必要がある。"
+    evidence: "「役割で上限を分けるときに見る量」「自社のログで先に見る3点」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "OpenAIの3指標は別々の量であり、自社の上限配分は役割別ログで判断する"
+    reason_needed: "3つの指標の定義の違いと、未分離の製品変更・自社ログ判断への接続を1枚で整理するため"
+example:
+  description: "Engineeringは部門比率が1.305で最高だが伸びは1.180で19部門中最小。逆にMarketingはGDPval伸びと比率伸び（1.285）が最大だが部門比率は0.951で平均未満。"
+  hypothetical: false
+  evidence: "「断面の高さと、伸びの高さは別の並び」「役割で上限を分けるときに見る量」"
+applicability:
+  - "社内AIの利用上限を役割や作業ごとに分けるか検討するとき"
+  - "OpenAI公開の需要データを社内の導入・予算判断の根拠に使うとき"
+  - "ベンチマーク順位で部門別のAI予算配分を決めようとしているとき"
+decision_criteria:
+  - "自社ログで役割別の大型推論比率に偏りがあるか確認しましたか。"
+  - "モデル更新後の比率変化が全役割で同程度か確認しましたか。"
+  - "席種・グループ・個人例外で上限がすでに分かれていませんか。"
+  - "3.5倍の伸びが既定モデル変更や自動切替によるものでないか確認しましたか。"
+limitations:
+  - "活動利用者の定義・人数、サンプルサイズ、BusinessとEnterpriseの内訳、金額、工程時間は非公開。"
+  - "2026年4月20日時点の大型推論構成比が無く、3.50と1.43から期末構成比は算出できない。"
+  - "部門・業界へのマッチ方法とマッチ率、シェア図20ラベルと散布図19ラベルの対応は明示されていない。"
+  - "自動切替先やPremium席の混在、Chat・Work・Codexのどれを数えたかは公開資料で確認できない。"
+unknowns:
+  - "活動利用者の定義と人数、BusinessとEnterpriseの内訳"
+  - "業界・部門へのマッチ方法とマッチ率、20ラベルと19ラベルの同一性"
+  - "2026年4月20日時点の大型推論構成比と、製品変更・席種の集計への混入有無"
+reviewed: true
