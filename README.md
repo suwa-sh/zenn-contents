@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (747)
+## Articles: 下書き (749)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-08 | [🔧 Claude Code 2.1.339のセルフホストランナー互換性変更と移行手順](articles/claude-code-2-1-339-github-p2_20261208.md) | ClaudeCode, Kubernetes, DevOps, AI |
+| 2026-12-08 | [🔐 HashiCorpのCI事案で自動更新を止めて再開する判断](articles/hashicorp-ci-ci-cd-aikido-p1_20261208.md) | Terraform, HashiCorp, Security, GitHubActions |
 | 2026-12-07 | [🧭 AIのUI生成に渡す入力は生の声と整理済みUX知見で分かれる](articles/ai-ui-ux-ui-zenn-dev-motogram-p5_20261207.md) | AI, UX, UI |
 | 2026-12-07 | [📁 CodexとAntigravityで共有できる指示と二重管理になる指示](articles/codex-antigravity-cli-zenn-p8_20261207.md) | Codex, AIAgent, AgentSkills, MCP |
 | 2026-12-07 | [🧭 Speeeの基盤チームが繰り返す依頼をSkillへ残し投資割合が約4割から6割近くになった](articles/speee-skill-tech-speee-jp-p2_20261207.md) | ClaudeCode, AIAgent, SRE, SoftwareDesign, Governance |
