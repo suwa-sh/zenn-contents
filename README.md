@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (748)
+## Articles: 下書き (747)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -16,7 +16,6 @@
 | 2026-12-07 | [🧭 Speeeの基盤チームが繰り返す依頼をSkillへ残し投資割合が約4割から6割近くになった](articles/speee-skill-tech-speee-jp-p2_20261207.md) | ClaudeCode, AIAgent, SRE, SoftwareDesign, Governance |
 | 2026-12-07 | [📒 エージェント記憶の訂正は当時の入力と訂正後の値を分けて残す](articles/zenn-dev-atopos-ai-memory-p9_20261207.md) | SQLite, Python, Database |
 | 2026-12-06 | [🧱 RDRAで要件を組み立てるブラウザツールAgenticRDRAの構造と使い方](articles/agenticrdra_20261206.md) | RDRA, Requirements, LLM, AI, SoftwareDesign |
-| 2026-12-06 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
 | 2026-12-06 | [🧭 OpenAIのアライメント評価3手法とテストを見抜く問題への向き合い方](articles/openai-itmedia-co-jp-2612-p8_20261206.md) | OpenAI, AI, Alignment, Evaluation, LLM |
 | 2026-12-06 | [📁 MCPサーバーを読み取り専用ファイルシステムにするOpenAI mcpfsの構造と運用](articles/openai-mcp-mcpfs-mcp-github-p1_20261206.md) | MCP, OpenAI, FUSE, Rust, Linux |
 | 2026-12-06 | [📋 実装途中で増えた要件を仕様と実装の両方へ戻す追跡表の設計と運用](articles/zenn-dev-edash-tech-p2_20261206.md) | Requirements, Specification, ADR, SoftwareDesign, Testing |
@@ -760,10 +759,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (214)
+## Articles: 公開済み (215)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-08 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
 | 2026-12-05 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
 | 2026-12-03 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
 | 2026-12-01 | [🔍 Cursorのpstackでバグ修正を依頼してから検証するまで](articles/pstack_20261129.md) | Cursor, ClaudeCode, GitHub, テスト |
