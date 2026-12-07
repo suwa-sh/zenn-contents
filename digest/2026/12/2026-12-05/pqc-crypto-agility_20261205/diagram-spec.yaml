@@ -1,0 +1,60 @@
+type: structure
+title: "耐量子暗号移行とCrypto Agilityの4層構造"
+message: "規格・プロトコル・OpenSSL 3.5・台帳の4層で移行と再交換を支える"
+source: "notes/zenn/articles/pqc-crypto-agility_20261205.md"
+components:
+  - id: nist
+    label: "NIST規格"
+    meaning: "FIPS 203〜205の承認方式とIR 8547の移行期限（2030/2035年）"
+  - id: ietf
+    label: "IETF TLS仕様"
+    meaning: "RFC 10024のハイブリッド鍵合意（X25519MLKEM768等）"
+  - id: openssl
+    label: "OpenSSL 3.5"
+    meaning: "承認方式の実装とグループ列・鍵形式の設定面"
+  - id: ledger
+    label: "暗号資産の台帳"
+    meaning: "資産ごとのパラメータ・鍵形式・暫定状態・期限の記録"
+  - id: ops
+    label: "運用者"
+    meaning: "台帳をもとに設定や証明書を段階的に入れ替える主体"
+groups:
+  - id: standards
+    label: "規格・プロトコル層"
+    members: [nist, ietf]
+  - id: runtime
+    label: "実装・運用層"
+    members: [openssl, ledger, ops]
+relationships:
+  - from: nist
+    to: ietf
+    label: "承認方式を規定"
+  - from: nist
+    to: openssl
+    label: "鍵確立・署名を実装"
+  - from: ietf
+    to: openssl
+    label: "ハイブリッド群を実装"
+  - from: openssl
+    to: ledger
+    label: "交渉結果と在庫を記録"
+  - from: ledger
+    to: ops
+    label: "期限と暫定状態を把握"
+  - from: ops
+    to: openssl
+    label: "グループ列と鍵形式を切替"
+omitted:
+  - item: "個別アルゴリズムのパラメータセット（ML-KEM-512/768/1024、ML-DSA-44/65/87、SLH-DSA 12種）やバイト長"
+    reason: "伝えたいこと（4層の役割と交換の循環）に対し詳細すぎるため"
+  - item: "HQC・FN-DSAなどの未承認候補やドラフト版Kyber"
+    reason: "現行の移行構造の主経路ではないため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## 構造 > ### システムコンテキスト図"
+  - "## 構造 > ### コンテナ図"
+  - "## 構築方法 > ### プロバイダ設定"
+  - "## 運用 > ### 交渉グループの確認 / ### 在庫コマンドの定期実行"
+  - "## ベストプラクティス > ### 台帳は資産ごとにパラメータセットと鍵形式まで分けて持つ"

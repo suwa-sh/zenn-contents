@@ -1,0 +1,69 @@
+source:
+  title: "OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践"
+  url: null
+  path: "notes/zenn/articles/pqc-crypto-agility_20261205.md"
+  primary:
+    - title: "NIST FIPS 203 (ML-KEM)"
+      url: "https://csrc.nist.gov/pubs/fips/203/final"
+    - title: "NIST FIPS 204 (ML-DSA)"
+      url: "https://csrc.nist.gov/pubs/fips/204/final"
+    - title: "NIST FIPS 205 (SLH-DSA)"
+      url: "https://csrc.nist.gov/pubs/fips/205/final"
+    - title: "NIST IR 8547 Final"
+      url: "https://csrc.nist.gov/pubs/ir/8547/final"
+    - title: "NIST CSWP 39 (Crypto Agility)"
+      url: "https://www.nist.gov/publications/considerations-achieving-crypto-agility-strategies-and-practices-0"
+    - title: "RFC 10024 PQ/T Hybrid Key Agreement for TLS 1.3"
+      url: "https://www.rfc-editor.org/rfc/rfc10024.html"
+    - title: "OpenSSL 3.5 EVP_PKEY-ML-KEM"
+      url: "https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "OpenSSL 3.5とNIST・IETF規格をもとに、耐量子暗号の移行先と交換可能な台帳運用を整理します。"
+key_points:
+  - claim: "耐量子暗号（PQC）は量子計算機に弱い公開鍵暗号の置き換え先、Crypto Agilityは次の切替でも止まらない仕組みです。"
+    evidence: "冒頭 / ## 耐量子暗号とCrypto Agilityとは"
+    status: fact
+  - claim: "NIST承認の置き換え先は鍵確立がML-KEM（既定はML-KEM-768）、署名がML-DSAとSLH-DSAで、従来の承認済み公開鍵方式は2030年より後に非推奨、2035年より後に使用不可です。"
+    evidence: "## 耐量子暗号とCrypto Agilityとは / ## 特徴"
+    status: fact
+  - claim: "TLS 1.3の入口は従来方式と組み合わせるハイブリッド鍵合意で、RFC 10024で一般利用に推奨されるのはX25519MLKEM768だけです。"
+    evidence: "## 特徴 / ## ベストプラクティス > ### 既定はハイブリッドと ML-KEM-768"
+    status: fact
+  - claim: "OpenSSL 3.5はグループ列でハイブリッド交渉を、プロバイダ設定でシード保持や鍵形式を制御でき、設定差し替えで暗号を切り替えられます。"
+    evidence: "## 構築方法 > ### プロバイダ設定 / ## 利用方法 > ### TLS 1.3 のグループ指定"
+    status: fact
+  - claim: "台帳はサービス全体ではなく資産ごとにパラメータセット・鍵形式・期限・暫定状態を分けて管理し、128ビット以上の対称暗号は公開鍵移行と切り分けます。"
+    evidence: "## ベストプラクティス > ### 台帳は資産ごとにパラメータセットと鍵形式まで分けて持つ / ### 対称暗号は公開鍵移行と分ける"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "規格・プロトコル・OpenSSL 3.5・台帳の4層で、移行と将来の再交換を支える"
+    reason_needed: "PQCアルゴリズム選定とCrypto Agilityの運用・台帳が別々の層としてどう噛み合うかを一目で示すため"
+example:
+  description: "同一サービスでも、TLS鍵確立（X25519MLKEM768でハイブリッド暫定）とサーバ証明書の発行者署名（ecdsa-with-SHA256で未移行）は台帳の行を分けて追跡します。"
+  hypothetical: false
+  evidence: "## ベストプラクティス > ### 台帳は資産ごとにパラメータセットと鍵形式まで分けて持つ"
+applicability:
+  - "OpenSSL 3.5以上でTLS 1.3の耐量子対応を始めるとき"
+  - "公開鍵暗号の棚卸し台帳と移行計画を作るとき"
+  - "将来の暗号方式切替に耐える設定運用を整えるとき"
+decision_criteria:
+  - "TLS 1.3の第一候補にX25519MLKEM768を置き、交渉結果を記録していますか。"
+  - "ハイブリッド構成を恒久ではなく暫定として台帳に記録していますか。"
+  - "台帳で鍵確立と証明書署名の行を分けて管理していますか。"
+  - "高影響システム向けの早い期限や国家安全保障系の別基準を確認しましたか。"
+  - "秘密鍵のシード保持方針を環境ごとに決め、設定で固定していますか。"
+limitations:
+  - "ハイブリッドは暫定措置であり、最終的に純粋な耐量子方式への二段目の移行が必要です。"
+  - "HQCとFN-DSA（FIPS 206）は2026年12月時点で最終FIPSが未公開で、必須方式には入れられません。"
+  - "ドラフト時代のKyber実装（コードポイント25497/25498）は最終版ML-KEMと非互換で廃止扱いです。"
+  - "OpenSSL 3.5はハイブリッドのTLS外単独利用に対応せず、OpenSSL 4系のグループ名も使えません。"
+  - "FIPS 203/204の正誤反映改訂や国家安全保障系（CNSA 2.0）の期限は別文書で追跡が必要です。"
+unknowns:
+  - "HQCとFN-DSA（FIPS 206）の最終公開時期、およびFIPS 203/204の改訂反映時期は未確定です。"
+reviewed: true

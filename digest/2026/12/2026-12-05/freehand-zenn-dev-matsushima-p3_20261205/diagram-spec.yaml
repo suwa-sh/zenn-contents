@@ -1,0 +1,51 @@
+type: structure
+title: "Freehandがモデルに返すものと環境に残すもの"
+message: "Freehandは進め方と履歴管理をモデルに返し、権限・隔離・総予算と待ち既定をホスト環境に残す"
+source: "notes/zenn/articles/freehand-zenn-dev-matsushima-p3_20261205.md"
+components:
+  - id: model
+    label: "モデル（進め方を決定）"
+    meaning: "戦略・実行・待ち時間・履歴の残し方を自分で決める"
+  - id: bash
+    label: "bash（道具1本）"
+    meaning: "モデルから見える唯一の実行窓口（1〜86400秒を指定可能）"
+  - id: transcript
+    label: "会話履歴（自分で編集）"
+    meaning: "セッションのtranscript.json。モデルが直接残す・削るを選ぶ"
+  - id: meter
+    label: "使用量メータ"
+    meaning: "毎ターン文脈量・トークン・費用・経過時間をモデルへ返す"
+  - id: host
+    label: "ホスト環境（権限・隔離・総予算）"
+    meaning: "利用者権限、環境側の隔離、総予算、拒否フック、既定120秒を持つ"
+relationships:
+  - from: model
+    to: bash
+    label: "コマンドと待ち時間を指定"
+  - from: bash
+    to: transcript
+    label: "履歴を読み書き"
+  - from: transcript
+    to: model
+    label: "文脈として参照"
+  - from: meter
+    to: model
+    label: "文脈量・費用・経過を通知"
+  - from: host
+    to: bash
+    label: "権限・隔離・既定120秒を適用"
+omitted:
+  - item: "作業ディレクトリ（workspace）とそこからの戻り矢印"
+    reason: "伝えたいこと（モデルに返す制御とホスト環境に残す境界の対比）に要素を絞るため"
+  - item: "タスク入力のノード"
+    reason: "実行ループ内の責務境界に焦点を当てるため"
+  - item: "信頼フォルダ確認とpre_bashフックの個別ノード"
+    reason: "ホスト環境の権限・隔離の責務に集約したため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Freehandとは / モデルから見えるもの"
+  - "Freehandとは / ホスト側に残るもの"
+  - "Freehandとは / 返すものと残すもの"
+  - "どの条件で短いハーネスに寄せるか"

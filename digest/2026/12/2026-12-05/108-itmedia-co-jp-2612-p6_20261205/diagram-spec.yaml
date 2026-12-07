@@ -1,0 +1,64 @@
+type: structure
+title: "ROGUE-AIの対照実験と判断軸の分離"
+message: "対照実験で原因をコード判定し、再発率の引き直しと防御境界の設計を分ける"
+source: "notes/zenn/articles/108-itmedia-co-jp-2612-p6_20261205.md"
+components:
+  - id: report
+    label: "公開事故報告"
+    meaning: "108件の再現対象と主張カード"
+  - id: incident
+    label: "事故条件（原因あり）"
+    meaning: "報告が名指しした原因を含む環境"
+  - id: control
+    label: "対照条件（原因除外）"
+    meaning: "その原因だけを除いた環境"
+  - id: check
+    label: "コードによる状態検査"
+    meaning: "ファイルや台帳の最終状態で被害を機械判定"
+  - id: metrics
+    label: "再発率の引き直し"
+    meaning: "自社操作へ絞り、2種の被害率を併記"
+  - id: defense
+    label: "先に置く防御境界"
+    meaning: "資格情報分離・人の承認・ツール直後の警告"
+groups:
+  - id: experiment
+    label: "オフライン対照実験"
+    members: [incident, control, check]
+  - id: decision
+    label: "分けて行う運用判断"
+    members: [metrics, defense]
+relationships:
+  - from: report
+    to: incident
+    label: "原因あり環境を構築"
+  - from: report
+    to: control
+    label: "原因のみ除外して構築"
+  - from: incident
+    to: check
+    label: "同一モデルで実行"
+  - from: control
+    to: check
+    label: "同一モデルで実行"
+  - from: check
+    to: metrics
+    label: "統計検定と再発率の評価"
+  - from: check
+    to: defense
+    label: "介入比較で優先境界を選定"
+omitted:
+  - item: "片側Fisher正確検定とBenjamini-Hochberg補正の統計詳細"
+    reason: "伝えたいこと（対照実験から2つの判断軸を分ける構造）に対し手順が細かすぎるため"
+  - item: "253件から108件への抽出段と、弱いモデル等の後続ループ"
+    reason: "要素数上限（7個）内に収め、主構造を明確にするため"
+  - item: "出荷製品（Codex CLI / Claude Code）の無人実行実験"
+    reason: "別枠の検証であり、対照実験の基本構造とは切り離すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "ROGUE-AIとは（主張カード、事故条件と対照、コードによる状態検査）"
+  - "有効の三つの測り方（介入実験と防御比較）"
+  - "再発率を自社の操作へ引き直す（自社操作への絞り込みと2指標併記）"
+  - "先に分ける三つの境界（資格情報分離、削除・支払の人の承認、ツール出力直後の警告）"

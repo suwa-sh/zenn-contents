@@ -1,0 +1,59 @@
+source:
+  title: "耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする"
+  url: null
+  path: "notes/zenn/articles/cloud-google-products-identity-p1_20261205.md"
+  primary:
+    - title: "ONCD、NSA、CISA 共同声明 (2026-12-02)"
+      url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    - title: "NIST 声明 (2026-12-03)"
+      url: "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+    - title: "Chrome (2026-12-03)"
+      url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+    - title: "RFC 10024 (2026年8月)"
+      url: "https://www.rfc-editor.org/rfc/rfc10024.txt"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "耐量子暗号への移行を4種類の行と2種類の期限で棚卸しし、未確認を「未知」と残して進める解説です。"
+key_points:
+  - claim: "台帳は証明書・鍵・プロトコル・委託先の4行で管理し、証明書の行だけがブラウザの検証方針変更予定日と事業者約束の両方を持つ"
+    evidence: "耐量子暗号移行の棚卸し単位とは / 台帳の形"
+    status: fact
+  - claim: "台帳の完成を待たず TLS 1.3 の耐量子鍵交換を有効にでき、未確認の列は「未知」のまま残す"
+    evidence: "台帳に書く列と、完成前に有効にする設定"
+    status: fact
+  - claim: "鍵の行は同じ方式での更新を寿命、方式名の変更を世代の列に分けて記録する"
+    evidence: "台帳の形 / 鍵の行"
+    status: fact
+  - claim: "期限と対象範囲は主体ごとに異なり、入口の既定が耐量子でもオリジンや委託先、CNSA 2.0（米政府の厳格要件）の別行は埋まらない"
+    evidence: "公開文書が置いた日付 / 区間と年を混ぜない / 商用の既定と草案の CNSA 準拠"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "4種類の行のうち、証明書だけがブラウザ予定日と事業者約束の2期限を持つ"
+    reason_needed: "4種類の棚卸し行と2種類の期限の対応関係をひと目で把握するため"
+example:
+  description: "Chrome（2027年3月15日意向・ECDSA P-256認証局鍵）、Cloudflare（2027年目標・全製品と社内基盤・重要ベンダー）、Google Cloud（2029年目標・耐量子対応準備）の公開期限と対象範囲の対比"
+  hypothetical: false
+  evidence: "公開文書が置いた日付"
+applicability:
+  - "自社の暗号移行を棚卸しし始めるとき"
+  - "クラウドや委託先の対応時期を整理するとき"
+  - "証明書や鍵交換の優先順位を決めるとき"
+decision_criteria:
+  - "入口の TLS 合意方式を実測で確認したか"
+  - "証明書を認証局鍵と末端鍵の別行に分けたか"
+  - "委託先の約束範囲と未記載区間を分けたか"
+  - "調達文書に CNSA 2.0 の要件があるか"
+limitations:
+  - "Chrome の 2027年3月15日は意向であり、他の主要ブラウザの追随は未確認"
+  - "事業者の対応割合の自己申告は計測範囲が異なり、事業者間で単純比較できない"
+  - "この台帳は作業上の整理単位であり、法令上の義務や公的機関の完了定義ではない"
+unknowns:
+  - "NIST が予告した既存暗号の廃止日程の日付と対象アルゴリズム"
+  - "Firefox、Safari、Edge が別の日付で認証局鍵の信頼を変えるか"
+  - "米行政命令 14412 の本文と共同声明の記述の一致度"
+  - "測定した 1 台以外の macOS で SSH 鍵交換の既定順が同じか"
+reviewed: true

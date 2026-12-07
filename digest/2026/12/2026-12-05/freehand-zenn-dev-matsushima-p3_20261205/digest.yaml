@@ -1,0 +1,59 @@
+source:
+  title: "コーディングエージェントのハーネスFreehandがモデルに返すものと環境に残すもの"
+  url: null
+  path: "notes/zenn/articles/freehand-zenn-dev-matsushima-p3_20261205.md"
+  primary:
+    - title: "Zeng ほか. Freehand: The Bitter Lesson Comes to Agent Harnesses. arXiv:2612.02442v1"
+      url: "https://arxiv.org/abs/2612.02442"
+    - title: "microsoft/FreeHand"
+      url: "https://github.com/microsoft/FreeHand"
+    - title: "松嶋. 「設定を減らすほど強くなる」エージェントハーネス Freehand を無料のローカルモデルで動かしてみた"
+      url: "https://zenn.dev/matsushima_a/articles/day-066-freehand-local-model-tool-calling"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: architecture
+  secondary:
+    - research
+    - decision
+one_liner: "Microsoft ResearchらのFreehandは、進め方をモデルに返し権限や隔離を環境に残す実行枠組みです。"
+key_points:
+  - claim: "Freehandはbash 1本、編集できる会話履歴、使用量メータだけをモデルに渡し、進め方・待ち時間・履歴管理をモデルへ返します。"
+    evidence: "Freehandとは / モデルから見えるもの / 返すものと残すもの"
+    status: fact
+  - claim: "フロンティア11設定の平均では、公式の実行枠組みより得点が5.1ポイント高く、定価換算の費用が49%下がりました。"
+    evidence: "注意点 / 平均と、設定ごとの差"
+    status: fact
+  - claim: "下位モデル（Terminal-Bench 4のみ測定）では順位が逆転し、比較した既存枠組み（Codex・Claude Code・DeepSeek Harness）のほうが5.1〜6.7ポイント高い得点でした。"
+    evidence: "注意点 / 下位モデルでは並びが逆になる"
+    status: fact
+  - claim: "スキルを短くするときは先回りの手順文だけを削り、待ち時間の既定と上限、権限・隔離・検証・総予算は残します。"
+    evidence: "どの条件で短いハーネスに寄せるか / 今日のスキルから削る列と残す列"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "Freehandは進め方と履歴管理をモデルに返し、権限・隔離・総予算と待ち既定をホスト環境に残す"
+    reason_needed: "何をモデルへ委ね、何をホスト環境側に残すべきかの責務境界をひと目で示すため"
+example:
+  description: "Terminal-Bench 4（GPT-6-astra）で同じbash 1本でも、6段の手順と30秒固定の制限を残したmini-swe-agentは63件中38件が中断し、Freehandより費用が高くなりました。"
+  hypothetical: false
+  evidence: "注意点 / bash が 1 つでも、手順を残す実装は別である"
+applicability:
+  - "推論力の高いフロンティアモデルを使う場面（以下3条件が同時に揃うとき）"
+  - "公式の検証コマンドで成否を判定できる場面"
+  - "実行環境の権限や隔離で副作用を防げる場面"
+decision_criteria:
+  - "指示の短縮対象を先回りの手順文だけに絞っていますか。"
+  - "待ち時間の既定値と上限を残していますか。"
+  - "総予算とは別に環境の安全境界を設けていますか。"
+  - "失敗時に推論ソフト・モデル・安全境界を切り分けていますか。"
+limitations:
+  - "論文は未査読の単一チーム実験で、独立した再実行の報告はまだ確認できません。"
+  - "公式の実行枠組みとの11比較で、多重比較の補正後に残る得点差は4設定だけです。"
+  - "時間の平均差は有意ではなく、一部ベンチではFreehandのほうが長くかかります。"
+  - "製品版（Alpha）にはサンドボックスとコマンド承認がなく、隔離は利用者側の責務です。"
+  - "ローカル小モデルの記録は配信ソフト差の検証であり、本ベンチの採否根拠になりません。"
+unknowns:
+  - "他チームが同じ版と採点器で11設定を再実行しても平均差が残るか。"
+  - "GPT-6.2 Astraなど新しいモデル系列でも下位からの反転が同様に起きるか。"
+  - "自分の運用で短い指示が失敗する割合が配送・モデル・境界のどれに偏るか。"
+reviewed: true

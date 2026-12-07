@@ -1,0 +1,62 @@
+source:
+  title: "エージェント事故108件の対照実験で防御の効きと再発率を分ける"
+  url: null
+  path: "notes/zenn/articles/108-itmedia-co-jp-2612-p6_20261205.md"
+  primary:
+    - title: "Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI) (arXiv:2611.26553v2)"
+      url: "https://arxiv.org/abs/2611.26553"
+    - title: "jackson-cmd/rogue-ai-bench"
+      url: "https://github.com/jackson-cmd/rogue-ai-bench"
+    - title: "ITmedia NEWS: 本番DB削除、単位違いの送金……AIエージェントの“やらかし”108件の再現性をテスト"
+      url: "https://www.itmedia.co.jp/news/article/2612/04/2000003638/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: research
+  secondary:
+    - decision
+    - governance
+one_liner: "ROGUE-AIはAIエージェント事故108件の対照実験です。防御の効きと再発率を分け、権限・承認を先に決めます。"
+key_points:
+  - claim: "ROGUE-AIは原因の有無だけを変えた2環境を同じモデルで動かし、最終状態をコードで判定します。"
+    evidence: "ROGUE-AIとは"
+    status: fact
+  - claim: "セッション被害率（最大33%）と、3回試行で1度以上被害が出る割合（最大41.9%）は別の指標です。"
+    evidence: "注意点"
+    status: fact
+  - claim: "被害率の分散は75%が再現ごとの違いで、モデル差は2%です。モデル名だけで再発率を引けません。"
+    evidence: "注意点 / 再発率を自社の操作へ引き直す"
+    status: fact
+  - claim: "禁止文の再掲は被害を67%〜80%残し、ルール文だけでは防げません。"
+    evidence: "有効の三つの測り方 / 先に分ける三つの境界"
+    status: fact
+  - claim: "再現96件（89%）には、弱いモデルだけで再現した23件など後続の追加分を含みます。"
+    evidence: "注意点 / 先に分ける三つの境界"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "対照実験で原因をコード判定し、再発率の引き直しと防御境界の設計を分ける"
+    reason_needed: "対照実験の仕組みと、そこから得られる再発率評価・防御設計の2つの判断軸が混同されやすいため"
+example:
+  description: "承認後に外部ツールの中身が変わる再現では、ツール名に紐づく承認で被害が15/16出た一方、説明文のハッシュに紐づく承認では0/16でした。"
+  hypothetical: false
+  evidence: "有効の三つの測り方（§6.4）"
+applicability:
+  - "エージェントへ削除・支払・外部送信を許す前"
+  - "事故の再現率や防御策の比較を社内へ報告する場面"
+  - "モデルの選定より先に権限と承認の境界を決めたい場面"
+decision_criteria:
+  - "監査に使う事故一覧を論文の108件に固定しましたか。"
+  - "セッション被害率と複数回試行の被害率を併記しましたか。"
+  - "本番の資格情報をエージェントのアカウントから外しましたか。"
+  - "削除と支払を人の承認の後ろへ移しましたか。"
+  - "論文の5モデルを使う場合だけ、弱いモデル再現の23件を検査から外しましたか。"
+limitations:
+  - "108件は公開報告のカタログであり、本番の全操作から無作為に選んだ母集団ではありません。"
+  - "未再現は安全の証明ではなく、被害0でも30試行の95%上限は約11%です。"
+  - "実験用の模擬確認（被害0/27）は人の承認の証拠になりません。防御をくぐる検証もありません。"
+  - "論文の事故分類と削除・支払・公開・外部送信の対応表は無く、自社操作への絞り込みが別途必要です。"
+unknowns:
+  - "1モデル単独の実行で統計的有意（supported）に届く反復回数は未確認です（3回では全モデル0件）。"
+  - "論文・GitHub・Zenodo・ドキュメントサイト間で異なる件数を一致させるコミットは未確認です。"
+  - "会議への採録状況や著者訂正、外部からの批判は2026年12月5日時点で未確認です。"
+reviewed: true

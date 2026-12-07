@@ -1,0 +1,61 @@
+source:
+  title: "楽天証券が公表した検証環境の未加工本番データとWAFを通らない経路"
+  url: null
+  path: "notes/zenn/articles/waf-rakuten-sec-co-jp-web-p7_20261205.md"
+  primary:
+    - title: "楽天証券 第3報（2026-12-04）"
+      url: "https://www.rakuten-sec.co.jp/web/info/info20261204-02.html"
+    - title: "楽天証券 第2報（2026-11-24）"
+      url: "https://www.rakuten-sec.co.jp/web/info/info20261124-04.html"
+    - title: "ZOZO 第二報（2026-12-04）"
+      url: "https://corp.zozo.com/information/20261204-742162/"
+    - title: "個人情報保護委員会 Q14-4"
+      url: "https://www.ppc.go.jp/all_faq_index/faq1-q14-4/"
+  retrieved_at: "2026-12-07"
+archetype:
+  primary: incident
+  secondary:
+    - governance
+    - architecture
+one_liner: "楽天証券の第3報から、検証環境の未加工データとWAF迂回経路、外部公開の3条件を整理した解説です。"
+key_points:
+  - claim: "基幹データベースの更新試験のため、未加工の本番データが社内規定の例外手続なしでステージング環境に置かれました。"
+    evidence: "楽天証券の検証環境とは / 未加工の本番データを置いた目的 / 社内規定が求めていた手続"
+    status: fact
+  - claim: "WAFは導入済みでしたが、WAFを通らない通信の遮断設定が一部漏れ、外部業者提供のAPIへのSQLインジェクションで侵入されました。"
+    evidence: "外から検証用データベースへ届いた経路 / WAF の文の読み方"
+    status: fact
+  - claim: "漏えい規模は、氏名等を含む約441万件とログインID等のみの約1,198万口座に分かれ、公式の合算はありません。"
+    evidence: "漏えいした情報の範囲 / 件数を一つの合計にしない"
+    status: fact
+  - claim: "検証環境を外部から開く条件は、例外手続の記録、記録外の未加工列の排除、WAF迂回経路の遮断の3点です。"
+    evidence: "検証環境を外部から開く条件"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "データ配置の手続き漏れとWAF迂回経路の2層が重なり、検証用DBから外部へ持ち出された"
+    reason_needed: "未加工データを置いた手続き層と、外から到達した経路層が別の問題として重なった構造を一目で示すため"
+example:
+  description: "別事案のZOZOでは、開発環境で顧客の氏名と連絡先をマスクしていたが、同じ環境から取引先の支払先情報などが漏えいした。顧客の氏名と連絡先をマスクしても別列の口座情報が残り得る対比として挙げられている。"
+  hypothetical: false
+  evidence: "マスクの対象外の列が残っていないか"
+applicability:
+  - "検証環境へ本番データを複製して試験する場面"
+  - "外部から届く検証環境にWAFを置いている場面"
+  - "顧客情報の一部だけをマスクして検証に使う場面"
+decision_criteria:
+  - "未加工データの配置に通常の変更申請とは別の例外手続があるか"
+  - "未加工で残す列を例外手続の記録に明記しているか"
+  - "記録にない列が未加工のまま残っていないか配置前に検査したか"
+  - "WAFを通らない経路を遮断する設定が漏れていないか"
+  - "監視頻度を本番より下げる判断も例外手続に含めているか"
+limitations:
+  - "2026年12月4日時点の自社調査の途中経過であり、本番の基幹DBへの侵入未確認も含め続報で変わり得る"
+  - "外部公開の3条件は楽天証券とZOZOの2件からの設計上の読みであり、対照実験の結果ではない"
+  - "氏名などをマスクしても、他情報との照合で識別できれば個人情報として扱う必要がある"
+unknowns:
+  - "製品名、脆弱性のCVE番号、不正プログラムの内容、攻撃元IPアドレス"
+  - "社内規定の保全措置の具体的内容"
+  - "約441万件に含まれる重複の件数"
+  - "預り資産以外の被害が補償検討に含まれるかどうか"
+reviewed: true

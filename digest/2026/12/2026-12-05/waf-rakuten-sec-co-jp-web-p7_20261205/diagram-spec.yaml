@@ -1,0 +1,60 @@
+type: structure
+title: "検証環境の未加工データとWAF迂回経路の2層"
+message: "データ配置の手続き漏れとWAF迂回経路の2層が重なり、検証用DBから外部へ持ち出された"
+source: "notes/zenn/articles/waf-rakuten-sec-co-jp-web-p7_20261205.md"
+components:
+  - id: prod_db
+    label: "基幹DB"
+    meaning: "本番の顧客情報を保管するデータベース"
+  - id: approval
+    label: "通常の申請のみ"
+    meaning: "社内規定の例外手続なしで進めた申請"
+  - id: bypass
+    label: "WAFを通らない経路"
+    meaning: "遮断設定が一部漏れていた外部からの通信経路"
+  - id: api
+    label: "外部提供のAPI"
+    meaning: "ステージング環境に置かれた外部業者提供のAPI"
+  - id: stg_db
+    label: "ステージング検証用DB"
+    meaning: "未加工の本番データが置かれた検証用データベース"
+  - id: exfil
+    label: "外部への持ち出し"
+    meaning: "顧客情報の一部が外部へ流出した結果"
+groups:
+  - id: data_layer
+    label: "データ配置の層"
+    members: [prod_db, approval]
+  - id: path_layer
+    label: "到達経路の層"
+    members: [bypass, api]
+relationships:
+  - from: prod_db
+    to: stg_db
+    label: "未加工のまま複製"
+  - from: approval
+    to: stg_db
+    label: "例外手続なしで配置"
+  - from: bypass
+    to: api
+    label: "遮断設定の一部漏れ"
+  - from: api
+    to: stg_db
+    label: "SQLインジェクションで侵入"
+  - from: stg_db
+    to: exfil
+    label: "顧客情報を持ち出し"
+omitted:
+  - item: "WAF本体のノード"
+    reason: "導入済みだったWAF自体ではなく、WAFを通らない経路の遮断漏れに焦点を絞るため"
+  - item: "未実施の異例申請と保全措置の点線"
+    reason: "実際に起きた手続き漏れと到達経路の重なりを1つのメッセージに絞るため"
+  - item: "不正なプログラムの中間ノード"
+    reason: "要素を6個に絞り、APIから検証用DBへの侵入経路を簡潔に示すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "楽天証券の検証環境とは / 社内規定が求めていた手続"
+  - "外から検証用データベースへ届いた経路"
+  - "手続きと到達経路の層"

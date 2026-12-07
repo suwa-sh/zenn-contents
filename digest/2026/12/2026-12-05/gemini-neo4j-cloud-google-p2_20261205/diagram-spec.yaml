@@ -1,0 +1,62 @@
+type: structure
+title: "Gemini Enterprise と Neo4j 共有層の構成"
+message: "業務システムの正本は残しつつ、横断する関係だけを Neo4j の共有層へ集めて編成する"
+source: "notes/zenn/articles/gemini-neo4j-cloud-google-p2_20261205.md"
+components:
+  - id: user
+    label: "利用者"
+    meaning: "Gemini Enterprise に問いかける利用者"
+  - id: gemini
+    label: "Gemini Enterprise"
+    meaning: "複数エージェントを並べて作業を編成する窓口"
+  - id: neo4j_agent
+    label: "Neo4j Agent"
+    meaning: "知識グラフを検索・更新する Marketplace エージェント"
+  - id: kg
+    label: "Neo4j 知識グラフ"
+    meaning: "システムをまたぐ関係を保持する顧客の AuraDB"
+  - id: biz_agent
+    label: "他の業務エージェント"
+    meaning: "Salesforce や Workday などの業務システムを扱うエージェント"
+  - id: biz_sys
+    label: "業務システム (正本)"
+    meaning: "口座や組織など元の事実を保持するシステム"
+groups:
+  - id: shared_layer
+    label: "共有コンテキスト層"
+    members: [neo4j_agent, kg]
+  - id: source_layer
+    label: "業務システム側"
+    members: [biz_agent, biz_sys]
+relationships:
+  - from: user
+    to: gemini
+    label: "問い合わせ"
+  - from: gemini
+    to: neo4j_agent
+    label: "関係を参照"
+  - from: neo4j_agent
+    to: kg
+    label: "検索・更新"
+  - from: gemini
+    to: biz_agent
+    label: "作業を依頼"
+  - from: biz_agent
+    to: biz_sys
+    label: "正本を取得"
+  - from: biz_agent
+    to: neo4j_agent
+    label: "結果を書き戻し"
+omitted:
+  - item: "ARD で利用できるエージェントを探す経路"
+    reason: "共有層と業務システムの役割分担および書き戻し経路に焦点を絞るため"
+  - item: "隣に並ぶ層 (ベクトル RAG / Agent Memory Bank / Knowledge Catalog)"
+    reason: "1 枚の図で伝える対象を Neo4j Agent 構成の役割分担に限定するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Gemini Enterprise の Neo4j Agent とは"
+  - "複数エージェントの例"
+  - "実行の流れ"
+  - "購読の前に分ける三つの置き場"

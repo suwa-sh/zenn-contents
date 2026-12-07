@@ -1,0 +1,57 @@
+type: structure
+title: "耐量子暗号移行の棚卸し台帳と期限の対応"
+message: "4種類の行のうち、証明書だけがブラウザ予定日と事業者約束の2期限を持つ"
+source: "notes/zenn/articles/cloud-google-products-identity-p1_20261205.md"
+components:
+  - id: cert
+    label: "証明書（認証局鍵 / 末端鍵）"
+    meaning: "認証局の鍵とサーバ自身の末端証明書の鍵を別行で管理する"
+  - id: key
+    label: "鍵（寿命と世代を分離）"
+    meaning: "同じ方式での更新（寿命）と方式変更（世代）を別列で管理する"
+  - id: proto
+    label: "プロトコル（TLS / SSH）"
+    meaning: "設定上の方式と実測で合意した鍵交換方式を管理する"
+  - id: vendor
+    label: "委託先（対象区間と主体）"
+    meaning: "相手が約束した年と対象区間を管理する"
+  - id: browser_deadline
+    label: "ブラウザの検証方針変更予定日"
+    meaning: "ブラウザが証明書チェーンの検証方針を変える予定日"
+  - id: vendor_promise
+    label: "事業者ごとの約束期限"
+    meaning: "各事業者が自社の対象範囲について約束した期限"
+groups:
+  - id: ledger_rows
+    label: "棚卸し台帳（4種類の行）"
+    members: [cert, key, proto, vendor]
+  - id: deadline_types
+    label: "2種類の期限"
+    members: [browser_deadline, vendor_promise]
+relationships:
+  - from: cert
+    to: browser_deadline
+    label: "検証方針の変更予定"
+  - from: cert
+    to: vendor_promise
+    label: "事業者の約束"
+  - from: key
+    to: vendor_promise
+    label: "事業者の約束"
+  - from: proto
+    to: vendor_promise
+    label: "事業者の約束"
+  - from: vendor
+    to: vendor_promise
+    label: "事業者の約束"
+omitted:
+  - item: "各行の共通列（方式・所有者・合意した方式・未知）"
+    reason: "伝えたいこと（4種類の行と2種類の期限の対応関係）を簡潔に保つため"
+  - item: "各社の具体的な期限年（2027年・2029年など）と米政府向け別行"
+    reason: "具体例や本文の判断基準で扱うため、構造図では行と期限の対応に絞る"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "耐量子暗号移行の棚卸し単位とは / 台帳の形（本文およびMermaid図）"
+  - "証明書の行 / 鍵の行 / プロトコルの行 / 委託先の行"
