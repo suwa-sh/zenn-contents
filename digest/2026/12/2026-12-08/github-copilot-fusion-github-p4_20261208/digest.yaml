@@ -1,0 +1,61 @@
+source:
+  title: "GitHub Copilot Fusionがターンごとにモデルと手順と推論量を選ぶ仕組み"
+  url: null
+  path: "notes/zenn/articles/github-copilot-fusion-github-p4_20261208.md"
+  primary:
+    - title: "GitHub Blog, Copilot Fusion: #1 among coding agents, at one-third the cost"
+      url: "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    - title: "GitHub Docs, About GitHub Copilot Fusion"
+      url: "https://docs.github.com/en/copilot/concepts/models/copilot-fusion"
+    - title: "GitHub Docs, Models and pricing for GitHub Copilot"
+      url: "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing"
+    - title: "Artificial Analysis, Coding Agent Index Methodology v2.1"
+      url: "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+    - title: "GitHub Changelog, Route and orchestrate models with GitHub Copilot Fusion"
+      url: "https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/"
+  retrieved_at: "2026-12-09"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Fusion Maxの課題あたりは、IndexでClaude Code上のOpus 5.5 (max)の約3分の1です。"
+key_points:
+  - claim: "利用者が努力レベル（このターンの手数）のMaxを選んだ構成が、Fusion Maxです。モデルと推論の強さはFusionが選びます。"
+    evidence: "## Copilot Fusionとは > ### 努力レベル"
+    status: fact
+  - claim: "ほとんどのターンは1つのモデルです。複数を呼ぶときも、会話の本文は1つのモデルが持ちます。"
+    evidence: "## Copilot Fusionとは > ### 1 ターンの 3 つの手順 / ### 1 ターンの流れ"
+    status: fact
+  - claim: "請求は、使った各モデルの標準料金です。Fusionの追加料金はありません。"
+    evidence: "## Copilot Fusionとは > ### 請求"
+    status: fact
+  - claim: "(max)は、Copilotの努力レベルMaxとは別の指定です。"
+    evidence: "## 注意点 > ### 公表された言い方 / ## Copilot Fusionとは > ### 努力レベル"
+    status: fact
+  - claim: "自社の見積もりに残す単位は、完了条件を満たした件数あたりの総費用です。分子には、失敗と再試行の費用を入れます。"
+    evidence: "## 約3分の1を自社の見積もりに残すか / ## 費用を完了件数あたりに移す"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "移せるのは費用の単位。公開の比は中央に残す"
+    reason_needed: "公開の課題あたり費用と、自社の完了件数あたりの総費用が別の段だと示すため"
+example:
+  description: "相手か評価版が変わると、費用の比は変わります。"
+  hypothetical: false
+  evidence: "## 注意点 > ### 公表された言い方"
+applicability:
+  - "公開の約3分の1は、自社の削減率には使いません。"
+  - "代表チケットの完了単価を残すときです。"
+decision_criteria:
+  - "2026-12-31の前と後で、30%引きを分けましたか。"
+  - "その努力レベルは契約で選べますか。"
+  - "検証できるターミナル作業、複数ターンの会話、リポジトリの質問に分けましたか。"
+limitations:
+  - "費用対品質の最適は、課題の種類で変わります。長い検証可能なターミナル作業では複数モデル、複数ターンの会話では単一モデルが、測った範囲の最適でした。"
+  - "Terminal-Bench 4.1では、品質が下でも評価の総費用がより小さい行があります。"
+  - "Copilot Proでは、HighとMaxを選べません。"
+  - "自社の完了単価は、まだ測っていません。"
+  - "失敗、時間切れ、安全拒否の費用は、Indexの平均に残ります。"
+unknowns:
+  - "自社チケットの完了単価は、まだ測っていません。"
+reviewed: true

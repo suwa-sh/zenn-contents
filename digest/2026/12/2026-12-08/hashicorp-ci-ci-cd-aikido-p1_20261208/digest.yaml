@@ -1,0 +1,62 @@
+source:
+  title: "HashiCorpのCI事案で自動更新を止めて再開する判断"
+  url: null
+  path: "notes/zenn/articles/hashicorp-ci-ci-cd-aikido-p1_20261208.md"
+  primary:
+    - title: "HCSEC-2026-64 Security update regarding HashiCorp CI systems"
+      url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+    - title: "HCSEC-2026-33 HashiCorp Linux signing GPG key update"
+      url: "https://discuss.hashicorp.com/t/hcsec-2026-33-hashicorp-linux-signing-gpg-key-update-ca026560/77734"
+    - title: "HCSEC-2026-63 Consul unauthorized modification of peer-imported catalog data"
+      url: "https://discuss.hashicorp.com/t/hcsec-2026-63-consul-vulnerable-to-unauthorized-modification-of-peer-imported-catalog-data/78818"
+  retrieved_at: "2026-12-09"
+archetype:
+  primary: decision
+  secondary:
+    - incident
+    - governance
+one_liner: "HashiCorp は、調査と署名用認証情報のローテーション完了まで自動更新を避けるよう求めています。"
+key_points:
+  - claim: "HashiCorp は 2026-12-05 の CI で不正の可能性を検知しました。調査対象はビルド、署名、配布の認証情報です。"
+    evidence: "HashiCorpのCI事案とは / 公式の掲示が書いていること"
+    status: fact
+  - claim: "公開済みのコミュニティ版とエンタープライズ版のリリースに、侵害の証拠は公式掲示の時点で見つかっていません。"
+    evidence: "公式の掲示が書いていること"
+    status: fact
+  - claim: "事件前のロックに一致する拡張は使い続けてよいです。責任者が承認した記録に一致する場合も同じです。"
+    evidence: "すでに持っている版と、これから取り込む版 / 人が版を指定して入れるとき"
+    status: fact
+  - claim: "自動更新の対象は、Terraform、その拡張、その他の HashiCorp ソフトウェアです。"
+    evidence: "公式の掲示が書いていること / 自動更新を止めて戻す条件"
+    status: fact
+  - claim: "再開してよいのは、再開する製品について調査と署名用認証情報のローテーション完了が公式に書かれたときか、避ける勧告が公式に撤回されたときです。"
+    evidence: "自動更新を止めて戻す条件"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "自動更新だけが、公式の完了か撤回を待つ"
+    reason_needed: "すでに持っている版、これから取り込む版、自動更新で、信頼の置き場が違うため"
+example:
+  description: "手動で入れる例は、事件前に公開された Consul の修正版である。影響を受ける Consul の修正版は、責任者が事件前に信頼した材料と照合し、公式の配布元から指定する。この取り込みは自動更新の再開ではない。"
+  hypothetical: false
+  evidence: "人が版を指定して入れるとき"
+applicability:
+  - "Terraform や HashiCorp 製品を自動更新する担当"
+  - "拡張の版をロックで固定している運用"
+  - "事件前の修正を手動で指定して入れたい担当"
+decision_criteria:
+  - "対象製品の自動更新を止めたか"
+  - "公式の完了か撤回まで再開を待っているか"
+  - "記録済みの選択を無視する更新を止めたか"
+  - "未導入の事件前の版を、責任者が照合して指定したか"
+  - "ロックに載らない部品の版を固定したか"
+limitations:
+  - "ロックに載る部品の配布元と、製品の導入手順は、証拠が見つかっていないと書かれた対象の外である。"
+  - "署名の検証が成功しても、自動更新は再開しない。"
+  - "2026年9月の Linux 用署名鍵の交換は、この CI 事案の完了とは別である。"
+  - "事件後に初めて作ったロックは、それだけでは承認にならない。"
+unknowns:
+  - "アップロードされたファイルの中身を誰が取得したかは、公式の続報待ちである。"
+  - "署名用のクライアント資格情報だけで、利用者が検証する公開鍵向けの新しい署名を作れるかは未確認である。"
+  - "ローテーション完了の掲示が全製品一括か製品ごとかは、まだ書かれていない。"
+reviewed: true

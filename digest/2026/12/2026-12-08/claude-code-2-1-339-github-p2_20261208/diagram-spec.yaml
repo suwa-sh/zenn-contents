@@ -1,0 +1,48 @@
+type: structure
+title: "false の許可はホストへ"
+message: "--trust-workspace false では、更新前に許可をホストの settings.json へ置く"
+source: "notes/zenn/articles/claude-code-2-1-339-github-p2_20261208.md"
+components:
+  - id: items
+    label: "許可・フォルダ・model"
+    meaning: "false の更新前にホストへ置くもの。許可は allow、フォルダはフルパス、model はモデル指定"
+  - id: host
+    label: "ホストの settings.json"
+    meaning: "スナップショット元。未指定なら ~/.claude/settings.json"
+  - id: snapshot
+    label: "起動時のスナップショット"
+    meaning: "ランナー起動時に一度取る。再起動まで次のセッションへ反映されない"
+  - id: session
+    label: "セッション"
+    meaning: "スナップショットから設定を受け取る"
+groups:
+  - id: before
+    label: "false の更新前"
+    members: [items]
+relationships:
+  - from: items
+    to: host
+    label: "false のとき書く"
+  - from: host
+    to: snapshot
+    label: "起動時に取る"
+  - from: snapshot
+    to: session
+    label: "渡す"
+omitted:
+  - item: "sandbox の接続先"
+    reason: "changelog は false の更新前にホストへ置くと書くが、リポジトリの sandbox.* がどちらでも効く記述が残り、移さないと無効とまでは揃っていない"
+  - item: "リポジトリの allow を false が破棄する関係"
+    reason: "図は置き場所とスナップショットの経路に絞る。破棄は本文の具体例に残す"
+  - item: "読み取り専用マウント、wrapper の環境変数、HTTPフックの許可ドメイン、スタック下限"
+    reason: "フラグと別の確認であり、この図の1つのメッセージではない"
+  - item: "既定 on は許可の移設対象外"
+    reason: "図は false の経路だけを示す。対象外は核心ポイントに残す"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## Claude Code 2.1.339のセルフホストランナー変更とは > ### 2.1.339 で入った主な変更点"
+  - "## Claude Code 2.1.339のセルフホストランナー変更とは > ### 設定がセッションへ届く構造"
+  - "## 2.1.339への更新前チェックと移行手順 > ### 2. `--trust-workspace false` ランナーのホスト `settings.json` 移設"
+  - "## 2.1.339への更新前チェックと移行手順 > ### 6. 再起動と検証ランナーでの確認観点"

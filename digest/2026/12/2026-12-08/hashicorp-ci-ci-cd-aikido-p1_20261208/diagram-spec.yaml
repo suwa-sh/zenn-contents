@@ -1,0 +1,59 @@
+type: structure
+title: "版をどこで信じるか"
+message: "自動更新だけが、公式の完了か撤回を待つ"
+source: "notes/zenn/articles/hashicorp-ci-ci-cd-aikido-p1_20261208.md"
+components:
+  - id: locked
+    label: "事件前のロックか承認記録"
+    meaning: "事件前からロックに記録されたプロバイダー版、または責任者が承認した記録"
+  - id: checksum
+    label: "一致するパッケージ"
+    meaning: "その記録のチェックサムに一致するパッケージを使い続ける"
+  - id: before
+    label: "事件前の未導入版"
+    meaning: "2026-12-05 より前に公開され、まだ入っていない版"
+  - id: owner
+    label: "責任者が版を指定"
+    meaning: "責任者が公式の配布元と照合して、その版を指定して入れる"
+  - id: auto
+    label: "自動更新"
+    meaning: "Terraform、プロバイダー、その他の HashiCorp ソフトウェアの自動アップグレード"
+  - id: bulletin
+    label: "公式の完了か撤回"
+    meaning: "調査と署名用認証情報のローテーション完了が製品範囲付きで書かれるか、避ける勧告が取り下げられる"
+groups:
+  - id: held
+    label: "すでに持っている版"
+    members: [locked, checksum]
+  - id: incoming
+    label: "これから取り込む版"
+    members: [before, owner]
+  - id: paused
+    label: "自動更新は止めたまま"
+    members: [auto, bulletin]
+relationships:
+  - from: locked
+    to: checksum
+    label: "チェックサムが一致"
+  - from: before
+    to: owner
+    label: "配布元と照合して指定"
+  - from: auto
+    to: bulletin
+    label: "完了か撤回まで待つ"
+omitted:
+  - item: "署名の検証成功から再開への矢印"
+    reason: "記事は、署名検証の成功を再開の条件の代わりにしないと書いており、再開への流れは無い"
+  - item: "bot の push から artifact、外部の受信点、ジョブログへ秘密の名前が出る流れ"
+    reason: "伝えたいこと（版を信じる場所）に関係しない"
+  - item: "Consul の修正版の版番号"
+    reason: "手動で指定して入れる一例であり、3 つの信頼場所の関係には不要"
+  - item: "リモートモジュールはロックの外、という補足"
+    reason: "プロバイダーのロックの範囲外であり、図の 3 経路に矢印が無い"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "すでに持っている版と、これから取り込む版（版をどこで信じるかの図）"
+  - "自動更新を止めて戻す条件"
+  - "人が版を指定して入れるとき"

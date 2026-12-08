@@ -1,0 +1,42 @@
+type: behavior
+title: "再発を塞ぐ順序"
+message: "同じミスは、文書より先に構造・型・検査で再発不能にする"
+source: "notes/zenn/articles/all-code-is-slop_20261206.md"
+components:
+  - id: structure
+    label: "構造で消す"
+    meaning: "状態の持ち主を一つにし、古いやり方を消す"
+  - id: types
+    label: "型と検査"
+    meaning: "悪い状態を書けなくし、代わりの型や関数を名指しする"
+  - id: tests
+    label: "振る舞いのテスト"
+    meaning: "残った振る舞いをテストで固定する"
+  - id: prose
+    label: "文書は判断だけ"
+    meaning: "強制できない判断だけを、最後に残す"
+relationships:
+  - from: structure
+    to: types
+    label: "構造で消せないとき"
+  - from: types
+    to: tests
+    label: "型でも残るとき"
+  - from: tests
+    to: prose
+    label: "最後に判断だけ"
+omitted:
+  - item: "実行時の検証と形式検証（TLA+、Lean、Bombadil）"
+    reason: "修正の4段とは別の帯で、この順序の矢印には入らない"
+  - item: "人のレビューが読む証拠"
+    reason: "4段の次ではなく、先端で人が見る成果物だから"
+  - item: "作業の入口と22の手順書"
+    reason: "依頼を手順に固定する入口であり、ミスを塞ぐ順序ではない"
+  - item: "外側の自動マージ"
+    reason: "内側が安定したあとに足す前提であり、4段の遷移ではない"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## 特徴（修正の順序は /correct。アーキテクチャ、型と lint、振る舞いのテスト、文書の順）"
+  - "## 使い方 > ### 繰り返しミスを構造へ戻す"

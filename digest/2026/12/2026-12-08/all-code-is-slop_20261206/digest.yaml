@@ -1,0 +1,57 @@
+source:
+  title: "コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方"
+  url: "https://zenn.dev/suwash/articles/all-code-is-slop_20261206"
+  path: "notes/zenn/articles/all-code-is-slop_20261206.md"
+  primary:
+    - title: "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI"
+      url: "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+    - title: "cursor/plugins pstack 0.15.51"
+      url: "https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack"
+  retrieved_at: "2026-12-09"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "pstackは、繰り返すミスを塞げる最初の段で塞ぎ、文書は最後に判断だけ残します。"
+key_points:
+  - claim: "pstack は Cursor と Claude Code に入れるプラグインです。"
+    evidence: "## 特徴（cursor/plugins の pstack。Claude Code にも入れられる）"
+    status: fact
+  - claim: "依頼に合う手順を選び、エージェントの作業の先頭に置きます。"
+    evidence: "## 特徴 / ## 使い方 > ### ルーターの起動"
+    status: fact
+  - claim: "新しい禁止は、新しい出現だけを落とす検査から始め、古い出現はそのあと掃除します。"
+    evidence: "## ベストプラクティス > ### 修正の順序"
+    status: fact
+  - claim: "レビューは、コード全文から、動画、画面、図、形式検証の結果へ縮みます。"
+    evidence: "## 特徴（人間のレビュー）"
+    status: fact
+  - claim: "自動マージは、製品コードの多くが深い人のレビューを要らなくなってから足します。"
+    evidence: "## 特徴（外側のループの前提） / ## ベストプラクティス > ### 内側のループを先に固める"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "繰り返すミスを塞げる最初の段で塞ぎ、文書は最後に判断だけ残す"
+    reason_needed: "繰り返すミスをどの段で塞ぐかが、このプラグインの判断順だから"
+example:
+  description: "講演のクライアントの枠では、製品コードの useEffect をその枠の一部 API の中だけ許可し、画面と本体のプロセスを分けて、その間の import を依存の解析と lint で禁じています。"
+  hypothetical: false
+  evidence: "## ベストプラクティス > ### 内側のループを先に固める"
+applicability:
+  - "同じ指摘が二度出るときです。"
+  - "エージェントの作業順を固定したいときです。"
+  - "長い無人の作業をさせるときです。"
+decision_criteria:
+  - "同じ禁止を、検査の無い文書だけにしていませんか。"
+  - "例外に、人の承認はありますか。"
+  - "ローカルと CI で、同じ検査を走らせていますか。"
+  - "検証の後始末のあとも、証拠は残していますか。"
+limitations:
+  - "対象は 2026-12-04 の pstack 0.15.51 です。"
+  - "コメントで回避を正当化すると、次の作業がそれをコピーします。"
+  - "画面を操作するコマンドは、pstack には入っていません。"
+  - "自動マージを足してよい数値の線は、講演にありません。"
+unknowns:
+  - "講演者の雇用を示す一次文書は、記事の確認日時点で見つかっていません。"
+  - "事例のクライアント枠は、ソースと API 一覧が公開されていません。"
+reviewed: true

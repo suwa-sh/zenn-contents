@@ -1,0 +1,65 @@
+source:
+  title: "Claude Code 2.1.339のセルフホストランナー互換性変更と移行手順"
+  url: null
+  path: "notes/zenn/articles/claude-code-2-1-339-github-p2_20261208.md"
+  primary:
+    - title: "Claude Code changelog"
+      url: "https://code.claude.com/docs/en/changelog"
+    - title: "Self-hosted environments reference"
+      url: "https://code.claude.com/docs/en/self-hosted-environments-reference"
+    - title: "Customize self-hosted environments"
+      url: "https://code.claude.com/docs/en/self-hosted-environments-configuration"
+    - title: "Settings reference"
+      url: "https://code.claude.com/docs/en/settings-reference"
+  retrieved_at: "2026-12-09"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Claude Code 2.1.339へ上げる前に、リポジトリを信頼しないときの許可をホストへ移します。"
+key_points:
+  - claim: "承認なしの操作・フルパスのフォルダ・モデルをホスト設定へ置きます。対象は --trust-workspace false（リポジトリ許可を捨てる）です。"
+    evidence: "## Claude Code 2.1.339のセルフホストランナー変更とは > ### 2.1.339 で入った主な変更点"
+    status: fact
+  - claim: "--trust-workspace on は、リポジトリの許可をそのまま使います。"
+    evidence: "## 注意点 > ### 既定の `--trust-workspace on` フリートまで移設必須ではない"
+    status: fact
+  - claim: "Kubernetes の ConfigMap か Secret の読み取り専用マウントは、この版で読み方が変わります。"
+    evidence: "## Claude Code 2.1.339のセルフホストランナー変更とは > ### 2.1.339 で入った主な変更点 / ## 2.1.339への更新前チェックと移行手順 > ### 4. 読み取り専用 ConfigMap / Secret の見直し"
+    status: fact
+  - claim: "ホストの settings.json は、起動時に一度だけ写します。変えたあとは、実行環境を再起動して次のセッションへ届けます。"
+    evidence: "## Claude Code 2.1.339のセルフホストランナー変更とは > ### 設定がセッションへ届く構造 / ## 2.1.339への更新前チェックと移行手順 > ### 6. 再起動と検証ランナーでの確認観点"
+    status: fact
+  - claim: "ホストへ書いた許可は、そのホストの全セッションへ配られます。"
+    evidence: "## 2.1.339への更新前チェックと移行手順 > ### 6. 再起動と検証ランナーでの確認観点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "--trust-workspace false では、更新前に許可をホストの settings.json へ置く"
+    reason_needed: "許可の置き場所と、起動時に一度だけセッションへ渡る経路を1枚で示すため"
+example:
+  description: "プロジェクトスレッド以外で、リポジトリ1つ、同時1、組み込みチェックアウト、--trust-workspace false のとき、リポジトリの許可を破棄してホスト側へ書く。"
+  hypothetical: false
+  evidence: "## バージョン履歴と条件別の設定読込整理 > ### 実行条件ごとの設定読み込みマトリクス"
+applicability:
+  - "自社のホストで動かすセッションを 2.1.339 へ上げるときです。"
+  - "ConfigMap か Secret を読み取り専用でマウントするときです。"
+  - "複数リポジトリでホスト設定を共有するときです。"
+decision_criteria:
+  - "リポジトリの許可を捨てる指定は付いていますか。"
+  - "起動時に子の環境変数を作り直すなら、全部渡していますか。"
+  - "プロキシとBash sandbox併用のHTTP hook先は許可済みですか。"
+  - "ホストの許可を全セッションへ配ってよいですか。"
+  - "起動時のスタックサイズは 540 KB 以上ですか。"
+limitations:
+  - "信頼しない設定の sandbox 接続先を移す要否は、まだ揃っていません。"
+  - "ホストのモデルが、実行を送る側の指定を上書きするかは、更新前後の実効値で見ます。"
+  - "マウントの項目ごとの差分は、実物を見て確認します。"
+  - "allowManagedPermissionRulesOnly が有効でないときだけ効きます。対象はホストへ書いた許可・確認待ち・拒否です。"
+  - "対象は、自社ホストでクラウドセッションを動かす Linux と macOS です。"
+unknowns:
+  - "changelog の sandbox hosts が allowedDomains だけか sandbox.* 全体かは、2.1.339 の文面だけでは一意に決まりません。"
+  - "ホスト settings.json の model が、コントロールプレーンから送られるモデル指定を上書きするかは未確認です。"
+  - "単一リポジトリで同時実行が 1 より大きいとき、リポジトリの settings.json を読むかは未確認です。"
+  - "起動警告と memory フォールバックが同一経路かは未確認です。"
+reviewed: true

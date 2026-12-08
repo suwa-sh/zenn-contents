@@ -1,0 +1,44 @@
+type: structure
+title: "移せるのは費用の単位。公開の比は中央に残す"
+message: "移せるのは費用の単位。公開の比は中央に残す"
+source: "notes/zenn/articles/github-copilot-fusion-github-p4_20261208.md"
+components:
+  - id: call
+    label: "呼び出し単価"
+    meaning: "使った各モデルの標準料金。Fusionという追加料金はない"
+  - id: per_task
+    label: "課題あたりのリストAPI費用"
+    meaning: "Coding Agent Indexのcost per task。失敗した試行のトークンも平均に残る。分母は成功件数ではない"
+  - id: per_done
+    label: "完了件数あたりの総費用"
+    meaning: "分子は再試行と失敗を含む。分母は受け入れ条件を満たした件数"
+groups:
+  - id: published
+    label: "公開のIndex"
+    members: [per_task]
+  - id: own
+    label: "自社の台帳"
+    members: [per_done]
+relationships:
+  - from: call
+    to: per_task
+    label: "評価が平均する"
+  - from: per_task
+    to: per_done
+    label: "単位だけ移す"
+omitted:
+  - item: "Single、Cascade、Critiqueの手順"
+    reason: "費用の単位の移動とは別の主張のため"
+  - item: "努力レベルと契約プランの対応"
+    reason: "単位の移動の図には不要なため"
+  - item: "約3分の1のドル額と比較相手の表"
+    reason: "具体例の表に残すため"
+  - item: "30%引きと2026-12-31"
+    reason: "確認項目に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 費用を完了件数あたりに移す"
+  - "## 費用を完了件数あたりに移す の flowchart（呼び出し単価→課題1件あたりのリストAPI費用→完了件数あたりの総費用）"
+  - "## 約3分の1を自社の見積もりに残すか"
