@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (750)
+## Articles: 下書き (752)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-09 | [🧭 モデルが上がったらハーネスの足場をいつ外すか](articles/claude-dev-unhobbling-agent-p1_20261209.md) | Claude, AIAgent, ClaudeCode, LLM |
+| 2026-12-09 | [🔗 Interoperable Context に載るものと手元に残すもの](articles/itmedia-co-jp-2612-2000003808-p2_20261209.md) | AIAgent, MCP, AgentSkills, OpenAI |
 | 2026-12-08 | [🔧 Claude Code 2.1.339のセルフホストランナー互換性変更と移行手順](articles/claude-code-2-1-339-github-p2_20261208.md) | ClaudeCode, Kubernetes, DevOps, AI |
 | 2026-12-08 | [🔀 GitHub Copilot Fusionがターンごとにモデルと手順と推論量を選ぶ仕組み](articles/github-copilot-fusion-github-p4_20261208.md) | GitHubCopilot, AIAgent, CodingAgent, LLM |
 | 2026-12-08 | [🔐 HashiCorpのCI事案で自動更新を止めて再開する判断](articles/hashicorp-ci-ci-cd-aikido-p1_20261208.md) | Terraform, HashiCorp, Security, GitHubActions |
