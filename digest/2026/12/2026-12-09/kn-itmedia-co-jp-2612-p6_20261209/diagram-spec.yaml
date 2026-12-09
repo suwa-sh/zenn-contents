@@ -1,0 +1,59 @@
+type: structure
+title: "資料が支える読み方と、書かない三点"
+message: "公開資料は三つの読み方に対応し、規則か経路が無い三点へは矢印を引かない"
+source: "notes/zenn/articles/kn-itmedia-co-jp-2612-p6_20261209.md"
+components:
+  - id: sources
+    label: "公開資料"
+    meaning: "協定、セミナー、製品ヘルプ、ベンダー開示、調達仕様、インタビュー"
+  - id: isolate
+    label: "隔離"
+    meaning: "届いてよい系統と、最初から別調達にする系統を分ける"
+  - id: confirm
+    label: "送信前の確認"
+    meaning: "送信や持ち出しの直前に、確認、警告、記録のいずれかを挟む"
+  - id: verify
+    label: "検証"
+    meaning: "作った道具を、カタログや勉強会など人が見られる場に出す"
+  - id: external
+    label: "外部送信の停止"
+    meaning: "外部送信のすべてを実行環境が止めている、とはまだ書けない"
+  - id: production
+    label: "本番到達"
+    meaning: "庁内の試作が本番データへ届かない、とはまだ書けない"
+  - id: privilege
+    label: "権限の昇格"
+    meaning: "権限の昇格を実行環境が拒否する、とはまだ書けない"
+groups:
+  - id: readings
+    label: "資料が対応する読み方"
+    members: [isolate, confirm, verify]
+  - id: hold
+    label: "規則か経路が出るまで書かない"
+    members: [external, production, privilege]
+relationships:
+  - from: sources
+    to: isolate
+    label: "経路と対象外"
+  - from: sources
+    to: confirm
+    label: "送信の直前"
+  - from: sources
+    to: verify
+    label: "人が見る場"
+omitted:
+  - item: "約5,000人、利用率75%、体感3割、導入前の時間外手当"
+    reason: "母数の区別であり、資料と読み方の対応ではないため"
+  - item: "源内基準、教育委員会の注意、自動車税の印刷、県立学校メール"
+    reason: "この作業場の移行とは別の主体か、採否が未確認のため"
+  - item: "Chrome Enterprise Premium、Identity-Aware Proxy、GAS、Gem、Zoom Phone、Meet"
+    reason: "三つの読み方にまとめ、製品名を図の要素にしないため"
+  - item: "セミナー各回のタイトルと、クローズド回の中身"
+    reason: "送信前の確認へまとめた。中身は公開されていないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "隔離、送信前の確認、検証に分けて読む（三つの読み方の定義と表）"
+  - "縁として言えるものと、内側に残るもの（縁として言える四つと、まだ言えない三点）"
+  - "言い切る条件は、三点で分かれる（外部送信、本番到達、権限昇格）"

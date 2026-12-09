@@ -1,0 +1,67 @@
+source:
+  title: "Interoperable Context に載るものと手元に残すもの"
+  url: null
+  path: "notes/zenn/articles/itmedia-co-jp-2612-2000003808-p2_20261209.md"
+  primary:
+    - title: "Interoperable Context の書簡"
+      url: "https://interoperable-context.org/letter"
+    - title: "Steph Ango の書簡"
+      url: "https://interoperable.md/"
+    - title: "file over app"
+      url: "https://stephango.com/file-over-app"
+    - title: "Agent Plugins 1.0 の説明"
+      url: "https://aaif.io/blog/from-skills-and-tools-to-portable-agent-plugins"
+    - title: "Agent Skills 仕様"
+      url: "https://agentskills.io/specification"
+  retrieved_at: "2026-12-10"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "手順は所有するファイルに置きます。禁止と承認の強制は、実行前の検査に置きます。"
+key_points:
+  - claim: "Interoperable Contextは、OpenAIなど4社の書簡です。知識・手順・文書を、利用者が選んだ複数のエージェントで再利用すると掲げます。"
+    evidence: "冒頭 / ## まとめ"
+    status: fact
+  - claim: "会話履歴、記憶、個人の好みといった内部状態は、非公開のままにしてよいものです。"
+    evidence: "### 共有する例と、非公開のままでよい状態"
+    status: fact
+  - claim: "別の書簡は、自分の成果物を移すのに有効なアカウントか提供者の許可が要るとき、中身を所有していないと見ます。"
+    evidence: "## 二つの書簡は、どの層を見ているか"
+    status: fact
+  - claim: "指示ファイルに書いた禁止は、編集箇所に近いファイルとチャットの指示に負けます。Codexでは、その近いファイルが後から連結され、既定の32KiBで切れ得ます。"
+    evidence: "### 近いファイルと、上限で落ちる後半"
+    status: fact
+  - claim: "手順の包みは、承認を実行側に残します。"
+    evidence: "### 土台になる四つの名前 / ### allowed-tools は、事前承認の列である"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "手順は所有するファイルからエージェントへ渡り、拒否の設定は実行前の検査が読む"
+    reason_needed: "共有してよい手順と、方針側に残す拒否の置き場が別だと、1枚で分けられるため"
+example:
+  description: "筆者は、手順のフォルダと作り直すファイルを分けています。禁止の強制は、作り直すファイルや、入れ替わるフォルダだけには書きません。残す先は、実行がファイルを書く前に見る設定です。"
+  hypothetical: false
+  evidence: "## 手順は所有するファイルへ、強制は実行前の検査へ"
+applicability:
+  - "手順を複数のエージェントで読むときです。"
+  - "禁止や承認を、指示の文章だけに書きそうなときです。"
+  - "更新で手順のフォルダを入れ替えるときです。"
+decision_criteria:
+  - "手順と、それが読む文書は、人が持つファイルにありますか。"
+  - "拒否の設定は、更新が書き換えるディレクトリの外ですか。"
+  - "検査は、モデルの判断とは別に実行前に走りますか。"
+  - "承認を緩める設定は、共有リポジトリの外ですか。"
+  - "記憶は、非公開のままでよい前提ですか。"
+limitations:
+  - "検討に加わっていることは、規格の成立と同じではありません。2026年12月9日時点で、憲章や適合試験は見当たりません。"
+  - "記憶の非公開は、利用者とプラットフォームが期待できる状態です。新しい種類の中身は、共有を検討すべきです。"
+  - "この置き方は規格の境界ではありません。4社の書簡が共有の例に挙げる指示には、禁止の文も入ります。"
+  - "案では、包みの許可は別の拒否や実行側の規則やサンドボックスを上書きできません。優先順位の話であり、更新が外の設定を残す保証ではありません。"
+  - "包みの公開版に、実行前に挟む処理は入っていません。"
+unknowns:
+  - "作業グループが既存規格を広げるとき、AAIF 側と Agent Plugins のどちらで決まるかは書簡にない。"
+  - "1.1 のフックを、どのクライアントが公開機能として実装するかは未確認。公開版は 1.0。"
+  - "スキル内の追記が更新で消える説明が、2026年12月の CLI のソースと一致するかは未確認。"
+  - "協力者のロゴが4社のままかは未確認。メール参加はロゴに出ない可能性がある。"
+reviewed: true

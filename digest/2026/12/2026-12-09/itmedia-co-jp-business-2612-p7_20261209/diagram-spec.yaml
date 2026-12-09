@@ -1,0 +1,65 @@
+type: structure
+title: "切替済みと目標が先は別の行"
+message: "切替済みの基幹と、2027年1月が目標の別システムは、同じ行に完了と書かない"
+source: "notes/zenn/articles/itmedia-co-jp-business-2612-p7_20261209.md"
+components:
+  - id: core
+    label: "基幹"
+    meaning: "配信から納品までを担う基幹。2026年7月に Google Cloud へ切り替わった"
+  - id: web
+    label: "Web"
+    meaning: "Web はコンテナへ移した"
+  - id: batch
+    label: "バッチ約100本"
+    meaning: "約100本のバッチは、主に仮想マシンのまま載せた"
+  - id: db
+    label: "データベース"
+    meaning: "データベースは AlloyDB へ移した"
+  - id: logic
+    label: "業務ロジック"
+    meaning: "アプリケーションのロジックは変えていない"
+  - id: trans
+    label: "TRANS-AM"
+    meaning: "基幹の隣にある別システム。アンケート配信とポイント付与を担う"
+  - id: goal
+    label: "リリース目標"
+    meaning: "リリース目標は2027年1月。2026年10月13日の会社発表は移管の計画"
+groups:
+  - id: switched
+    label: "2026年7月に切替"
+    members: [core, web, batch, db, logic]
+  - id: separate
+    label: "完了とは別の行"
+    members: [trans, goal]
+relationships:
+  - from: core
+    to: web
+    label: "コンテナへ"
+  - from: core
+    to: batch
+    label: "主に仮想マシン"
+  - from: core
+    to: db
+    label: "AlloyDBへ"
+  - from: core
+    to: logic
+    label: "変えない"
+  - from: trans
+    to: goal
+    label: "目標は2027年1月"
+omitted:
+  - item: "消す・載せる・任せる・書く"
+    reason: "TRANS-AM の作業の仕分けであり、完了と未完了を同じ行にしない、という図の主張には目標月で足りる"
+  - item: "Memorystore for Valkey、Cloud Storage、接続処理約3,400本"
+    reason: "Web・バッチ・データベースの3区分に要約できる詳細"
+  - item: "費用の約50%とシステム関連費用の増加"
+    reason: "範囲の行分けとは別の主張"
+  - item: "基幹と TRANS-AM を結ぶ矢印"
+    reason: "二つのシステムは公開資料のうえで分かれており、同じ配信という語でも同一ではない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "マクロミルの基幹移行とは（表と、基幹から Web・バッチ・データベース・業務ロジックへの図）"
+  - "マクロミルの基幹移行とは（TRANS-AM は別の箱。会社発表は計画。リリース目標は2027年1月）"
+  - "まとめ（期内に切り替わった基幹と、2027年1月が目標の範囲は、同じ行に完了と書かない）"

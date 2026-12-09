@@ -1,0 +1,67 @@
+type: structure
+title: "入金と番号は分かれ、後から確定は超えうる"
+message: "入金残高と使い回せる番号は分かれるが、代金が後から決まる支払いは上限を超えうる"
+source: "notes/zenn/articles/ai-itmedia-co-jp-2612-p8_20261209.md"
+components:
+  - id: everyday
+    label: "普段の残高"
+    meaning: "普段使いのマイカードの残高。AIカードの入金残高とは別"
+  - id: aibal
+    label: "AIカードの残高"
+    meaning: "AI支払い用に分けた入金残高。上限は10万円で、本人確認の有無では変わらない"
+  - id: number
+    label: "使い回せるVisa番号"
+    meaning: "入金残高を元にする別のVisa番号。再発行するまで使い回せる"
+  - id: cap
+    label: "任意の金額上限"
+    meaning: "1回・1日・1カ月の金額上限。残高の上限とは別に利用者が置く"
+  - id: dest
+    label: "外部の登録先"
+    meaning: "外部の支払いサービス、保管庫、または店に保存した支払い方法"
+  - id: delayed
+    label: "後から確定する支払い"
+    meaning: "代金が後から決まる支払い。まれに残高や設定した上限を超える"
+groups:
+  - id: pool
+    label: "お金の置き場"
+    members: [everyday, aibal]
+  - id: handed
+    label: "渡す番号"
+    members: [number, dest]
+relationships:
+  - from: everyday
+    to: aibal
+    label: "入金で分ける"
+  - from: aibal
+    to: number
+    label: "支払いの元"
+  - from: cap
+    to: number
+    label: "別に掛ける"
+  - from: number
+    to: dest
+    label: "再発行まで登録"
+  - from: delayed
+    to: aibal
+    label: "まれに超える"
+  - from: delayed
+    to: cap
+    label: "まれに超える"
+omitted:
+  - item: "AIカードからマイカードへの移動と、直接の出金"
+    reason: "本人確認が終わるまで残高は戻せない、直接の出金はできない、という逆方向であり、入金で分ける関係の図には矢印を足さない"
+  - item: "一時停止中に一部の取引が通ること"
+    reason: "伝えたいことは後から確定する支払いの超過であり、停止中の抜けは別の注意点"
+  - item: "購入ごとに確認し、実番号を渡さない別の仕組み"
+    reason: "このカードが渡す番号の説明には不要"
+  - item: "資金移動か前払式かの法的な区分"
+    reason: "お金の流れの図ではなく、商品画面で未確定な保護の話"
+  - item: "発行料、社内で確認したエージェント名、日本初の注釈"
+    reason: "入金・番号・上限の関係に矢印が無い"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "ワンバンクAIカードとは（お金の置き場、渡す認証情報、上限の3つは分かれる。入金残高の範囲で別のVisa番号が支払いの元になる）"
+  - "渡しているのは使い回せる番号である（再発行するまで使い回せる。登録先は外部サービス、保管庫、店）"
+  - "上限は原則であり、後から確定する取引では超えうる（まれに残高や設定した上限を超える）"

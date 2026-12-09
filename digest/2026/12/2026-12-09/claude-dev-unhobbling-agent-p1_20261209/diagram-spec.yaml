@@ -1,0 +1,59 @@
+type: structure
+title: "ハーネスの三層"
+message: "判断はモデルへ返し、境界と時間・残量は環境側に残して見せる"
+source: "notes/zenn/articles/claude-dev-unhobbling-agent-p1_20261209.md"
+components:
+  - id: judgment
+    label: "目的と手順"
+    meaning: "モデルに返す判断。目的、その理由、完了の見え方、手順の選び方"
+  - id: boundary
+    label: "権限と完了基準"
+    meaning: "環境に残す境界。権限、安全の検査、完成物の完了基準、ハードリミット、壊れやすい操作の台本"
+  - id: signal
+    label: "時間と残量"
+    meaning: "モデルに見せる信号。経過時間とトークン残量"
+  - id: effort
+    label: "APIのeffort"
+    meaning: "応答に使うトークン量の設定。三層の表示とは別で、API の output_config で設定する"
+  - id: model
+    label: "モデル"
+    meaning: "Claude の上に組むエージェントのモデル"
+groups:
+  - id: return
+    label: "モデルに返す"
+    members: [judgment]
+  - id: keep
+    label: "環境に残す"
+    members: [boundary]
+  - id: show
+    label: "モデルに見せる"
+    members: [signal]
+relationships:
+  - from: judgment
+    to: model
+    label: "返す"
+  - from: boundary
+    to: model
+    label: "境界を残す"
+  - from: signal
+    to: model
+    label: "見せる"
+  - from: effort
+    to: model
+    label: "別途設定"
+omitted:
+  - item: "外す候補の一覧（検証の儀式、途中段のレビュー、思考の台本、固定手順、狭い単一目的ツール、必須の委譲、強調、小さすぎるトークン予算、見えない時間）"
+    reason: "図は三層の置き場所を示す。外す条件は本文の核心ポイントに残す"
+  - item: "残す側の監査追加（モデルが知り得ない事実、ツール契約、矛盾せず機能している重複）"
+    reason: "環境に残す境界より広いが、この1枚の関係には入れない。本文の限界の手前の核心に吸収せず、適用の確認に残す余地がある。図の枠は記事の三層に合わせる"
+  - item: "監査コマンドと来歴の一行"
+    reason: "外す前の手順であり、置き場所の関係ではない"
+  - item: "サポートデスクのコスト表、フェルマー追試、issue 60744"
+    reason: "三層の構造ではなく、注意点と具体例の側にある"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## ハーネスとは（三層: モデルに返す判断 / 環境に残す境界 / モデルに見せる信号。effort は API の output_config で別設定）"
+  - "## ハーネスとは の mermaid（goal・how・perm・done・hard・clock・effortNode はすべて modelNode へ向かう）"
+  - "## まとめ（判断は返し、境界は残し、時間とトークン残量を見せる。effort は表示とは別）"

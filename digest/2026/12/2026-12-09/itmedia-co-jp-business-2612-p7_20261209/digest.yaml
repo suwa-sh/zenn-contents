@@ -1,0 +1,64 @@
+source:
+  title: "マクロミルの基幹移行で全面刷新を落とした範囲と残した範囲"
+  url: null
+  path: "notes/zenn/articles/itmedia-co-jp-business-2612-p7_20261209.md"
+  primary:
+    - title: "ITmedia ビジネスオンライン「昔からのシステムが足かせに マクロミル『システム刷新』、途中で方針大転換もうまくいったワケ」（2026-12-08）"
+      url: "https://www.itmedia.co.jp/business/articles/2612/08/news052.html"
+    - title: "Google Cloud 顧客事例「マクロミル: 20年間稼働してきた基幹システムを1年でGoogle Cloudへモダナイズ」（制作2026年11月）"
+      url: "https://cloud.google.com/customers/intl/ja-jp/macromill?hl=ja"
+    - title: "マクロミル 登壇のお知らせ（2026-10-13）"
+      url: "https://www.macromill.com/press/info/20261013.html"
+    - title: "有価証券報告書 第11期（提出2024-09-26、EDINET S100UFKM）"
+      url: "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100UFKM.pdf"
+  retrieved_at: "2026-12-10"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "マクロミルは基幹を2026年7月に移し、TRANS-AM（アンケート配信とポイント）は2027年1月が目標です。"
+key_points:
+  - claim: "マクロミルは、基幹の1年移行で全面の作り直しを期内の目標から外しています。"
+    evidence: "全面を落とす確認を完了の隣に置く / いま置ける結論"
+    status: fact
+  - claim: "移した単位は載せ先です。Webはコンテナ、バッチ約100本は主に仮想マシン、データベースはAlloyDB（PostgreSQL互換）です。"
+    evidence: "マクロミルの基幹移行とは / 移行後の実行の表"
+    status: fact
+  - claim: "アプリケーションのロジックは変えていません。接続処理は約3,400本を、その互換の形へ書き換えています。"
+    evidence: "移した作業と残した作業"
+    status: fact
+  - claim: "TRANS-AMは、基幹の隣にある別のシステムです。会社発表は移管の計画で、講演は着手とテストまで進んでいます。"
+    evidence: "マクロミルの基幹移行とは / TRANS-AMは別の箱"
+    status: fact
+  - claim: "データベース周りの削減は、約50%の見込みです。"
+    evidence: "注意点 / 運用コストが約半分の行"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "切替済みの基幹と、2027年1月が目標の別システムは、同じ行に完了と書かない"
+    reason_needed: "期内に切り替わった範囲と、リリース目標が先の範囲を、一つの成功に重ねると読み誤るため"
+example:
+  description: "TRANS-AMの書き直しでは、顧客提出のExcel帳票14パターンが現行と一致するかを見ました。"
+  hypothetical: false
+  evidence: "移した作業と残した作業 / 書く対象"
+applicability:
+  - "期内の移行と、目標が先の計画を分けて読む担当"
+  - "全面の作り直しを期内の目標から外すか決める担当"
+  - "費用の削減幅を完了の条件に入れるか分ける担当"
+decision_criteria:
+  - "期日に間に合わない範囲は、仮想マシンのまま移しますか。"
+  - "現行の入出力を説明できない範囲は、そのまま移しますか。"
+  - "コードを書き直す費用と、移行後の保守方式を分けましたか。"
+  - "運用費の低下を完了条件にするなら、自らの提案と書きましたか。"
+limitations:
+  - "約50%とは別科目で、2026年7月より前のシステム関連費用は増えています。2023年6月期は1,917百万円、2024年6月期は2,267百万円です。"
+  - "運用コストの50%以上減は、有償ライセンスと手動の保守工数の範囲です。データベース周りの約50%との算定範囲の対応は、未確認です。"
+  - "2025年半ばの日付は特定できず、2025年7月1日のキックオフと同じ決定を後から転換と呼んでいる可能性が残ります。"
+  - "購買履歴の約6割減と処理2倍は、費目と測定条件が未確認です。2026年7月の基幹の内側かも未確認です。"
+  - "2026年7月の基幹と、別の名で呼ばれる基幹が同じかは未確認です。"
+unknowns:
+  - "2026年7月の基幹と、講演スライドがサーベイ基幹とラベルした AIRs が同一かは、資料から特定できない。"
+  - "2025年半ばの日付は特定できない。2025年7月1日のキックオフと同じ決定を、後から転換と呼んでいる可能性が残る。"
+  - "購買履歴パネル（QPR）の本番データベースが、2026年7月の基幹切り替えの内側かは、書かれていない。"
+  - "2026年12月3日の緊急停止が、基幹や TRANS-AM と同一のシステムかは、確認できない。"
+reviewed: true

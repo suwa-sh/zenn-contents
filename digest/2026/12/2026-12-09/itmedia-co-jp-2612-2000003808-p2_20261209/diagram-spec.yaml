@@ -1,0 +1,52 @@
+type: structure
+title: "手順の共有と拒否の置き場"
+message: "手順は所有するファイルからエージェントへ渡り、拒否の設定は実行前の検査が読む"
+source: "notes/zenn/articles/itmedia-co-jp-2612-2000003808-p2_20261209.md"
+components:
+  - id: files
+    label: "所有するファイル"
+    meaning: "手順と参照知識。Skill の本文、参照、ナレッジの文書、プロジェクトの AGENTS.md"
+  - id: agents
+    label: "エージェント"
+    meaning: "利用者が選んだエージェント。ファイルを読めば同じ手順に届く"
+  - id: denial
+    label: "拒否の設定"
+    meaning: "更新が書き換えるディレクトリの外に置く"
+  - id: check
+    label: "実行前の検査"
+    meaning: "クライアントがツール名と入力を決めたあと、実行前に、モデルの判断とは別に見る"
+groups:
+  - id: shared
+    label: "共有してよい"
+    members: [files, agents]
+  - id: policy
+    label: "方針の側"
+    members: [denial, check]
+relationships:
+  - from: files
+    to: agents
+    label: "手順を渡す"
+  - from: denial
+    to: check
+    label: "検査が読む"
+omitted:
+  - item: "会話履歴、記憶、個人の好み、その他の内部状態"
+    reason: "非公開にしてよい、という別のメッセージであり、手順と拒否の置き場ではない"
+  - item: "4社の書簡と Ango の書簡の対比"
+    reason: "見ている層の違いであり、この図の1つのメッセージではない"
+  - item: "更新からスキルのディレクトリへの矢印"
+    reason: "所有するファイル全体へ向けると、更新で消えない指示まで消えるように読める。更新で消え得るのはスキル内の追記である"
+  - item: "MCP、AGENTS.md、Agent Skills、Agent Plugins への対応づけ"
+    reason: "書簡が運ぶ器として名指しする名前であり、文書と非公開状態はそれらの名前へつながない"
+  - item: "草案の allow が別の拒否や方針やサンドボックスを上書きできないこと"
+    reason: "呼び出しの優先順位であり、置き場の図ではない"
+  - item: "承認を緩める設定を共有リポジトリへ置かないこと"
+    reason: "拒否の置き場とは別の注意である"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 共有してよいファイルと、文章だけでは足りない強制"
+  - "## 手順は所有するファイルへ、強制は実行前の検査へ"
+  - "### allowed-tools は、事前承認の列である"
+  - "### 草案の allow が上書きしてはならないもの"

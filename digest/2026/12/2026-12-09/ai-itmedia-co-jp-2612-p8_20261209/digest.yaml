@@ -1,0 +1,63 @@
+source:
+  title: "ワンバンクAIカードは入金した残高でAIの支払いを区切るVisaプリペイド"
+  url: null
+  path: "notes/zenn/articles/ai-itmedia-co-jp-2612-p8_20261209.md"
+  primary:
+    - title: "スマートバンク ニュースルーム（AIカード）"
+      url: "https://smartbank.co.jp/news/v9jb7o5sj_w/"
+    - title: "AIカードとは"
+      url: "https://support.onebank.jp/hc/ja/articles/65033991773209"
+    - title: "上限設定"
+      url: "https://support.onebank.jp/hc/ja/articles/64977911267481"
+    - title: "資金決済法に基づく表示"
+      url: "https://onebank.jp/settlement/"
+  retrieved_at: "2026-12-10"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "ワンバンクAIカードは入金残高でAIの支払いを区切ります。後から決まる代金は、まれに残高や設定上限を超えます。"
+key_points:
+  - claim: "普段使いの残高とは別に、上限10万円の入金残高を持ちます。本人確認をしても、この上限は変わりません。"
+    evidence: "ワンバンクAIカードとは"
+    status: fact
+  - claim: "渡すのは、再発行するまで使い回せるVisa番号です。"
+    evidence: "渡しているのは使い回せる番号である"
+    status: fact
+  - claim: "1回・1日・1カ月の金額上限は、残高とは別に利用者が置けます。"
+    evidence: "ワンバンクAIカードとは"
+    status: fact
+  - claim: "代金が後から決まる支払いでは、まれに残高や設定上限を超えることがあります。そのときは不足分の入金が要ります。"
+    evidence: "上限は原則であり、後から確定する取引では超えうる"
+    status: fact
+  - claim: "誤った支払いは本人の利用です。発行者の返金や補償はありません。"
+    evidence: "誤購入は本人の利用として扱う"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "入金残高と使い回せる番号は分かれるが、代金が後から決まる支払いは上限を超えうる"
+    reason_needed: "入金額の内側で終わると読むと、後から確定する取引の不足入金を見落とすため"
+example:
+  description: "OpenAIのAPIクレジットは、プリペイドでは買えません。クラウド請求のGemini APIは、プリペイドの対象外です。AnthropicのAPIがこのカードを受けるかは、未確認です。"
+  hypothetical: false
+  evidence: "金が出る操作にこのカードを使うか / 利用側で補うこと"
+applicability:
+  - "AIの支払いを普段の残高と分けた番号に限るとき"
+  - "1回・1日・1カ月の上限を支払い側に置くとき"
+decision_criteria:
+  - "実際に代金を払う操作にだけ番号を渡すか"
+  - "代金が後から決まる支払いでは不足の入金がありうると見ているか"
+  - "台帳に残す番号は下4桁までか"
+  - "API費用を載せる前に、請求ヘルプでプリペイドの可否を見たか"
+  - "再発行で番号を無効にする前に本人確認を済ませるか"
+limitations:
+  - "一時停止は番号を変えません。まれに、停止中も支払いが通ることがあります。"
+  - "どのAIがいくら払ったかは、まだ識別できません。"
+  - "再発行のあとでも、定期支払いは続きえます。"
+  - "入金したお金が全額守られるかは、商品画面では分かりません。"
+unknowns:
+  - "AIカードの入金が資金移動の第二種か、前払式の未使用残高か。"
+  - "番号の無効化と、定期支払いの継続が同時にどう起きるか。"
+  - "AnthropicのAPIがVisaプリペイドを受けるか。"
+  - "国内でこの番号を登録できるエージェントが、社内で確認した3つだけか。"
+reviewed: true
