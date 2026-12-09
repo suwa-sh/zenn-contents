@@ -3,7 +3,8 @@ title: "OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践"
 emoji: "🔐"
 type: "tech"
 topics: ["PQC", "OpenSSL", "TLS", "Security", "Cryptography"]
-published: false
+published: true
+published_at: 2026-12-10
 ---
 
 量子計算機の実用化に備えて、公開鍵暗号を置き換える準備が規格の上でも具体的になってきました。この記事では、耐量子暗号（PQC）と Crypto Agility の 2 つを、NIST の規格、IETF の TLS 規格、OpenSSL 3.5 の実装の 3 方向から整理します。PQC は量子計算機に弱い公開鍵暗号の置き換え先で、Crypto Agility は次の置き換えでも止まらずに暗号を交換できる能力です。置き換え先のアルゴリズム、バイト長、期限、OpenSSL のコマンド、運用と台帳の作り方までを一続きで確認できます。ここでいう台帳は、暗号資産（鍵、証明書、プロトコル設定、ファームウェア署名など、暗号を使う部品。仮想通貨のことではありません）を一覧にした棚卸し表です。

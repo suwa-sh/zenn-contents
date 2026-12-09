@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (755)
+## Articles: 下書き (756)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-10 | [🔐 Claudeは実運用の暗号を破る新規手法の開発を全顧客に禁止した](articles/anthropic-claude-itmedia-p1_20261210.md) | Claude, Security, Cryptography, Governance |
+| 2026-12-10 | [🏦 7社が購買エージェントの識別・権限・誤購入の役割分担を整理し始める](articles/ufj-xtech-nikkei-atcl-nxt-p2_20261210.md) | AIAgent, Fintech, Security, Governance |
 | 2026-12-09 | [💳 ワンバンクAIカードは入金した残高でAIの支払いを区切るVisaプリペイド](articles/ai-itmedia-co-jp-2612-p8_20261209.md) | AI, Fintech, Visa, Security |
 | 2026-12-09 | [🧭 モデルが上がったらハーネスの足場をいつ外すか](articles/claude-dev-unhobbling-agent-p1_20261209.md) | Claude, AIAgent, ClaudeCode, LLM |
 | 2026-12-09 | [🔗 Interoperable Context に載るものと手元に残すもの](articles/itmedia-co-jp-2612-2000003808-p2_20261209.md) | AIAgent, MCP, AgentSkills, OpenAI |
@@ -31,7 +33,6 @@
 | 2026-12-05 | [🔐 耐量子暗号への移行を4種類の行と2種類の期限で棚卸しする](articles/cloud-google-products-identity-p1_20261205.md) | PQC, Security, TLS, GoogleCloud, Cryptography |
 | 2026-12-05 | [🧰 コーディングエージェントのハーネスFreehandがモデルに返すものと環境に残すもの](articles/freehand-zenn-dev-matsushima-p3_20261205.md) | AIAgent, LLM, ClaudeCode, OpenAI |
 | 2026-12-05 | [🧭 Gemini のコンテキスト層に Neo4j の知識グラフを足す公式構成](articles/gemini-neo4j-cloud-google-p2_20261205.md) | Neo4j, Gemini, GoogleCloud, KnowledgeGraph, AIAgent |
-| 2026-12-05 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-05 | [🛡️ 楽天証券が公表した検証環境の未加工本番データとWAFを通らない経路](articles/waf-rakuten-sec-co-jp-web-p7_20261205.md) | Security, WAF, Database, Privacy |
 | 2026-12-04 | [🔀 Antigravityの12時間スウォーム実験から学ぶ並列マージの着地設計](articles/antigravity-405-zenn-dev-p2_20261204.md) | Antigravity, AIAgent, Git, Gemini, MultiAgent |
 | 2026-12-04 | [🌿 Aurora PostgreSQLデータベースブランチの仕組みとプレビュー版の制約](articles/aurora-postgresql-publickey1-p10_20261204.md) | AWS, Aurora, PostgreSQL, Database |
@@ -767,10 +768,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (215)
+## Articles: 公開済み (216)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-10 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-08 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
 | 2026-12-05 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |
 | 2026-12-03 | [🏭 Mastra FactoryでGitHubの課題を取り込み、計画を承認してPRをレビューする](articles/mastra-factory_20261130.md) | Mastra, GitHub, TypeScript, AI |
