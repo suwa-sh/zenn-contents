@@ -7,12 +7,14 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (753)
+## Articles: 下書き (755)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-09 | [💳 ワンバンクAIカードは入金した残高でAIの支払いを区切るVisaプリペイド](articles/ai-itmedia-co-jp-2612-p8_20261209.md) | AI, Fintech, Visa, Security |
 | 2026-12-09 | [🧭 モデルが上がったらハーネスの足場をいつ外すか](articles/claude-dev-unhobbling-agent-p1_20261209.md) | Claude, AIAgent, ClaudeCode, LLM |
 | 2026-12-09 | [🔗 Interoperable Context に載るものと手元に残すもの](articles/itmedia-co-jp-2612-2000003808-p2_20261209.md) | AIAgent, MCP, AgentSkills, OpenAI |
+| 2026-12-09 | [🧭 マクロミルの基幹移行で全面刷新を落とした範囲と残した範囲](articles/itmedia-co-jp-business-2612-p7_20261209.md) | GoogleCloud, AlloyDB, Kubernetes, CloudMigration |
 | 2026-12-09 | [🏛️ 徳島県庁の生成AI試行を作業場の境界から読む](articles/kn-itmedia-co-jp-2612-p6_20261209.md) | Gemini, GoogleWorkspace, Security, Governance |
 | 2026-12-08 | [🔧 Claude Code 2.1.339のセルフホストランナー互換性変更と移行手順](articles/claude-code-2-1-339-github-p2_20261208.md) | ClaudeCode, Kubernetes, DevOps, AI |
 | 2026-12-08 | [🔀 GitHub Copilot Fusionがターンごとにモデルと手順と推論量を選ぶ仕組み](articles/github-copilot-fusion-github-p4_20261208.md) | GitHubCopilot, AIAgent, CodingAgent, LLM |
