@@ -1,0 +1,65 @@
+type: structure
+title: "指標を渡すときの置き場所"
+message: "OKF概念はモデルファイルを指し、実行は既存の仕組みが行う"
+source: "notes/zenn/articles/google-cloud-okf-apache-ossie-p5_20261210.md"
+components:
+  - id: context
+    label: "業務文脈"
+    meaning: "数が出ない知識。計算の入力にしない"
+  - id: prose_metric
+    label: "文章だけの指標"
+    meaning: "数が出るように聞こえるが、計算できる式が無い指標"
+  - id: ossie
+    label: "モデルファイル"
+    meaning: "Ossie のモデルファイル。指標式はその中の expression に書く。OKF概念が指すのはこのファイル"
+  - id: okf
+    label: "OKF概念"
+    meaning: "モデルファイルをパスとハッシュで指す。高リスクでは切り口の一覧を足す"
+  - id: request
+    label: "指標の依頼"
+    meaning: "エージェントが名指しする指標名と切り口。フィルタと並び順も依頼の欄だが、図の矢印は指標名と切り口に畳む"
+  - id: engine
+    label: "既存の実行系"
+    meaning: "クエリを組み立てて実行する。OKF も Ossie の定義層も実行しない"
+groups:
+  - id: knowledge
+    label: "知識の位置"
+    members: [context, prose_metric]
+  - id: formula
+    label: "式の置き場"
+    members: [ossie, okf]
+  - id: run
+    label: "依頼と実行"
+    members: [request, engine]
+relationships:
+  - from: prose_metric
+    to: ossie
+    label: "式を書いてから渡す"
+  - from: okf
+    to: ossie
+    label: "パスとハッシュで指す"
+  - from: okf
+    to: request
+    label: "指標名と切り口"
+  - from: request
+    to: engine
+    label: "クエリを作って実行"
+omitted:
+  - item: "段階2の切り口の許可リストと、高リスクかどうかの分岐"
+    reason: "図は式の置き場所と実行への渡し方を示す。許可リストは本文の核心と限界に残す"
+  - item: "依頼のフィルタと並び順"
+    reason: "フィルタは切り口への条件、並び順は切り口のどれで並べるか。矢印は指標名と切り口に畳んだ"
+  - item: "Attested Computation"
+    reason: "承認済みの計算テキストを概念が持つ別経路で、Ossie の式ではない"
+  - item: "Ossie の層2と層3、版 0.1.1 と未リリース版の形の差"
+    reason: "ユースケースが書くファイルは層1。版の固定は本文の限界に残す"
+  - item: "フラグメント、ファンアウト、変換器、信頼段階、知識グラフ"
+    reason: "式を指して渡す関係には入れない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 三つの位置（業務文脈は数が出ない。文章だけの指標は式が無い。モデル化された指標は式がある）"
+  - "### 式の置き場所（式は Ossie の expression。OKF のフロントマターはパスとハッシュ。クエリの生成と実行は既存の実行系）"
+  - "### 知識の単位と二段階（段階1はパスとハッシュ。段階2は高リスクの指標へ切り口の一覧を足す）"
+  - "## 渡す指標を三つの位置で分ける（文章だけの指標は式を書いてハッシュを残してから渡す。依頼は指標名と切り口）"

@@ -1,0 +1,54 @@
+source:
+  title: "7社が購買エージェントの識別・権限・誤購入の役割分担を整理し始める"
+  url: null
+  path: "notes/zenn/articles/ufj-xtech-nikkei-atcl-nxt-p2_20261210.md"
+  primary:
+    - title: "三菱UFJ信託銀行 共同発表 PDF（2026-12-08）"
+      url: "https://www.tr.mufg.jp/ippan/release/pdf_mutb/261208_1.pdf"
+    - title: "NE 適時開示（協働PoCに関する基本合意書、2026-12-08）"
+      url: "https://www.release.tdnet.info/inbs/140120261204592100.pdf"
+    - title: "Visa Core Rules and Visa Product and Service Rules（表紙 2026-10-24）"
+      url: "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf"
+  retrieved_at: "2026-12-11"
+archetype:
+  primary: governance
+  secondary: [decision]
+one_liner: "2026年12月8日、三菱UFJ銀行など7社は、人の代わりに買うAIの役割整理を始めました。"
+key_points:
+  - claim: "買う側の実証は、消費者向けと企業間の2つで、どちらも三菱UFJ銀行と組みます。"
+    evidence: "発表が描く構造は、二層です / 図2の表（消費者向け実証・企業間の実証）"
+    status: fact
+  - claim: "社内の利用者番号と取引先番号を一つにすると、費用の集計先と契約の当事者が同じ番号に見えます。"
+    evidence: "識別子は社内の利用者と取引先の相手先に分ける"
+    status: interpretation
+  - claim: "会社の外へ出る前の代金は権限の付与、出たあとの代金は決済の受付で止めます。"
+    evidence: "社内の費用と商流の代金は同じ境界で止めない"
+    status: interpretation
+mental_models:
+  - type: behavior
+    key_message: "識別だけでは代金は止まらない。社内は権限の付与、商流は決済の受付で止める。"
+    reason_needed: "四つの境界の順が、どこで代金が止まるかの判断になるため。"
+example:
+  description: "NEは2026年12月8日に三菱UFJ銀行と実証の基本合意を結んだ。同日の店頭開始は一次資料になく、実験を始める目標は2027年3月中。"
+  hypothetical: false
+  evidence: "実証の時制は、同じ文書の中で二つある / NEの適時開示"
+applicability:
+  - "自社の外へ出す注文の受け方を決めるときです。"
+  - "社内の利用者番号と取引先番号を分けるときです。"
+  - "協業発表の動詞が検討か実装かを見るときです。"
+decision_criteria:
+  - "加盟店の売上は、識別の記録とは別の受付で止めますか。"
+limitations:
+  - "発表の動詞は検討、整理、目指すです。実装完了と読むと本文より先に進みます。"
+  - "Google Cloudは7社の外で、三菱UFJ銀行への技術助言です。"
+  - "三菱UFJ信託銀行のCrecludeは2026年10月に始まっています。7社の返金分担はこれからです。"
+  - "識別子の形式、受付で拒む条件、返金の支払人は、確認した一次資料にありません。"
+  - "Visaでは、事前に責任を了承したカード会員は、登録した提供者の行為について、自分で買ったときと同じ責任を負います。7社の決定には入っていません。"
+unknowns:
+  - "エージェントIDの採番者、形式、利用者IDとの紐づけ。"
+  - "誤購入、権限超過、第三者の不正で、調査する者と代金を返す者が同じか。"
+  - "決済の受付で拒む条件を、誰のシステムが判定するか。"
+  - "図2のオープン・プロトコルが指す仕様の名前。"
+  - "大塚商会と銀行の契約が、NEと同じ基本合意か。"
+  - "三菱UFJニコスの会員規約が、Visaの条を引き受けるか。"
+reviewed: true

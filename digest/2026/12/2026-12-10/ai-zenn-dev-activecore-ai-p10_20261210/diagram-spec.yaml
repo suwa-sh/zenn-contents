@@ -1,0 +1,63 @@
+type: structure
+title: "目標と作業と停止の置き場"
+message: "目標、作業、停止の検知、人の判断は別の置き場に置く"
+source: "notes/zenn/articles/ai-zenn-dev-activecore-ai-p10_20261210.md"
+components:
+  - id: goal
+    label: "課題管理"
+    meaning: "目標の置き場。マイルストーンと受け入れ条件"
+  - id: leader
+    label: "案件のリーダー"
+    meaning: "実装しない。課題ごとの作業会話を立て、報告を目標に照らす。会話は毎朝新しくする"
+  - id: work
+    label: "作業会話"
+    meaning: "課題1つの作業の置き場"
+  - id: verify
+    label: "確かめの会話"
+    meaning: "作業した会話とは別の会話。報告を確かめてからリーダーへ戻す"
+  - id: watch
+    label: "見張り"
+    meaning: "10分おきのプログラム。止まり、長引き、失敗を知らせる。会話は止めず、消さない"
+  - id: human
+    label: "私の番"
+    meaning: "人の判断の置き場。送信、公開、本番変更、削除、お金。その課題だけを止める"
+relationships:
+  - from: goal
+    to: leader
+    label: "目標"
+  - from: watch
+    to: leader
+    label: "知らせる"
+  - from: leader
+    to: work
+    label: "課題を出す"
+  - from: work
+    to: verify
+    label: "報告"
+  - from: verify
+    to: leader
+    label: "確かめて戻す"
+  - from: leader
+    to: human
+    label: "人の判断"
+omitted:
+  - item: "窓口と、外からの知らせ"
+    reason: "伝えたいことは置き場の分離。窓口は外の知らせをリーダーへ渡す入口であり、目標・作業・停止・人の判断の置き場ではない"
+  - item: "作業の記録と、毎朝の会話の入れ替え"
+    reason: "続きの拾い方であり、4つの置き場の関係ではない。本文の核心ポイントに残す"
+  - item: "2分おきのリーダー起こし"
+    reason: "止まったリーダーへ続きを渡す別プログラム。10分おきの見張りとは別で、この1枚の関係に入れない"
+  - item: "10分おきの雛形配布と、同時4課題"
+    reason: "リーダーの決まりの配り方と同時数の上限。置き場の分離ではない"
+  - item: "前後3日の回数"
+    reason: "構造ではなく、具体例と限界の側にある"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 目標と作業と停止の置き場（目標は課題管理。作業は課題ごとの会話。停止の検知はプログラム。リーダーは報告と目標を突き合わせる。私の番は人の判断）"
+  - "### 目標と作業と停止の置き場 の mermaid（goal → leader、leader → work、work → verify → leader、watch → leader、leader → human）"
+  - "### 4つの役（リーダーは実装をせず課題ごとの作業会話を立てる。見張りは10分おきで会話を止めず消さない）"
+  - "### 雛形と作業会話（報告の確かめは、作業した会話とは別の会話が実行する）"
+  - "### 人の判断は私の番に置く（送信、公開、本番の変更、削除、お金）"
+  - "### 見張りが知らせる3つの場合（止まり、長引き、失敗。受け手は会話を立てた側）"

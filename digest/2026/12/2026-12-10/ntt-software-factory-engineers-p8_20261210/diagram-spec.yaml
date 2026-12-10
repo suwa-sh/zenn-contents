@@ -1,0 +1,50 @@
+type: structure
+title: "当日の合否に繋がる欄"
+message: "目の前の1件の合否は、受け入れ条件と挙動の照合で決める"
+source: "notes/zenn/articles/ntt-software-factory-engineers-p8_20261210.md"
+components:
+  - id: volume
+    label: "処理量"
+    meaning: "コミット数、並列数、トークン金額。稼働の信号"
+  - id: behavior
+    label: "挙動の照合"
+    meaning: "顧客が触る動作が保たれたか、変わったか"
+  - id: outcome
+    label: "顧客成果"
+    meaning: "困りごとの解消、利用、売上。週や月で見る"
+  - id: wip
+    label: "仕掛かり"
+    meaning: "人が同時に追う判断。容量の制約"
+  - id: acceptance
+    label: "受け入れ条件"
+    meaning: "その変更を出すかどうかの条件"
+  - id: decision
+    label: "当日の合否"
+    meaning: "目の前の1件を出すかどうか"
+groups:
+  - id: report
+    label: "完了報告"
+    members: [volume, behavior, outcome, wip]
+relationships:
+  - from: acceptance
+    to: decision
+    label: "この変更の条件"
+  - from: behavior
+    to: decision
+    label: "安い照合があるとき"
+omitted:
+  - item: "外側の保守の周回、お金、認知容量、仕様、仕事の列、本番"
+    reason: "工場の組み立てであり、完了報告の欄と当日の合否の関係ではないため"
+  - item: "処理量から当日の合否への矢印"
+    reason: "記事は処理量を稼働の信号にとどめ、目の前の1件の合否には使わないため。無い矢印で表す"
+  - item: "顧客成果と仕掛かりから当日の合否への矢印"
+    reason: "顧客成果は週や月の別欄で、仕掛かりは容量の制約であり、当日の合否そのものではないため"
+  - item: "配送の五指標、CodeScene の数値、約70%と約45%"
+    reason: "週や月の観測、または具体例と注意点に残し、この1枚の関係には入れないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "目の前の変更を出すときの分け方: 出すかどうかは、その変更の受け入れ条件と、顧客が触る挙動の検証で決める。コミット数、並列エージェント数、トークン金額は、その合否に使わない"
+  - "完了報告に置く四つの欄: 工場の処理量、観測できる挙動、顧客成果、同時に追う作業数"
+  - "目の前の変更を出すときの分け方: 挙動の合否は、フレームハッシュやシナリオのように安く、頻繁で、偽装しにくいときに使う"

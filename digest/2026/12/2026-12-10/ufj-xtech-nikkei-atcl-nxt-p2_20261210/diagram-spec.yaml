@@ -1,0 +1,54 @@
+type: behavior
+title: "識別だけでは代金は止まらない"
+message: "識別だけでは代金は止まらない。社内は権限の付与、商流は決済の受付で止める"
+source: "notes/zenn/articles/ufj-xtech-nikkei-atcl-nxt-p2_20261210.md"
+steps:
+  - id: identify
+    label: "識別"
+    meaning: "誰のエージェントかを言える。代金は止まらない"
+  - id: grant
+    label: "権限の付与"
+    meaning: "何をいくらまで任せるかを言える。相手が守るとは限らない"
+  - id: accept
+    label: "決済の受付"
+    meaning: "委任の外なら、代金を動かさない"
+  - id: reverse
+    label: "返品と紛議"
+    meaning: "動いてしまった代金を、誰が調べて誰が返すか"
+groups:
+  - id: internal
+    label: "社内"
+    members: [identify, grant]
+  - id: commerce
+    label: "商流"
+    members: [accept]
+  - id: after
+    label: "受付のあと"
+    members: [reverse]
+transitions:
+  - from: identify
+    to: grant
+    label: "順"
+    note: "説明用。記事の図の左から右の順であり、記事にない仕組みではない"
+  - from: grant
+    to: accept
+    label: "他社へ"
+  - from: accept
+    to: reverse
+    label: "通過後"
+omitted:
+  - item: "5社、NE、大塚商会、Google Cloud の役割"
+    reason: "伝えたいことは代金を止める境界の順であり、検討する主体の一覧は別の話のため"
+  - item: "Creclude、Visa、Mastercard"
+    reason: "境界の順に直接乗らない。本文の注意点に残す"
+  - item: "取引記録の保存と共有"
+    reason: "記事は記録を受付の判断材料とし、止める地点そのものには数えていない"
+  - item: "各境界の意味の説明文"
+    reason: "画像のラベルは短い名だけにし、意味は本文に残す"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "損失を止める地点は四つある（識別 → 権限の付与 → 決済の受付 → 返品と紛議）"
+  - "会社の外に出る前の誤操作は、識別と権限の付与で止める。商流に出たあとは決済の受付。受付を通過したあとは返品と紛議"
+  - "社内の費用と商流の代金は同じ境界で止めない"

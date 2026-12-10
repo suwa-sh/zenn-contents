@@ -1,0 +1,59 @@
+source:
+  title: "Software Factoryのあと、顧客成果と認知負荷を分けて見る"
+  url: null
+  path: "notes/zenn/articles/ntt-software-factory-engineers-p8_20261210.md"
+  primary:
+    - title: "竹﨑「Software Factory で実装量は爆増した。で、顧客の何が良くなった？」（2026-12-09）"
+      url: "https://engineers.ntt.com/entry/advent20261209-software-factory/entry"
+    - title: "Adam Tornhill, CodeScene ケーススタディ（2026-09-24）"
+      url: "https://codescene.com/blog/case-study-refactoring-at-scale-with-agents"
+    - title: "DORA ガイド（2026-01-05 更新）"
+      url: "https://dora.dev/guides/dora-metrics-four-keys/"
+  retrieved_at: "2026-12-11"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "この論考は、コミット数やトークン金額や、エージェントを同時に動かす数を、出荷の合否に使いません。"
+key_points:
+  - claim: "工場は、エージェントが作り検査する周回と、人が仕組みを保守する周回と、本番前の人の判断で組みます。"
+    evidence: "Software Factoryとは / まとめ"
+    status: fact
+  - claim: "お金は予算で足せますが、人が一度に追える量は 1 人分のままでは足しにくいです。"
+    evidence: "Software Factoryとは / まとめ（お金は予算で足せる。人の認知容量は 1 人分のままでは足しにくい）"
+    status: fact
+  - claim: "顧客成果は、困りごとの解消や利用や売上です。週や月で見え、一つの変更との因果は切りにくいです。"
+    evidence: "Software Factoryとは（顧客成果の定義。週や月でしか分からず、一つの変更との因果も切り出しにくい）"
+    status: fact
+  - claim: "完了報告は、処理量、顧客が触る挙動、顧客成果、人が同時に追う作業数の四欄です。"
+    evidence: "完了報告に置く四つの欄（工場の処理量はコミット数、並列数、トークン金額、エージェント時間） / まとめ"
+    status: fact
+  - claim: "挙動の合否は、安くて何度も使え、偽装しにくい照合があるときに使います。"
+    evidence: "目の前の変更を出すときの分け方（オラクルが安く、頻繁で、偽装しにくいとき）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "目の前の1件の合否は、受け入れ条件と挙動の照合で決める"
+    reason_needed: "四欄のうち、当日の合否へ繋がるものと、報告に残すものを1枚で分けるため"
+example:
+  description: "あるゲームの改修事例では、処理量は約 4,000 ドルと 2,903 コミットまで書けます。挙動は、照合が一致し、遊び方は前と同じだったところまでです。顧客成果と、人が同時に追う件数は、その記事では空欄です。"
+  hypothetical: false
+  evidence: "完了報告に置く四つの欄（CodeScene の事例で欄を埋める） / CodeScene が測定した数"
+applicability:
+  - "完了報告の欄を、出荷の前に分けるときです。"
+  - "目の前の変更を、本番へ出すときです。"
+decision_criteria:
+  - "挙動の合否を、安くて何度も使え、偽装しにくい照合があるときだけ使っていますか。"
+  - "その変更の受け入れ条件を、合否に使っていますか。"
+  - "安い照合が判断を置き換えられないときだけ、同時に動かす数の上限を顧客成果より先にかけていますか。"
+  - "同時に追う数が先に上限へ達するとき、その上限を顧客成果より先にかけていますか。"
+  - "週や月の変更の速さと安定さを、1 件の理由にしていませんか。"
+limitations:
+  - "確認した公開本文に、工場の売上、解約、利用の測定値はありません。"
+  - "コードの点数の上下は、顧客成果の欄に入れません。"
+  - "変更の速さと安定さは、週や月に見た数として残します。"
+  - "同時に追う数に上限を置いて、試して分かることが減った、という測定は、挙げた公開ページにありません。"
+unknowns:
+  - "確認した公開本文に、工場の売上、解約、利用の測定値はありません。"
+  - "同時に追う数に上限を置いて、試して分かることが減った、という測定は、挙げた公開ページにありません。"
+reviewed: true

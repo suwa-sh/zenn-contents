@@ -1,0 +1,61 @@
+source:
+  title: "文章だけの経営指標をOKFとApache Ossieでモデル化する"
+  url: null
+  path: "notes/zenn/articles/google-cloud-okf-apache-ossie-p5_20261210.md"
+  primary:
+    - title: "Accurate, trustworthy agents via OKF concepts and Apache Ossie models"
+      url: "https://cloud.google.com/blog/products/data-analytics/using-okf-with-apache-ossie-to-model-business-metrics/"
+    - title: "Open Knowledge Format specification, Version 0.3 (commit dfef2d1)"
+      url: "https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1/SPEC.md"
+    - title: "OKF use case usecases/ossie/README.md (commit dfef2d1)"
+      url: "https://github.com/open-knowledge-format/open-knowledge-format/blob/dfef2d1/usecases/ossie/README.md"
+    - title: "Apache Ossie core spec 0.3.0.dev0 (commit a31efbc)"
+      url: "https://github.com/apache/ossie/blob/a31efbc/core-spec/spec.md"
+  retrieved_at: "2026-12-11"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "OKF概念は、Ossieのモデルファイルを指します。財務とずれうる指標にだけ、切り口の一覧を足します。"
+key_points:
+  - claim: "計算に渡すのは、式のある指標だけです。"
+    evidence: "## 渡す指標を三つの位置で分ける（業務文脈は数を計算させない。文章だけの指標は計算の入力にしない）"
+    status: fact
+  - claim: "文章だけの指標は、Ossieの式へ書いてから渡します。"
+    evidence: "## 渡す指標を三つの位置で分ける（式を Ossie の expression に書き、ハッシュを残してからモデル化された指標として渡す）"
+    status: fact
+  - claim: "段階1のOKF概念は、モデルファイルのパスとハッシュだけを持ちます。"
+    evidence: "### 知識の単位と二段階（段階1はパスと、レビューした内容のハッシュ）"
+    status: fact
+  - claim: "段階2で一覧に無い切り口は、その一覧を読む側では使いません。"
+    evidence: "### 知識の単位と二段階（許可リストに無い切り口は、このキーを読むコンシューマがその指標では使わない）"
+    status: fact
+  - claim: "クエリの組み立てと実行は、既存の実行系が行います。"
+    evidence: "### 式の置き場所（既存のクエリ実行系が SQL の生成と実行を行う。OKF も Ossie のモデル定義層も実行しない）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "OKF概念はモデルファイルを指し、実行は既存の仕組みが行う"
+    reason_needed: "知識の三つの位置と、式を置くファイルと、実行する仕組みが別であることを1枚で分けるため"
+example:
+  description: "同じ時間の軸でも、月末の年間経常収益は月次が意味を持つ。継続率は四半期か年で、月次の平均はその継続率にならない。"
+  hypothetical: false
+  evidence: "## 渡す指標を三つの位置で分ける（同じ項目でも指標によって正しさが違う。月次の平均は四半期の継続率にならない）"
+applicability:
+  - "式の無い指標を、計算の入力にする前です。"
+  - "継続率の切り口から個人名を外すときです。"
+decision_criteria:
+  - "レビューしたハッシュを残しましたか。"
+  - "財務とずれうる指標に、切り口の一覧がありますか。"
+  - "コピーする定義を、0.1.1 のピンに固定しましたか。"
+  - "複数表の指標を、書いただけでは同じ数になるとは扱わないと決めましたか。"
+limitations:
+  - "大多数の指標は一覧が無く、個人名で切っても受理されます。"
+  - "切り口の一覧は、データ倉庫の権限ではありません。"
+  - "ハッシュが違う概念を計算しない扱いは、守らなければならない決まりではありません。"
+  - "例のピンは 0.1.1 の faf581054dcf7964d5fe0ceae7d6f415c8ce32a5 です。未リリースの版とは形が違います。"
+  - "どの製品が、SQLで問い合わせる接口の意味を実装するかは、一次資料では未定です。"
+unknowns:
+  - "0.1.1 の例を未リリース版の validator にかけた終了コードは、公開された手順にありません。"
+  - "どの製品が、SQLで問い合わせる接口の意味を実装するかは、一次資料では未定です。"
+reviewed: true

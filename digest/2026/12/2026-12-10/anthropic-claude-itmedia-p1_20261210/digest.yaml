@@ -1,0 +1,65 @@
+source:
+  title: "Claudeは実運用の暗号を破る新規手法の開発を全顧客に禁止した"
+  url: null
+  path: "notes/zenn/articles/anthropic-claude-itmedia-p1_20261210.md"
+  primary:
+    - title: "Anthropic Usage Policy（Effective Dec 8, 2026）"
+      url: "https://www.anthropic.com/legal/aup"
+    - title: "Changelog: Updates to our Usage Policy and cyber safeguards for cryptanalysis（Dec 8, 2026）"
+      url: "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    - title: "Refusals and fallback"
+      url: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    - title: "Cyber Verification Program"
+      url: "https://support.claude.com/en/articles/14604842-cyber-verification-program"
+    - title: "Anthropic と OpenAI の共同声明（Dec 5, 2026）"
+      url: "https://www.anthropic.com/news/joint-statement-cryptography"
+  retrieved_at: "2026-12-11"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "2026年12月8日から、Claudeは広く使われる暗号を破る新規または改良した手法の開発を全顧客に禁じます。"
+key_points:
+  - claim: "1つ目は、旧方式や非推奨を含む、広く使われる暗号を破る新規または改良した手法の開発です。2つ目は、その根拠になる数学を解く新規または改良した手法の開発です。"
+    evidence: "禁止される2項目 / プロンプトをどの区分に置くか（Usage Policy の2項目。legacy と deprecated を含む）"
+    status: fact
+  - claim: "公開済みの成果を学び、教え、説明すること、使用と実装、新しい方式の設計、無関係な数学は残ります。どれも、この2つの開発に使わない場合だけです。"
+    evidence: "禁止目的に使わない限り残る行為"
+    status: fact
+  - claim: "実行時の拒否は、cyber（危険な依頼の拒否）と cryptanalysis（暗号と根拠の数学）の両方で返り得ます。"
+    evidence: "実行時に拒否が返るモデル（2026年12月10日取得の拒否ガイド。category cyber と cryptanalysis）"
+    status: fact
+  - claim: "暗号の拒否は、危険な依頼を止める強さの調整の対象外です。"
+    evidence: "実行時に拒否が返るモデル（CVP は暗号の拒否を外さない） / Cyber Verification Program の Help Center"
+    status: fact
+  - claim: "別のモデルが答えても、契約上の禁止は解けません。"
+    evidence: "契約、拒否、再送は別の層 / 別モデルが答えても禁止は解けない"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "別モデルが答えても、契約の禁止は解けない"
+    reason_needed: "契約の禁止、実行時の拒否、再送が別の層であることを1枚で分けるため"
+example:
+  description: "公開済み成果の説明は、2つの開発に使わないとき除外。アプリへの暗号追加は制限する意図がない作業。広く配備された方式を破る新規や改良した手法の開発は禁止。"
+  hypothetical: false
+  evidence: "4つの区分（公開済みの成果を説明させる入力は1行目。アプリへの暗号化の追加は2行目。新しい手順の開発は3行目）"
+applicability:
+  - "Claudeへ暗号の作業を送る前です。"
+  - "モデル名で許可を分けているときです。"
+  - "耐量子の方式へ移す計画と、モデル利用を別にするときです。"
+decision_criteria:
+  - "作業名が移行検証でも、中身は新しい破り方の探索ですか。"
+  - "モデルを使ってよいかの分類を、移行完了の前に始めていますか。"
+  - "cyber の拒否を、すべて暗号の拒否に数えていますか。"
+limitations:
+  - "見出しの「暗号解読の禁止」は、条文の2項目より広いです。"
+  - "影響の見込みは、暗号作業に限らないOpusの全セッションの0.006%未満です。"
+  - "実行時の判定は、規約が残す新しい方式の設計も止め得ます。"
+  - "実行時の拒否を広げた先は、Opus 5.5、Fable 5.2、Mythos 5.2です。"
+  - "公開済みの攻撃を自分のシステムで再現することは、説明と開発のどちらにも読めます。"
+unknowns:
+  - "公開済みの攻撃を自分のシステムで再現することが、開発に当たるかは条文が直接書いていません。"
+  - "政府向け契約の一般文が、この節を調整した実例があるかは公開規約からは分かりません。"
+  - "12月2日の文書が踏まえた発見と、12月5日の共同声明が同一かは、一次資料だけでは特定できません。"
+  - "「広く使われている」は、標準名や利用率では定義されていません。"
+reviewed: true

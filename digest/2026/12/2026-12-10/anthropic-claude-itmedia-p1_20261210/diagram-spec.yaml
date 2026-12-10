@@ -1,0 +1,62 @@
+type: structure
+title: "別モデルが答えても禁止は解けない"
+message: "別モデルが答えても、契約の禁止は解けない"
+source: "notes/zenn/articles/anthropic-claude-itmedia-p1_20261210.md"
+components:
+  - id: input
+    label: "利用者の入力"
+    meaning: "Claudeへ送る入力"
+  - id: ban
+    label: "開発を禁止"
+    meaning: "実運用の暗号を破る新しい手法と、その安全性の根拠になる数学を解く新しい手法の開発"
+  - id: allow
+    label: "除外される行為"
+    meaning: "公開済みの学習、使用と実装、新しい方式の設計、無関係な数学。禁止目的に使わない場合"
+  - id: live
+    label: "実行時の拒否"
+    meaning: "cyber と cryptanalysis。名指しされたモデルでは暗号を破る研究も覆い得る"
+  - id: retry
+    label: "別モデルへ再送"
+    meaning: "拒否ガイドが書く、別のモデルへの再送"
+  - id: still
+    label: "再送先にも規約"
+    meaning: "再送先にも利用規約が適用される"
+groups:
+  - id: contract
+    label: "契約"
+    members: [ban, allow]
+  - id: runtime
+    label: "実行時"
+    members: [live, retry, still]
+relationships:
+  - from: input
+    to: ban
+    label: "利用規約"
+  - from: input
+    to: allow
+    label: "利用規約"
+  - from: input
+    to: live
+    label: "実行時に判定"
+  - from: live
+    to: retry
+    label: "拒否のあと"
+  - from: retry
+    to: still
+    label: "規約は残る"
+omitted:
+  - item: "利用規約を、禁止と除外の親ノードとして独立に描くこと"
+    reason: "契約の枠にまとめた。入力から禁止と除外への矢印「利用規約」が、入力、利用規約、禁止または除外の経路です。"
+  - item: "cyber と cryptanalysis を別ノードにすること"
+    reason: "どちらも拒否のあと再送へ進み、再送先に規約が残る点は同じなので、実行時の拒否にまとめました。"
+  - item: "拒否の強さを調整する制度に入っても暗号の拒否は外れないこと"
+    reason: "再送しても禁止は解けない、という1枚のメッセージの矢印には載せず、本文の核心に残します。"
+  - item: "0.006%、モデルが3つであること、共同声明、移行の棚卸し"
+    reason: "層の分かれ方には不要なため。"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "契約、拒否、再送は別の層（図の上段が契約。下段は拒否ガイドの category。再送で応答が返ることと、契約上の禁止が解けることは別）"
+  - "禁止される2項目 / 禁止目的に使わない限り残る行為"
+  - "別モデルが答えても禁止は解けない"
