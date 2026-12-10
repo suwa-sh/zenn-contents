@@ -7,11 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (756)
+## Articles: 下書き (758)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-10 | [🔐 Claudeは実運用の暗号を破る新規手法の開発を全顧客に禁止した](articles/anthropic-claude-itmedia-p1_20261210.md) | Claude, Security, Cryptography, Governance |
+| 2026-12-10 | [🧭 文章だけの経営指標をOKFとApache Ossieでモデル化する](articles/google-cloud-okf-apache-ossie-p5_20261210.md) | GoogleCloud, OSS, AIAgent, SemanticLayer |
+| 2026-12-10 | [⚖️ Microsoftが提案する公開前審査と自律的自己改良の境界](articles/microsoft-ai-itmedia-co-jp-p3_20261210.md) | Microsoft, AI, Governance, Security |
 | 2026-12-10 | [🏦 7社が購買エージェントの識別・権限・誤購入の役割分担を整理し始める](articles/ufj-xtech-nikkei-atcl-nxt-p2_20261210.md) | AIAgent, Fintech, Security, Governance |
 | 2026-12-09 | [💳 ワンバンクAIカードは入金した残高でAIの支払いを区切るVisaプリペイド](articles/ai-itmedia-co-jp-2612-p8_20261209.md) | AI, Fintech, Visa, Security |
 | 2026-12-09 | [🧭 モデルが上がったらハーネスの足場をいつ外すか](articles/claude-dev-unhobbling-agent-p1_20261209.md) | Claude, AIAgent, ClaudeCode, LLM |
