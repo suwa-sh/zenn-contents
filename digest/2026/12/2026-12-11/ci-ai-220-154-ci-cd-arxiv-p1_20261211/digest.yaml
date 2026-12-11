@@ -1,0 +1,54 @@
+source:
+  title: "CIのAI修復をマージ後まで追うと、220件中154件が確認だった"
+  url: null
+  path: "notes/zenn/articles/ci-ai-220-154-ci-cd-arxiv-p1_20261211.md"
+  primary:
+    - title: "Automated Diagnosis and Repair of Failing Tests in Continuous Integration: A Production System"
+      url: "https://arxiv.org/abs/2612.14604"
+  retrieved_at: "2026-12-12"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "Eon（バックアップ会社）は、人のマージ翌日以降、元エラーが戻らず再試行なしで足りる回数成功したものを確認とします。"
+key_points:
+  - claim: "人がマージしたエージェントのプルリクエスト186件が扱った個別障害は220件です。"
+    evidence: "数が指す単位"
+    status: fact
+  - claim: "2026年10月11日時点では、確認154件、再発18件、観測中48件です。"
+    evidence: "確認の規則 / 数が指す単位"
+    status: fact
+  - claim: "確認は、元の失敗が戻らず、再試行なしの成功が必要回数（失敗率から決める）に達した状態です。同じ名前とファイルの複製は、全部が通った実行だけを1成功にします。"
+    evidence: "確認の規則"
+    status: fact
+  - claim: "89.5%は、観測中を分母から外したあとの割合です。"
+    evidence: "確認ラベルと割合"
+    status: fact
+  - claim: "数えるのは、マージの翌日（UTC）以降の実行だけです。"
+    evidence: "確認の規則"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "確認のあとでも、元のエラーが戻れば再発へ移る"
+    reason_needed: "人がマージした時点は観測中であり、確認は必要回数のあとで、その後も再発へ覆るため"
+example:
+  description: "通る実行が混ざるテストでは、一度の成功は修正前の成功と区別できません。"
+  hypothetical: false
+  evidence: "間欠的な失敗では 1 回の成功が区別できない"
+applicability:
+  - "たまに落ちるテストをマージ後の実行で閉じるとき"
+decision_criteria:
+  - "失敗率の出し方を残したか"
+  - "確認のあとにも元のエラーが戻ったかを見ているか"
+  - "確認と再発と観測中の3つを並べて出しているか"
+  - "別エラーの実行を成功と再発から外したか"
+limitations:
+  - "直していない障害と比べていないので、確認は修正が止めた割合にはなりません。自然に静まった障害でも、同じ確認が付き得ます。"
+  - "必ず落ちると誤ると、稀な障害を3回の成功で確認にします。"
+  - "待ちや再試行を増やした変更は、確認が付いても原因を除いたことにはなりません。"
+  - "この数は、エージェント製品の性能としては使えません。"
+  - "マージ当日に元エラーが戻った件数は、論文に書かれていません。"
+unknowns:
+  - "マージ当日に元のエラーが戻った件数は、論文に書かれていません。"
+  - "コーディングエージェントの製品名と、診断モデル切替の時刻は、論文にありません。"
+reviewed: true

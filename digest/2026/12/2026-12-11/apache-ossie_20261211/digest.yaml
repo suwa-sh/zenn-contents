@@ -1,0 +1,60 @@
+source:
+  title: "Apache Ossieで注文数を定義し、Python SDKと検証器で確かめる"
+  url: null
+  path: "notes/zenn/articles/apache-ossie_20261211.md"
+  primary:
+    - title: "Apache Ossie"
+      url: "https://ossie.apache.org/"
+    - title: "式言語 expression_language.md (commit b8040d4)"
+      url: "https://github.com/apache/ossie/blob/b8040d4b194741254c2f63b0ecdd2f744862acf7/core-spec/expression_language.md"
+    - title: "Wide Table Query Interface (commit b8040d4)"
+      url: "https://github.com/apache/ossie/blob/b8040d4b194741254c2f63b0ecdd2f744862acf7/core-spec/wide_table_semantics.md"
+    - title: "最小例 examples/minimal.yaml (commit b8040d4)"
+      url: "https://github.com/apache/ossie/blob/b8040d4b194741254c2f63b0ecdd2f744862acf7/examples/minimal.yaml"
+  retrieved_at: "2026-12-12"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Apache Ossieは、指標の粒度と式を文書に書き、検証器とPythonで確かめます。"
+key_points:
+  - claim: "表をつなぐ問い合わせも、集計の軸と指標だけの問い合わせも、仕様は確定前です。"
+    evidence: "## 特徴（Layer 2 と Layer 3 はドラフト）"
+    status: fact
+  - claim: "渡せる定義の範囲は、相手が実装したところまでです。"
+    evidence: "## 特徴（各ツールがどの層を実装しているかで、共有できる範囲が決まる）"
+    status: fact
+  - claim: "一つの表だけで定義できる注文数は、その表の指標にすると参照範囲が明確です。複数の表を組む指標は、文書の直下に置きます。"
+    evidence: "## ベストプラクティス（注文表だけで定義できる注文数はデータセット内の指標にすると参照範囲が明確。複数表の指標はモデル直下）"
+    status: fact
+  - claim: "利用者は結合を書かず、集計の軸と指標を渡します。実行側は、表をつないだときと同じ結果を返せば足ります。"
+    evidence: "### ワイドテーブルで問い合わせる（利用者は結合を書かない。実装は同じ結果を返せば足り、SQL テキストの生成は不要）"
+    status: fact
+  - claim: "時間型の列は、仕様では時間軸になる既定でも、Python は時間軸にしない場合があります。"
+    evidence: "## データ（is_time を省略すると時間型は true。dimension が無い列は SDK が false）/ ## 注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "注文数の式は文書に書き、確かめてからエンジンへ渡す"
+    reason_needed: "定義の検査と、結合を書かない問い合わせが、同じ文書から分かれるため"
+example:
+  description: "軸と指標の問い合わせでは、一つの集計が複数の表の列を使うとエラーになります。注文の金額を顧客の人数で割る式は、表ごとに集計してから割るので書けます。"
+  hypothetical: false
+  evidence: "## ベストプラクティス（SUM(order_lines.quantity * products.price) はエラー。SUM(orders.amount) / COUNT(DISTINCT customers.customer_id) は表ごとの集計の組み合わせ）"
+applicability:
+  - "ダッシュボードと AI の対話で、注文数をそろえるときです。"
+  - "明細と結合しても、注文の粒度で数えるときです。"
+  - "地域別の売上と返品を、一つの問い合わせで出すときです。"
+decision_criteria:
+  - "検証器の終了コードは 0 ですか。"
+  - "時間軸の列に、is_time（時間軸の印）を書きましたか。"
+  - "注文数の式を、Python で読み戻せましたか。"
+  - "期待する列と値を、結果と照合しましたか。"
+limitations:
+  - "対象は 2026年12月11日時点の開発版 0.3.0.dev0 です。"
+  - "絞り込みの列が複数の表にまたがるときは、表をつなぐ問い合わせを使います。"
+  - "同じ対象が複数の地域に現れると、地域別のユニーク件数の合計は全体を上回ります。"
+  - "軸と指標で問い合わせた結果の、行の並びは定義されません。"
+  - "公式の Python パッケージは、PyPI にありません。"
+unknowns: []
+reviewed: true

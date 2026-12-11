@@ -1,0 +1,58 @@
+type: structure
+title: "注文数を確かめてから問い合わせる"
+message: "注文数の式は文書に書き、確かめてからエンジンへ渡す"
+source: "notes/zenn/articles/apache-ossie_20261211.md"
+components:
+  - id: model
+    label: "モデル文書"
+    meaning: "YAML。注文表は1行が1注文で、注文数の式を持つ"
+  - id: validator
+    label: "検証器"
+    meaning: "文書の構造、名前の参照、式を検査する"
+  - id: python
+    label: "Python"
+    meaning: "注文数の式を文書から読み戻す"
+  - id: query
+    label: "問い合わせ"
+    meaning: "切り口、指標、絞り込み。利用者は結合を書かない"
+  - id: engine
+    label: "対応エンジン"
+    meaning: "モデル上の関係から、一意にたどれる結合を使う"
+  - id: warehouse
+    label: "データ倉庫"
+    meaning: "モデルが指す物理の表を持つ"
+groups:
+  - id: check
+    label: "定義を確かめる"
+    members: [validator, python]
+relationships:
+  - from: model
+    to: validator
+    label: "検査"
+  - from: model
+    to: python
+    label: "式を読む"
+  - from: model
+    to: engine
+    label: "定義を渡す"
+  - from: query
+    to: engine
+    label: "切り口と指標"
+  - from: engine
+    to: warehouse
+    label: "表を読む"
+omitted:
+  - item: "仕様の4つの層、オントロジー、変換器、データカタログ"
+    reason: "図は注文数の定義を確かめてエンジンへ渡す関係だけを示す。層の草案と時間軸のずれは本文に残す"
+  - item: "BI ツールと AI エージェント"
+    reason: "問い合わせを渡す側として、問い合わせの箱に畳んだ"
+  - item: "適合試験とポータビリティ報告"
+    reason: "文書を変えたあとの確認手順であり、定義を渡す関係には入れない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### コンポーネント図（モデル文書を、検証器と Python SDK が読む）"
+  - "### Python で注文数の定義を読み戻す（OssieSemanticModel.from_ossie_yaml が式を読む）"
+  - "### システムコンテキスト図（モデルとクエリの意味をエンジンへ渡し、エンジンは source が指す表を倉庫から読む）"
+  - "### ワイドテーブルで問い合わせる（利用者は結合を書かない。次元と指標とフィルタを渡す）"

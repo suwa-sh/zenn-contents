@@ -1,0 +1,46 @@
+type: behavior
+title: "マージ後の判定"
+message: "確認のあとでも、元のエラーが戻れば再発へ移る"
+source: "notes/zenn/articles/ci-ai-220-154-ci-cd-arxiv-p1_20261211.md"
+states:
+  - id: review
+    label: "レビュー待ち"
+    meaning: "エージェントがプルリクエストを人に渡した時点"
+  - id: watch
+    label: "観測中"
+    meaning: "人がマージした時点。再発が無く、再試行なしの成功が必要回数に達していない"
+  - id: done
+    label: "確認"
+    meaning: "再発が無く、必要回数の成功に達した"
+  - id: back
+    label: "再発"
+    meaning: "マージ前の失敗が戻った"
+transitions:
+  - from: review
+    to: watch
+    label: "人がマージ"
+  - from: watch
+    to: done
+    label: "翌日以降に必要回数"
+  - from: watch
+    to: back
+    label: "元のエラーが戻る"
+  - from: done
+    to: back
+    label: "必要回数のあとでも戻る"
+omitted:
+  - item: "別のエラーで落ちた実行"
+    reason: "成功にも再発にも数えない。3状態の遷移そのものではない"
+  - item: "診断、信頼度の関門、修復のプルリクエストを開くまで"
+    reason: "伝えたいことはマージ後の判定だけ"
+  - item: "必要回数の計算式と、失敗率の出し方"
+    reason: "図は状態の移り方だけを示す"
+  - item: "マージ当日の実行"
+    reason: "数えない。観測中から確認への矢印のラベル「翌日以降」に含めた"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "修復票に残す欄: 人に渡した時点はレビュー待ち、人がマージした時点は観測中、必要回数で確認へ移る"
+  - "確認の規則: マージ翌日以降だけを見る。元の失敗が戻れば再発。必要回数のあとでも確認は再発へ覆る"
+  - "失敗から判定までの流れ: 状態は観測中、確認、再発。確認のあとも再発へ移ることがある"
