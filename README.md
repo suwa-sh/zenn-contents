@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (766)
+## Articles: 下書き (765)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -775,13 +775,13 @@
 | 2025-05-30 | [技術調査 - OpenStack Neutron](articles/openstack_neutron_20250530.md) |  |
 | 2025-05-29 | [🚀 技術調査 - Vercel](articles/vercel_20250529.md) | Vercel, フロントエンド, デプロイ, Next.js, パフォーマンス |
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
-|  | [🏭 Open Factory Specで読み解く開発エージェントの役割分担と承認フロー](articles/open-factory-spec-warp.md) | Warp, AI, Git, YAML |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (216)
+## Articles: 公開済み (217)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-12 | [🏭 Open Factory Specで読み解く開発エージェントの役割分担と承認フロー](articles/open-factory-spec-warp.md) | Warp, AI, Git, YAML |
 | 2026-12-10 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-08 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
 | 2026-12-05 | [⚙️ Amazon Ergo-1.0の仕様と注意点、推論先3パターンの選び方](articles/aws-amazon-ergo-publickey1-p1_20261202.md) | AWS, Bedrock, LLM, AIAgent, OpenWeight |

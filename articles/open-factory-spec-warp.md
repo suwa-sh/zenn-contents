@@ -3,7 +3,8 @@ title: "Open Factory Specで読み解く開発エージェントの役割分担�
 emoji: "🏭"
 type: "tech"
 topics: ["Warp", "AI", "Git", "YAML"]
-published: false
+published: true
+published_at: 2026-12-12
 ---
 
 Open Factory Spec（OFS）v0.1 は、開発エージェントの仕事を複数の実行基盤で扱えるよう、定義ファイルの形式を定めた仕様です。GitHub の Issue を受け付け、仕様変更を承認してから実装する例で、担当や承認条件を変えるとどのファイルに差分が出るかを追います。
