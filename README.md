@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (769)
+## Articles: 下書き (770)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -17,6 +17,7 @@
 | 2026-12-12 | [🧪 AIエージェントは指示を守ったか？ バグ修正で作る最初の評価テスト](articles/eval-engineering_20261212.md) | AI, Testing, ClaudeCode |
 | 2026-12-12 | [🔭 GPT-6.3 Astraの仕様と、既定モデルを替える前に見る条件](articles/gpt-6-3-astra-openai-index-p1_20261212.md) | OpenAI, Codex, AIAgent, LLM |
 | 2026-12-12 | [🔎 LangExtractの仕組みと使い方：LLMが抽出した語句を原文で確かめる](articles/langextract_20261212.md) | Python, LLM, Gemini, NLP |
+| 2026-12-12 | [🔭 成功したエージェント作業に残る二重実行をOpenTelemetryで追う](articles/opentelemetry-cncf-io-2026-p8_20261212.md) | OpenTelemetry, AIAgent, Observability, Tracing, GenerativeAI |
 | 2026-12-11 | [🦘 Apache Ossieで注文数を定義し、Python SDKと検証器で確かめる](articles/apache-ossie_20261211.md) | Apache, SQL, YAML, Python, BI |
 | 2026-12-11 | [🔁 CIのAI修復をマージ後まで追うと、220件中154件が確認だった](articles/ci-ai-220-154-ci-cd-arxiv-p1_20261211.md) | CICD, Testing, GitHubActions, AIAgent |
 | 2026-12-10 | [🧭 案件ごとに実装しないAIリーダーを置き、止まった会話を見張りが起こす](articles/ai-zenn-dev-activecore-ai-p10_20261210.md) | ClaudeCode, AIAgent, LLM |
