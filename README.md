@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (770)
+## Articles: 下書き (771)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-12 | [🧭 ドコモビジネスのAI上司は、管理職の判断基準を指示文に写して打ち合わせの前段に置く](articles/200-ai-itmedia-co-jp-2612-p10_20261212.md) | AIAgent, Microsoft, Copilot, Governance |
 | 2026-12-12 | [📐 AELで設計上の依存ルールをコードに結び付けて検査する](articles/ael_20261212.md) | Architecture, KCL, Rust, CI |
 | 2026-12-12 | [🔒 エージェントのスキルと指示を検疫の列に載せる](articles/cloud-google-products-identity-p4_20261212.md) | Security, AIAgent, GoogleCloud, SupplyChain |
 | 2026-12-12 | [🚧 マルチエージェントのコーディングループでガードレールをどこに置くか](articles/cloud-google-topics-developers-p6_20261212.md) | AIAgent, GoogleCloud, MultiAgent, Testing, CodeReview |
