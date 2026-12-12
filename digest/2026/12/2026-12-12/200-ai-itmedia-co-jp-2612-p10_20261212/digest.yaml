@@ -1,0 +1,58 @@
+source:
+  title: "ドコモビジネスのAI上司は、管理職の判断基準を指示文に写して打ち合わせの前段に置く"
+  url: null
+  path: "notes/zenn/articles/200-ai-itmedia-co-jp-2612-p10_20261212.md"
+  primary:
+    - title: "梅林日奈子「200人超の『AI上司』導入で、部下の働き方はどう変わった？」ITmedia NEWS 1頁"
+      url: "https://www.itmedia.co.jp/news/article/2612/10/2000003934/"
+    - title: "同 2頁"
+      url: "https://www.itmedia.co.jp/news/article/2612/10/2000003934/2"
+    - title: "Microsoft Learn, Declarative agent best practices"
+      url: "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/declarative-agent-best-practices"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "ドコモビジネス社内のAI上司は、管理職の判断基準を指示文に入れ、部下が打ち合わせ前に使います。"
+key_points:
+  - claim: "Microsoft Copilotのエージェントビルダーで、管理職ごとに自分用のAI上司を作ります。職種と役職で判断基準が違うためです。"
+    evidence: "### 管理職が指示文を入れ、推進部が環境を出す（当初は全社で1つ。判断基準が違い、管理職が自分のものを作る方式に変更）"
+    status: fact
+  - claim: "指示文（AIの振る舞いを決める文章）には、確認項目と回答の型に加え、判断基準・方針・価値観まで入れます。"
+    evidence: "### 画面、パネル、デモが返したもの（指示文に入るものとして本人が挙げたもの）"
+    status: fact
+  - claim: "部下は上司に頼む前にAI上司で資料を直します。"
+    evidence: "### 画面、パネル、デモが返したもの（椿田主査は本人に頼む前に直す。豊嶋氏の発言）"
+    status: fact
+  - claim: "最初の指示文は約30分で作り、公開後は部下のフィードバックで直します。"
+    evidence: "### 管理職が指示文を入れ、推進部が環境を出す"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "管理職の指示文で動くAI上司を、人の上司との打ち合わせの前に置く"
+    reason_needed: "指示文・AI上司・人の打ち合わせの順序と役割分担が、この事例の核心のため"
+example:
+  description: "AI上司は、顧客向けにCopilotを説明する資料に対し、ねぎらいのあと目的と説明相手を尋ねました。改善点を優先度の「高」と「中」に分け、修正箇所と次の行動を返しました。"
+  hypothetical: false
+  evidence: "### 画面、パネル、デモが返したもの（デモ）"
+applicability:
+  - "資料レビューで、毎回同じ点を指摘しているときです。"
+  - "管理職の判断基準を、文章にして組織で使いたいときです。"
+decision_criteria:
+  - "人事評価・対外への約束・例外の承認の判断者を、人に決めましたか。"
+  - "判断基準を、更新前提の仮説として書きましたか。"
+  - "指示文に無い質問で、同調しないか試しましたか。"
+  - "異動時に、確認項目と判断基準だけを新しい所有者へ移しますか。"
+  - "成否を、打ち合わせで初めて指摘された修正の数で見ますか。"
+limitations:
+  - "ITmediaの見出しは「200人超」ですが、本文の単位は「個」です。1個が何に当たるかは不明です。"
+  - "品質の根拠は、回答が上司本人の考えに「おおむね近い」という部下1人の声だけです。"
+  - "指示文に無い質問では、相手に同調する「イエスマン」になることがあります。"
+  - "上司が普段知っている背景は、毎回説明し直す必要があります。"
+  - "人事評価や例外の承認をAIに任せたかは、取材からは分かりません。"
+unknowns:
+  - "200個の数え方（人か、役職か、パネルか、試作品を含むか）"
+  - "評価・対外への約束・例外の承認をエージェントに委ねるか"
+  - "個々のAI上司がSharePointやメールを知識源に接続しているか"
+reviewed: true

@@ -1,0 +1,58 @@
+source:
+  title: "AIエージェントは指示を守ったか？ バグ修正で作る最初の評価テスト"
+  url: null
+  path: "notes/zenn/articles/eval-engineering_20261212.md"
+  primary:
+    - title: "Daniel Moka 氏の実験を紹介した投稿"
+      url: "https://x.com/dmokafa/status/2131025185046200740"
+    - title: "Anthropic による課題・試行・採点方法の解説"
+      url: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+    - title: "Claude Code の指示ファイルの仕様"
+      url: "https://code.claude.com/docs/en/memory#agents-md"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: research
+  secondary:
+    - architecture
+one_liner: "バグ修正の評価は、同じ報告で指示だけを変え、修正前後のテストと作業順を別々に数えます。"
+key_points:
+  - claim: "修正を実行する相手へ、同じ症状を指示の文面だけ変えて複数回渡し、成功回数を比べます。"
+    evidence: "導入 / ## エージェントの評価テストとは（指示を入れた版と外した版を複数回実行し、成功した回数を比べる）"
+    status: fact
+  - claim: "結果の合格は、修正後にテストが通り、実装だけ戻すと作業中に足したテストが落ちることです。"
+    evidence: "### コンポーネント図（結果） / ## 最初の評価テストの構築方法 の手順 3 / grade_trial の outcome"
+    status: fact
+  - claim: "作業順の合格は、テストの編集、そのテストの失敗、実装の編集の順です。"
+    evidence: "### コンポーネント図（軌跡） / 手順 4 / grade_trial の trajectory（test_edit < observed_failure < source_edit）"
+    status: fact
+  - claim: "Daniel Moka 氏の表では、先にテストを書く指示を短くしても、作業順の成功回数は長い指示と同じです。"
+    evidence: "## 評価の特徴（五語 Use TDD for bug fixes. と三文は、各モデルとも作業順 5/5。表は軌跡の成績）"
+    status: fact
+  - claim: "一部の相手では、指示を外すと作業順の成功回数が変わります。"
+    evidence: "## 評価の特徴（Sonnet 5.5 は指示なし 0/5、Opus 5.5 は 2/5、DeepSeek V4.1 Flash は 1/5。GPT 6.2 は 5/5 のまま）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "同じ依頼で指示だけを変え、修正前後のテストと作業順を別々に数える"
+    reason_needed: "結果と軌跡を一つの成功にまとめると、失敗が直ったのか手順が崩れたのか分からないため"
+example:
+  description: "Claude Code で動かした Sonnet 5.5 の作業順です。指示ありは 5 回とも成功し、指示なしは 0 回でした。依頼は、クーポン適用後の合計が負になる症状だけです。"
+  hypothetical: false
+  evidence: "## 評価の特徴（Sonnet 5.5 の行。三文 5/5、五語 5/5、指示なし 0/5。依頼は 15 ユーロの買い物に 20 ユーロのクーポン）"
+applicability:
+  - "作業の手順そのものを守らせる指示を、残すか決めるときです。"
+  - "指示を短くしても、作業順が保つか測るときです。"
+  - "実行する相手や環境を変える前に、成績を残すときです。"
+decision_criteria:
+  - "判断に使う指標を、実行前に決めましたか。"
+  - "依頼文は、症状だけですか。"
+  - "別のバグでも、同じ比較をしましたか。"
+limitations:
+  - "この表は、一件のバグについて各条件 5 回の作業順です。"
+  - "足したテストが不具合を見つけたかは、この表からは分かりません。"
+  - "修正を戻す検査で分かるのは、足したテストが修正前後を見分けたことまでです。"
+  - "依頼文に先にテストを書く文があると、指示を外しても答えが残ります。"
+  - "先にテストを書く短い指示の成功回数が、別のバグでも長い指示と同じかは、この表からは分かりません。"
+unknowns:
+  - "先にテストを書く短い指示の成功回数が、別のバグでも長い指示と同じかは、この表からは分かりません。"
+reviewed: true

@@ -1,0 +1,53 @@
+type: behavior
+title: "抽出語句を原文の位置へ戻す"
+message: "モデルは語句を選び、文字位置は原文との照合で付ける"
+source: "notes/zenn/articles/langextract_20261212.md"
+components:
+  - id: instruction
+    label: "指示と見本"
+    meaning: "何を取り出すかの指示と、分類と語句の見本"
+  - id: source
+    label: "原文"
+    meaning: "処理する文書。長文は小さなまとまりに分ける"
+  - id: model
+    label: "言語モデル"
+    meaning: "語句の選択と分類だけを返す。文字位置は返さない"
+  - id: align
+    label: "整列"
+    meaning: "モデルの語句を原文の語と照合し、文字位置を探す"
+  - id: result
+    label: "抽出結果"
+    meaning: "分類と語句に、文字区間が付くか、位置なしで残る"
+relationships:
+  - from: instruction
+    to: model
+    label: "見本を渡す"
+  - from: source
+    to: model
+    label: "文書の一部を渡す"
+  - from: model
+    to: align
+    label: "選んだ語句"
+  - from: source
+    to: align
+    label: "語を照合"
+  - from: align
+    to: result
+    label: "区間または位置なし"
+omitted:
+  - item: "Gemini、OpenAI、Ollama、コミュニティ provider、Cloud Storage"
+    reason: "推論先の選択は、語句と位置の分担に関係しないため"
+  - item: "ChunkIterator、QAPromptGenerator、Resolver、visualize、JSONL 保存"
+    reason: "プロンプト組立と保存は、照合で位置が付く流れの中間詳細のため"
+  - item: "動的計画法、連続一致、最長共通部分列、複数パスの優先"
+    reason: "整列の手順は 1 つの箱にまとめ、図の主張は位置を誰が付けるかだけにするため"
+  - item: "UnicodeTokenizer、AlignmentStatus の各値"
+    reason: "日本語の分け方と一致の強さは、流れの箱に入れないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 特徴（モデルは語句の選択と分類。位置は Python が原文と照合。置けなかった結果も返る。長文はチャンク）"
+  - "## 構造 / システムコンテキスト図（文書の一部と抽出例を推論先へ送る）"
+  - "## 構造 / コンテナ図（Resolver のあと WordAligner が原文の対応箇所を探す）"
+  - "## 利用方法（応答例に文字位置は無く、整列のあと開始 5、終了 7 になる）"

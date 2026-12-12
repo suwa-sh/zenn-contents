@@ -1,0 +1,58 @@
+source:
+  title: "成功したエージェント作業に残る二重実行をOpenTelemetryで追う"
+  url: null
+  path: "notes/zenn/articles/opentelemetry-cncf-io-2026-p8_20261212.md"
+  primary:
+    - title: "How to trace multi-stage AI agent workflows with OpenTelemetry"
+      url: "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry/"
+    - title: "examples/otel-agent-workflows"
+      url: "https://github.com/atlassian-labs/agentic-development-starter-kit/tree/main/examples/otel-agent-workflows"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "CNCFのサンプルは、成功した作業の差戻しを新しい段階スパンに残します。"
+key_points:
+  - claim: "1回の実行の親はワークフロー、子は段階の試行です。"
+    evidence: "トレースの3層"
+    status: fact
+  - claim: "差戻しは、同じ親の下の新しい段階スパンに残ります。"
+    evidence: "差し戻しと失敗の記録の仕方"
+    status: fact
+  - claim: "上限を超えない差戻しの実行は、成功のままです。上限を超えると、成功にせず止まります。"
+    evidence: "差し戻しと失敗の記録の仕方"
+    status: fact
+  - claim: "やり直しとして数えるのは、レビューが差戻しを返したときだけです。"
+    evidence: "何を「やり直し」として数えるか"
+    status: fact
+  - claim: "トークンの使用量カウンタには、差戻しや試行の属性がありません。"
+    evidence: "カウンタの属性では差し戻しを切れない"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "差戻しは、成功した1本のトレースの中の新しい段階スパンに残る"
+    reason_needed: "差戻しは最初の段階を開き直さず、同じ親の子として並ぶため"
+example:
+  description: "差戻しが1回ある実行では、実装の段階スパンが2本並びます。"
+  hypothetical: false
+  evidence: "差し戻しと失敗の記録の仕方"
+applicability:
+  - "1つのプログラムの中で、複数の段階を1本のトレースで追うときに向きます。"
+  - "成功した作業の差戻し頻度を見るときに向きます。"
+decision_criteria:
+  - "親をワークフロー1回の実行にしましたか。"
+  - "差戻しの段階を、エラー以外の状態のままにしましたか。"
+  - "トークンと差戻しを、別の信号にしましたか。"
+  - "完了した実行の差戻しの有無を、終了時に1回だけ記録しましたか。"
+limitations:
+  - "トークンの計測と、差戻しの有無の集計は、このサンプルの外で足します。"
+  - "このサンプルの記録の名前は、生成AIの標準の名前とは別です。"
+  - "エラーのトレースだけ残すと、成功した差戻しは消えます。"
+  - "段階の結果の印は、成功と失敗を分けません。"
+unknowns:
+  - "差戻しをどの閾値で警告するかは、決まっていません。"
+  - "作業項目を結ぶIDの規約名は、まだ決まっていません。"
+  - "自動再送のトークンを差戻しと分ける必要があるかは、決まっていません。"
+  - "承認待ちのあと、リンク先を元の実行にするか差戻した段階にするかは、サンプルにありません。"
+reviewed: true

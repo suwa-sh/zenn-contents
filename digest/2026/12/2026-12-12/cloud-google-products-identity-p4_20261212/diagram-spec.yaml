@@ -1,0 +1,67 @@
+type: structure
+title: "公開スキルは提出して判定を残し、止める条件は自分で書く"
+message: "公開スキルは提出して判定を残し、止める条件は自分で書く"
+source: "notes/zenn/articles/cloud-google-products-identity-p4_20261212.md"
+components:
+  - id: public_skill
+    label: "公開スキル"
+    meaning: "コミュニティから見えてよいスキルのファイルまたはパッケージ"
+  - id: upload
+    label: "通常の提出"
+    meaning: "VirusTotal の通常のファイル提出"
+  - id: verdict
+    label: "判定"
+    meaning: "画面と API に出る Skills Scan の結果"
+  - id: ledger
+    label: "台帳"
+    meaning: "受付 ID とスキャン日を手元に残す列"
+  - id: private_skill
+    label: "私有のスキル"
+    meaning: "私有のスキルと、人が書いた指示"
+  - id: own_gate
+    label: "自分のゲート"
+    meaning: "実行前に落とす条件を受け入れる側が書く検査"
+  - id: wiz
+    label: "Wiz の優先"
+    meaning: "既にフラグが付いたスキルを、露出と権限とデータで優先するアラート"
+groups:
+  - id: public_files
+    label: "公開してよいファイル"
+    members: [public_skill, upload, verdict, ledger]
+  - id: withheld
+    label: "出さないファイル"
+    members: [private_skill, own_gate]
+relationships:
+  - from: public_skill
+    to: upload
+    label: "出す"
+  - from: upload
+    to: verdict
+    label: "分析が始まる"
+  - from: verdict
+    to: ledger
+    label: "手元に残す"
+  - from: verdict
+    to: wiz
+    label: "優先に使う"
+  - from: private_skill
+    to: own_gate
+    label: "実行前に検査"
+omitted:
+  - item: "偽陽性の戻し先"
+    reason: "提出と実行前検査の分かれ方が伝えたいことであり、戻し先は別の主張のため"
+  - item: "10月の検出率と偽陽性率"
+    reason: "製品の約束ではなく、図の関係に使わないため"
+  - item: "Private Scanning の経路"
+    reason: "Skills Scan がそこで動くかは公開ページで未確認であり、図に足すと仕様になるため"
+  - item: "マーケットプレイス運営の非同期スキャン"
+    reason: "公開後の別担当であり、手元の提出と自分のゲートの分かれ方には不要なため"
+  - item: "API のレートと VTAI"
+    reason: "止め方の有無を示す図ではなく、呼び出し条件は本文の判断に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "VirusTotal Skills Scanとは: 通常のファイル提出で分析が始まり、結果は画面と API に出る。判定は Wiz のアラートになり、露出と権限とデータで優先される"
+  - "提出と実行のどこまでが書かれているか: 通常の提出はコミュニティから見える。CI の失敗条件と実行の拒否条件は 12月11日のブログに無い"
+  - "公開してよいファイルと自分のゲート: 公開してよいスキルは判定を取り受付 ID と日付を台帳へ残す。私有のスキルと人が書いた手順は通常の提出へ出さない。実行前に落とす条件は自分のゲートに書く。Wiz のアラートは優先付けに使う"

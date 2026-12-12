@@ -1,0 +1,45 @@
+type: structure
+title: "承認は工程に残る"
+message: "担当ワーカーを替えても、人の承認は仕様作成の工程に残る"
+source: "notes/zenn/articles/open-factory-spec-warp.md"
+components:
+  - id: spec
+    label: "仕様作成"
+    meaning: "人の承認を置く工程"
+  - id: gate
+    label: "人の承認"
+    meaning: "データベーススキーマまたは公開 API の変更で、承認か修正依頼を人が返す"
+  - id: implement
+    label: "実装"
+    meaning: "承認のあとへ進む工程"
+  - id: worker
+    label: "担当ワーカー"
+    meaning: "仕様作成と実装の両方へ割り当てる実行担当"
+groups:
+  - id: spec_stage
+    label: "仕様作成の工程"
+    members: [spec, gate]
+relationships:
+  - from: spec
+    to: implement
+    label: "承認されたとき"
+  - from: spec
+    to: worker
+    label: "担当を指定"
+  - from: implement
+    to: worker
+    label: "担当を指定"
+omitted:
+  - item: "修正依頼で仕様作成へ戻る遷移"
+    reason: "承認が工程に残り担当とは別である、という 1 つの関係には不要なため"
+  - item: "オートメーション、進行役、振り分け、引き渡し、作業環境、スコアラー"
+    reason: "きっかけと採点と環境は別の定義であり、承認と担当の分離には不要なため"
+  - item: "仕様不要のとき実装へ直行する遷移"
+    reason: "承認を置く工程と担当の分離を示す図では、承認が無い経路は外す"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "データ > 概念モデル: 工程と実行担当は別。仕様作成と実装に同じワーカーを割り当て、仕様作成だけに人の承認を求められる"
+  - "利用方法: 担当ワーカーを変更しても、承認を求める工程は定義に残る。承認条件は blueprint.stages.spec.gates に置く"
+  - "利用方法の factory.yaml 抜粋: worker は task-worker。承認されたとき to は implement"

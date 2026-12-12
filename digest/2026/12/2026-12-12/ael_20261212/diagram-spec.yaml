@@ -1,0 +1,61 @@
+type: structure
+title: "禁止依存と判断"
+message: "禁止する依存に判断を結び、違反したimportを理由付きで見つける"
+source: "notes/zenn/articles/ael_20261212.md"
+components:
+  - id: decision
+    label: "判断"
+    meaning: "ストレージはHTTPをimportしない、という禁止の理由"
+  - id: storage
+    label: "ストレージ層"
+    meaning: "依存を禁止する側のコンポーネント"
+  - id: http
+    label: "HTTP層"
+    meaning: "依存を禁止される側のコンポーネント"
+  - id: files
+    label: "対象ファイル"
+    meaning: "ストレージ層が所有する src/storage/**"
+  - id: check
+    label: "検査"
+    meaning: "ael check がソースを仕様と照合する"
+  - id: report
+    label: "診断"
+    meaning: "arch/forbidden-dep。判断の理由も出る"
+groups:
+  - id: spec
+    label: "仕様"
+    members: [decision, storage, http]
+relationships:
+  - from: decision
+    to: storage
+    label: "根拠を添える"
+  - from: storage
+    to: http
+    label: "依存を禁止"
+  - from: storage
+    to: files
+    label: "ファイルを所有"
+  - from: files
+    to: check
+    label: "ソースを照合"
+  - from: check
+    to: report
+    label: "理由付きで報告"
+omitted:
+  - item: "CLI内部のKCL読み取り、Tree-sitter、engine、ロックファイル"
+    reason: "伝えたいことは禁止依存と判断と診断の関係であり、処理の分割ではない"
+  - item: "検査分類の model、bind、drift"
+    reason: "この図は arch の禁止依存だけを示す"
+  - item: "HTTP層がストレージ層を利用する向き"
+    reason: "許可された依存を足すと、禁止の向きが1つの主張でなくなる"
+  - item: "ael contract と ael inspect"
+    reason: "編集前に理由を読む手順は本文の確認項目に残し、図は検査の関係だけにする"
+  - item: "CIの共通祖先、--strict、--yes"
+    reason: "比較の範囲と仕様変更の受理は、図の5つの関係に含まれない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "利用方法: ストレージ層の forbids に判断の ID を per で添える。impl.Bind が src/storage/** を所有する"
+  - "利用方法: HTTP層への import を足すと arch/forbidden-dep が1件出る。診断に判断の理由も出る"
+  - "特徴: ael check はソースを構文解析し、仕様と照合する"

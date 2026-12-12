@@ -1,0 +1,61 @@
+source:
+  title: "エージェントのスキルと指示を検疫の列に載せる"
+  url: null
+  path: "notes/zenn/articles/cloud-google-products-identity-p4_20261212.md"
+  primary:
+    - title: "Securing the agentic supply chain with VirusTotal and Wiz"
+      url: "https://cloud.google.com/blog/products/identity-security/securing-the-ai-supply-chain-with-virustotal-and-wiz/"
+    - title: "Upload a file"
+      url: "https://docs.virustotal.com/reference/files-scan"
+    - title: "How some malicious AI skills hide"
+      url: "https://blog.virustotal.com/2026/10/how-some-malicious-ai-skills-hide.html"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "VirusTotal Skills Scan はスキル（ファイルかパッケージ）の判定を返し、止める条件は書きません。"
+key_points:
+  - claim: "Skills Scan は、VirusTotal の通常の提出の結果を画面と API に出します。"
+    evidence: "VirusTotal Skills Scanとは"
+    status: fact
+  - claim: "Wiz は、露出と権限とデータで、フラグが付いたスキルを優先します。"
+    evidence: "VirusTotal Skills Scanとは / 台帳に残す列と検疫の担当"
+    status: fact
+  - claim: "通常の提出は、出した内容をコミュニティから見えるようにします。"
+    evidence: "提出と実行のどこまでが書かれているか"
+    status: fact
+  - claim: "12月11日のブログに、CI の失敗条件と実行の拒否条件はありません。"
+    evidence: "注意点 / 発表の動詞"
+    status: fact
+  - claim: "人が残す指示を同じ検査に載せるなら、受け入れる側の方針として書きます。"
+    evidence: "自然言語の命令をどの文書が説明しているか / 公開してよいファイルと自分のゲート"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "公開スキルは提出して判定を残し、止める条件は自分で書く"
+    reason_needed: "公開してよいファイルの提出と、出さないファイルの実行前検査が別の列になるため"
+example:
+  description: "10月21日の標本は、見えない文字で、検査役へ偽陽性として承認せよと指示しています。この標本は悪意あるスキルとして名付けられています。"
+  hypothetical: false
+  evidence: "自然言語の命令をどの文書が説明しているか"
+applicability:
+  - "公開してよいスキルの判定を残すときに向きます。"
+  - "私有の手順を実行前に落とすときに向きます。"
+  - "フラグが付いたスキルを、露出で優先するときに向きます。"
+decision_criteria:
+  - "公開してよいファイルだけを通常提出へ出しますか。"
+  - "提出の受付と日付を台帳に残しますか。"
+  - "実行前に落とす条件を自分で書きましたか。"
+  - "Wiz で、フラグが付いたスキルを優先しますか。"
+limitations:
+  - "Skills Scan の偽陽性を戻す専用の列は、公開文書で確認できていません。"
+  - "組織の外へ出さない提出で Skills Scan が動くかは、見た公開ページにありません。"
+  - "10月の検出 81.3% と偽陽性 7.7% は、製品の約束ではありません。"
+  - "この標本は、検査が指示に従った例には使えません。"
+unknowns:
+  - "Skills Scan の偽陽性を、どの列が裁定するかは公開文書で閉じていません。"
+  - "組織の外へ出さない提出で Skills Scan が動くかは、見た公開ページにありません。"
+  - "Wiz の判定が Issue、実行停止、Ignore のどれになるかは確認できていません。"
+  - "モデルの製品名、版、販売単位、追加料金は公開文書で閉じていません。"
+reviewed: true

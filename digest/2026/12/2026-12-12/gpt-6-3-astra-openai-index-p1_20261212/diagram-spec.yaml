@@ -1,0 +1,52 @@
+type: behavior
+title: "既定を替えるまでの順"
+message: "公開だけでは既定を据え置き、3条件が揃ったときだけ判断をひっくり返す"
+source: "notes/zenn/articles/gpt-6-3-astra-openai-index-p1_20261212.md"
+states:
+  - id: publish
+    label: "公開資料"
+    meaning: "この記事が読んだ公開ページと、そこからの比較"
+  - id: keep
+    label: "既定は据え置く"
+    meaning: "この公開だけを理由に、既定のコーディングエージェントを gpt-6.3-astra へ替えない"
+  - id: harness
+    label: "進む前に人が承認"
+    meaning: "試すときは、止まるべきところで進む前に、人が承認する"
+  - id: gates
+    label: "完了・組・応答"
+    meaning: "条件を守って増えた完了、独立したコーディング指標で他を上回るエージェントとモデル、自分の認証経路の応答。この3つ"
+  - id: flip
+    label: "判断をひっくり返す"
+    meaning: "3つが揃ったときだけ、既定を替える判断をひっくり返す"
+transitions:
+  - from: publish
+    to: keep
+    label: "この公開だけでは"
+  - from: keep
+    to: harness
+    label: "試すとき"
+  - from: harness
+    to: gates
+    label: "承認してから"
+  - from: gates
+    to: flip
+    label: "3つ揃ったときだけ"
+omitted:
+  - item: "コンテキスト長、短文の単価、長文・急ぐ区分・persistent mode の請求差"
+    reason: "替える手順ではなく、仕様の事実のため"
+  - item: "ベンチマークの点数と、同じ名前でも条件が違うこと"
+    reason: "公開資料を順位の根拠にしない、という据え置きの理由の詳細。図は判断の順だけを示す"
+  - item: "時計の道具、24時間で打ち切る期限、計算量の段階を指定しないこと"
+    reason: "persistent mode を通常の応答の外に置く、という別の注意のため"
+  - item: "サイバー用のツール権限を緩めないこと、監視が行動のあとであること"
+    reason: "試すときの権限の注意であり、3条件の遷移ではない"
+  - item: "issue 67287 の1件"
+    reason: "自分の経路で応答するか、という条件の具体例。図の箱に畳んだ"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "既定モデルを替えるか: この公開だけを理由に、既定のコーディングエージェントを gpt-6.3-astra へは替えない"
+  - "既定モデルを替えるか: 試すときは、採用条件と、モデルが越えやすくなった停止を、先にハーネスへ戻す"
+  - "既定モデルを替えるか: 判断がひっくり返るのは、自分の完了、使う組み合わせの優位、自分の認証経路の応答、の3つが揃ったときだけ"
+  - "試すときにハーネスへ戻すこと: 試すときは先に採用条件を固定する。越えやすくなった停止は承認へ戻す"

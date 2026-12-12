@@ -1,0 +1,66 @@
+source:
+  title: "マルチエージェントのコーディングループでガードレールをどこに置くか"
+  url: null
+  path: "notes/zenn/articles/cloud-google-topics-developers-p6_20261212.md"
+  primary:
+    - title: "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding"
+      url: "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding/"
+    - title: "Designing Better Loops with Swarm Coordinator（技術レポート）"
+      url: "https://github.com/GoogleCloudLabs/swarm-coordinator/blob/main/docs/technical-report/README.md"
+    - title: "GoogleCloudLabs/swarm-coordinator"
+      url: "https://github.com/GoogleCloudLabs/swarm-coordinator"
+    - title: "GoogleCloudLabs/flow-compute-sim"
+      url: "https://github.com/GoogleCloudLabs/flow-compute-sim"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "Google Cloudの実験から言えるのは、終了条件をマージ前の1か所に置くことです。"
+key_points:
+  - claim: "作業エージェントが自分のテストを通した37回のうち27回は、採点用の非公開の正解で1件以上失敗しました。"
+    evidence: "自己テストの通過は、隠し回答で落ちる"
+    status: fact
+  - claim: "直しの回が無く、役割が同じエージェント20体では、仕込んだ12件の欠陥は1件も見つかりませんでした。"
+    evidence: "100%は20人構成の最終行の値 / 採らない読み（S1c は 0/12）"
+    status: fact
+  - claim: "エージェント20体に同じモデルの二席を置くと、仕込んだ欠陥は7件見つかりました。性能の段階が違う二席は8件でした。"
+    evidence: "100%は20人構成の最終行の値（S3a 7/12 と S3b 8/12）"
+    status: fact
+  - claim: "注意書きで要求の再読を頼んでも、設計後に読み直した実行は24件中0件でした。"
+    evidence: "自己テストの通過は、隠し回答で落ちる"
+    status: fact
+  - claim: "公開プラグインも、終了条件をマージ前の1か所に置いています。"
+    evidence: "採用してよい読み"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "終了条件はマージ前の1か所に置く"
+    reason_needed: "人数や担当ごとの注意文ではなく、マージ前に通る検査の位置が分かれ目になるため"
+example:
+  description: "注意書きを足しても、ログに残ったテストは、要約が書いた確認の約8分の1でした。"
+  hypothetical: false
+  evidence: "ガードレールはどこに置くと効いたのか（自己申告は実際の約8倍）"
+applicability:
+  - "並列の作業を1本に戻す前"
+  - "終了条件をエージェントへの注意文へ写しているとき"
+  - "検査役が実装と同じモデルのとき"
+decision_criteria:
+  - "重なるファイルの作業を、開始前に止めるか"
+  - "以前通ったテストが落ちるか消えたら、戻すか"
+  - "同じ失敗が続き、修正が収束しなければ、人へ上げるか"
+  - "検査役を、実装と同じモデルのままにしていないか"
+  - "終了条件を、1か所にだけ置くか"
+limitations:
+  - "欠陥をすべて止めたという100%は、エージェント20体の最終行だけの値です。"
+  - "85%と19%は、審査についてブログと技術レポートでずれた数です。"
+  - "コーディング実験の点数は、実行ごとのログを伴わない集計です。"
+  - "別の段階、同じ系列、別の提供者のどこまで離すかは、この公開データでは未決です。"
+  - "数値の裏づけは、著者チームの報告だけです。"
+unknowns:
+  - "コーディング実験の実行ごとのログは公開されておらず、14%減や6.8%と5.1%は再計算できない。"
+  - "S0からS1cの207/255が独立した測定かは、公開資料では判別できない。"
+  - "評議会の2.3%、10.6%、19.0%の算出定義は、公開JSONの集計と一致しない。"
+  - "2席目だけの気質の効果は、1席目を中立のままにした対照が無く、分離できない。"
+  - "Debaterの気質の因子の値は、この記事では確認できていない。"
+reviewed: true

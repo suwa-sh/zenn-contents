@@ -1,0 +1,60 @@
+type: structure
+title: "AI上司を、人との打ち合わせの前に置く"
+message: "管理職の指示文で動くAI上司を、人の上司との打ち合わせの前に置く"
+source: "notes/zenn/articles/200-ai-itmedia-co-jp-2612-p10_20261212.md"
+components:
+  - id: manager
+    label: "管理職"
+    meaning: "自分用のAI上司を作る本人"
+  - id: instructions
+    label: "指示文（判断基準・回答の型）"
+    meaning: "管理職が書く、エージェントの振る舞いを決める文章"
+  - id: agent
+    label: "AI上司"
+    meaning: "管理職の名前つきのエージェント"
+  - id: subordinate
+    label: "部下"
+    meaning: "上司に頼む前にAI上司で資料を直す人"
+  - id: output
+    label: "優先度つきの修正と次の行動"
+    meaning: "デモでAI上司が返した前段の出力"
+  - id: meeting
+    label: "人の上司との打ち合わせ"
+    meaning: "打ち合わせの相手は人の上司のまま"
+groups:
+  - id: pre_stage
+    label: "打ち合わせの前段"
+    members: [agent, output]
+relationships:
+  - from: manager
+    to: instructions
+    label: "書く"
+  - from: instructions
+    to: agent
+    label: "振る舞いを決める"
+  - from: subordinate
+    to: agent
+    label: "資料を相談"
+  - from: agent
+    to: output
+    label: "返す"
+  - from: output
+    to: meeting
+    label: "持ち込んで議論"
+  - from: subordinate
+    to: manager
+    label: "フィードバック"
+omitted:
+  - item: "デジタル改革推進部（環境・作成手順・ひな形）"
+    reason: "伝えたいこと（指示文で動くAI上司を前段に置く）の流れに直接関係しないため"
+  - item: "パネル（相談・資料レビュー・課題解決）"
+    reason: "入り口の分け方であり、前段に置くという関係を変えないため"
+  - item: "別のエージェント（社外向けの表現・法務相談）"
+    reason: "AI上司とは別のエージェントのため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## ドコモビジネスのAI上司とは / ### 管理職が指示文を入れ、推進部が環境を出す（管理職が作る、フィードバックで更新）"
+  - "### 画面、パネル、デモが返したもの（デモの出力、部下が本人に頼む前に直す、打ち合わせは中身の議論）"
+  - "### 名前つきのエージェントと、打ち合わせの前段（打ち合わせの相手は人の上司のまま）"

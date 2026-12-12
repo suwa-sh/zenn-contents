@@ -1,0 +1,58 @@
+source:
+  title: "AELで設計上の依存ルールをコードに結び付けて検査する"
+  url: null
+  path: "notes/zenn/articles/ael_20261212.md"
+  primary:
+    - title: "AEL v0.2.0 のソースと README"
+      url: "https://github.com/0xff-ai/ael/tree/v0.2.0"
+    - title: "スキーマとフィールドの定義"
+      url: "https://ael.sh/docs/reference/schema.md"
+    - title: "診断名と検査規則"
+      url: "https://ael.sh/docs/reference/rules.md"
+    - title: "仕様変更と CI のワークフロー"
+      url: "https://ael.sh/docs/guides/workflow.md"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+one_liner: "AEL（設計をコードで検査するCLI）は、禁止する依存と理由を仕様に結び、違反したimportを手元とCIで見つけます。"
+key_points:
+  - claim: "検査にLLMは使いません。"
+    evidence: "特徴"
+    status: fact
+  - claim: "編集前のael contractは、指定したファイルの禁止する依存を出します。"
+    evidence: "特徴"
+    status: fact
+  - claim: "禁止する依存に添えた理由は、違反したimportの診断に出ます。"
+    evidence: "利用方法"
+    status: fact
+  - claim: "書き込みを保存し終えてから成功を返す順序は、崩れたら落ちるテストで確かめます。"
+    evidence: "データ / ベストプラクティス"
+    status: fact
+  - claim: "仕様とCI設定の変更は、担当者のレビューをマージ条件にして人が受理します。"
+    evidence: "運用"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "禁止する依存に判断を結び、違反したimportを理由付きで見つける"
+    reason_needed: "判断、禁止、ファイルの所有、検査、診断の5つの関係が、文章だけだと順に辿れないため"
+example:
+  description: "ストレージ層のファイルに、HTTP層へのimportを足します。ael checkは禁止した依存への違反を1件出し、終了コードは1になります。"
+  hypothetical: false
+  evidence: "利用方法"
+applicability:
+  - "禁止する依存と、それが入ると困る理由を両方説明できる境界に向きます。"
+  - "開発者とコーディングエージェントが、同じコマンドで制約を確認するときに向きます。"
+  - "手元とCIで、同じ仕様を検査したいときに向きます。"
+decision_criteria:
+  - "よく触るファイルの禁止先を、次の担当者がael contractで読めましたか。"
+  - "次の担当者が、判断IDを渡したael inspectで理由を読めましたか。"
+limitations:
+  - "ファイルの所属とimportの検査は、構文解析できる拡張子に限られます。"
+  - "対応外のファイルだけに一致する所属の指定は、検査に失敗します。"
+  - "npmの配布版は、Node.js 18以上と、arm64かx64のmacOSかglibc版Linuxが前提です。"
+  - "比べる起点の版より仕様が変わると、ael checkは終了コード3で止まります。"
+unknowns:
+  - "対応する拡張子の一覧は記事に無く、ael doc languagesで確認します。"
+reviewed: true

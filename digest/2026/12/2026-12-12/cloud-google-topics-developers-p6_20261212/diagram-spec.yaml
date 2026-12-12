@@ -1,0 +1,61 @@
+type: structure
+title: "マージ前の終了条件"
+message: "終了条件はマージ前の1か所に置く"
+source: "notes/zenn/articles/cloud-google-topics-developers-p6_20261212.md"
+components:
+  - id: assignee
+    label: "担当"
+    meaning: "実装と、自分で書いたテストを行う"
+  - id: files
+    label: "ファイルの重なりを止める"
+    meaning: "同時に走る作業が同じファイルに触れたら開始しない"
+  - id: tests
+    label: "既存テストを戻す"
+    meaning: "以前通ったテストが落ちるか消えたら、その変更を戻す"
+  - id: reviewer
+    label: "同じモデルを避ける"
+    meaning: "実装と同じモデルの検査役は避け、どこまで離すかは未決"
+  - id: human
+    label: "人へ上げる"
+    meaning: "同じ失敗が続き、修正が収束しなければ人へ渡す"
+  - id: merge
+    label: "マージ"
+    meaning: "検査を通過した作業を1本に戻す"
+groups:
+  - id: gate
+    label: "終了条件"
+    members: [files, tests, reviewer, human]
+relationships:
+  - from: assignee
+    to: files
+    label: "開始前"
+  - from: files
+    to: tests
+    label: "終了前"
+  - from: tests
+    to: reviewer
+    label: "検査へ"
+  - from: reviewer
+    to: merge
+    label: "通過"
+  - from: reviewer
+    to: human
+    label: "収束しなければ"
+omitted:
+  - item: "変異を最大2巡回す検査"
+    reason: "余力があるときだけの追加であり、マージ前の4条件には入らない"
+  - item: "隠し回答を本番作業へ混ぜる案"
+    reason: "記事は本番の終了条件に隠し回答を置かない"
+  - item: "3層の記憶バンドル"
+    reason: "20人構成の最終行でだけ満点になった要素で、短い仕事への適用は記事が留保している"
+  - item: "評議会の気質と、製品の Swarm と Teamwork"
+    reason: "気質はコーディング側では測っておらず、製品機能は実験の制御と別物である"
+  - item: "先に失敗するテストと後始末"
+    reason: "公開プラグインの6ゲートのうち、終了条件の位置を示す4要素に畳めない前後の段"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "自分のループに持ち込むなら（ファイルの非重複、既存テストの後退拒否、同じ失敗が続いたら人へ、検査役は別系統）"
+  - "採用してよい読み（終了条件は各担当の注意文へ複製せず、1か所に置く）"
+  - "公開プラグイン Swarm Coordinator の6ゲート（ファイルロック、verify-gate、独立レビュー、人へ上げる、マージ）"

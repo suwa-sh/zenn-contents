@@ -1,0 +1,60 @@
+type: structure
+title: "成功した1本のトレース"
+message: "差戻しは、成功した1本のトレースの中の新しい段階スパンに残る"
+source: "notes/zenn/articles/opentelemetry-cncf-io-2026-p8_20261212.md"
+components:
+  - id: run
+    label: "ワークフロー1回"
+    meaning: "1回の実行の親スパン"
+  - id: plan
+    label: "計画"
+    meaning: "計画段階の子スパン"
+  - id: exec1
+    label: "実装1回目"
+    meaning: "実装段階の1回目の子スパン"
+  - id: review
+    label: "レビュー差戻し"
+    meaning: "差戻し判定のレビュー段階。エラーにしない"
+  - id: exec2
+    label: "実装2回目"
+    meaning: "差戻しのあと始める、別の実装段階スパン"
+  - id: done
+    label: "完了"
+    meaning: "結果は完了のままの子スパン"
+groups:
+  - id: trace
+    label: "成功した1本のトレース"
+    members: [run, plan, exec1, review, exec2, done]
+relationships:
+  - from: run
+    to: plan
+    label: "子"
+  - from: run
+    to: exec1
+    label: "子"
+  - from: run
+    to: review
+    label: "子"
+  - from: run
+    to: exec2
+    label: "新しい子"
+  - from: run
+    to: done
+    label: "子"
+omitted:
+  - item: "ツールの孫スパン"
+    reason: "伝えたいことは段階スパンの並びであり、ツール種別は関係しないため"
+  - item: "2回目のレビュー"
+    reason: "差戻しのあと新しい実装スパンが同じ親の子として残ることが伝われば足りるため"
+  - item: "ツール例外で失敗して止まる経路"
+    reason: "この図は成功した差戻しの残り方だけを示すため"
+  - item: "モデル側の自動再送"
+    reason: "推論1本に畳まれる別種で、この図の段階スパンではないため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+  reading_order: "親を上に1つ。子は下に左から計画、実装1回目、レビュー差戻し、実装2回目、完了"
+evidence:
+  - "トレースの3層"
+  - "差し戻しと失敗の記録の仕方"
+  - "差し戻しが1回ある実行の木"

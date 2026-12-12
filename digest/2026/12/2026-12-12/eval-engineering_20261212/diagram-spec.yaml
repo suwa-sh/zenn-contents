@@ -1,0 +1,64 @@
+type: structure
+title: "指示の版ごとに結果と軌跡を数える"
+message: "同じ依頼で指示だけを変え、修正前後のテストと作業順を別々に数える"
+source: "notes/zenn/articles/eval-engineering_20261212.md"
+components:
+  - id: bug
+    label: "バグ報告"
+    meaning: "症状だけを書いた依頼。開始時点のコードと組で一試行の入力になる"
+  - id: variant
+    label: "指示の版"
+    meaning: "三文、五語、指示なし。比べる間に変える条件"
+  - id: trial
+    label: "試行"
+    meaning: "指示の版を一つ選び、バグが残る同じ版から一度実行したもの"
+  - id: outcome
+    label: "結果の採点"
+    meaning: "修正後にテストが通り、実装だけ戻すと追加テストが落ちるか"
+  - id: trajectory
+    label: "軌跡の採点"
+    meaning: "テスト編集、失敗の観測、実装編集の順か"
+  - id: score
+    label: "成功率"
+    meaning: "指示の版と指標が一致する試行の、成功数と試行数"
+groups:
+  - id: grading
+    label: "採点"
+    members: [outcome, trajectory]
+relationships:
+  - from: bug
+    to: trial
+    label: "開始する"
+  - from: variant
+    to: trial
+    label: "条件を決める"
+  - from: trial
+    to: outcome
+    label: "修正後のファイル"
+  - from: trial
+    to: trajectory
+    label: "操作の順番"
+  - from: outcome
+    to: score
+    label: "成功数"
+  - from: trajectory
+    to: score
+    label: "成功数"
+omitted:
+  - item: "モデル、ハーネス、ベースライン"
+    reason: "比較の間は固定し、変えたときの再実行は本文の運用に残す"
+  - item: "両方の成功"
+    reason: "結果と軌跡の積。図は二つの指標を分けて数える関係を示す"
+  - item: "評価ランナー、作業コピー、コンテナ、操作記録ファイル"
+    reason: "試行を実行する仕組みであり、指示の版と二つの採点の関係には入れない"
+  - item: "子エージェントを使った試行"
+    reason: "記事は単一エージェントの試行と別に記録すると書いており、図の矢印には含めない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "導入（同じバグ報告を繰り返し渡し、修正前後のテスト結果と作業順を別々に記録する）"
+  - "### 概念モデル（テストケースと指示の版が試行を構成し、グレーダーがチェックしてスコアにする）"
+  - "### コンポーネント図（結果チェックと軌跡チェックを分け、指標ごとの成功率へ集約する）"
+  - "### 情報モデル（課題・指示の版・モデル・ハーネス・指標が一致する試行ごとに成功数と試行数を残す）"
+  - "### コンテナ図（採点側には操作記録と修正後のファイルを渡す）"

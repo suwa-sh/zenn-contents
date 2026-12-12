@@ -1,0 +1,65 @@
+source:
+  title: "GPT-6.3 Astraの仕様と、既定モデルを替える前に見る条件"
+  url: null
+  path: "notes/zenn/articles/gpt-6-3-astra-openai-index-p1_20261212.md"
+  primary:
+    - title: "Introducing GPT-6.3 Astra"
+      url: "https://openai.com/index/introducing-gpt-6-3-astra"
+    - title: "GPT-6.3 Astra モデルページ"
+      url: "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    - title: "価格"
+      url: "https://developers.openai.com/api/docs/pricing"
+    - title: "GPT-6.3 Astra システムカード"
+      url: "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "この公開だけでは、gpt-6.3-astra を既定のコーディングモデルにしません。"
+key_points:
+  - claim: "完了に数えるのは、自分のリポジトリでテストが通り、差分が宣言した範囲に収まり、触ってよいパスがリストにあるときだけです。"
+    evidence: "指示がモデルに届く経路 / 既定モデルを替えるか"
+    status: fact
+  - claim: "persistent mode は、24時間の期限と、このモード用の時計が必須です。計算量の段階を付けないことも、必須です。"
+    evidence: "persistent mode / 試すときにハーネスへ戻すこと"
+    status: fact
+  - claim: "短文の単価は gpt-6.2-astra と同じです。入力トークン272,000超は全体が別単価で、急ぐ価格と persistent mode も短文と別です。"
+    evidence: "価格とレート制限 / 注意点の末尾"
+    status: fact
+  - claim: "同じ名前の点数は、測り方や計算量の段階が違うと順位が分かれます。"
+    evidence: "比較表と effort / 同じ名前でも条件が違う"
+    status: fact
+  - claim: "判断がひっくり返るのは、3つが揃ったときだけです。その完了が増えること、独立したコーディング指標で他を安定して上回る自分の組み合わせ、自分の認証経路の応答です。"
+    evidence: "既定モデルを替えるか"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "公開だけでは既定を据え置き、3条件が揃ったときだけ判断をひっくり返す"
+    reason_needed: "公開の点数と短文の単価だけでは、既定を替える判断にならないため"
+example:
+  description: "Terminal-Bench の67.3%と、1タスク4.40ドルは、最大の計算量の点と一致します。中程度の点は、これとは別です。"
+  hypothetical: false
+  evidence: "比較表と effort"
+applicability:
+  - "既定のコーディングモデルを替える前"
+  - "点数を測り方の違いを無視して比べる前"
+  - "persistent mode を通常の応答と分けるとき"
+decision_criteria:
+  - "自分のリポジトリで、その条件を守ったまま完了は増えましたか。"
+  - "自分のエージェントとモデルは、独立したコーディング指標で他を安定して上回るか。"
+  - "自分の認証経路で、このモデルは応答しますか。"
+  - "止まるべきところで進む前に、人が承認する形にしましたか。"
+  - "この別経路を、通常の応答の外に置きましたか。"
+limitations:
+  - "不要な拒否が減ったとする文に、削減率はありません。"
+  - "追加の安全機構が無い評価では、害のない生物の依頼で、不要な拒否が増えます。"
+  - "注意のあと、止まるべきときに進む割合は上がります。試行の多くは結果の重さが小さく、重いとき同じとは限りません。"
+  - "試す側は、攻撃に使える操作の権限を緩めません。監視が付く時点では、行動が済んでいることがあります。"
+  - "自分のリポジトリでの完了率は、公開資料にありません。"
+unknowns:
+  - "Azure と Bedrock で同時に提供されているか"
+  - "退役日、稼働率や遅延の SLA"
+  - "OpenAI の表の Terminal-Bench 67.3% のハーネス名"
+  - "Vals の 71.72% の reasoning effort"
+reviewed: true

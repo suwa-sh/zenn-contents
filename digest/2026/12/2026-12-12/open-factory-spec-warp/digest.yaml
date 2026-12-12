@@ -1,0 +1,59 @@
+source:
+  title: "Open Factory Specで読み解く開発エージェントの役割分担と承認フロー"
+  url: "https://zenn.dev/suwash/articles/open-factory-spec-warp"
+  path: "notes/zenn/articles/open-factory-spec-warp.md"
+  primary:
+    - title: "SPEC.md v0.1"
+      url: "https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/SPEC.md"
+    - title: "schemas/factory.schema.json"
+      url: "https://github.com/warpdotdev/open-factory-spec/blob/a2e08ab586c0c962b19a74cec89781c8bd6f88fa/schemas/factory.schema.json"
+    - title: "Factory definition as code"
+      url: "https://docs.warp.dev/factories/factory-as-code/"
+    - title: "warp-factory-examples"
+      url: "https://github.com/warpdotdev/warp-factory-examples"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+one_liner: "Open Factory Spec は、開発エージェントの担当と人の承認の置き場所を分ける仕様です。"
+key_points:
+  - claim: "仕事の始まり、担当、進む順序、結果の評価は、確認する場所がそれぞれ違います。"
+    evidence: "特徴（レビューしたい変更と確認する場所の表）"
+    status: fact
+  - claim: "仕様作成と実装に同じ担当を割り当て、承認は仕様作成だけに置けます。"
+    evidence: "データ > 概念モデル"
+    status: fact
+  - claim: "最小構成は、全体の定義と、進める担当の指示の 2 つです。"
+    evidence: "構築方法"
+    status: fact
+  - claim: "進める担当は、全体で 1 人だけです。"
+    evidence: "構築方法"
+    status: fact
+  - claim: "個別の担当に秘密情報や接続設定を書くと、その定義は丸ごと置き換わります。書かなければ全体の既定を引き継ぎます。"
+    evidence: "運用"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "担当ワーカーを替えても、人の承認は仕様作成の工程に残る"
+    reason_needed: "承認の置き場所と担当の割り当てが別であることを、1 枚で示すため"
+example:
+  description: "Issue のラベルを入口にした例。データベーススキーマか公開 API の契約を変えるときは人が承認し、修正依頼なら仕様作成に戻り、仕様が要らず明確な単一サービスの変更は実装へ進む。"
+  hypothetical: false
+  evidence: "構造 > コンポーネント図 / 利用方法の factory.yaml 抜粋"
+applicability:
+  - "担当と承認を別々に見直したいときです。"
+  - "仕事の始まりと結果の評価も、同じ変更で見直したいときです。"
+  - "Warp の作例を移す前に照合したいときです。"
+decision_criteria:
+  - "使う側が版 0.1 を読むか確認しましたか。"
+  - "各工程の担当は、定義にある名前ですか。"
+  - "承認条件は工程側に残していますか。"
+  - "秘密情報は置き換えか引き継ぎかを決めましたか。"
+limitations:
+  - "公開仕様の版は 0.1、作例の版は v1alpha1 です。作例の IMPLEMENT に対応する役割名は implement です。"
+  - "条件付きの遷移は、書いた順に評価されます。"
+  - "必須キーはスキーマで検査できます。進める担当が 1 人かは、定義全体を読んで確認します。"
+  - "秘密情報を消すときは空の一覧、接続設定を消すときは空のマップを書きます。"
+unknowns: []
+reviewed: true
