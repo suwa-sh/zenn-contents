@@ -1,0 +1,61 @@
+type: behavior
+title: "git-boltの計算と照合の流れ"
+message: "ファイルと親履歴をBLAKE3にまとめ、配布元の期待値と照合する"
+source: "notes/zenn/articles/git-bolt_20261213.md"
+components:
+  - id: tree_input
+    label: "ファイル内容と名前・モード"
+    meaning: "各blobの内容とファイル名・モードからツリーのBLAKE3値を求める"
+  - id: parent_digest
+    label: "親コミットのBLAKE3値"
+    meaning: "親の順に並べた親コミットのダイジェストと著者・メッセージ"
+  - id: canonical
+    label: "正準化コミット"
+    meaning: "treeとparentのOIDをBLAKE3値へ置換し、署名と検査用ヘッダーを除いた表現"
+  - id: commit_digest
+    label: "コミットのBLAKE3値"
+    meaning: "正準化コミットから計算した64桁のダイジェスト"
+  - id: expected
+    label: "配布元の期待値"
+    meaning: "署名付きリリース告知やタグ名など別経路で受け取る64桁の値"
+  - id: verify
+    label: "受信側の照合"
+    meaning: "git bolt checkで計算値と期待値・ヘッダー整合を検証する"
+groups:
+  - id: calc
+    label: "コミット値の計算"
+    members: [tree_input, parent_digest, canonical, commit_digest]
+  - id: check
+    label: "リリース検証"
+    members: [expected, verify]
+relationships:
+  - from: tree_input
+    to: canonical
+    label: "ツリー値を計算"
+  - from: parent_digest
+    to: canonical
+    label: "親の順に結合"
+  - from: canonical
+    to: commit_digest
+    label: "BLAKE3計算"
+  - from: commit_digest
+    to: verify
+    label: "再計算値"
+  - from: expected
+    to: verify
+    label: "期待値"
+omitted:
+  - item: "ローカルキャッシュ (bolt-cache)"
+    reason: "フックの高速化機構であり、計算と照合の核心ではないため"
+  - item: "サブモジュールの任意ヘッダー (bolt-gitlink)"
+    reason: "サブモジュール利用時の補足であり、基本の流れを簡潔に保つため"
+  - item: "Gitホストと未導入の開発者"
+    reason: "運用環境の構成であり、値の計算と照合の仕組みに絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 構造 > ### コンポーネント図"
+  - "## データ > ### 概念モデル"
+  - "## データ > ### 情報モデル"
+  - "## 利用方法 > ### 受信側で期待値を照合する"

@@ -1,0 +1,66 @@
+type: structure
+title: "Google Cloudの乗っ取り防御と制御の役割分担"
+message: "事前の資格情報縮小を主防御とし、費用・APIの自動制限と人間の承認門を組み合わせて守る"
+source: "notes/zenn/articles/google-cloud-cloud-google-p10_20261213.md"
+components:
+  - id: external_creds
+    label: "第三者の資格情報"
+    meaning: "外部IdPやCIなど第三者が持つ長寿命の資格情報"
+  - id: wide_keys
+    label: "長寿命で広い鍵"
+    meaning: "期限のないサービスアカウント鍵や広い基本ロール"
+  - id: dev_leak
+    label: "開発環境の漏えい"
+    meaning: "ローカル端末の平文ADCやgcloud更新トークン・Cookie"
+  - id: agent_secret
+    label: "AIエージェント経路"
+    meaning: "シークレットストア侵害やコーディングエージェント・MCP経由の操作"
+  - id: pre_shrink
+    label: "事前の資格情報縮小"
+    meaning: "WIF、新規鍵停止と既存鍵の棚卸し、短いセッション、専用最小権限ID"
+  - id: auto_cap
+    label: "費用・APIの制限"
+    meaning: "4サービスのspend cap、GPU向けクォータ、モデル許可リスト、API実行時制限"
+  - id: human_gate
+    label: "人間の承認門"
+    meaning: "高影響権限の新規発行直前のPAM承認と、回復時の本人確認"
+groups:
+  - id: entries
+    label: "4つの侵害入口"
+    members: [external_creds, wide_keys, dev_leak, agent_secret]
+  - id: defenses
+    label: "防御の役割分担"
+    members: [pre_shrink, auto_cap, human_gate]
+relationships:
+  - from: external_creds
+    to: pre_shrink
+    label: "短寿命トークン化"
+  - from: wide_keys
+    to: pre_shrink
+    label: "新規停止と既存棚卸し"
+  - from: wide_keys
+    to: auto_cap
+    label: "予算上限とAPI制限"
+  - from: dev_leak
+    to: pre_shrink
+    label: "セッション短縮と分離"
+  - from: agent_secret
+    to: pre_shrink
+    label: "専用最小権限ID"
+  - from: agent_secret
+    to: human_gate
+    label: "高影響権限の発行前承認"
+omitted:
+  - item: "Security Command Centerによる脅威検知と侵害後の封じ込め初動"
+    reason: "伝えたいこと（事前の防御と制御の役割分担）に絞るため"
+  - item: "Google WorkspaceやVercelの周辺動向"
+    reason: "Google Cloud本体の防御設計に絞るため"
+  - item: "個別の組織ポリシー名・セッション上限時間・PAMの詳細仕様"
+    reason: "図の要素を7個以内に収め、可読性を保つため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「4つの入口と対応する制御」節および「資格情報と制御の全体像」節"
+  - "「主防御は『操作開始前に届く資格情報』の縮小」節および「人間の承認を残す2つの門」節"
+  - "「開発環境とエージェントの資格情報をどう分離するか」節"

@@ -1,0 +1,60 @@
+source:
+  title: "社内MCPサーバーの所有者と権限を管理する台帳の設計と運用"
+  url: null
+  path: "notes/zenn/articles/mcp-mcp-zenn-dev-tranxision-p3_20261213.md"
+  primary:
+    - title: "Model Context Protocol Specification 2026-07-28"
+      url: "https://modelcontextprotocol.io/specification/2026-07-28"
+    - title: "Enterprise-Managed Authorization 2026-07-28"
+      url: "https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/stable/enterprise-managed-authorization/2026-07-28/enterprise-managed-authorization.mdx"
+    - title: "社内の MCP サーバーが増えたら、誰が統制するのか"
+      url: "https://zenn.dev/tranxision_miku/articles/mcp-governance-problem"
+  retrieved_at: "2026-12-14"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+one_liner: "MCP 2026-07-28仕様を踏まえ、社内MCPサーバーの所有者・権限・鍵を台帳で統制する設計と運用です。"
+key_points:
+  - claim: "接続試験より前に、サーバー単位の所有者・読取/実行・本番資格情報の有無を台帳へ1行で定義する"
+    evidence: "## 社内MCPの所有者と権限の台帳とは / ## 構築方法 > ### 台帳を先に置く"
+    status: fact
+  - claim: "MCP 2026-07-28のOAuth 2.1認可はHTTP向けの任意機能でstdioは対象外のため、トランスポート別に統制を分ける"
+    evidence: "## 社内MCPの所有者と権限の台帳とは / ## 特徴 / ## 構築方法 > ### 置き場を3つに分ける"
+    status: fact
+  - claim: "ツール注釈はヒントに過ぎず既定も破壊的側のため、読取か実行かは人がレビューして台帳で決める"
+    evidence: "## 社内MCPの所有者と権限の台帳とは / ## 利用方法 > ### 読取と実行を人が宣言する"
+    status: fact
+  - claim: "MCP接続の認可トークンと上流APIの鍵は分離し、受け取ったトークンの上流転送を禁止する"
+    evidence: "## 特徴 / ## 構築方法 > ### 置き場を3つに分ける / ## ベストプラクティス > ### トークンを中継しない"
+    status: fact
+  - claim: "企業IdP連携の視野はトークン発行までであり、ツール呼び出しの許可・拒否はゲートウェイやサーバー側で監査記録を残す"
+    evidence: "## 社内MCPの所有者と権限の台帳とは / ## 利用方法 > ### 呼び出しを記録する / ## 注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "台帳を入口に置き、認可・鍵保管・監査を実行面から分けて統制する"
+    reason_needed: "組織の統制面とMCPの実行面の責務境界、および接続・鍵・監査の関係を一目で把握するため"
+example:
+  description: "請求チーム所有のbilling-readonlyをHTTP・読取専用(list_invoicesのみ)・本番資格情報なし・企業IdP連携認可・上流共有鍵(保管庫)として台帳登録し、ゲートウェイで許可と拒否を監査する構成例"
+  hypothetical: false
+  evidence: "## 構築方法 > ### 台帳を先に置く / ## 利用方法 > ### 呼び出しを記録する"
+applicability:
+  - "社内で複数のMCPサーバーや複数製品が混在し始めた組織"
+  - "開発者の個人接続がチームへ広がり統制が追いつかない環境"
+  - "本番資格情報を扱うMCPサーバーの承認基準を定めたいとき"
+decision_criteria:
+  - "接続試験の前に所有者と本番資格情報の有無を台帳へ書きましたか。"
+  - "HTTPとstdioで認可と資格情報の管理手順を分けていますか。"
+  - "読取と実行の区分を注釈任せにせず人がレビューしましたか。"
+  - "接続認可トークンと上流APIの鍵を分けて管理していますか。"
+  - "許可だけでなく拒否もサーバーまたはゲートウェイで記録していますか。"
+limitations:
+  - "MCP 2026-07-28は行動予算(回数やトークン上限)を持たず、台帳の外側の制御層が必要"
+  - "企業IdPで退職者を停止しても、発行済みトークンは残り寿命(例:最大1時間)の間有効なまま残り得る"
+  - "承認後もツール定義の改竄リスクがあり、説明文の差分監視と再レビューが必要"
+  - "記事中の台帳スキーマや検証スクリプトは実装例であり、MCP仕様の必須形式ではない"
+unknowns:
+  - "参考記事にある13リソース・27権限・4既定ロールの記述は製品公開ページの仕様表に無く、公開仕様としては引用できない"
+  - "ID-JAGの寿命は仕様の例示に300秒とあるのみで、必須の固定値は仕様で定められていない"
+reviewed: true

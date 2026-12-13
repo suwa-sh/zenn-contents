@@ -1,0 +1,57 @@
+source:
+  title: "git-boltの仕組みと使い方を学ぶ。BLAKE3でGitの履歴とリリースタグを検証する"
+  url: null
+  path: "notes/zenn/articles/git-bolt_20261213.md"
+  primary:
+    - title: "git-bolt 1.2.1 のリリース"
+      url: "https://github.com/servil-software-factory/git-bolt/releases/tag/v1.2.1+blake3-2568db003072d1873a5421bb06fb47605848f7589e3de23265c790e6154ee8cd"
+    - title: "git-bolt SPEC.md (ダイジェストの計算規則と検証の範囲)"
+      url: "https://github.com/servil-software-factory/git-bolt/blob/7f6eef28c4a4aad58b7e0742df8ca955db078b01/SPEC.md"
+    - title: "git-bolt SECURITY.md (信頼できる期待値と検査の限界)"
+      url: "https://github.com/servil-software-factory/git-bolt/blob/7f6eef28c4a4aad58b7e0742df8ca955db078b01/SECURITY.md"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: architecture
+  secondary: []
+one_liner: "git-boltはGitのファイルと親履歴をBLAKE3値にまとめ、タグを検証します。"
+key_points:
+  - claim: "リポジトリのハッシュ方式はそのままに、ファイル内容と親履歴から64桁のBLAKE3値を計算します。"
+    evidence: "## git-boltとは / ## データ"
+    status: fact
+  - claim: "コミット作成時のフックがBLAKE3値のヘッダーを書き足します。未導入のGitでもそのまま読めます。"
+    evidence: "## 特徴 / ## 構造 / ## 運用"
+    status: fact
+  - claim: "計算時は署名と検査用ヘッダーを除き、著者やメッセージを残します。親履歴や文面が変わると値も変わります。"
+    evidence: "## データ > ### 概念モデル"
+    status: fact
+  - claim: "受信側は別経路で得た期待値と計算値を照合し、履歴を根までたどって一致を確かめます。"
+    evidence: "## 利用方法 / ## ベストプラクティス"
+    status: fact
+  - claim: "ヘッダー欠落の扱いはignore・warn・errorで選べ、値の不一致は設定によらず拒否します。"
+    evidence: "## 運用 > ### ヘッダーが付くタイミングを把握する"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "ファイルと親履歴をBLAKE3にまとめ、配布元の期待値と照合する"
+    reason_needed: "ツリーと親履歴から正準化コミットを経て計算した値を、別経路の期待値と照合する流れを一目で理解するため"
+example:
+  description: "空コミット1件の値を期待値として保存し、空コミットを1件追加して再検査すると、ファイル変化がなくてもverified(終了コード0)からdigest_mismatch(終了コード1)に変わる。"
+  hypothetical: false
+  evidence: "## 利用方法 > ### 空のコミットを一つ増やして違いを見る"
+applicability:
+  - "リリースタグと告知コミットの一致を確かめたい場面に向きます。"
+  - "未導入の開発者と混在しながら検査を段階導入したい場面に向きます。"
+  - "Gitのハッシュ形式に依存しないコミット識別値が必要な場面に向きます。"
+decision_criteria:
+  - "期待値を署名付き告知など別の信頼経路で配布できますか。"
+  - "Git 2.56以降とRust 1.88以降を用意できますか。"
+  - "フックが効かないWebやbotの変更を許容する期間を置けますか。"
+  - "署名付きコミットの自動再署名やハードウェア鍵の2回操作を許容できますか。"
+limitations:
+  - "配布バイナリやアーカイブとの一致は保証せず、配布物自体の署名やチェックサムが別途必要です。"
+  - "署名者の確認には署名検証が別途必要で、併用時は対象コミットを固定してから両方を検査します。"
+  - "浅いクローンや部分クローンでは不足データを自動取得せず、完全な履歴とblobが必要です。"
+  - "親リポジトリの検査だけではサブモジュールの中身を確認できず、専用オプションが必要です。"
+unknowns:
+  - "大規模リポジトリでの計算時間やキャッシュ容量の目安は元記事に記載がありません。"
+reviewed: true

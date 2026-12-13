@@ -1,0 +1,58 @@
+source:
+  title: "機械速度のアカウント乗っ取りに備えるGoogle Cloudの防御手順と制御範囲"
+  url: null
+  path: "notes/zenn/articles/google-cloud-cloud-google-p10_20261213.md"
+  primary:
+    - title: "Practical steps to harden your cloud against machine-speed account takeover (Google Cloud Blog, Chris Betz, 2026-12-12)"
+      url: "https://cloud.google.com/blog/products/identity-security/practical-steps-to-harden-your-cloud-against-machine-speed-account-takeover/"
+    - title: "Cloud Threat Horizons Report H1 2026 (Google Cloud)"
+      url: "https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026"
+  retrieved_at: "2026-12-13"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "Google Cloudの乗っ取り対策は、事前の資格情報縮小を主防御とし、各制御の適用範囲を補って設計します。"
+key_points:
+  - claim: "主防御は操作開始前に届く資格情報の縮小に置き、新規制限と既存権限の棚卸しを対で行います。"
+    evidence: "「主防御は『操作開始前に届く資格情報』の縮小」「組織ポリシーの遡及性と既定適用の範囲」"
+    status: fact
+  - claim: "ブラウザ保護(DBSC)はローカルの開発資格情報(ADC)とgcloudの更新トークンを覆わないため、別に管理します。"
+    evidence: "「3. 開発環境からの漏えい」「『短命セッション』とDBSCの境界」「開発環境とエージェントの資格情報をどう分離するか」"
+    status: fact
+  - claim: "予算上限(spend cap)は4サービス・1プロジェクト単位のみが対象で、GPU VMはカスタムクォータで制限します。"
+    evidence: "「費用とモデルの制御」「費用・モデル制御と検知の適用境界」"
+    status: fact
+  - claim: "AIエージェントには専用の最小権限IDを割り当て、高影響権限の発行直前とアカウント回復に人間の承認を残します。"
+    evidence: "「4. シークレットストアの侵害とエージェントを使う攻撃」「人間の承認を残す2つの門」「開発環境とエージェントの資格情報をどう分離するか」"
+    status: fact
+  - claim: "調査中はアカウントと鍵を削除せず無効化にとどめ、プロジェクトも削除せず鍵以外の残留経路まで点検します。"
+    evidence: "「機械速度のアカウント乗っ取りに対するGoogle Cloudの防御手順とは」「4. 侵害発生時の封じ込め初動の確認」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "事前の資格情報縮小を主防御とし、費用・APIの自動制限と人間の承認門を組み合わせて守る"
+    reason_needed: "4つの侵害入口に対して、どの制御がどの役割を担うかを一目で把握するため"
+example:
+  description: "コーディングエージェントやMCPサーバへ開発者のローカルADCやEditor権限を渡さず、専用最小権限IDを割り当て、IAM・課金・破壊的操作の権限発行直前だけPAMで人間の承認を挟む構成。"
+  hypothetical: false
+  evidence: "「4. シークレットストアの侵害とエージェントを使う攻撃」「開発環境とエージェントの資格情報をどう分離するか」「3. エージェント権限と承認ゲートの設計」"
+applicability:
+  - "2024年5月より前に作成したGoogle Cloud組織を運用している"
+  - "開発端末やAIエージェントからGoogle Cloud APIを呼んでいる"
+  - "LLMやサーバレスの不正利用による高額課金を防ぎたい"
+decision_criteria:
+  - "既存の鍵と広いロールを棚卸しして縮小しましたか。"
+  - "Google Cloud SDKも特権セッション制限の対象にしましたか。"
+  - "予算上限対象外のGPU VMにカスタムクォータを設けましたか。"
+  - "エージェントへ開発者のADCやEditorを渡さない設計ですか。"
+  - "一時昇格の承認者を人間に固定し、緊急経路も点検しましたか。"
+limitations:
+  - "サービスアカウントの組織ポリシーは新規作成が対象で、既存の鍵や広い権限には遡及しません。"
+  - "予算上限は4サービス限定で発動も即時ではなく、実行中処理や永続リソースの課金は止まりません。"
+  - "モデル許可リストはModel Garden限定で、Gemini Developer APIは別のAPI実行時制限が必要です。"
+  - "脅威検知のEvent Threat Detectionと180日休眠ルールは上位契約(Premium/Enterprise)限定です。"
+unknowns:
+  - "ブログ記載の一部仕様(GCMVSP件数・break-glass推奨人数・PAM自己承認不可など)は個別製品文書で未確認です。"
+reviewed: true

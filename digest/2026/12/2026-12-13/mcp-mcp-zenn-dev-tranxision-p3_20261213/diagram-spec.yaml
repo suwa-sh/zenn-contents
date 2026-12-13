@@ -1,0 +1,69 @@
+type: structure
+title: "社内MCPの統制面と実行面の分離構造"
+message: "台帳を入口に置き、認可・鍵保管・監査を実行面から分けて統制する"
+source: "notes/zenn/articles/mcp-mcp-zenn-dev-tranxision-p3_20261213.md"
+components:
+  - id: ledger
+    label: "台帳"
+    meaning: "サーバーごとの所有者・操作範囲・鍵種別を記録する許可一覧"
+  - id: choke
+    label: "認可の関所"
+    meaning: "台帳と一致する接続とツール呼び出しだけを通す単一の制御点"
+  - id: vault
+    label: "資格情報保管"
+    meaning: "上流APIの鍵など秘密の実体を保管する場所"
+  - id: audit
+    label: "監査記録"
+    meaning: "ツール呼び出しの許可と拒否を残す記録先"
+  - id: client
+    label: "MCPクライアント"
+    meaning: "エージェントホスト内でサーバーを呼び出す側"
+  - id: server
+    label: "MCPサーバ"
+    meaning: "ツールを公開する側"
+  - id: authz
+    label: "認可サーバ"
+    meaning: "HTTP接続用のアクセストークンを発行する側"
+groups:
+  - id: org
+    label: "組織の統制面"
+    members: [ledger, choke, vault, audit]
+  - id: runtime
+    label: "実行面"
+    members: [client, server, authz]
+relationships:
+  - from: ledger
+    to: choke
+    label: "許可条件を反映"
+  - from: choke
+    to: vault
+    label: "鍵を参照"
+  - from: choke
+    to: audit
+    label: "許可・拒否を記録"
+  - from: client
+    to: choke
+    label: "接続・呼出要求"
+  - from: choke
+    to: authz
+    label: "トークン連携"
+  - from: client
+    to: server
+    label: "ツール実行"
+  - from: server
+    to: audit
+    label: "実行・拒否を記録"
+omitted:
+  - item: "開発者・承認者・監査人"
+    reason: "伝えたいこと(統制面と実行面の構造分離)を明確にするため、システムコンテキストの登場人物は省略"
+  - item: "企業IdPと上流API"
+    reason: "要素数を7個以内に抑え、コンテナ図の統制面と実行面の境界に焦点を絞るため"
+  - item: "401検出からPKCE・tools/callに至る詳細手順"
+    reason: "構造の分離を伝える図であり、プロトコル手順の詳細は元記事のコンポーネント図に委ねるため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "## 構造 > ### コンテナ図 (組織の統制面と実行面の責務分担)"
+  - "## 構築方法 > ### ゲートウェイを1箇所に寄せる"
+  - "## 利用方法 > ### 呼び出しを記録する"
