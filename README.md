@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (773)
+## Articles: 下書き (774)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-13 | [🔍 git-boltの仕組みと使い方を学ぶ。BLAKE3でGitの履歴とリリースタグを検証する](articles/git-bolt_20261213.md) | Git, Rust, BLAKE3, GitHub |
 | 2026-12-13 | [🔒 機械速度のアカウント乗っ取りに備えるGoogle Cloudの防御手順と制御範囲](articles/google-cloud-cloud-google-p10_20261213.md) | GoogleCloud, Security, IAM, CloudSecurity, AIAgent |
 | 2026-12-13 | [📋 社内MCPサーバーの所有者と権限を管理する台帳の設計と運用](articles/mcp-mcp-zenn-dev-tranxision-p3_20261213.md) | MCP, OAuth, Security, Architecture, IAM |
 | 2026-12-12 | [🧭 ドコモビジネスのAI上司は、管理職の判断基準を指示文に写して打ち合わせの前段に置く](articles/200-ai-itmedia-co-jp-2612-p10_20261212.md) | AIAgent, Microsoft, Copilot, Governance |
