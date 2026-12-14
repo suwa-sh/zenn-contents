@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (779)
+## Articles: 下書き (780)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-15 | [🔒 AWS MadPot調査から読み解く公開AIへの攻撃試行増と約13分セッションの実態](articles/ai-aws-xtech-nikkei-atcl-p8_20261215.md) | AWS, AI, Security, MCP |
 | 2026-12-15 | [🧾 AWS Ops Agent for FinOpsの組織横断コスト分析と権限設計](articles/aws-ops-agent-aws-amazon-p4_20261215.md) | AWS, FinOps, IAM, Organizations, CostManagement |
 | 2026-12-15 | [💻 ChatGPT MacのSkydiveの仕組みと承認フローの設計ポイント](articles/chatgpt-mac-openai-index-p1_20261215.md) | OpenAI, ChatGPT, AIAgent, Security |
 | 2026-12-14 | [🔭 Claude Code 2.1.346のOpenTelemetry変更と設定・エラー集計の判断基準](articles/claude-code-2-1-346-coding-p3_20261214.md) | ClaudeCode, OpenTelemetry, Observability, AIAgent |
