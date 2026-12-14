@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (776)
+## Articles: 下書き (777)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-14 | [🔭 Claude Code 2.1.346のOpenTelemetry変更と設定・エラー集計の判断基準](articles/claude-code-2-1-346-coding-p3_20261214.md) | ClaudeCode, OpenTelemetry, Observability, AIAgent |
 | 2026-12-14 | [🔐 GitHub社内約4,300リポジトリ複製事案から見る開発端末の資格情報と監査ログの設計](articles/github-300-devsecops-github-p1_20261214.md) | GitHub, Security, GitHubActions, DevSecOps, AuditLog |
 | 2026-12-14 | [🧩 マルチエージェントの事実限定共有はいつ独立多数決を上回るか](articles/hugging-face-agent-engineering-p2_20261214.md) | AIAgent, LLM, MultiAgent, HuggingFace |
 | 2026-12-13 | [🔍 git-boltの仕組みと使い方を学ぶ。BLAKE3でGitの履歴とリリースタグを検証する](articles/git-bolt_20261213.md) | Git, Rust, BLAKE3, GitHub |
