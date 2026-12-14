@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (777)
+## Articles: 下書き (779)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-15 | [🧾 AWS Ops Agent for FinOpsの組織横断コスト分析と権限設計](articles/aws-ops-agent-aws-amazon-p4_20261215.md) | AWS, FinOps, IAM, Organizations, CostManagement |
+| 2026-12-15 | [💻 ChatGPT MacのSkydiveの仕組みと承認フローの設計ポイント](articles/chatgpt-mac-openai-index-p1_20261215.md) | OpenAI, ChatGPT, AIAgent, Security |
 | 2026-12-14 | [🔭 Claude Code 2.1.346のOpenTelemetry変更と設定・エラー集計の判断基準](articles/claude-code-2-1-346-coding-p3_20261214.md) | ClaudeCode, OpenTelemetry, Observability, AIAgent |
 | 2026-12-14 | [🦀 CloudflareのRust製推論エンジンInfireの仕組みと採用判断の軸](articles/cloudflare-rust-infire-gpu-p6_20261214.md) | Cloudflare, Rust, LLM, GPU, CUDA |
 | 2026-12-14 | [🔐 GitHub社内約4,300リポジトリ複製事案から見る開発端末の資格情報と監査ログの設計](articles/github-300-devsecops-github-p1_20261214.md) | GitHub, Security, GitHubActions, DevSecOps, AuditLog |
