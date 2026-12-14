@@ -1,0 +1,65 @@
+type: structure
+title: "Claude Code 2.1.346のトレース出力と運用確認点"
+message: "プロンプト記録フラグは任意だが、失敗ステータスの変更は全運用者の集計に影響する"
+source: "notes/zenn/articles/claude-code-2-1-346-coding-p3_20261214.md"
+components:
+  - id: session
+    label: "Claude Code 2.1.346"
+    meaning: "terminalとSDKのセッション"
+  - id: prompt_flag
+    label: "OTEL_LOG_SYSTEM_PROMPTS"
+    meaning: "既定オフのシステムプロンプト記録フラグ"
+  - id: other_paths
+    label: "既存の本文記録設定"
+    meaning: "OTEL_LOG_RAW_API_BODIESやOTEL_LOG_USER_PROMPTSなど別の記録経路"
+  - id: error_status
+    label: "失敗ターンのERROR化"
+    meaning: "フラグ無関係に発生し、対象span名は公式文書に未記載"
+  - id: collector
+    label: "自前のOTel収集先"
+    meaning: "利用者が設定したOpenTelemetry送信先"
+  - id: alerts
+    label: "エラー集計・アラート"
+    meaning: "span名別に失敗1件を実測してから閾値を調整する監視基盤"
+groups:
+  - id: content_paths
+    label: "既定オフの本文記録経路"
+    members: [prompt_flag, other_paths]
+  - id: operator_env
+    label: "利用者側の監視環境"
+    members: [collector, alerts]
+relationships:
+  - from: session
+    to: prompt_flag
+    label: "オン時のみ指示本文を出力"
+  - from: session
+    to: other_paths
+    label: "別設定で本文を出力"
+  - from: session
+    to: error_status
+    label: "フラグ無関係に付与"
+  - from: prompt_flag
+    to: collector
+    label: "trace spanへ送信"
+  - from: other_paths
+    to: collector
+    label: "本文イベント等を送信"
+  - from: error_status
+    to: collector
+    label: "ERROR付きspanを送信"
+  - from: collector
+    to: alerts
+    label: "span名別に実測し閾値調整"
+omitted:
+  - item: "interaction配下の各子span（llm_request / tool / hook）の階層詳細"
+    reason: "伝えたいこと（任意のプロンプト記録と必須のエラー集計確認の分離）に関係しないため"
+  - item: "OTEL_LOG_TOOL_DETAILSの提示ツール名追加とTRACEPARENT伝播"
+    reason: "主軸の2経路を際立たせるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Claude Code 2.1.346のOpenTelemetry変更とは"
+  - "注意点 / 環境変数の有効値・設定スコープ・別経路・送信先"
+  - "運用方針の3つの選択肢と採用判断"
+  - "v2.1.346 更新後の実務手順と方針切替の条件"

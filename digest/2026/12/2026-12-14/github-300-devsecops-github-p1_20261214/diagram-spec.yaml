@@ -1,0 +1,63 @@
+type: behavior
+title: "端末トークン流出からCI秘密情報・監査ログまでの経路"
+message: "端末トークンからCI秘密情報へ届く経路と、実行履歴削除後も残る監査記録"
+source: "notes/zenn/articles/github-300-devsecops-github-p1_20261214.md"
+components:
+  - id: ext
+    label: "エディタ拡張の自動更新"
+    meaning: "悪意あるコードを含む Nx Console 18.95.0 への自動更新"
+  - id: token
+    label: "GitHub CLI トークン"
+    meaning: "開発者端末から流出した OAuth トークン"
+  - id: workflow
+    label: "CIの自動処理と秘密情報"
+    meaning: "11リポジトリで追加実行された workflow と渡された秘密情報"
+  - id: runlog
+    label: "実行履歴"
+    meaning: "秘密情報を出力した実行ログ（書込権限で削除可能）"
+  - id: audit
+    label: "監査ログの記録"
+    meaning: "渡された秘密情報名を保持するイベント（API・外部転送で取得）"
+  - id: repos
+    label: "社内リポジトリ約4,300件"
+    meaning: "一括取得と bot 資格情報による追加複製を受けた社内 private リポジトリ"
+groups:
+  - id: terminal
+    label: "開発者端末"
+    members: [ext, token]
+  - id: github
+    label: "GitHub 社内環境"
+    members: [workflow, runlog, audit, repos]
+relationships:
+  - from: ext
+    to: token
+    label: "外部へ送信"
+  - from: token
+    to: workflow
+    label: "自動処理を追加"
+  - from: token
+    to: repos
+    label: "一括取得・複製"
+  - from: workflow
+    to: runlog
+    label: "出力後に削除"
+  - from: workflow
+    to: audit
+    label: "秘密情報名を記録"
+  - from: workflow
+    to: repos
+    label: "bot資格情報で追加複製"
+omitted:
+  - item: "Canary tokenによる後続の社内API・Slack照会検知"
+    reason: "初動の流出経路と実行履歴・監査ログの分離に焦点を絞るため"
+  - item: "複製物に含まれたGHES署名秘密鍵や顧客の運用・管理情報の内訳"
+    reason: "複製物の中身は本文と注意点に委ねるため"
+  - item: "最初のトークンによる3,566件の一括取得と数件の複製の個別分岐"
+    reason: "「一括取得・複製」にまとめて要素数を6個以内に収めるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "2026年5月のGitHub社内リポジトリ複製事案とは"
+  - "資格情報からCI secretと社内リポジトリへ至る経路"
+  - "実行ログ削除後に残る監査イベントと権限の仕様"

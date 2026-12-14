@@ -1,0 +1,56 @@
+source:
+  title: "GitHub社内約4,300リポジトリ複製事案から見る開発端末の資格情報と監査ログの設計"
+  url: null
+  path: "notes/zenn/articles/github-300-devsecops-github-p1_20261214.md"
+  primary:
+    - title: "Update on the May 2026 GitHub security incident — GitHub Blog (2026-12-10)"
+      url: "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+    - title: "Investigation update: GitHub Enterprise Server signing key rotation — GitHub Blog (2026-05-20, updated 2026-05-26)"
+      url: "https://blog.github.com/security/investigating-unauthorized-access-to-githubs-internal-repositories/"
+    - title: "Postmortem: Nx Console v18.95.0 supply-chain compromise — Nx Blog (2026-05-21)"
+      url: "https://nx.dev/blog/nx-console-v18-95-0-postmortem"
+    - title: "GHSA-c9j4-9m59-847w — GitHub Security Advisories"
+      url: "https://github.com/nrwl/nx-console/security/advisories/GHSA-c9j4-9m59-847w"
+  retrieved_at: "2026-12-15"
+archetype:
+  primary: incident
+  secondary:
+    - architecture
+one_liner: "GitHubの社内リポジトリ複製事案から、端末トークンの権限分離と監査ログの外部保全設計を解説しています。"
+key_points:
+  - claim: "悪意あるエディタ拡張の自動更新からGitHub CLIトークンが流出し、約4,300件の社内リポジトリが複製されました。"
+    evidence: "2026年5月のGitHub社内リポジトリ複製事案とは / 資格情報からCI secretと社内リポジトリへ至る経路"
+    status: fact
+  - claim: "流出したトークンでCIの自動処理が追加され、11リポジトリの秘密情報が出力された直後に実行履歴ごと削除されました。"
+    evidence: "資格情報からCI secretと社内リポジトリへ至る経路"
+    status: fact
+  - claim: "実行履歴はリポジトリの書込権限で消せますが、渡された秘密情報名は監査ログに残り、APIや外部転送で取得できます。"
+    evidence: "実行ログ削除後に残る監査イベントと権限の仕様"
+    status: fact
+  - claim: "対策は、端末トークンとCI秘密情報の到達範囲を切り離し、監査ログを独立した保存先へ外部転送することです。"
+    evidence: "開発端末の資格情報からCIと監査ログまでをどう守るか / 自組織で今すぐ確認すべき3つのポイントと判断の見直し条件"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "端末トークンからCI秘密情報へ届く経路と、実行履歴削除後も残る監査記録"
+    reason_needed: "開発端末の拡張機能からCI秘密情報・社内リポジトリへ広がる連鎖と、実行履歴と監査ログの記録経路の分離を1枚で把握するため"
+example:
+  description: "攻撃者は11リポジトリでCIの自動処理を実行し、秘密情報を出力した直後に実行履歴を削除した。GitHubは監査ログのworkflows.prepared_workflow_job（secrets_passed）から各処理に渡された秘密情報名の一覧を特定した。この記録はWebの監査画面には出ないため、APIや外部転送で取得する。"
+  hypothetical: false
+  evidence: "実行ログ削除後に残る監査イベントと権限の仕様"
+applicability:
+  - "開発端末でGitHub CLIとエディタ拡張を使う組織の権限設計です。"
+  - "CIの実行履歴が消されても侵害範囲を追える監査体制の設計です。"
+  - "自社運用版GitHubの鍵更新や社内リポジトリの資産分類を確認するときです。"
+decision_criteria:
+  - "監査ログをリポジトリの書込権限から独立した保存先へ外部転送していますか。"
+  - "監査ログの外部転送に、渡された秘密情報名のイベントを含めていますか。"
+  - "開発者トークンから重要秘密情報のある自動処理への書込を制限していますか。"
+  - "開発端末でエディタ拡張の自動更新や未許可の拡張を制限していますか。"
+limitations:
+  - "監査ログに残るのは渡された秘密情報の名前だけで、値そのものは残りません。対象になった秘密情報は悪用の確認を待たずに更新します。"
+  - "複製などのGit操作イベントの保持期間は7日間のため、長期追跡には事前の外部転送が必要です。"
+  - "顧客リポジトリのデータへの侵入は未確認ですが、社内リポジトリに顧客の運用・管理情報が一部含まれていました。"
+unknowns:
+  - "通知された顧客数、複製リポジトリの詳細一覧、マルウェアのトークン読取経路は未公表です。"
+reviewed: true

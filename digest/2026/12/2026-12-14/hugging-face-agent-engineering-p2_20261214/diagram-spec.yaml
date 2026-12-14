@@ -1,0 +1,52 @@
+type: behavior
+title: "事実ID限定共有プロトコルの流れ"
+message: "ホストが可視な事実IDの原文だけをボードに写し、各席が私的推論して答える"
+source: "notes/zenn/articles/hugging-face-agent-engineering-p2_20261214.md"
+steps:
+  - id: submit
+    label: "4席の事実提出"
+    meaning: "各席が自分に見える事実IDまたはPASSだけを返す（上限4トークン）"
+  - id: host
+    label: "ホストの検証と転記"
+    meaning: "その席の可視集合に含まれ未出のIDだけを採用し、原文を写す"
+  - id: reject
+    label: "範囲外・既出は不採用"
+    meaning: "可視外のIDや重複は拒否し、意見や結論は載せない"
+  - id: board
+    label: "事実ボード"
+    meaning: "採用された事実の原文だけを集めた共有ボード"
+  - id: reason
+    label: "各席の私的推論"
+    meaning: "ボードを読み、残り生成枠で他席に見せないメモを書く"
+  - id: answer
+    label: "1文字回答と集計"
+    meaning: "各席が選択肢1文字を返し、多数決と同点優先順で確定する"
+transitions:
+  - from: submit
+    to: host
+    label: "事実IDかPASS"
+  - from: host
+    to: board
+    label: "可視・未出の原文"
+  - from: host
+    to: reject
+    label: "不採用"
+  - from: board
+    to: reason
+    label: "原文を全席へ配布"
+  - from: reason
+    to: answer
+    label: "残枠で推論し回答"
+omitted:
+  - item: "solo / vote / hidden_board の対照分岐"
+    reason: "伝えたいこと（事実ID限定共有の動作と拒否境界）に集中するため"
+  - item: "split と shared の情報配布パターンの分岐"
+    reason: "プロトコル本体の流れを簡潔に示すため"
+  - item: "pass@4 の別系統集計"
+    reason: "評価指標であり実行の本流ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "ノート PC 追試（run_swarm.py）のプロトコルと実験定数"
+  - "1 問の中のトークンと事実の流れ"

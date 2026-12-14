@@ -1,0 +1,60 @@
+source:
+  title: "Claude Code 2.1.346のOpenTelemetry変更と設定・エラー集計の判断基準"
+  url: null
+  path: "notes/zenn/articles/claude-code-2-1-346-coding-p3_20261214.md"
+  primary:
+    - title: "Claude Code v2.1.346 Release Notes"
+      url: "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+    - title: "Claude Code Docs: Monitoring"
+      url: "https://code.claude.com/docs/en/monitoring-usage.md"
+    - title: "Claude Code Docs: Environment variables"
+      url: "https://code.claude.com/docs/en/env-vars.md"
+    - title: "OpenTelemetry Semantic Conventions: GenAI Spans"
+      url: "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md"
+  retrieved_at: "2026-12-14"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Claude Code 2.1.346のトレース変更では、新フラグはオフのまま失敗1件を実測後にエラー集計を調整します。"
+key_points:
+  - claim: "既定オフの環境変数OTEL_LOG_SYSTEM_PROMPTSで、独自指定や追記のシステムプロンプトをトレースへ載せられるようになりました。"
+    evidence: "Claude Code 2.1.346のOpenTelemetry変更とは"
+    status: fact
+  - claim: "失敗したターンのステータスがERRORに変わり、span属性へerror.typeや設定値、ツール名が追加されました。"
+    evidence: "Claude Code 2.1.346のOpenTelemetry変更とは"
+    status: fact
+  - claim: "失敗ステータスの変更は新フラグの有無と無関係に効くため、フラグを使わない環境でもエラー集計の確認が要ります。"
+    evidence: "運用方針の3つの選択肢と採用判断"
+    status: fact
+  - claim: "API本文やユーザー入力の既存記録変数がオンなら、新フラグがオフでも本文は出力されます。"
+    evidence: "注意点 / 環境変数の有効値・設定スコープ・別経路・送信先"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "プロンプト記録フラグは任意だが、失敗ステータスの変更は全運用者の集計に影響する"
+    reason_needed: "既定オフの本文記録経路と、フラグ無関係にアラートへ効く失敗ERROR化の分離を一目で示すため"
+example:
+  description: "方針Aでは新フラグをオフのまま更新し、エラー集計をspan名で分けて失敗ターンを1件実測してから閾値を調整します。フラグを試すときは本番指示ではなく短い印を付けた追記指定で出力を確かめます。"
+  hypothetical: false
+  evidence: "運用方針の3つの選択肢と採用判断 / v2.1.346 更新後の実務手順と方針切替の条件"
+applicability:
+  - "自前のOpenTelemetry収集基盤へClaude Codeのトレースを送る環境"
+  - "エラー率のアラートをspanのステータスで組んでいる運用チーム"
+  - "システムプロンプトに秘密情報や顧客指示が含まれ得る組織"
+decision_criteria:
+  - "フラグ有効化前に、保存先と保持期間、閲覧者を決めましたか。"
+  - "API本文やユーザー入力の既存記録変数がオフか確かめましたか。"
+  - "エラー集計をspan名ごとに分けて見られるようにしましたか。"
+  - "フラグを試すとき、短い目印を足した指示で出力を確認しましたか。"
+limitations:
+  - "2026年12月14日時点の公式ドキュメントに新フラグ名や追加属性の記載がありません。"
+  - "失敗ターンでERRORが付くspan名は公式リリースノートに明記されていません。"
+  - "trace span上のerror.typeの値一覧は未掲載で、管理設定イベントの列挙値は流用できません。"
+  - "リポジトリ設定で新フラグが有効になるか、内容上限61,440文字で切られるかも未確認です。"
+unknowns:
+  - "失敗ターンでERRORが付く対象span名"
+  - "trace span上のerror.typeの値一覧と対象span"
+  - "置き換え指定・追記指定・組み込み全文のどれが新属性に入るか"
+  - "project / local settingsでOTEL_LOG_SYSTEM_PROMPTSが有効になるか"
+reviewed: true

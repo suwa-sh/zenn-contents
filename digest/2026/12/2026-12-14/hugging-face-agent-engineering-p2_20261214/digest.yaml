@@ -1,0 +1,61 @@
+source:
+  title: "マルチエージェントの事実限定共有はいつ独立多数決を上回るか"
+  url: null
+  path: "notes/zenn/articles/hugging-face-agent-engineering-p2_20261214.md"
+  primary:
+    - title: "Hugging Face Blog: Training Swarms, Part 2"
+      url: "https://huggingface.co/blog/training-swarms-part-2"
+    - title: "He et al., Recursive Collective Intelligence (arXiv:2611.32606v1)"
+      url: "https://arxiv.org/html/2611.32606"
+    - title: "HiddenBench (arXiv:2505.11556)"
+      url: "https://github.com/Yassellee/HiddenBench_ICML"
+  retrieved_at: "2026-12-15"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "Hugging Faceの追試とHeらの論文で、事実IDだけの共有が独立多数決を上回る条件を検証した記事です。"
+key_points:
+  - claim: "4席が事実IDだけを提出し、ホストが可視かつ未出の原文だけをボードへ写す方式で、意見や結論の共有を排する。"
+    evidence: "ノート PC 追試（run_swarm.py）のプロトコルと実験定数"
+    status: fact
+  - claim: "分散情報60問・上限128トークンでは、事実ボードが独立多数決（12→22問）と空ボード（11→22問）を95%区間が0を含まない差で上回った。"
+    evidence: "ノート PC 追試（60 問）の公開結果 / 支持として残る点"
+    status: fact
+  - claim: "27Bモデルでは事実転送がpass@n超え（level 3、正答率0.959）に達したが、4B・128トークン分散条件ではpass@4と同点（22対22）だった。"
+    evidence: "「多数決に勝つ（level 2）」と「pass@n に勝つ（level 3）」は別物"
+    status: fact
+  - claim: "全員が全情報を持つ条件でも事実ボードが上回ったが、新事実は0件のため、情報移動ではなく既知事実の再提示効果と整合する。"
+    evidence: "共有情報タスクやコード差分では同じ利得が成り立たない"
+    status: interpretation
+  - claim: "共有情報ベンチマークやコード修正タスク（SWE-bench等）では、協調が単体や独立多数決を上回る根拠は確認されていない。"
+    evidence: "共有情報タスクやコード差分では同じ利得が成り立たない"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "ホストが可視な事実IDの原文だけをボードに写し、各席が私的推論して答える"
+    reason_needed: "事実ID提出・ホスト検証転記・ボード配布・私的推論・1文字回答の順序と拒否境界をひと目で理解するため"
+example:
+  description: "HiddenBenchの分散情報60問・上限128トークン（Qwen3-4B 4bit）で、4席の事実ボードは22問正解し、独立多数決の12問と空ボード対照の11問を上回った。ただし4席の誰かが正解したpass@4とは22問で同点だった。"
+  hypothetical: false
+  evidence: "ノート PC 追試（60 問）の公開結果"
+applicability:
+  - "決め手となる事実が複数の担当エージェント間に分散している意思決定タスク"
+  - "席あたり数十トークンの短い生成枠で並列判断を行う場面"
+  - "根拠IDの原文転記と修正案を分離し、独立多数決・空ボードと実測比較できる環境"
+decision_criteria:
+  - "決め手の事実が担当間で分かれているか。"
+  - "根拠の原文と修正案・結論を分けて記録できるか。"
+  - "独立多数決・事実ボード・空ボードを同一トークン上限で比較できるか。"
+  - "多数決超えと誰か1人正解（pass@n）超えを区別して評価するか。"
+  - "コードレビュー適用前に自リポジトリの失敗テストで実測するか。"
+limitations:
+  - "4B追試の64トークン分散条件では、多数決・空ボードとの差の95%区間がいずれも0を含む。"
+  - "4B追試の4条件すべてで私的メモが長さ上限で途中打ち切りされており、長い推論での効果は未検証である。"
+  - "GPQA-Diamondなどの共有情報タスクやSWE-benchなどのコード修正タスクでは、協調の優位が確認されていない。"
+  - "RCI論文はプレプリントであり、4B追試の公開集計には多重比較補正の記載がない。"
+unknowns:
+  - "私的メモを数百トークンに伸ばして打ち切りをなくしたとき、128トークン分散条件の+10問の差が維持されるか。"
+  - "コードレビューで失敗テスト名と該当行だけを共有したとき、単体や独立多数決を上回るか。"
+  - "事実以外の推論共有を拒否したことで、正しい少数意見が何件失われたか。"
+reviewed: true

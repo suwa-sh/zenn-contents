@@ -1,0 +1,61 @@
+source:
+  title: "CloudflareのRust製推論エンジンInfireの仕組みと採用判断の軸"
+  url: null
+  path: "notes/zenn/articles/cloudflare-rust-infire-gpu-p6_20261214.md"
+  primary:
+    - title: "Open-sourcing Infire: Lessons from building an inference engine in Rust — Cloudflare Blog (2026-12-11)"
+      url: "https://blog.cloudflare.com/open-sourcing-infire/"
+    - title: "cloudflareresearch/infire — GitHub (Apache-2.0)"
+      url: "https://github.com/cloudflareresearch/infire"
+    - title: "Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang — Cloudflare Blog (2026-10-26)"
+      url: "https://blog.cloudflare.com/kv-cache-exposure-remediation/"
+    - title: "From Requests to Sessions: A Large-Scale Characterization of Human-Driven Agentic Workloads — arXiv:2612.11778"
+      url: "https://arxiv.org/abs/2612.11778"
+  retrieved_at: "2026-12-14"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Cloudflareの推論エンジンInfireは参照実装で、新規本番には現行のSGLangやvLLMを選びます。"
+key_points:
+  - claim: "Cloudflare自身も新規モデル配備にInfireを使わない方針であり、本番導入向けではなく参照実装として位置付けている。"
+    evidence: "Infireを新規本番に採用すべきか"
+    status: fact
+  - claim: "公開のprefill最大44%・decode最大14%高速は、H200 8基・高並列・SGLang 0.5.18との比較による自己申告であり、現行版との単純比較には使えない。"
+    evidence: "注意点 / 1. 「44% / 14% 高速」の条件と SGLang のバージョン差"
+    status: fact
+  - claim: "分離prefill/decodeの参照実装として、入力処理と生成を別プロセスに分け、照合後にGPU間でキャッシュを直接転送する設計と300秒上限の解放が学べる。"
+    evidence: "Infireとは / 分離 prefill/decode の仕組みと制約"
+    status: fact
+  - claim: "推論基盤は、モデル規模・入力長・バッチサイズ・遅延要件・ハードウェア費用の5軸を固定し、まず現行のSGLangやvLLMで構成を選ぶ。"
+    evidence: "推論基盤を選ぶための5つの軸と3選択肢の比較"
+    status: fact
+  - claim: "エージェント業務ではツール実行や待ち時間が大きな割合を占める事例があり、推論層の高速化だけでは全体の所要時間は同率で縮まない。"
+    evidence: "注意点 / 4. エージェント業務全体の所要時間に対する誤解"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "入力処理と生成を分け、照合後にキャッシュと最初の出力をGPU間で直接渡す"
+    reason_needed: "分離prefill/decodeにおける3プロセス間の連携順序とキャッシュ受け渡しの流れを1枚で把握するため"
+example:
+  description: "コーディングエージェントの3.7か月分のセッション分析（arXiv:2612.11778）では、平均所要時間の内訳がユーザー待ち50.3%、ツール実行21.7%、生成（decode）18.1%、入力処理（prefill）9.9%だった。ユーザー待ちを除きツール待ちを15分で頭打ちにした試算では、ツール時間を半減すると1.38倍速くなるのに対し、入力処理の半減は1.09倍、生成の半減は1.16倍にとどまる。"
+  hypothetical: false
+  evidence: "注意点 / 4. エージェント業務全体の所要時間に対する誤解"
+applicability:
+  - "自社エージェントの推論基盤を現行SGLangやvLLMから選定する場面"
+  - "分離prefill/decode構成のRDMA転送や安全対策を設計・監査する場面"
+  - "ベンダー公開の推論ベンチマークを自社要件へ当てはめる前に検証する場面"
+decision_criteria:
+  - "自社エージェントの所要時間で推論時間の割合を実測したか"
+  - "モデル規模・入力長・バッチ・遅延・費用の5軸を固定したか"
+  - "現行版のSGLangまたはvLLMで対象モデルの起動と性能を計測したか"
+  - "分離構成で各ノードのキャッシュ容量がコンテキスト長以上か確認したか"
+  - "分離経路の制御ポートを私設網とNetworkPolicyで外部隔離したか"
+limitations:
+  - "公開の44%・14%高速はCloudflareの自己申告であり、2026年12月14日時点で第三者再現は確認されていない。"
+  - "Infireの分離経路にはアプリ層認証がなく、チャット用エンドポイントのend-to-end動作も未確立である。"
+  - "Kimiモデルの分離起動はH200と特定の並列構成に固定されており、汎用的に使えない。"
+  - "p90トークン間隔の約3倍短縮は測定エンジン名が明示されておらず、Infire単独の成果とは断定できない。"
+unknowns:
+  - "公開グラフ各点の数値表、Infire側とSGLang側のチェックポイント同一性、SGLang v1.0.0以降での同条件再計測、およびWorkers AIのLlama 3.1 8Bが2026年12月時点でInfire稼働かは公開情報から未確認。"
+reviewed: true

@@ -1,0 +1,56 @@
+type: behavior
+title: "Infireの分離処理（Prefill/Decode）の流れ"
+message: "入力処理と生成を分け、照合後にキャッシュと最初の出力をGPU間で直接渡す"
+source: "notes/zenn/articles/cloudflare-rust-infire-gpu-p6_20261214.md"
+components:
+  - id: client
+    label: "クライアント"
+    meaning: "推論リクエストを送り応答を受け取る呼び出し元"
+  - id: router
+    label: "ルーター"
+    meaning: "HTTPリクエストを受け、同じIDを両ノードへ渡す窓口"
+  - id: prefill
+    label: "入力処理（Prefill）"
+    meaning: "プロンプトを一括処理し、キャッシュと最初の出力を作るプロセス"
+  - id: decode
+    label: "生成処理（Decode）"
+    meaning: "キャッシュを受け取り、続きのトークンを1つずつ生成するプロセス"
+groups:
+  - id: infire_disagg
+    label: "Infire 分離構成"
+    members: [router, prefill, decode]
+relationships:
+  - from: client
+    to: router
+    label: "1. HTTPリクエスト"
+  - from: router
+    to: prefill
+    label: "2. 同じIDを通知"
+  - from: router
+    to: decode
+    label: "2. 同じIDを通知"
+  - from: decode
+    to: prefill
+    label: "3. 転送先GPUアドレスを通知"
+  - from: prefill
+    to: decode
+    label: "4. 照合後にキャッシュと初出力を直接転送"
+  - from: decode
+    to: router
+    label: "5. 生成トークンを返却"
+  - from: router
+    to: client
+    label: "6. 応答を返却"
+omitted:
+  - item: "300秒上限の未完了キャッシュ解放"
+    reason: "正常系の受け渡し手順に絞り、例外時の解放処理は本文側で扱うため"
+  - item: "FP8 E4M3形式とMooncake Transfer Engineの細部"
+    reason: "伝えたいこと（3プロセス間の役割分担と直接転送の流れ）に不要な実装詳細のため"
+  - item: "H200やTP4/PP2などの並列構成制約"
+    reason: "特定モデルの起動条件であり、分離処理の振る舞い自体とは別のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Infireとは / 分離 prefill/decode の仕組みと制約（シーケンス図および処理手順1〜4）"
+  - "注意点 / 3. セキュリティ境界・運用事故の教訓・ビルド構成の注意点（私設網での隔離要求）"
