@@ -1,0 +1,60 @@
+source:
+  title: "ChatGPT MacのSkydiveの仕組みと承認フローの設計ポイント"
+  url: null
+  path: "notes/zenn/articles/chatgpt-mac-openai-index-p1_20261215.md"
+  primary:
+    - title: "Meet Skydive（OpenAI公式ブログ、2026-12-14）"
+      url: "https://openai.com/index/meet-skydive"
+    - title: "Using Skydive on your Mac（OpenAI Help）"
+      url: "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+    - title: "Skydive（ChatGPT Learn）"
+      url: "https://learn.chatgpt.com/docs/features/skydive.md"
+    - title: "GPT-6.1 Terra System Card Appendix A（OpenAI、2026-12-14）"
+      url: "https://deploymentsafety.openai.com/gpt-6-1-terra/gpt-6-1-terra.pdf"
+  retrieved_at: "2026-12-15"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+    - governance
+one_liner: "OpenAIのMac画面操作機能Skydiveは、在席時の共同操作に限定し、既存承認フローの外に分離して運用します。"
+key_points:
+  - claim: "SkydiveはmacOSの画面収録と操作の許可を受け、GPT-6.1 Terraがデスクトップ全体のライブ映像を見ながらクリックや入力を行います。"
+    evidence: "Skydiveとは / 入力方法とmacOSの権限"
+    status: fact
+  - claim: "既存のツール呼び出し承認やComputer Useと異なり、Skydiveにはアプリ別の許可一覧や画面ロック後の継続仕様が確認できません。"
+    evidence: "既存の承認フローにおける三つの層 / 共同操作として外に置く根拠"
+    status: fact
+  - claim: "マウス移動や他アプリ入力は一時的な介入にとどまり、手を止めると再開し得ます。確実な終了操作はStop、1秒以内のEsc 2回、開始ショートカットの3つです。"
+    evidence: "停止操作・介入・データ保持・カスタマイズ / 「人が制御している」の強さと送信前停止の仕様差"
+    status: fact
+  - claim: "利用枠は文字入力や聴取の開始時点で消費が始まり、黙って聞いている時間も消費します。Pro 500専用のFastestは、従量課金レートがDefaultの10倍です。"
+    evidence: "速度設定・利用枠・課金"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "Skydiveは在席時の共同操作として既存承認層の外に分離する"
+    reason_needed: "ツール呼び出し承認、Computer Use、Skydiveの3層の境界と人の介入位置の違いを一目で把握するため"
+example:
+  description: "入力欄に点滅カーソルがある場面でEscを押すと下書きが消え得るため、Stopでタスクを終了します。"
+  hypothetical: false
+  evidence: "停止操作・介入・データ保持・カスタマイズ"
+applicability:
+  - "人がMacの前にいるあいだの画面操作を補助したいとき"
+  - "常時稼働エージェントの承認フローを整理するとき"
+  - "Pro 100〜500またはBusiness PremiumをMacで使うとき"
+decision_criteria:
+  - "許可を渡すMacアカウントを決めましたか。"
+  - "送信や削除の前は必ず目視する運用にしましたか。"
+  - "確実な終了操作3つを利用者に徹底しましたか。"
+  - "離席前に必ずタスクを止める運用にしましたか。"
+  - "Usage画面で共有枠の消費量を実測しましたか。"
+limitations:
+  - "速度倍率（10×・17×・26×・5×）は比較条件が分かれ成功率も非公開のため、導入可否の性能根拠に使えません。"
+  - "安全チェックで懸念が立った場合、文字起こし・画面要約・操作記録をOpenAI側が保持し得ますが、利用者向けの監査ログは未確認です。"
+  - "同期セーフガードの画面操作データに対するrecallは生物リスク90.3%、サイバー90.2%で既存をやや下回り、本番展開シミュレーションも未実施です。"
+  - "送信や完全削除の前の数秒停止は公式ブログの例示にとどまり、承認ゲートとして頼れません。"
+unknowns:
+  - "ターミナルやmacOS許可ダイアログの操作可否、専用API・SLA・データ所在地、Enterprise管理規則の対象化は公開一次資料で確認できません。"
+  - "利用枠の共有相手や5時間枠の確認動作は資料間で記述が揺れており、Business席での挙動は一次資料だけで確定しません。"
+reviewed: true

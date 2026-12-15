@@ -1,0 +1,61 @@
+source:
+  title: "AWS Ops Agent for FinOpsの組織横断コスト分析と権限設計"
+  url: null
+  path: "notes/zenn/articles/aws-ops-agent-aws-amazon-p4_20261215.md"
+  primary:
+    - title: "AWS Ops Agent for FinOps, preview: Analyze costs across your organization (AWS News Blog, 2026-12-14)"
+      url: "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/"
+    - title: "Setting up IAM - AWS Ops Agent for FinOps"
+      url: "https://docs.aws.amazon.com/finops-agent/latest/userguide/setting-up.html"
+    - title: "Organization-wide access - AWS Ops Agent for FinOps"
+      url: "https://docs.aws.amazon.com/finops-agent/latest/userguide/setting-up-organization-access.html"
+    - title: "Billing and Cost Management Data Hub"
+      url: "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-hub.html"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+one_liner: "AWS Ops Agent for FinOpsの回答範囲は、データ取得ロールとData Hubで決まります。"
+key_points:
+  - claim: "専用WebアプリとOps Agentの2つの入口があり、会話用のオペレーターロールとデータ取得ロールを分けて処理する。"
+    evidence: "## AWS Ops Agent for FinOps とは / ### 2 つの利用面とエージェントの接続構造 / ### 質問の実行とデータ取得のロール構造"
+    status: fact
+  - claim: "質問者の請求閲覧権限は回答範囲に引き継がれず、接続先エージェントのロールとData Hubデータセットの作成アカウントで範囲が決まる。"
+    evidence: "## 回答範囲は人間の請求権限では絞られない"
+    status: fact
+  - claim: "組織横断アクセスは全メンバーアカウントが対象で個別除外できず、サービスリンクロール経由のためSCPやRCPでも止められない。"
+    evidence: "## 回答範囲は人間の請求権限では絞られない"
+    status: fact
+  - claim: "Data Hubを有効にすると時間・リソース単位で回答し、無効にするとCost Explorer APIによるサービスとアカウントの粒度になる。"
+    evidence: "### 質問の実行とデータ取得のロール構造 / ## 既存の請求データ閲覧と何が違うのか"
+    status: fact
+  - claim: "監査は操作者追跡がCloudTrail（sts:SetSourceIdentity必須）、会話本文が製品内履歴、SQL実行履歴がData Hub（直近24時間）と保存先が分かれる。"
+    evidence: "### 3. 監査経路と運用上限を事前に押さえる"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "回答範囲は質問者の権限でなく接続先ロールとData Hubで決まる"
+    reason_needed: "2つの入口から会話用ロール・データ取得ロール・参照データへつながる境界を1枚で示し、質問者権限で絞れない構造を直感させるため。"
+example:
+  description: "構成（アカウント単位/組織横断 × Data Hub有無 × 作成アカウント）によって回答に入るアカウント範囲と粒度がどう変わるかの比較表。"
+  hypothetical: false
+  evidence: "## 回答範囲は人間の請求権限では絞られない / ### 2. 回答に入りうるデータ範囲を構造で制御する"
+applicability:
+  - "複数AWSアカウントのコスト調査を自然言語で進めたいとき。"
+  - "AWS Ops Agent経由のコスト照会で権限を分けたいとき。"
+decision_criteria:
+  - "管理アカウントにData Hubのデータセットがあるか。"
+  - "開発者のAWS Ops Agentが組織横断に繋がっていないか。"
+  - "会話ロールの信頼ポリシーにsts:SetSourceIdentityがあるか。"
+limitations:
+  - "IAMプリンシパル別のコスト分析は、CUR 2.0の仕様上Amazon Bedrockのモデル推論かつ有効化時のみに限られる。"
+  - "読み取り専用は顧客インフラ非変更の意味に留まり、サービスリンクロールのEventBridgeルール作成や自動化の承認なしJira起票は起きる。"
+  - "プレビュー中は会話の個別削除ができずエージェントごと削除が必要で、AWSコンプライアンス対象外かつ回答は確率的である。"
+  - "Billing Conductor等の対象ではData Hubにプロフォーマ額が入るが、最終請求額との自動区別ラベルはない。"
+unknowns:
+  - "Ops AgentのFinOpsスペシャリスト経由のチャットが秒課金対象か無償かは文書間で未確定。"
+  - "Ops Agent経由のチャットで人間のsourceIdentityがCloudTrailに付与されるかは未記載。"
+  - "組織横断の無効化後に新規会話が止まるのか粒度低下に留まるのかは公式文書間で記述が食い違う。"
+  - "Data Hubの更新間隔のSLAや、RPM/TPM/エラーコード/GA日は未記載。"
+reviewed: true

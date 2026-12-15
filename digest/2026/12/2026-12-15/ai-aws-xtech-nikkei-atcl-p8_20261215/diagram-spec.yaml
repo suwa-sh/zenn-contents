@@ -1,0 +1,56 @@
+type: behavior
+title: "公開AIへの攻撃進行と2段の防御"
+message: "攻撃は数秒〜十数分で進むため、起動前の保護と検知後の自動遮断の2段で備える"
+source: "notes/zenn/articles/ai-aws-xtech-nikkei-atcl-p8_20261215.md"
+components:
+  - id: pre
+    label: "起動前の保護"
+    meaning: "認証・到達制限・最小権限を公開前に配置"
+  - id: reach
+    label: "公開後の到達"
+    meaning: "最短87秒で初回接触、中央値107分で攻撃到達"
+  - id: cred
+    label: "認証情報の取得と試行"
+    meaning: "348ミリ秒で取得、10秒以内に試行（MCPおとり）"
+  - id: ops
+    label: "SSH接続と94操作"
+    meaning: "12.7分間で連続実行（MCPおとり1台）"
+  - id: auto
+    label: "自動失効と自動隔離"
+    meaning: "人手を待たず認証失効・ホスト隔離"
+groups:
+  - id: attack_flow
+    label: "おとり観測の進行（参考シナリオ）"
+    members: [reach, cred, ops]
+  - id: defense_layers
+    label: "2段の防御"
+    members: [pre, auto]
+relationships:
+  - from: reach
+    to: cred
+    label: "保護が不十分な場合"
+  - from: cred
+    to: ops
+    label: "直後にSSH接続"
+  - from: pre
+    to: cred
+    label: "公開前に無認証到達を遮断"
+  - from: cred
+    to: auto
+    label: "不正利用を検知"
+  - from: ops
+    to: auto
+    label: "異常操作を検知"
+omitted:
+  - item: "既知CVE試行件数のQ1約68万件からQ3の620万件への推移"
+    reason: "伝えたいこと（公開後の速度と2段の防御の役割分担）とは別軸の件数指標のため"
+  - item: "2026年8月の偽ツール定義の書き込み試行"
+    reason: "未登録で終了した別事例であり、進行と防御の主線から外れるため"
+  - item: "一般ワークロードでの発見後3分の指標"
+    reason: "AIセンサー以外の過去比較指標であり、図の焦点を保つため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "AWS MadPot調査とは / 公表された主な観測結果 (3)(4)"
+  - "公開する推論サーバーや MCP で防御条件をどう設計するか (1)(2)(3)"

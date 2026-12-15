@@ -1,0 +1,54 @@
+type: structure
+title: "承認フローにおける3つの層とSkydiveの分離"
+message: "Skydiveは在席時の共同操作として既存承認層の外に分離する"
+source: "notes/zenn/articles/chatgpt-mac-openai-index-p1_20261215.md"
+components:
+  - id: tool_approval
+    label: "ツール呼び出し承認"
+    meaning: "コマンドやAPIを呼び出し単位で許可し記録する層"
+  - id: computer_use
+    label: "Computer Use"
+    meaning: "アプリ別の許可と画面ロック後の継続実行を持つ層"
+  - id: mac_perm
+    label: "macOSのOS許可"
+    meaning: "画面収録と操作許可をSkydiveアプリ単位で付与する境界"
+  - id: skydive
+    label: "Skydive（GPT-6.1 Terra）"
+    meaning: "デスクトップ全体のライブ映像を見てクリックや入力を行う機能"
+  - id: safeguard
+    label: "同期セーフガード"
+    meaning: "応答や操作の前にリアルタイムで安全性を検査する機構"
+  - id: human
+    label: "在席する人"
+    meaning: "画面を目視し、StopやEsc 2回で確実に終了させる主体"
+groups:
+  - id: existing_layers
+    label: "既存の承認・自動実行層"
+    members: [tool_approval, computer_use]
+  - id: co_op_layer
+    label: "在席時の共同操作層（外に分離）"
+    members: [mac_perm, skydive, safeguard, human]
+relationships:
+  - from: mac_perm
+    to: skydive
+    label: "画面収録と操作を許可"
+  - from: human
+    to: skydive
+    label: "指示・StopやEsc 2回で終了"
+  - from: skydive
+    to: safeguard
+    label: "操作前にリアルタイム検査"
+omitted:
+  - item: "Model speed / Action speed とクレジット消費レート"
+    reason: "承認層の分離構造ではなく課金・速度設定の論点であるため"
+  - item: "マウス移動による一時介入と再開のループ"
+    reason: "構造図では確実な停止操作に絞り、細かい遷移を省くため"
+  - item: "ベンチマーク倍率や二次報道の差異"
+    reason: "導入判断時の注意点であり実行構造ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Skydiveとは / 概念構造"
+  - "既存の承認フローにおける三つの層"
+  - "導入前の設計判断と実務チェックリスト"

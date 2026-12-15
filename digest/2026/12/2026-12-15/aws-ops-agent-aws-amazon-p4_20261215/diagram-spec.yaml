@@ -1,0 +1,60 @@
+type: structure
+title: "AWS Ops Agent for FinOpsの回答範囲を決めるロールとデータ構造"
+message: "回答範囲は質問者の権限でなく接続先ロールとData Hubで決まる"
+source: "notes/zenn/articles/aws-ops-agent-aws-amazon-p4_20261215.md"
+components:
+  - id: entrances
+    label: "2つの質問入口"
+    meaning: "FinOps WebアプリとAWS Ops Agent"
+  - id: operator
+    label: "オペレーターロール"
+    meaning: "会話処理を引き受けるロール"
+  - id: customer_role
+    label: "顧客エージェントロール"
+    meaning: "アカウント単位でデータを取得するロール"
+  - id: slr
+    label: "サービスリンクロール"
+    meaning: "組織横断で全メンバーを取得するAWS管理ロール"
+  - id: cost_explorer
+    label: "Cost Explorer等"
+    meaning: "サービスとアカウントの粒度"
+  - id: data_hub
+    label: "Data Hub"
+    meaning: "リソース単位のSQL分析層"
+groups:
+  - id: data_roles
+    label: "データ取得ロール（質問者の請求権限は不使用）"
+    members: [customer_role, slr]
+  - id: data_sources
+    label: "参照データ（有効設定で粒度が変化）"
+    members: [cost_explorer, data_hub]
+relationships:
+  - from: entrances
+    to: operator
+    label: "質問を送信"
+  - from: operator
+    to: customer_role
+    label: "アカウント単位"
+  - from: operator
+    to: slr
+    label: "組織横断"
+  - from: data_roles
+    to: cost_explorer
+    label: "Data Hub無効時（標準粒度）"
+  - from: data_roles
+    to: data_hub
+    label: "Data Hub有効時（明細粒度）"
+omitted:
+  - item: "FinOps WebアプリとAWS Ops Agentの個別ノード分岐"
+    reason: "入口を1つにまとめ、会話ロールとデータ取得ロールの分離に焦点を絞るため"
+  - item: "Jira・Slack連携と承認フロー"
+    reason: "回答範囲の決定構造という1つのメッセージに関係しないため"
+  - item: "CloudTrail・製品内履歴・Data Hubクエリ履歴の監査経路"
+    reason: "要素数を7個以内に保ち、権限とデータ範囲の構造に絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 2 つの利用面とエージェントの接続構造"
+  - "### 質問の実行とデータ取得のロール構造"
+  - "## 回答範囲は人間の請求権限では絞られない"
