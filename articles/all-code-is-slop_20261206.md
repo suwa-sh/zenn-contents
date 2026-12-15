@@ -103,7 +103,7 @@ pstack はこれを手順に落とします。修正の順序は `/correct` ス�
 | 同じ指摘が二度出る | `/correct` で同種のミスを一つのクラスにまとめ、できるだけ根本の段（アーキテクチャ、次に型と lint）で再発不能にする |
 | 欠陥の再現から直す | `/poteto-mode` が bug-fix プレイブックを選ぶ。README の例は、アイドル時に 750ms ごとにスクロールがずれる PR |
 | UI やアルゴリズムの壊れ方を先に見せたい | 実行時検証スキル、または TLA+ / Lean と `/statechart` |
-| 長い無人の作業 | autonomous-run、autopilot 系プレイブック、`/show-me-your-work` の TSV。可逆な作業は進め、共有ブランチへの force-push、デプロイ、データ削除、顧客向けメッセージは止める |
+| 長い無人の作業 | autonomous-run、autopilot 系プレイブック、`/show-me-your-work` の TSV。可逆な作業と外部への操作（チームチャットへの投稿、チケット更新、評価の開始）は確認なしで進め、取り消せない書き込み（共有ブランチへの force-push、デプロイ、データ削除、顧客向けメッセージ）は止める。無人で動かす前に、MCP ツールで触れる範囲を確認しておく |
 | どのスキルか分からない | `/poteto-help` は答えと次に打つプロンプトを返し、作業自体は始めない |
 
 ## 構造
@@ -129,7 +129,7 @@ flowchart LR
 
 | 要素名 | 説明 |
 |---|---|
-| 開発者 | 目標と、完了の判定を渡す。可逆な作業の途中確認は原則として挟まない |
+| 開発者 | 目標と、完了の判定を渡す。可逆な作業と外部への操作の途中確認は原則として挟まず、取り消せない書き込みだけ確認する |
 | エージェント | 開いたファイルと近い例をコピーし、コンパイルする最短路を取る、という前提で環境を設計する |
 | レビュアー | 先端の帯。見るものは検証成果物と、まだ判断が残る差分 |
 | エージェント環境 | コードベース、静的検査、実行時検証、形式検証、薄い散文の束 |
@@ -200,7 +200,7 @@ flowchart TB
 | 要素名 | 説明 |
 |---|---|
 | poteto-mode | 入口。受け取ったチャットがプレイブックと todo と委譲を持つ |
-| poteto-agent | プレイブック手順の中で起動する委譲先のサブエージェント。プレイブック自体はこの型に任せない |
+| poteto-agent | プレイブック手順の中で直接起動するサブエージェントの既定の型。プレイブック自体はこの型に任せない |
 | comment-sicko | `/no-comments` が差分または対象ファイルへ掛ける検査役のエージェント |
 | statechart | TLA+ または Lean 4 を選び、Mermaid の図と report を書く |
 | setup-pstack | 予算と役割モデルを書き、毎回同じファイルを上書きする |
@@ -329,6 +329,7 @@ classDiagram
 | 要素名 | 説明 |
 |---|---|
 | PluginManifest.version | この版では `0.15.51` |
+| PluginManifest.schema と著者 | JSON のキーは `$schema`（`https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`）。著者は入れ子の `author.name` |
 | ModelAssignment.budgetLabel | `large — xhigh reasoning`、`medium — high reasoning`、`small — medium reasoning` |
 | ModelAssignment.defaultsGeneration | 現行の目印は `# defaults: 3`。無いファイルは古いセットアップ |
 | FeatureMapEntry の 4 見出し | `Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas` |
@@ -419,7 +420,7 @@ Claude Code への読み替えは、`claude-opus-5-5-xhigh-fast` が `opus xhigh
 
 ### ハーネス生成物の更新
 
-Claude Code が入れる実体は、リポジトリルートの `harness/pstack/` です。pstack を変更したあとは、ルートで次を実行して結果をコミットします。生成物が古いと CI が失敗します。
+生成先はリポジトリルートの `harness/pstack/` で、Claude Code が入れる実体はその配下の `harness/pstack/claude-code/` です（marketplace.json の `source`）。pstack を変更したあとは、ルートで次を実行して結果をコミットします。生成物が古いと CI が失敗します。
 
 ```text
 node scripts/generate-pstack-harness-trees.mjs
@@ -465,7 +466,7 @@ Claude Code では接頭辞を付けます。
 /pstack:poteto-mode
 ```
 
-ルーターはプレイブックを選び、その手順を todo の先頭へそのままコピーします。プレイブック手順の中で起動するサブエージェントの型は `poteto-agent` です。Claude Code では `pstack:poteto-agent` と `pstack:comment-sicko` です。`/poteto-help` は相談専用で、作業を開始しません。
+ルーターはプレイブックを選び、その手順を todo の先頭へそのままコピーします。プレイブック手順の中で直接起動するサブエージェントの既定の型は `poteto-agent` です。例外が二つあります。`interrogate` と `swarm` は自分で型を指定します。モデル設定の行が `inherit-parent` か `auto` の役割は、親のモデルで動かすため汎用の型（Cursor では `generalPurpose`、Claude Code では `general-purpose`）を使います。Claude Code では `pstack:poteto-agent` と `pstack:comment-sicko` です。`/poteto-help` は相談専用で、作業を開始しません。
 
 ガイドの入口は `pstack/docs/guide/README.md` で、`01-setup.md` から `10-recipes-and-pitfalls.md` までの 10 ページです。
 
@@ -494,7 +495,7 @@ Claude Code では接頭辞を付けます。
 | pause-safely | 再開できる形で止める |
 | multi-phase-plan | フェーズや積んだ PR にまたがる仕事 |
 | worktree-cleanup | マージ済みや放棄された worktree と、古くなった iOS シミュレータを、安全確認のうえで消す |
-| opening-a-pr | 他のプレイブックの終わりで、小さい順の commit から PR を開く。題は conventional commits |
+| opening-a-pr | 他のプレイブックの終わりで、変更を小さく個別に取り込める commit に整理してから PR を開く。題は conventional commits |
 
 通常は 22 のプレイブックから選びます。大きい作業、複数の領域にまたがる作業、無人の作業、どれにも合わない作業は、`/figure-it-out` がそのタスク用の監査できるプレイブックを設計します。
 
@@ -604,7 +605,7 @@ Cursor 側は `/add-plugin` で入れたプラグインの更新操作に従い�
 
 無人実行や複数フェーズの作業では `/show-me-your-work` を足します。書く行は、分岐、単位の完了、撤回、blocker、ゲートの修正に限り、すべての操作は書きません。ループは反復ごとに 1 行です。
 
-実行の終わりに、その実行のトランスクリプトと行を照合します。Claude Code のトランスクリプトは `~/.claude/projects/<slug>/<session>.jsonl` で、slug はワークスペースパスの `/` と `.` を `-` にしたものです。他のワークスペースは読みません。
+実行の終わりの監査は 3 段です。まず実行者が、その実行のトランスクリプトと行を照合します。誤った行は消さず、正しい内容の行を追記して置き換えます。次に、作業したモデルとは別ベンダーのモデルのサブエージェントに、ログとトランスクリプトを読ませ、根拠の弱い判断、証拠の無い検証、後から見て危うい選択を挙げさせます。自己レビューでは代わりになりません。最後に、返答の末尾に `Attention` 節を置き、`reviewed by <model>` の行と指摘を並べます。トランスクリプトを別ベンダーのモデルが読むので、機密を含むリポジトリでは送り先を確認してください。Claude Code のトランスクリプトは `~/.claude/projects/<slug>/<session>.jsonl` で、slug はワークスペースパスの `/` と `.` を `-` にしたものです。他のワークスペースは読みません。
 
 PR の状態確認は babysit、確認済み区間を下から載せるのは shipping、PR を積むのは autopilot-stack が担当します。Cursor 組込の autopilot は、pstack の中では PR 状態の担当にしません。
 
@@ -711,8 +712,9 @@ pstack を入れた開発者が作業中に見る症状と対処です。
 | ビューで exit 2 | ビューが対象定理、sorry、失敗ステップ、独自公理、ネイティブ計算、未証明に依存する補題を隠そうとした | そのノードは隠さない。隠してよいのは、隙間の無い補助補題だけ |
 | `--out` で exit 2 | 出力先が新規でも空でもない | 空のディレクトリを指定する |
 | チャートが無い | TLA+ の状態が 500 を超え、ルール違反も無い | モデルを縮める。`report.md` に状態数は残る |
-| ルールが未検査と出る | 最初の違反のあと 100,000 状態で再実行が止まった | 壊れたルールを外すかモデルを縮めて、残りを検査する |
-| exit 1 | sorry、失敗ステップ、開いたゴール、ネイティブ計算、独自公理 | 監査の発見として扱う。性質を弱めて 0 にしない |
+| ルールが未検査と出る | 最初の違反のあとの再実行が 100,000 状態の上限に達したか、エラーで止まった。未検査のルールは成り立つとも破れるとも決まっていない | 壊れたルールを外すかモデルを縮めて、残りを検査する |
+| TLA+ で exit 1 | ルールが破れた（バグ経路が見つかった） | 図のバグ経路を実コードで再生する。性質を弱めて 0 にしない |
+| Lean で exit 1 | sorry、失敗ステップ、開いたゴール、ネイティブ計算、独自公理 | 監査の発見として扱う。性質を弱めて 0 にしない |
 | exit 130 または 143 | SIGINT または SIGTERM | 出力は書かれていない。再実行する |
 | 図のバグが実コードで起きない | モデルがコードを表していない | コードを直す前にモデルを直す |
 | 初回の TLA+ が道具不足で止まる | TLC と Java の mise 導入にはネットワークが要る | ネットワークを許可して再実行する |
