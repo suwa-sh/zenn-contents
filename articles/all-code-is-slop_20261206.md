@@ -63,7 +63,7 @@ pstack は、Markdown のスキル、プレイブック、エージェント定�
 - **コードベース**: API、構造、リファクタがエージェントの最大の入力です。ワークアラウンドや非推奨のコードは、次の変更にコピーされます。
 - **静的解析**: lint、型、コンパイラ、テストです。講演はテストをこの帯に含めます。Grok Bot と Dune では、原因を塞がず回避するエージェントへ、根本原因を直すよう伝える lint メッセージを置いていると話しています。
 - **実行時検証**: エージェントがアプリを動かし、人と同じ道具で観察します。Chrome DevTools Protocol、機能ごとの feature map、再利用するドライバ CLI が発話に出ます。
-- **形式検証とプロパティベーステスト**: 講演ページの説明では、形式検証と実行時検証は静的解析の上に積む中段の帯です。形式検証は実験的で銀の弾丸ではないと前置きしたうえで、不具合を見つけていると話しています。デバイスをまたぐ通知のような流れには TLA+、自作の仮想化ライブラリのちらつきには Lean を挙げています。TLA+ は状態遷移のモデル検査、Lean は定理証明の道具です。これとは別に、生成した操作列で UI の性質の違反を探すプロパティベーステストとして、Antithesis の [Bombadil](https://github.com/antithesishq/bombadil)（Web と端末 UI 向け、MIT）を挙げています。
+- **形式検証とプロパティベーステスト**: 講演ページの説明では、形式検証と実行時検証は、静的解析を土台にする中段の帯です。形式検証は実験的で銀の弾丸ではないと前置きしたうえで、不具合を見つけていると話しています。デバイスをまたぐ通知のような流れには TLA+、自作の仮想化ライブラリのちらつきには Lean を挙げています。TLA+ は状態遷移のモデル検査、Lean は定理証明の道具です。これとは別に、生成した操作列で UI の性質の違反を探すプロパティベーステストとして、Antithesis の [Bombadil](https://github.com/antithesishq/bombadil)（Web と端末 UI 向け、MIT）を挙げています。
 - **散文**: rules、skills、AGENTS.md は、判断が残るところだけに置きます。Grok Bot ではコメントを約 99% 禁止しています。理由は、古くなる、人が読まない、逃げ道になる、強制できない、の 4 つです。
 - **人間のレビュー**: 先端の帯です。レビュー対象は、コード全文より、動画、スクリーンショット、図、形式検証の結果へ縮みます。
 
@@ -466,7 +466,7 @@ Claude Code では接頭辞を付けます。
 /pstack:poteto-mode
 ```
 
-ルーターはプレイブックを選び、その手順を todo の先頭へそのままコピーします。プレイブック手順の中で直接起動するサブエージェントの既定の型は `poteto-agent` です。例外が二つあります。`interrogate` と `swarm` は自分で型を指定します。モデル設定の行が `inherit-parent` か `auto` の役割は、親のモデルで動かすため汎用の型（Cursor では `generalPurpose`、Claude Code では `general-purpose`）を使います。Claude Code では `pstack:poteto-agent` と `pstack:comment-sicko` です。`/poteto-help` は相談専用で、作業を開始しません。
+ルーターはプレイブックを選び、その手順を todo の先頭へそのままコピーします。プレイブック手順の中で直接起動するサブエージェントの既定の型は `poteto-agent` です。例外が二つあります。一つ目は、モデル設定の interrogate reviewers / swarm workers の役割を使うスキル `interrogate` と `swarm` で、自分で型を指定します。二つ目は、モデル設定の行が `inherit-parent` か `auto` の役割で、親のモデルで動かすため汎用の型（Cursor では `generalPurpose`、Claude Code では `general-purpose`）を使います。Claude Code では `pstack:poteto-agent` と `pstack:comment-sicko` です。`/poteto-help` は相談専用で、作業を開始しません。
 
 ガイドの入口は `pstack/docs/guide/README.md` で、`01-setup.md` から `10-recipes-and-pitfalls.md` までの 10 ページです。
 
