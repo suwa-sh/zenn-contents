@@ -9,18 +9,18 @@ published_at: 2026-12-08
 
 pstack は、コーディングエージェントの作業順を固定するプラグインです。Cursor 公式のプラグイン集 `cursor/plugins` にあり、Claude Code にも入れられます。作者の Lauren Tan は、AI Engineer CODE 2026 の講演 "All Code Is Slop (Except Mine)" で、エージェント環境を信頼できる状態にする考え方を話しました。slop は、雑に量産された質の低い出力を指す俗語です。pstack はその考え方を公開した実装です。
 
-この記事では、講演の要点と、pstack の構造、データ、導入、使い方、運用を整理します。読み終えると、エージェントのミスをどの層で塞ぐかの判断基準と、pstack を Cursor / Claude Code に入れて使い始める手順が分かります。対象は 2026-12-04 の commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`（plugin.json の version `0.15.51`）で、確認日は 2026-12-06 です。
+この記事では、講演の要点と、pstack の構造、データ、導入、使い方、運用を整理します。講演で示された 5 つの層が、公開版 pstack のどのスキルに対応し、どこからが利用者側の仕事になるかを、版を固定したソースで確かめます。読み終えると、エージェントのミスをどの層で塞ぐかの判断基準と、pstack を Cursor / Claude Code に入れて使い始める手順が分かります。対象は 2026-12-04 の commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`（plugin.json の version `0.15.51`）で、確認日は 2026-12-06 です。
 
 ## All Code Is Slop と pstack とは
 
-Lauren Tan（GitHub [poteto](https://github.com/poteto)、X [@poteto](https://x.com/poteto)）は、2026-11-11 の AI Engineer CODE 2026 で "All Code Is Slop (Except Mine)" を話しました。公式クリップは 2026-11-14 公開の 17 分 31 秒で、題名は "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI" です（[YouTube クリップ](https://www.youtube.com/watch?v=O_zcc6Xl12g)）。同じセッションは [CODE Summit のライブ配信](https://www.youtube.com/watch?v=ZZ19zhYnDKY)のおよそ 1:01:02 から 1:18:38 にあり、大会側の機械文字起こしは [lauren-tan.md](https://ai.engineer/api/code/reading-download/transcripts/lauren-tan.md) です。
+Lauren Tan（GitHub [poteto](https://github.com/poteto)、X [@poteto](https://x.com/poteto)）は、2026-11-11 の AI Engineer CODE 2026 で "All Code Is Slop (Except Mine)" を話しました。公式クリップは 2026-11-14 公開の 17 分 31 秒で、題名は "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI" です（[YouTube クリップ](https://www.youtube.com/watch?v=O_zcc6Xl12g)）。同じセッションは [CODE Summit のライブ配信](https://www.youtube.com/watch?v=ZZ19zhYnDKY)のおよそ 1:01:02 から 1:18:38 にあり、大会側の機械文字起こしは [lauren-tan.md](https://ai.engineer/api/code/reading-download/transcripts/lauren-tan.md) です。大会公式の[講演ページ](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)には、スライドごとの説明文が載っています。
 
 講演は、仕事を「品質を維持または上げながら生産性を上げること」と定義します。他人が software factory と呼ぶものを、Tan はエージェント環境への信頼と呼びます。根拠を積み上げたうえでの信頼です。そこに至るまで自分は 6 か月かかり、他の人はもっと短くできる、と話しています。
 
 ![CODE 2026 の登壇スライド。見出しは how do i trust my agents more、副題は the poteto pyramid。広い側から codebase、static analysis、verification、prose、human review の 5 帯。左に cost の下向き矢印](/images/all-code-is-slop_20261206/lauren-tan-3835.jpg)
 *講演スライド。出典: [ai.engineer の reading ページの画像](https://ai.engineer/reading/code-2026/images/lauren-tan-3835.jpg)*
 
-スライドの逆三角形（the poteto pyramid）は、広い側から codebase、static analysis、verification、prose、human review の 5 帯です。逆三角形なので、広い側（codebase）が上、先端（human review）が下です。左軸には cost のラベルと、先端へ向かう下向きの矢印があります。広い側の帯でできるだけ多くを受け止め、人が読む先端は狭くする、という図です。
+スライドの逆三角形（the poteto pyramid）は、広い側から codebase、static analysis、verification、prose、human review の 5 帯です。逆三角形なので、広い側（codebase）が上、先端（human review）が下です。左軸には cost のラベルと、先端へ向かう下向きの矢印があります。講演ページの説明は「コストは先端の人間のレビューへ向かって上がる」です。費用の安い広い側の帯でできるだけ多くを受け止め、費用の高い先端（人が読む量）は狭くする、という図です。
 
 読者が導入できる実体は `cursor/plugins` の `pstack/` です。plugin.json は name `pstack`、version `0.15.51`、author Lauren Tan、license `MIT` です。説明文は "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence." で、速さの前に深さを取る、という趣旨です。
 
@@ -28,16 +28,29 @@ Lauren Tan（GitHub [poteto](https://github.com/poteto)、X [@poteto](https://x.
 
 ### 講演で語られた数値
 
-| 指標 | 値 | 出典 |
-|---|---|---|
-| 本人が先月出荷した production PR | 3,000 | ライブ配信の発話 |
-| チームの先月の production PR | 11,000 | 同じ発話 |
-| revert rate | about half a percent。以前より低い水準で安定 | 発話（1:15:45 付近） |
-| 10 月に少なくとも 1 件 PR を出した人数 | about 227 | 発話（1:15:30 付近） |
-| 安定版クライアントのリリース間隔 | about once a day | 発話（1:15:14 付近） |
-| 到達までの期間 | 6 か月 | 発話 |
+数値は、発話と、大会公式の講演ページにあるスライドの説明文で、粒度が違います。
 
-体感の性能として、起動、入力、チャットを開く、チャットを切り替える操作が速くなったと話しています。Electron のままなので天井はある、とも話しています。
+| 指標 | 発話 | スライドの集計値 |
+|---|---|---|
+| 本人の月間 PR | 先月 3,000 を本番へ出荷 | 2026-10 月に 3,127（3 月の 68 から増加） |
+| チームの月間 PR | 先月 11,000 | Grok Bot チームのマージ済み PR が 2026-10 月に 10,926（6 月の 809 から増加） |
+| revert rate | about half a percent。以前より低い水準で安定 | なし |
+| 10 月に少なくとも 1 件 PR を出した人数 | about 227 | 6 月の 15 人から 10 月の 227 人へ増加 |
+| 安定版クライアントのリリース間隔 | about once a day | なし |
+| 到達までの期間 | 6 か月 | なし |
+
+発話の 3,000 と 11,000 は、スライドの集計値と整合する概数です。発話の「本番へ出荷した PR」とスライドの「マージ済み PR」が同じ数え方かは確認できていません。
+
+性能は、スライド「Velocity without compromise」に 5 月との比較が載っています。改善と悪化の両方があります。
+
+| 項目 | 5 月 | 比較時点 |
+|---|---|---|
+| コールド起動 | 2,304 ms | 1,395 ms（39% 短縮） |
+| 長いチャットでの入力遅延の中央値 | 基準 | 65% 低下 |
+| ウィンドウのリサイズ | 3.0 ms | 6.9 ms（悪化） |
+| アイドル時のメモリ | 488 MiB | 545 MiB（増加） |
+
+発話では、Electron のままなので天井はある、とも話しています。
 
 トークンの内訳では、Cindy Sridharan（X @copyconstruct）の「1 日のトークンの約 70% がパッチの検証に行く」を引き、自分の利用も大半が検証だと述べています。検証の技法自体は新しくなく、以前は理解・作成・保守の費用が高すぎた、エージェントがその費用を下げたので今はテストの黄金期だ、という趣旨も話しています。
 
@@ -48,15 +61,15 @@ pstack は、Markdown のスキル、プレイブック、エージェント定�
 講演の 5 帯は、次の考え方に対応します。
 
 - **コードベース**: API、構造、リファクタがエージェントの最大の入力です。ワークアラウンドや非推奨のコードは、次の変更にコピーされます。
-- **静的解析**: lint、型、コンパイラ、テストです。Grok Bot と Dune では、原因を塞がず回避するエージェントへ、根本原因を直すよう伝える lint メッセージを置いていると話しています。
+- **静的解析**: lint、型、コンパイラ、テストです。講演はテストをこの帯に含めます。Grok Bot と Dune では、原因を塞がず回避するエージェントへ、根本原因を直すよう伝える lint メッセージを置いていると話しています。
 - **実行時検証**: エージェントがアプリを動かし、人と同じ道具で観察します。Chrome DevTools Protocol、機能ごとの feature map、再利用するドライバ CLI が発話に出ます。
-- **形式検証**: 実験的で銀の弾丸ではないと前置きしたうえで、不具合を見つけていると話しています。デバイスをまたぐ通知のような流れには TLA+、自作の仮想化ライブラリのちらつきには Lean を挙げています。UI のプロパティベーステストには Antithesis の [Bombadil](https://github.com/antithesishq/bombadil)（Web と端末 UI 向け、MIT）を挙げています。
+- **形式検証とプロパティベーステスト**: 講演ページの説明では、形式検証と実行時検証は静的解析の上に積む中段の帯です。形式検証は実験的で銀の弾丸ではないと前置きしたうえで、不具合を見つけていると話しています。デバイスをまたぐ通知のような流れには TLA+、自作の仮想化ライブラリのちらつきには Lean を挙げています。TLA+ は状態遷移のモデル検査、Lean は定理証明の道具です。これとは別に、生成した操作列で UI の性質の違反を探すプロパティベーステストとして、Antithesis の [Bombadil](https://github.com/antithesishq/bombadil)（Web と端末 UI 向け、MIT）を挙げています。
 - **散文**: rules、skills、AGENTS.md は、判断が残るところだけに置きます。Grok Bot ではコメントを約 99% 禁止しています。理由は、古くなる、人が読まない、逃げ道になる、強制できない、の 4 つです。
 - **人間のレビュー**: 先端の帯です。レビュー対象は、コード全文より、動画、スクリーンショット、図、形式検証の結果へ縮みます。
 
 pstack はこれを手順に落とします。修正の順序は `/correct` スキルが固定します。アーキテクチャで消す、型で書けなくする、それでもコンパイルできるなら直し方を名指しする lint、その次が振る舞いのテスト、文書は最後です。
 
-講演は作業を二重のループで捉えます。内側のループは、1 件の変更をエージェントが作り、検証して PR にする工程です。外側のループは、大量のエージェントを起動して修正 PR を出す仕組みです。外側のループは、内側の PR が既定で良いこと、つまり製品コードの多くが深い人のレビューを要しない状態にあることが前提です。講演は、そこへ到達したと判定する数値基準は示していません。講演では、Grok Bot の connector と routine から Cursor のクラウドエージェントを起動し、リリースごとにビルドをファズして修正 PR を出してマージする例を話しています。
+講演は作業を二重のループで捉えます。内側のループは、1 件の変更をエージェントが作り、検証して PR にする工程です。外側のループは、大量のエージェントを起動して修正 PR を出す仕組みです。外側のループは、内側の PR が既定で良いこと、つまり製品コードの多くが深い人のレビューを要しない状態にあることが前提です。講演は、そこへ到達したと判定する数値基準は示していません。講演では、Grok Bot 側の仕組み（connector と routine）から Cursor のクラウドエージェントを起動し、リリースごとにビルドをファズして修正 PR を出してマージする例を話しています。
 
 ### 近傍との違い
 
@@ -77,7 +90,7 @@ pstack はこれを手順に落とします。修正の順序は `/correct` ス�
 |---|---|---|
 | codebase | コピーされる API と構造が最大の入力 | `/correct` の段 1。原則 Encode Lessons in Structure |
 | static analysis | 型、コンパイラ、テスト、直し方を名指しする lint | `/correct` の段 2 と段 3（振る舞いテスト） |
-| verification | 実行時に人と同じ道具で見る。形式は実験で、TLA+、Lean、Bombadil | アプリを動かして観察する手順を作る `/create-verification-skill`。確認したい性質に合う検証方法を選ぶ `/create-formal-verification-skill`。検証結果を図とレポートにする `/statechart` |
+| verification | 実行時に人と同じ道具で見る。UI のプロパティベーステストに Bombadil。形式検証は実験で、TLA+（モデル検査）と Lean（定理証明） | アプリを動かして観察する手順を作る `/create-verification-skill`。確認したい性質に合う検証方法を選ぶ `/create-formal-verification-skill`。検証結果を図とレポートにする `/statechart` |
 | prose | rules、skills、AGENTS.md は判断だけ。コメントは約 99% 禁止 | `/correct` の段 4、`/no-comments`、`/no-prose` |
 | human review | 動画、画面、図、形式検証の結果 | 証拠ディレクトリと `/show-me-your-work` |
 
@@ -95,7 +108,7 @@ pstack はこれを手順に落とします。修正の順序は `/correct` ス�
 
 ## 構造
 
-読者が導入するシステムを「エージェント環境」と呼びます。コンテキスト図とコンテナ図では製品名を出さず、コンポーネント図で公開プラグインと、講演が名指しした外部の道具を分けます。
+読者が導入するシステムを「エージェント環境」と呼びます。pstack が提供するのは手順（スキル）です。図には、既存のコードと検査、導入後にリポジトリ内に作る検証スキルまで含めています。コンテキスト図とコンテナ図では製品名を出さず、コンポーネント図で公開プラグインと、講演が名指しした外部の道具を分けます。
 
 ### システムコンテキスト図
 
@@ -307,7 +320,7 @@ classDiagram
   ModelAssignment --> Skill : overrides
   VerificationSkill "1" --> "*" FeatureMapEntry : seeds
   FormalCheck --> ChartReport : renders
-  DecisionRow --> Skill : appends
+  Skill --> DecisionRow : appends
   LintRule --> Skill : pairs
 ```
 
@@ -320,7 +333,7 @@ classDiagram
 | ModelAssignment.defaultsGeneration | 現行の目印は `# defaults: 3`。無いファイルは古いセットアップ |
 | FeatureMapEntry の 4 見出し | `Sub-features`、`How to get to it (user POV)`、`Driving it with <harness>`、`Gotchas` |
 | DecisionRow の列 | ts、phase、decision、why、evidence、result。ts は ISO8601 |
-| ChartReport の中身 | TLA+ は `chart.mmd`、`report.md`、`tlc.out`。ルール違反の経路がチャートから落ちたときは `tlc-RULE.out`。Lean は `chart.mmd` を書かず、`lemmas.mmd`（最大 60）、`report.md`、`facts.json`（`format: 1`）。`proof.mmd`（最大 40）は定理に tactic があるときだけ |
+| ChartReport の中身 | TLA+ は `chart.mmd`、`report.md`、`tlc.out`。ルール違反の経路がチャートから落ちたときは `tlc-RULE.out`。Lean は `chart.mmd` を書かず、`lemmas.mmd`（最大 60 ノード）、`report.md`、`facts.json`（`format` フィールドは数値の `1`）。`proof.mmd`（最大 40 ブロック）は定理に tactic があるときだけ |
 | Principle.oneRule と Playbook.purpose | ディレクトリと本文の要約で、frontmatter のキーではない |
 | Skill.disableModelInvocation | ファイル上のキーは `disable-model-invocation`。付くスキルと付かないスキルがあり、`setup-pstack` には無い |
 | LintRule.expiryDate | 例外は違反行に理由、期限、人の承認を書く |
@@ -364,7 +377,7 @@ README の導入は次の 1 行です。
 claude plugin update pstack@cursor-plugins
 ```
 
-Cursor 専用の手順（Automations、Bugbot を開始や待機に使うこと、クラウドエージェントのダッシュボード）は、Claude Code では `Skipped in Claude Code: <step>. <reason>.` の 1 行を残して次へ進みます。`gh pr create` はスキップ対象ではありません。
+Cursor 専用の手順（Automations、クラウドエージェント自体が要る段）は、Claude Code では `Skipped in Claude Code: <step>. <reason>.` の 1 行を残して次へ進みます。スキップした段の出力（URL やキー）を後の段が使うときは、プレースホルダを置き、その 1 行で名前を挙げます。Bugbot は扱いが分かれます。PR に付いた既存の Bugbot コメントは通常のレビューとして処理し、Bugbot の起動・待機・設定の段だけを、PR に Bugbot のチェックもコメントも無いときにスキップします。`gh pr create` はスキップ対象ではありません。
 
 ### モデル予算の初期設定
 
@@ -398,7 +411,7 @@ swarm workers: claude-opus-5-5-high-fast
 interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh
 ```
 
-コード、散文、判断の既定スラグは `claude-opus-5-5-xhigh-fast` です。機械的な編集と検証は `claude-opus-5-5-high-fast` です。複数モデルでのレビューは `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh` です。どの役割も xhigh を超えません。Opus 5.5 は常に `-fast` で終わり、Fable と Gemini に fast スラグは書きません。Fable 5.2 をパネルの外で使うのは、利用者の指名があったときか、同じ依頼で Opus 5.5 xhigh が 2 回検査に失敗したあとだけです。難しさだけでは使いません。日常の作業に効くのは、feature、bug-fix などプレイブック名と同じ役割行です。arena、swarm、interrogate の行は複数モデルを並べて走らせる役割で、この記事では個別に扱いません。
+コード、散文、判断の既定スラグは `claude-opus-5-5-xhigh-fast` です。機械的な編集と検証は `claude-opus-5-5-high-fast` です。複数モデルでのレビューは `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh` です。どの役割も xhigh を超えません。Opus 5.5 は常に `-fast` で終わり、Fable と Gemini に fast スラグは書きません。Fable 5.2 をパネルの外で使うのは、利用者の指名があったときか、同じ依頼で Opus 5.5 xhigh が 2 回検査に失敗したあとだけです。難しさだけでは使いません。日常の作業に効くのは、feature、bug-fix などプレイブック名と同じ役割行です。ほかの行は役割ごとに意味が違います。arena runners と interrogate reviewers はリストの 1 項目ごとにサブエージェントが 1 つ走ります。arena cross-judge pool は審査役の候補リストで、審査役は 1 つだけ選ばれます。swarm workers は全ワーカー共通の既定モデルです。
 
 Claude Code への読み替えは、`claude-opus-5-5-xhigh-fast` が `opus xhigh`、`claude-opus-5-5-high-fast` が `opus high`、`claude-fable-5-2-high` が `fable high`、`gemini-4-neon-xhigh` が `inherit-parent`（親チャットのモデルで動かす）です。
 
@@ -431,7 +444,7 @@ node scripts/generate-pstack-harness-trees.mjs
 入口はルーター `/poteto-mode` です。個別スキルは、手順がそれを要求したときにルーターが読みます。直接呼びたいときだけ名前を打ちます。
 
 - 欠陥の再現は、`/poteto-mode` に現象と、再現してほしいことだけを渡します。
-- 就寝中にスタック（積み上げた PR 群）をマージさせたいときも、同じルーターに完了条件を渡します。どのプレイブックを使うかは、ルーターが依頼の内容から選びます。
+- 就寝中にスタック（積み上げた PR 群）をマージさせたいときも、同じルーターに完了条件を渡します。ルーターは、大きい作業、複数の領域にまたがる作業、無人の作業を、既存のプレイブックではなく `/figure-it-out` へ回します。この例は無人の作業なので、`/figure-it-out` がこのタスク用の手順を設計します。
 - Claude Code ではコマンド名の前に `pstack:` を付けます。
 
 ### ルーターの起動
@@ -483,7 +496,7 @@ Claude Code では接頭辞を付けます。
 | worktree-cleanup | マージ済みや放棄された worktree と、古くなった iOS シミュレータを、安全確認のうえで消す |
 | opening-a-pr | 他のプレイブックの終わりで、小さい順の commit から PR を開く。題は conventional commits |
 
-どれにも合わない仕事は、`/figure-it-out` がそのタスク用の監査できるプレイブックを設計します。
+通常は 22 のプレイブックから選びます。大きい作業、複数の領域にまたがる作業、無人の作業、どれにも合わない作業は、`/figure-it-out` がそのタスク用の監査できるプレイブックを設計します。
 
 ### 繰り返しミスを構造へ戻す
 
@@ -494,11 +507,11 @@ Claude Code では接頭辞を付けます。
 3. 振る舞いをテストする。内部だけ変えて落ちるテストや、振る舞いが壊れても通るテストは直すか消す。
 4. 文書とエージェント規則は最後で、判断だけに使う。飛ばしても何も失敗しない規則は、禁止の強制にならない。
 
-新しい検査は、過去の実際のミスで失敗することを示します。ローカルと CI で同じコマンドを走らせます。返答には、クラス、証拠、選んだレベル、より高いレベルが使えなかった理由を含めます。
+新しい検査は、過去の実際のミスで失敗することを示します。ローカルと CI で同じコマンドを走らせます。返答には、クラス、証拠、選んだ段、それより根本の段で塞げなかった理由を含めます。
 
 ### コメントを残さない
 
-`/no-comments` は `comment-sicko` を、対象ファイルまたは `main` との差分（作業ツリーを含む）へ掛けます。アプリケーションコードの編集、範囲外の変更、例外で守られた削除、削除理由の取り違えは拒否します。制約コメント（消すな、文言を変えるな、誰々に相談、など）は、対話での承認のあとだけ残します。無人実行や eval では呼び出し側の事前承認が必要で、承認が無ければ削除し、制約が未解決だと報告します。
+`/no-comments` は `comment-sicko` を、対象ファイルまたは `main` との差分（作業ツリーを含む）へ掛けます。呼び出し側は comment-sicko の報告と差分を確かめ、アプリケーションコードの編集、範囲外の変更、例外として残すと決めたコメントの削除、削除理由の取り違えを差し戻します。残してよいのは、自分たちが変えられないもの（外部の仕様など）についてのコメントだけです。制約コメント（消すな、文言を変えるな、誰々に相談、など）は、制約を最も安く表せる型、実行時チェック、テスト、CI lint への置き換えを提案し、承認を待ちます。承認されれば、その仕組みに置き換えてからコメントを削除します。承認されなければ、コメントを削除し、制約が未解決だと報告します。無人実行や eval では、対話の承認の代わりに呼び出し側の事前承認が要ります。
 
 ### 実行時検証スキルを作る
 
@@ -518,7 +531,7 @@ Driving it with <harness>
 Gotchas
 ```
 
-スキル内の例ディレクトリは架空の Notes アプリです。作ったスキル自体が動くかは、引き渡し前に一巡させて確かめます。launch、doctor、地図にある機能を一つ drive、証拠の保存、cleanup を一度実行し、cleanup のあとも証拠が残っていることを確認します。一方、製品の変更を検証するときは、変更が触る地図上の経路をすべて通します（トラブルシューティングの「検証の証拠が消える」を参照）。維持は `/maintain-verification-skill` です。
+スキル内の例ディレクトリは架空の Notes アプリです。作ったスキル自体が動くかは、引き渡し前に一巡させて確かめます。Doctor は「このインスタンスを操作する価値があるか」を答える読み取り専用の点検で、プロセスが動いているか、版やビルドが正しいか、ポートを自分が持っているか、認証が有効かを見ます。launch、doctor、地図にある機能を一つ drive（一つで足ります。地図は後の実行で残りを通すためにあります）、証拠の保存、cleanup を一度実行し、cleanup のあとも証拠が残っていることを確認します。一方、製品の変更を検証するときは、変更が触る地図上の経路をすべて通します（トラブルシューティングの「検証の証拠が消える」を参照）。維持は `/maintain-verification-skill` です。
 
 ### 形式検証と状態図
 
@@ -548,7 +561,7 @@ Lean の終了コードは次のとおりです。
 
 | 終了コード | 意味 | 次にすること |
 |---|---|---|
-| 0 | 証明が閉じており、Lean 標準の公理（`propext`、`Classical.choice`、`Quot.sound`）以外に依存していない | 結果を採用してよい |
+| 0 | 証明が閉じており、Lean 標準の公理（`propext`、`Classical.choice`、`Quot.sound`）以外に依存していない | 作図コマンドの監査条件は満たした。図は独立したビルドや公理検査の代わりにならないので、それは別に行う |
 | 1 | 証明に未完了や信頼できない近道が残っている（`sorry` による仮置き、失敗ステップ、開いたゴール、`native_decide` や `Lean.ofReduceBool` によるネイティブ計算、独自公理） | 監査の発見として証明を見直す |
 | 2 | 入力や環境の問題（不正な引数、壊れた `--view`、証明の隙間を隠そうとするビュー、非対応の版、`module` ヘッダ、見つからないか一意でない定理、`checkAxioms` または `checkTree` の失敗） | 引数、ビュー、版を直して再実行する |
 | 130 / 143 | SIGINT / SIGTERM で中断し、何も書かない | 再実行する |
@@ -638,11 +651,11 @@ PR の状態確認は babysit、確認済み区間を下から載せるのは sh
 
 | 対象 | 記載 | 実態 | 読み方 |
 |---|---|---|---|
-| 本人の先月 PR | ライブ配信の機械文字起こしは 3,000（音声は "3,000 ploy crust" と認識される）。2,000 とする紹介記事もある | この記事はライブ配信の 3,000 を採る。差は解消していない | 2,000 と 3,000 を平均しない |
-| チームの月間 PR | 発話は 11,000。クリップ説明文も 11,000 と revert around 0.5% | 説明文の値と発話は同じ文ではない。PR 台帳は公開されていない | 11,000 は丸めた値として読む |
-| revert rate と人数 | about half a percent、about 227 人 | どちらも Grok Bot の速度の話の中の値で、分母や名簿の境界は公開されていない | 監査済みの値として引用しない |
+| 本人の月間 PR | 発話は先月 3,000（機械文字起こしでは "3,000 ploy crust" と認識される）。2,000 とする紹介記事もある | 講演ページのスライドでは 2026-10 月に 3,127 | 2,000 ではなく、スライドの 3,127 と発話の概数 3,000 を使う |
+| チームの月間 PR | 発話は 11,000。クリップ説明文も 11,000 と revert around 0.5% | スライドでは 2026-10 月のマージ済み PR が 10,926。発話の「本番へ出荷」と同じ数え方かは未確認 | 11,000 は 10,926 を丸めた概数として読む |
+| revert rate | about half a percent | 分母となる PR の範囲は公開されていない | 監査済みの値として引用しない |
 | トークンの 70% | 検証に 70% という数字が引用される | 発言者は Cindy Sridharan。Tan は自分の利用の大半が検証だと述べた | Tan の計測値として引用しない |
-| 性能の比較 | 他のエージェント UI よりずっと速い | 本人の評価で、測定表は公開されていない | 体感の報告として読む |
+| 性能の比較 | 他のエージェント UI よりずっと速い | 他製品との比較表は公開されていない。公開されているのは同じ製品の 5 月との比較で、改善と悪化の両方がある | 他製品との比較は本人の評価として読む |
 | 所属 | クリップ題とスケジュールは SpaceXSI。スライドフッターは Principal Engineer と SpaceX の表記 | 2026-12-06 時点で雇用を示す一次文書は確認していない | 肩書は資料名を添えて書く |
 | 文字起こし | 機械認識は Grabbot、TA plus、agents.mmd、ploy crust のように崩れる | 文脈上、Grok Bot、TLA+、AGENTS.md、pull requests に対応する | 認識文字列を正式名称として検索しない |
 | プラグインの時点 | 講演は 2026-11-11。ツリーは動き続ける | この記事の手順は 2026-12-04 の 0.15.51。`/no-prose` と `/reframe` のレシピはこの commit で入った | 講演スライドに無いスキルを当日の実演機能として扱わない |
@@ -653,8 +666,8 @@ PR の状態確認は babysit、確認済み区間を下から載せるのは sh
 | statechart のフラグ | 解説記事がコマンドを生成スキルへ写すことがある | create-formal-verification-skill は、フラグとパスをコピーするなと書く | 生成スキルには `/statechart` という名前だけを残す |
 | 同梱範囲 | `/deslop` や control-ui を pstack のコマンドとして案内する記事がある | README は `cursor-team-kit` の所属だと書く | 未導入だとコマンドは無い |
 | 外側ループ | ファズして直し、マージまで自動と読める | 発話は内側が良いことが前提で、Grok Bot の製品紹介も兼ねる | 前提の無いリポジトリへそのまま移さない |
-| 他の PR 件数 | 2026-10 月を 19,260 PR とする要約動画がある | 発話はチーム 11,000、説明文も 11,000 | 講演で述べられた 11,000 を使う |
-| 検査の個数 | スライドの階段グラフを約 7 から約 167 と読む記事がある | 軸は判読できず、大会のテキストにも個数は無い | 167 を確定値にしない |
+| 他の PR 件数 | 2026-10 月を 19,260 PR とする要約動画がある | スライドはチームのマージ済み PR を 10,926 とする | スライドの 10,926 を使う |
+| 検査の個数 | スライドの階段グラフは、7 月の 7 から 11 月 1 日の 167 へ増える | 講演ページは、エージェントへの修正指示を lint ルールか設計変更に変えた結果として説明している。何を 1 件と数えるかの定義は示されていない | 増加の傾向として読み、件数の定義は確認してから引用する |
 | ドキュメント検索 | DeepWiki の `cursor/plugins` はモノレポ全体を指す | pstack 単体の説明ではない | pstack の手順は GitHub の README と SKILL.md を正にする |
 
 ## トラブルシューティング
@@ -692,7 +705,9 @@ pstack を入れた開発者が作業中に見る症状と対処です。
 | 症状 | 原因 | 対処 |
 |---|---|---|
 | `.tla` で exit 2 | `--tactics` は Lean 専用 | TLA+ では `--tactics` を外す |
-| `.lean` で exit 2 | `--config` は TLA+ 専用。版が `v4.34.1` でない。定理名が一意でない。unsafe や定理でない。ファイルが `module` ヘッダ。`checkAxioms` または `checkTree` が失敗 | フラグをモードに合わせ、解決した `lean` と `lake` を `v4.34.1` に揃える |
+| `.lean` で exit 2（引数や版） | `--config` は TLA+ 専用。版が `v4.34.1` でない | フラグをモードに合わせ、解決した `lean` と `lake` を `v4.34.1` に揃える |
+| `.lean` で exit 2（定理やファイル） | 定理名が見つからないか一意でない。unsafe や定理でない。ファイルが `module` ヘッダ | 定理を完全名で指定する。`module` ヘッダの無いファイルを対象にする |
+| `.lean` で exit 2（検査） | `checkAxioms` または `checkTree` の不変条件が失敗 | 抽出結果の整合が取れていない。ビューを外して再実行し、残るならコマンド側の問題として扱う |
 | ビューで exit 2 | ビューが対象定理、sorry、失敗ステップ、独自公理、ネイティブ計算、未証明に依存する補題を隠そうとした | そのノードは隠さない。隠してよいのは、隙間の無い補助補題だけ |
 | `--out` で exit 2 | 出力先が新規でも空でもない | 空のディレクトリを指定する |
 | チャートが無い | TLA+ の状態が 500 を超え、ルール違反も無い | モデルを縮める。`report.md` に状態数は残る |
@@ -706,7 +721,7 @@ pstack を入れた開発者が作業中に見る症状と対処です。
 
 - cleanup が証拠ディレクトリまで消すと、引き渡し条件を満たしません。証拠のパスを teardown の外に書きます。
 - プロセス名で kill すると、関係ないプロセスを止めます。起動したものだけを止めます。
-- 便利な入口一つだけを証明し、地図の他の経路を落とすと、その証明は未完了です。
+- 製品の変更を検証するとき、地図がその機能に別の入口も挙げているのに、便利な入口一つだけで証明すると、その証明は未完了です。
 - 代役の環境で証明したセットアップ段は、実ターゲットで走るまで未検証です。スキルにその段を列挙します。
 
 ### ルール表があるのに同じミスが繰り返す
@@ -731,6 +746,7 @@ pstack を入れた開発者が作業中に見る症状と対処です。
 
 - [All Code Is Slop (Except Mine) 公式クリップ](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 - [CODE Summit ライブ配信](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+- [大会公式の講演ページ（スライドの説明文つき）](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)
 - [大会側の機械文字起こし lauren-tan.md](https://ai.engineer/api/code/reading-download/transcripts/lauren-tan.md)
 - [スライド画像 lauren-tan-3835.jpg](https://ai.engineer/reading/code-2026/images/lauren-tan-3835.jpg)
 
@@ -740,6 +756,9 @@ pstack を入れた開発者が作業中に見る症状と対処です。
 - [pstack README（0.15.51）](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/README.md)
 - [plugin.json](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/plugin.json)
 - [Claude Code adapter](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/docs/harness/claude-code.md)
+- [no-comments](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/no-comments/SKILL.md)
+- [setup-pstack](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/setup-pstack/SKILL.md)
+- [create-verification-skill](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/create-verification-skill/SKILL.md)
 - [poteto-mode](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/poteto-mode/SKILL.md)
 - [statechart](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/skills/statechart/SKILL.md)
 - [pstack LICENSE](https://github.com/cursor/plugins/blob/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack/LICENSE)
