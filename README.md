@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (781)
+## Articles: 下書き (782)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-16 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
 | 2026-12-15 | [🔒 AWS MadPot調査から読み解く公開AIへの攻撃試行増と約13分セッションの実態](articles/ai-aws-xtech-nikkei-atcl-p8_20261215.md) | AWS, AI, Security, MCP |
 | 2026-12-15 | [🧾 AWS Ops Agent for FinOpsの組織横断コスト分析と権限設計](articles/aws-ops-agent-aws-amazon-p4_20261215.md) | AWS, FinOps, IAM, Organizations, CostManagement |
 | 2026-12-15 | [💻 ChatGPT MacのSkydiveの仕組みと承認フローの設計ポイント](articles/chatgpt-mac-openai-index-p1_20261215.md) | OpenAI, ChatGPT, AIAgent, Security |
