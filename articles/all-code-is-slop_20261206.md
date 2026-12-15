@@ -11,6 +11,9 @@ pstack は、コーディングエージェントの作業順を固定するプ�
 
 この記事では、講演の要点と、pstack の構造、データ、導入、使い方、運用を整理します。講演で示された 5 つの層が、公開版 pstack のどのスキルに対応し、どこからが利用者側の仕事になるかを、版を固定したソースで確かめます。読み終えると、エージェントのミスをどの層で塞ぐかの判断基準と、pstack を Cursor / Claude Code に入れて使い始める手順が分かります。対象は 2026-12-04 の commit `aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb`（plugin.json の version `0.15.51`）で、確認日は 2026-12-06 です。
 
+![記事の全体像](/images/all-code-is-slop_20261206/overview.png)
+*この記事の全体像。以下、順に解説します。*
+
 ## All Code Is Slop と pstack とは
 
 Lauren Tan（GitHub [poteto](https://github.com/poteto)、X [@poteto](https://x.com/poteto)）は、2026-11-11 の AI Engineer CODE 2026 で "All Code Is Slop (Except Mine)" を話しました。公式クリップは 2026-11-14 公開の 17 分 31 秒で、題名は "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI" です（[YouTube クリップ](https://www.youtube.com/watch?v=O_zcc6Xl12g)）。同じセッションは [CODE Summit のライブ配信](https://www.youtube.com/watch?v=ZZ19zhYnDKY)のおよそ 1:01:02 から 1:18:38 にあり、大会側の機械文字起こしは [lauren-tan.md](https://ai.engineer/api/code/reading-download/transcripts/lauren-tan.md) です。大会公式の[講演ページ](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine)には、スライドごとの説明文が載っています。
