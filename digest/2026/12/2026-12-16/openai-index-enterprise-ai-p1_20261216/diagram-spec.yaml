@@ -1,0 +1,60 @@
+type: structure
+title: "OpenAI Enterprise Signalsの指標構造と自社棚卸しの対応"
+message: "出力トークン格差と機能指標を区別し、自社の棚卸しは週次利用者分母の2行に分ける"
+source: "notes/zenn/articles/openai-index-enterprise-ai-p1_20261216.md"
+components:
+  - id: org
+    label: "ChatGPT Enterprise組織"
+    meaning: "調査対象となる母集団"
+  - id: groups
+    label: "上位10%と中央10%"
+    meaning: "月次出力トークンで分類した2つの企業群"
+  - id: token_gap
+    label: "トークン格差 8.1倍"
+    meaning: "主指標。両群の平均出力トークンの比"
+  - id: computer_use
+    label: "コンピュータ操作 15%対2%"
+    meaning: "特定1週間に3日以上使った週次利用者の割合（7倍）"
+  - id: plugin_perm
+    label: "連携の許可と未接続"
+    meaning: "許可約80%対59〜65%、未接続は両群30%超（週次利用者比）"
+  - id: audit
+    label: "自社の棚卸し2行"
+    meaning: "週次利用者を分母に、操作の定常利用と連携の許可・未接続を別行で計測"
+groups:
+  - id: wau_metrics
+    label: "週次利用者（WAU）を分母とする機能指標"
+    members: [computer_use, plugin_perm]
+relationships:
+  - from: org
+    to: groups
+    label: "月次出力トークンで順位付け"
+  - from: groups
+    to: token_gap
+    label: "主指標を比較"
+  - from: groups
+    to: computer_use
+    label: "定常利用を比較"
+  - from: groups
+    to: plugin_perm
+    label: "許可と未接続を比較"
+  - from: computer_use
+    to: audit
+    label: "棚卸し1行目に対応"
+  - from: plugin_perm
+    to: audit
+    label: "棚卸し2行目に対応"
+omitted:
+  - item: "プラグイン定常利用・スキル・予定されたタスクの3機能"
+    reason: "伝えたいこと（「7倍」の位置づけと自社棚卸し2行の対応）に直接関係しないため"
+  - item: "OpenAI社員の利用率（76%・89%など）と顧客事例"
+    reason: "一般顧客の比較対象から外すべき参考値であるため"
+  - item: "業種・地域・規模別のトークン格差"
+    reason: "指標の基本構造と棚卸し設計の理解を簡潔に保つため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「企業群の定義とトークン格差」「指標の全体構造」"
+  - "「エージェント製品と4機能の定常利用」「プラグインの許可率と未接続」"
+  - "「棚卸しの行を2つに分ける」"

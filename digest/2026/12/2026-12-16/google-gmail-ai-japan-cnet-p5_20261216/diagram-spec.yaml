@@ -1,0 +1,73 @@
+type: structure
+title: "Google Workspace外部AI接続の制御構造と例外経路"
+message: "外部AIは多層の制御を経てGoogle MCPへ接続し、条件を満たす内部連携だけREST APIを選べる"
+source: "notes/zenn/articles/google-gmail-ai-japan-cnet-p5_20261216.md"
+components:
+  - id: actors
+    label: "開発者・ユーザー"
+    meaning: "エージェント用OAuthクライアントの申告とOAuth同意を行う主体"
+  - id: admin
+    label: "Workspace管理者"
+    meaning: "クライアント制御と4分類の操作確認を設定する主体"
+  - id: ext_agent
+    label: "外部AIエージェント"
+    meaning: "Workspaceデータへ接続する外部AI"
+  - id: internal_proj
+    label: "同一組織の内部連携"
+    meaning: "5条件をすべて満たす同一組織の内部プロジェクト"
+  - id: mcp
+    label: "Google MCP / 公式CLI"
+    meaning: "外部AI向けの指定接続方式"
+  - id: rest
+    label: "Workspace REST API"
+    meaning: "従来のAPI経路（外部AIの直接利用は2027年2月以降に無償枠へ制限）"
+  - id: data
+    label: "Workspaceデータ"
+    meaning: "GmailやDriveなどの対象データ"
+groups:
+  - id: control_layer
+    label: "多層の許可と制御"
+    members: [actors, admin]
+  - id: routes
+    label: "接続経路"
+    members: [mcp, rest]
+relationships:
+  - from: actors
+    to: ext_agent
+    label: "申告・OAuth同意"
+  - from: admin
+    to: ext_agent
+    label: "クライアント制御"
+  - from: admin
+    to: mcp
+    label: "4分類の操作確認"
+  - from: ext_agent
+    to: mcp
+    label: "指定方式で接続"
+  - from: ext_agent
+    to: rest
+    label: "2027年2月以降制限"
+  - from: internal_proj
+    to: mcp
+    label: "選択可"
+  - from: internal_proj
+    to: rest
+    label: "5条件で選択可"
+  - from: mcp
+    to: data
+    label: "データ操作"
+  - from: rest
+    to: data
+    label: "データ操作"
+omitted:
+  - item: "開発者とエンドユーザーの個別ノード"
+    reason: "要素数を7個以内に保ち、管理者制御と接続経路の対比を明確にするため「開発者・ユーザー」に統合"
+  - item: "操作の確認（4分類の承認ルール）の独立ノード"
+    reason: "要素数を7個以内に保ちつつ、管理者からGoogle MCP / 公式CLIへの適用関係を矢印ラベルで示すため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "### 開発者の申告・管理者制御・ユーザー確認"
+  - "### 内部利用の例外・データ保護・Driveのファイル適格性"
+  - "### 接続と制御の全体構造"

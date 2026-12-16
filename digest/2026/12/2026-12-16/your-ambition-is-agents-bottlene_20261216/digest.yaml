@@ -1,0 +1,56 @@
+source:
+  title: "エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む"
+  url: null
+  path: "notes/zenn/articles/your-ambition-is-agents-bottlene_20261216.md"
+  primary:
+    - title: "Addy Osmani「Your Ambition is your Agent's Bottleneck」(X, 2026-12-02)"
+      url: "https://x.com/addyosmani/status/2128026328871952420"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "Osmaniの野心の倍率を診断枠として読み、検証を先に整える判断を整理した記事"
+key_points:
+  - claim: "2倍〜100倍は生産性の宣言ではなく、作るコスト低下に応じて狙いを問う診断枠である"
+    evidence: "「Your Ambition is your Agent's Bottleneck」とは / 倍率は「問い」として使う"
+    status: fact
+  - claim: "段が上がるほど作り変える対象はツール・プロセス・検証・意思決定へ移り、検査は飛ばせない"
+    evidence: "倍率は「問い」として使う"
+    status: fact
+  - claim: "詰まりは検証にあり、4層の仕組みと3つの信号で正しさ・公開・打ち切りを回す"
+    evidence: "概要 / 検証の 4 層と 3 つの信号"
+    status: fact
+  - claim: "見積もりを30で割る演習で障害を3分類し、実験の漏斗と事前の打ち切り期日で候補を絞る"
+    evidence: "見積もりを 30 で割る演習 / 会議の代わりに実験の漏斗を使う"
+    status: fact
+  - claim: "記事の倍率や他社事例はエッセイ由来で粗さがあり、自己申告の速さは実測とずれ得るため目標にしない"
+    evidence: "注意点 / 小さなチームはどこまで取り入れるか"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "狙いの段を上げるほど作り変える対象は検証・意思決定へ移り、検査の追従が上限を決める"
+    reason_needed: "4つの倍率の段と、段を飛ばせても検査は飛ばせない制約の関係を一目で把握できるため"
+example:
+  description: "仮定のシナリオでは、テスト用の認証基盤との結合を1日で出せても、セキュリティ審査と顧客側IT手続きが本当の制約として残り2週間になり得る。"
+  hypothetical: true
+  evidence: "見積もりを 30 で割る演習"
+applicability:
+  - "エージェント導入後も効果が一部の高速化にとどまる小さなチーム"
+  - "生成量が増えてレビューや差し戻しが追いつかなくなった現場"
+  - "会議で1案に絞る前に試作で当たり外れを見たいプロダクト開発"
+decision_criteria:
+  - "課題ごとに2倍〜100倍のどの段として頼むかを診断名で書けますか"
+  - "段を上げる前に自動検査やプレビューなど検査を1つ足せますか"
+  - "差し戻し率の分母・分子・期間を自分たちで決められますか"
+  - "公開前に残す基準と打ち切り期日を自社の数字で書けますか"
+limitations:
+  - "元記事はエッセイであり、倍率や30で割る演習は測定結果ではなく診断用の枠組みである"
+  - "3つの信号の計算式は本文に示されておらず、各チームで定義する必要がある"
+  - "工場電化・Amazon・Booking.com等の事例は一次資料と比べると粗さや著者の解釈を含む"
+  - "自己申告の短縮感は実測とずれ得る（METR試験では19%増に対し20%短縮と認識）"
+  - "顧客の注意・意思決定の周期・テイストなど人の側に残る障害はエージェントでは直らない"
+unknowns:
+  - "3つの信号の具体的な計算式と、段を下げる判断に使う閾値"
+  - "Groveが1985年にMooreへ尋ねた逸話の一次資料における該当箇所"
+reviewed: true

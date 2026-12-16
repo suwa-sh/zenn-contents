@@ -1,0 +1,52 @@
+type: structure
+title: "野心の4段階と検査の上限"
+message: "狙いの段を上げるほど作り変える対象は検証・意思決定へ移り、検査の追従が上限を決める"
+source: "notes/zenn/articles/your-ambition-is-agents-bottlene_20261216.md"
+components:
+  - id: r2
+    label: "2倍: ツールを変える"
+    meaning: "同じ作業を速くする"
+  - id: r5
+    label: "5倍: プロセスを変える"
+    meaning: "複数作業を同時に進める"
+  - id: r10
+    label: "10倍: 検証を変える"
+    meaning: "計画を週単位で扱う"
+  - id: r100
+    label: "100倍: 意思決定と中止を変える"
+    meaning: "大量に試して絞る"
+  - id: checks
+    label: "検査の土台（4層の検証・3つの信号）"
+    meaning: "自動検査・安全な公開・実ユーザー信号・事前基準と、差し戻し率等の3信号"
+groups:
+  - id: rungs
+    label: "野心の4段階（段は飛ばせる）"
+    members: [r2, r5, r10, r100]
+relationships:
+  - from: r2
+    to: r5
+    label: "並行化"
+  - from: r5
+    to: r10
+    label: "計画を圧縮"
+  - from: r10
+    to: r100
+    label: "実験を拡大"
+  - from: checks
+    to: rungs
+    label: "検査が追いつく速さまで上げる"
+  - from: rungs
+    to: checks
+    label: "差し戻し増なら段を戻し検査を足す"
+omitted:
+  - item: "4層の検証の内訳と3つの信号の個別名称"
+    reason: "1枚の図の要素数を5個に絞り、段の進行と検査の上限という1つの関係に集中するため"
+  - item: "見積もりを30で割る演習の3分類と実験の漏斗"
+    reason: "別の運用手順であり、段と検査の関係と混ぜると焦点がぼけるため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "倍率は「問い」として使う（4段階の表と「段は飛ばしてもかまいませんが、検査は飛ばせません」）"
+  - "検証の 4 層と 3 つの信号"
+  - "方針を見直すきっかけ（revert rate が上がり続けるなら段を下げ検査を足す）"

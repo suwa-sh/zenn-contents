@@ -1,0 +1,63 @@
+source:
+  title: "Google Workspaceの外部AI接続をGoogle MCPへ寄せる新方針と例外管理"
+  url: null
+  path: "notes/zenn/articles/google-gmail-ai-japan-cnet-p5_20261216.md"
+  primary:
+    - title: "Workspace AI Tools Addendum"
+      url: "https://workspace.google.com/terms/ai-tools/"
+    - title: "Usage tiers and quotas"
+      url: "https://developers.google.com/workspace/guides/quota-usage-tiers"
+    - title: "Quota pricing"
+      url: "https://developers.google.com/workspace/guides/quota-pricing"
+    - title: "Drive MCP server file eligibility"
+      url: "https://developers.google.com/workspace/drive/api/guides/drive-mcp-server-file-eligibility"
+    - title: "Control which apps access Google Workspace data"
+      url: "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+one_liner: "GoogleはWorkspaceの外部AI接続を公式窓口Google MCPへ寄せます。例外と台帳整理を解説します。"
+key_points:
+  - claim: "2027年2月1日から外部AIの接続先はGoogle MCPまたは公式CLIへ統一され、直接REST呼び出しは無償枠上限に制限される。"
+    evidence: "## Google Workspaceの外部AI接続ルールとGoogle MCPとは / ### 2027年2月1日の「強制」の実装と規約適合の違い"
+    status: fact
+  - claim: "外部AIの許可は、開発者のエージェント申告、ユーザー同意、管理者のクライアント制御と4分類の操作確認の多層で構成される。"
+    evidence: "### 開発者の申告・管理者制御・ユーザー確認 / ### 許可レイヤーの分離と既存REST連携への適用範囲"
+    status: fact
+  - claim: "同一組織の内部利用は、特権管理者の宣誓や外部共有なしなど5条件をすべて満たす場合だけREST APIを残せる。"
+    evidence: "### 内部利用の例外・データ保護・Driveのファイル適格性 / ### C（同一組織の内部例外）に入れてよい5条件"
+    status: fact
+  - claim: "有償のScaled枠は2027年4月1日に課金が始まり、Gmail・Calendar・DriveのMCPは初回成功リクエストから課金される。"
+    evidence: "### Scaled課金の出方とDrive検索の欠落 / ## タイムラインと日本テナントへの適用時期"
+    status: fact
+  - claim: "Driveでダウンロード・コピー・印刷の制限が付くファイルは、画面に見えてもAIエージェントの検索結果から除外される。"
+    evidence: "### 内部利用の例外・データ保護・Driveのファイル適格性 / ### Scaled課金の出方とDrive検索の欠落"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "外部AIは多層の制御を経てGoogle MCPへ接続し、条件を満たす内部連携だけREST APIを選べる"
+    reason_needed: "開発者・ユーザー・管理者の制御レイヤーと、外部AIおよび内部例外の接続経路の違いを一目で示すため"
+example:
+  description: "社内連携をA（指定方式済み）、B（期限前移行）、C（内部例外）、D（未移行）の4区分で台帳管理し、外部AIへのトークン共有はCから外す。"
+  hypothetical: false
+  evidence: "## 社内接続台帳の4区分と例外の残し方 / ### 例外判断で外してはいけない境界線"
+applicability:
+  - "Google Workspaceと外部AIの接続台帳を管理する場面です。"
+  - "2027年2月の強制日前に既存REST連携を仕分ける場面です。"
+  - "社内ツールのREST API利用を例外として残すか判断する場面です。"
+decision_criteria:
+  - "既存連携を4区分へ仕分けましたか。"
+  - "人間向けとAI用のOAuthクライアントを分けましたか。"
+  - "操作確認の既定値を部門へ伝えましたか。"
+  - "日次5,000回超の外部利用に有償枠を計画しましたか。"
+  - "自社管理画面の展開状況を実機で確認しましたか。"
+limitations:
+  - "2027年2月1日の強制は直接REST呼び出しを無償枠上限へ絞る仕様ですが、上限内でも規約の迂回は禁止です。"
+  - "操作確認の4分類はMCPと公式CLI経由の外部AI専用で、既存のREST連携には適用されません。"
+  - "特定ファイルの遮断や時間制限付き承認は提供予定のため、例外設計の前提にできません。"
+unknowns:
+  - "公開資料の静的照合に基づくため、日本の個別テナントでの管理画面展開状況は実機で未確認です。"
+  - "個人アカウントやGeminiがMCP義務の対象か、People APIの無償枠対象かは公式資料で未確定です。"
+reviewed: true

@@ -1,0 +1,58 @@
+source:
+  title: "文脈の途中を要約に替えると、トークンは減っても費用が減らない条件"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-fatcorn753-p3_20261216.md"
+  primary:
+    - title: "Sakana AI の Sakana Code で文脈を退避したら、トークンは減ったのに費用は減らなかった（Zenn）"
+      url: "https://zenn.dev/fatcorn753/articles/c4a4b387af2590"
+    - title: "fatcorn753/sakana-ctx-diet（GitHub）"
+      url: "https://github.com/fatcorn753/sakana-ctx-diet"
+    - title: "OpenAI Keep the prefix unchanged"
+      url: "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged"
+    - title: "Anthropic Optimizing for cost and intelligence"
+      url: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "会話履歴を途中で要約するとLLMのキャッシュが外れ、トークンが減ってもAPI費用が減らない条件を整理します。"
+key_points:
+  - claim: "先頭から連続一致する部分を割り引くキャッシュでは、履歴の途中を変えると置換位置より後ろが通常単価に戻ります。"
+    evidence: "ツール結果の途中退避とプロンプトキャッシュとは > 接頭辞キャッシュと 2 系統の短縮"
+    status: fact
+  - claim: "書き換え直後の追加費用を回収できる呼び出し回数は料金表で決まります。読み出し割引が大きいモデルほど多く要ります。"
+    evidence: "書き換えの損益分岐回数は料金表でどう動くか"
+    status: fact
+  - claim: "ヒット率低下よりトークン削減の節約額が上回るなら、途中短縮でも入力費は下がり得ます。"
+    evidence: "途中短縮が常に損とは限らない条件"
+    status: fact
+  - claim: "思考履歴を保持する現行の一部モデルでは、古いツール結果を書き換えると推論が壊れ、失敗や出力増を招きます。"
+    evidence: "途中短縮が常に損とは限らない条件"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "履歴の途中を書き換えると置換位置より後ろのキャッシュが外れ、通常単価の読み出しに戻る"
+    reason_needed: "入力トークン数が減っても未キャッシュ入力が増えて費用が下がらない因果を1枚で示すため"
+example:
+  description: "Sakana Code向けプラグイン(sakana-ctx-diet)のA/B実測(fugu-max-v2.0、各3回)で、入力トークン合計は200万から149万(-26%)へ減った一方、未キャッシュ入力は11.6万から19.9万(+72%)へ増え、平均費用は$0.331から$0.354になった。"
+  hypothetical: false
+  evidence: "ツール結果の途中退避とプロンプトキャッシュとは > A/B 実測の条件と結果"
+applicability:
+  - "ツール結果を履歴へ入れる前に短く絞れる場面です。"
+  - "キャッシュの期限切れ後に履歴を圧縮する場面です。"
+  - "利用モデルの料金表で残り回数が回収回数を超える場面です。"
+decision_criteria:
+  - "有効なキャッシュの境界より前を書き換えていませんか。"
+  - "入力費の合計で短縮の効果を測っていますか。"
+  - "使うモデルの料金表で回収回数を計算しましたか。"
+  - "思考履歴を保つモデルで公式の圧縮機能を使っていますか。"
+  - "定額プランと従量課金の判断基準を分けていますか。"
+limitations:
+  - "実測の平均費用の差はばらつきの範囲内です。計6回の試行では費用増と断定できません。"
+  - "実測の品質確認は限定的な読み取り課題に限られます。一般的な長時間作業の品質保証ではありません。"
+  - "途中一致を再利用する技術は研究段階です。現行の主要本番APIの課金では採用されていません。"
+unknowns:
+  - "出力トークン数の実測値や、対象モデルのキャッシュ作成時の課金倍率・有効期限の仕様は不明です。"
+  - "100回超の呼び出しや30万トークン超の文脈、定額プラン枠内での限界費用は未検証です。"
+reviewed: true

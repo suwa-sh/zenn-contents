@@ -1,0 +1,58 @@
+type: behavior
+title: "GitLabの非表示AI指示ブロックの出力経路"
+message: "版ごとのフラグ判定を経て、3系統の文面が非表示HTMLへ連結される"
+source: "notes/zenn/articles/gitlab-cli-techno-edge-2026-p8_20261216.md"
+components:
+  - id: page_req
+    label: "作業項目・IssueのHTML要求"
+    meaning: "作業項目ページや転送されたIssue URLへのアクセス"
+  - id: old_ver
+    label: "v19.2〜v19.6.4（フラグなし）"
+    meaning: "出力を止める機能フラグが存在しない版"
+  - id: new_ver
+    label: "master / 19.7 RC（既定オフ）"
+    meaning: "最上位グループの機能フラグで出力を制御する版"
+  - id: no_block
+    label: "ブロックを出力しない"
+    meaning: "フラグが既定オフのままのときの挙動"
+  - id: merge_texts
+    label: "3系統の文面を連結"
+    meaning: "本体定型文とCLI案内、主要ファイルURL、グループ追加指示をまとめる"
+  - id: hidden_html
+    label: "非表示HTMLブロック"
+    meaning: "画面にも支援技術にも出ず、AIエージェントがHTML取得時に読む領域"
+groups:
+  - id: version_gate
+    label: "版ごとの出力制御"
+    members: [old_ver, new_ver]
+relationships:
+  - from: page_req
+    to: old_ver
+    label: "v19.6.4以前"
+  - from: page_req
+    to: new_ver
+    label: "master / 19.7 RC"
+  - from: old_ver
+    to: merge_texts
+    label: "常に生成"
+  - from: new_ver
+    to: merge_texts
+    label: "フラグ有効時のみ"
+  - from: new_ver
+    to: no_block
+    label: "既定オフ"
+  - from: merge_texts
+    to: hidden_html
+    label: "非表示divで埋め込み"
+omitted:
+  - item: "v19.2〜v19.3.10とv19.4〜v19.6.4の対象テンプレート数とグループ追加指示の差"
+    reason: "伝えたいこと（版ごとのフラグ有無と複数元文面の連結）に絞るため"
+  - item: "主要ファイルURLの出力条件（read_code権限とリポジトリ存在）"
+    reason: "細部の条件分岐を省き全体の出力経路を見やすくするため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "GitLab AI Contextとは / バージョンごとの仕様と対象テンプレート"
+  - "GitLab AI Contextとは / 概念構造"
+  - "注意点 / 無効化可否と19.7安定版の現在地"

@@ -1,0 +1,62 @@
+source:
+  title: "GitLabのwork item HTMLに入る非表示のAI contextの仕組みと運用上の判断"
+  url: null
+  path: "notes/zenn/articles/gitlab-cli-techno-edge-2026-p8_20261216.md"
+  primary:
+    - title: "GitLab MR !240378 (AI context block 導入)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/240378"
+    - title: "GitLab MR !245563 (グループの custom instructions 連結)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/245563"
+    - title: "GitLab MR !280416 (文言の緩和)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416"
+    - title: "GitLab MR !280705 (feature flag による既定オフ化)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280705"
+    - title: "ai_context_helper.rb (v19.6.4-ee)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/raw/v19.6.4-ee/app/helpers/ai_context_helper.rb"
+    - title: "ai_context_helper.rb (master)"
+      url: "https://gitlab.com/gitlab-org/gitlab/-/raw/master/app/helpers/ai_context_helper.rb"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "GitLabが出力する非表示AI指示の仕組みと、版ごとの無効化条件・運用判断を整理した記事です。"
+key_points:
+  - claim: "GitLab v19.2〜v19.6.4の作業項目HTMLには、画面非表示のAI向け指示ブロックが埋め込まれ、通常のIssue URLもここへ転送されます。"
+    evidence: "GitLab AI Contextとは / バージョンごとの仕様と対象テンプレート"
+    status: fact
+  - claim: "v19.4以降はプロジェクトとグループの4画面が対象になり、グループ設定の追加指示も連結されます。v19.6.4までの公式CLI案内はデフォルトブランチの最新READMEを参照します。"
+    evidence: "バージョンごとの仕様と対象テンプレート"
+    status: fact
+  - claim: "v19.6.4まではヘルパーやグループ設定に出力を止める機能フラグやスイッチがありません。masterとv19.7.0-rc43-eeで文言とCLI参照先が改められ、機能フラグによる既定オフへ変更されました。"
+    evidence: "バージョンごとの仕様と対象テンプレート / 無効化可否と19.7安定版の現在地"
+    status: fact
+  - claim: "2026年12月16日時点で19.7安定版は未確認であり、19.6系で稼働する自前インスタンスには既定オフが届いていません。"
+    evidence: "無効化可否と19.7安定版の現在地"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "版ごとのフラグ判定を経て、3系統の文面が非表示HTMLへ連結される"
+    reason_needed: "旧版と新版での無効化条件の違いと、複数元の文面が1つの非表示ブロックに集まる構造を1枚で把握するため"
+example:
+  description: "2026年12月16日にログアウト状態で取得したinvent.kde.orgの作業項目241のHTMLに、画面非表示のブロックと公式CLIを必須ツールとして推奨する旧文言が含まれていた実例。"
+  hypothetical: false
+  evidence: "実際に取得されたブロックの例"
+applicability:
+  - "AIエージェントにGitLabの課題ページを読ませている環境"
+  - "自前ホストのGitLab 19.2〜19.6系を運用している組織"
+  - "外部HTMLの指示に対するエージェントの権限境界を見直す場面"
+decision_criteria:
+  - "外部ページ由来の指示を社内ルールより低い信頼度に置いているか"
+  - "ページの文面だけでエージェントの許可ツールを増やさない設計か"
+  - "自前GitLabの稼働バージョンが19.2〜19.6系か確認したか"
+  - "19.7安定版の配布確認まで既定オフ扱いにしていないか"
+limitations:
+  - "対象はプロジェクトとグループの作業項目詳細・一覧の4テンプレートと転送されるIssueに限られ、マージリクエスト詳細やWikiは対象外"
+  - "機能フラグをオフにしてもHTML出力と設定画面が消えるだけで、DBに保存済みのグループ追加指示は削除されず再有効化時に再び出力されうる"
+unknowns:
+  - "19.7.0安定版のリリース時期と、パッケージのフラグ既定値がmasterと一致するか"
+  - "Community Edition公式パッケージへの同梱有無と、19.6系でヘルパー以外にブロックだけを止める手段の有無"
+  - "gitlab.comでログイン時やクライアント側描画時にブロックが追加されるか"
+  - "AIエージェントが非表示テキストに実際に従う割合"
+reviewed: true

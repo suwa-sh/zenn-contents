@@ -1,0 +1,49 @@
+type: behavior
+title: "履歴の途中置換でキャッシュが外れる仕組み"
+message: "履歴の途中を書き換えると置換位置より後ろのキャッシュが外れ、通常単価の読み出しに戻る"
+source: "notes/zenn/articles/zenn-dev-fatcorn753-p3_20261216.md"
+components:
+  - id: stable_prefix
+    label: "安定した先頭"
+    meaning: "システム指示などの変更しない先頭部分"
+  - id: old_result
+    label: "古い大きなツール結果"
+    meaning: "会話履歴の途中にある大きな実行結果"
+  - id: recent_calls
+    label: "直近の呼び出し"
+    meaning: "退避せず残す最近のやり取り"
+  - id: mid_replace
+    label: "途中で退避文へ一括置換"
+    meaning: "閾値超過時に古いツール結果をまとめて短い文へ書き換える処理"
+  - id: cache_miss
+    label: "置換位置より後ろのキャッシュ無効化"
+    meaning: "前の接頭辞と一致しなくなり通常の入力単価での読み出しに戻る状態"
+groups:
+  - id: prompt_order
+    label: "LLMへ送る会話履歴の並び"
+    members: [stable_prefix, old_result, recent_calls]
+relationships:
+  - from: stable_prefix
+    to: old_result
+    label: "続く"
+  - from: old_result
+    to: recent_calls
+    label: "続く"
+  - from: old_result
+    to: mid_replace
+    label: "退避処理"
+  - from: mid_replace
+    to: cache_miss
+    label: "先頭一致が崩れ通常単価へ戻る"
+omitted:
+  - item: "Sakana Code本体のcompaction（会話履歴全体を圧縮履歴へ丸ごと置き換える方式）"
+    reason: "伝えたいこと（履歴の途中置換で後ろのキャッシュが外れる仕組み）に絞るため"
+  - item: "各プロバイダのread/write倍率表と損益分岐回数"
+    reason: "料金表ごとの数値比較は本文で扱うため"
+  - item: "思考履歴を保持するモデルでの推論ブロック無効化"
+    reason: "特定モデルの制約であり、キャッシュ無効化の基本構造とは別のため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "ツール結果の途中退避とプロンプトキャッシュとは > 接頭辞キャッシュと 2 系統の短縮"

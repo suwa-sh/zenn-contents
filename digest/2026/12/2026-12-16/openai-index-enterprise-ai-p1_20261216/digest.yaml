@@ -1,0 +1,60 @@
+source:
+  title: "OpenAI Enterprise Signalsの「7倍」は何か？コンピュータ操作の定常利用率と棚卸しの設計"
+  url: null
+  path: "notes/zenn/articles/openai-index-enterprise-ai-p1_20261216.md"
+  primary:
+    - title: "OpenAI: AI use is accelerating. So is the gap between companies. (2026-12-15)"
+      url: "https://openai.com/index/enterprise-ai-in-2027"
+    - title: "OpenAI: Enterprise Signals (2026-12-15)"
+      url: "https://openai.com/signals/enterprise-data/"
+    - title: "OpenAI Help: Manage browser and computer use in your Enterprise workspace"
+      url: "https://help.openai.com/articles/20001510-manage-browser-and-computer-use-in-your-enterprise-workspace"
+  retrieved_at: "2026-12-16"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "OpenAI調査の「7倍（15%対2%）」の定義を解き、利用実態と許可で自社を棚卸しする設計です。"
+key_points:
+  - claim: "「7倍」は操作件数ではなく、特定1週間にブラウザ・コンピュータ操作を3日以上使った週次利用者の割合（15%対2%）の比です。"
+    evidence: "「エージェント製品と4機能の定常利用」「「7倍」の定義と規模感」"
+    status: fact
+  - claim: "企業群は月次出力トークン上位10%と中央10%で分けており、主指標はトークン格差8.1倍です。上位企業でも操作の定常利用は15%です。"
+    evidence: "「企業群の定義とトークン格差」「「7倍」の定義と規模感」"
+    status: fact
+  - claim: "外部ツール連携の許可率は上位約80%・典型59〜65%ですが、両群とも週次利用者の30%超が許可を持ちながら未接続です。"
+    evidence: "「プラグインの許可率と未接続」"
+    status: fact
+  - claim: "自社の棚卸しは、利用実態と管理許可を分けて測ります。"
+    evidence: "「棚卸しの行を2つに分ける」「段階判定の比較対象から外すべき数値」"
+    status: interpretation
+  - claim: "展開前に許可ルールを明文化すると、未許可と未利用を分けられます。"
+    evidence: "「コンピュータ操作を広げる前に決める管理要件」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "出力トークン格差8.1倍と機能別の定常利用・許可指標を区別し、自社の棚卸しを2行に分ける"
+    reason_needed: "「7倍」「8.1倍」「許可率・未接続率」の定義と分母の違いを1枚で整理するため"
+example:
+  description: "自社の棚卸し表を「1. コンピュータ操作の定常利用（参照週3日以上 / 週次利用者）」と「2. 外部ツール連携の許可率と未接続率（いずれも週次利用者）」の2行に分けて記録する設計。"
+  hypothetical: false
+  evidence: "「棚卸しの行を2つに分ける」"
+applicability:
+  - "OpenAIの倍率を社内目標や報告に引用する前"
+  - "AI導入段階を契約モデル名以外で測りたいとき"
+  - "ツール連携が進まない原因を切り分けたいとき"
+decision_criteria:
+  - "分母を週次利用者に揃えましたか。"
+  - "操作の定常利用と連携の許可を別行にしましたか。"
+  - "展開前に許可対象のグループを決めましたか。"
+  - "サイトやアプリの既定許可方針を決めましたか。"
+  - "操作の実行承認を利用者が省略できるか決めましたか。"
+limitations:
+  - "母集団はChatGPT Enterprise組織に限られ、市場全体の実施率ではありません。"
+  - "出力トークン量は代理指標であり、事業価値やコストを直接は測りません。"
+  - "定常利用は米国感謝祭前週の1週間断面であり、旧B2B Signalsの倍率とは定義が異なり連続比較できません。"
+  - "コンピュータ操作の低い利用率には、管理者の機能停止による未許可と許可後の未利用が混在しえます。"
+unknowns:
+  - "15%と2%が企業ごとの率の平均か全週次利用者の合算か、また機能停止中の利用者が分母に含まれるかは未公開です。"
+  - "対象企業数・適格条件、トークン格差8.1倍の要因分解、再計算用CSVは公開されていません。"
+reviewed: true
