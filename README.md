@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (785)
+## Articles: 下書き (786)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-16 | [🦊 GitLabのwork item HTMLに入る非表示のAI contextの仕組みと運用上の判断](articles/gitlab-cli-techno-edge-2026-p8_20261216.md) | GitLab, AIAgent, Security, CLI |
 | 2026-12-16 | [🔐 Google Workspaceの外部AI接続をGoogle MCPへ寄せる新方針と例外管理](articles/google-gmail-ai-japan-cnet-p5_20261216.md) | GoogleWorkspace, MCP, AIAgent, OAuth, Security |
 | 2026-12-16 | [📊 OpenAI Enterprise Signalsの「7倍」は何か？コンピュータ操作の定常利用率と棚卸しの設計](articles/openai-index-enterprise-ai-p1_20261216.md) | OpenAI, ChatGPT, AIAgent, Enterprise, DX |
 | 2026-12-16 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
