@@ -1,0 +1,63 @@
+source:
+  title: "Gemini Decision 2の仕組みと導入判断 出力トークン0の判断専用モデル"
+  url: null
+  path: "notes/zenn/articles/gemini-decision-google-ai-p1_20261217.md"
+  primary:
+    - title: "Gemini Decision 2（Google公式ブログ、2026年12月15日）"
+      url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    - title: "Decisions API ドキュメント（Google AI for Developers）"
+      url: "https://aistudio.google.com/docs/decisions-api"
+    - title: "Google Cloud Decisions 開発者ガイド"
+      url: "https://docs.cloud.google.com/gemini-platform/models/capabilities/decisions/developer-guide"
+    - title: "Artificial Analysis: Gemini Decision 2"
+      url: "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+  retrieved_at: "2026-12-17"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "Googleの判断専用モデルGemini Decision 2の仕組みと、生成APIと分ける導入判断です。"
+key_points:
+  - claim: "文書や動画などの共有入力を1回読み込み、最大1,000個の独立した問いへ出力トークン0で確率と信頼度を返します。"
+    evidence: "「3つの質問型と出力トークン0の構造」"
+    status: fact
+  - claim: "質問の型は二値判定・多肢選択・段階評価の3つです。"
+    evidence: "「3つの質問型と出力トークン0の構造」"
+    status: fact
+  - claim: "課金は入力トークン単位で、質問文やPDFのページ画像も加算されます。"
+    evidence: "「3. 費用単位は「判定1回の定額」ではない」"
+    status: fact
+  - claim: "前世代と確率や信頼度の定義が異なり、同一リクエスト内の質問の増減でも値が揺れます。"
+    evidence: "「7. 兄弟質問による数値の微差と未確認仕様」「Decision 1からの変化と移行時の判断」"
+    status: fact
+  - claim: "安全フィルタで回答が欠落した場合は、低スコアとは別の状態として処理します。"
+    evidence: "「Developer APIとCloud（Preview）の選び方」「4. 高額執行の保護と安全フィルタ欠落の分離」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "閉じた判定だけをGemini Decision 2へ切り出し、説明や抽出は生成APIに残す役割分担"
+    reason_needed: "Decisions APIと生成APIの責務境界、アプリ側の閾値管理、人手確認の位置を1枚で示すため"
+example:
+  description: "Developer APIとGoogle Cloud（Preview）の導入経路比較（入力単価と安全フィルタ欠落時の挙動）。"
+  hypothetical: false
+  evidence: "「Developer APIとCloud（Preview）の選び方」「4. 「0.10ドル均一」が成り立つ経路は限られる」"
+applicability:
+  - "長い文書や動画へ独立した判定を多数走らせるとき"
+  - "判定結果の確率や信頼度で処理を分岐したいとき"
+decision_criteria:
+  - "理由文やツール呼び出しを生成API側に残しましたか。"
+  - "質問文とPDF画像を含めた入力費用を試算しましたか。"
+  - "本番と同じ質問の組み合わせで閾値を校正しましたか。"
+  - "支払い・返金など影響の大きい操作に人手確認を挟みましたか。"
+  - "数値SLAが契約上必須の業務を対象外にしましたか。"
+limitations:
+  - "第三者試算の判定あたりのコストは競合より高く、入力単価だけでは最安になりません。"
+  - "CloudのPreview中は画像・音声キャッシュが最大24時間残り、マルチモーダル入力のデータ非保持に非対応です。"
+  - "クラスタリングや順位付けの専用機能はなく、並び替えはアプリ側で実装します。"
+  - "公式ブログの高速処理事例は再現条件が未記載の自己申告です。"
+  - "Cloudの専用レート上限、音声長上限、同時接続数などは未確認です。"
+unknowns:
+  - "Google CloudにおけるDecision 2専用のRPM・TPM上限"
+  - "課金トークンの丸め規則、音声の長さ上限、動画のデフォルトfps、質問文単体の文字数上限、同時接続数、専用タイムアウト秒数"
+  - "Developer APIの10分あたり支出上限がDecision 2にもそのまま適用されるか"
+reviewed: true

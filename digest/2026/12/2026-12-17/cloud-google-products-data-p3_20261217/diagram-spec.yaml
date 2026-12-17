@@ -1,0 +1,57 @@
+type: structure
+title: "意味モデルと業務操作をつなぐ循環と草案の境界"
+message: "草案は操作の宣言と接続先の分離までで、承認や停止の強制は後続仕様に分かれる"
+source: "notes/zenn/articles/cloud-google-products-data-p3_20261217.md"
+components:
+  - id: semantic_model
+    label: "意味モデル"
+    meaning: "指標と業務の語を定義する"
+  - id: actions_doc
+    label: "Actions 文書"
+    meaning: "入力・影響・ルール・可逆性を宣言する"
+  - id: binding
+    label: "バインディング"
+    meaning: "MCP・HTTP・gRPC・SQL の接続先を分ける"
+  - id: governance
+    label: "ガバナンス"
+    meaning: "承認と失敗時の停止を強制する"
+  - id: business_systems
+    label: "業務システム"
+    meaning: "実際のデータ変更を行う対象"
+groups:
+  - id: draft_scope
+    label: "PR 871 草案の範囲（未マージ・宣言まで）"
+    members: [actions_doc, binding]
+  - id: future_scope
+    label: "後続仕様の範囲（現版に含まれない）"
+    members: [governance]
+relationships:
+  - from: semantic_model
+    to: actions_doc
+    label: "業務の語を参照"
+  - from: actions_doc
+    to: binding
+    label: "接続先を分離"
+  - from: binding
+    to: governance
+    label: "承認と停止を強制"
+  - from: governance
+    to: business_systems
+    label: "変更を実行"
+  - from: business_systems
+    to: semantic_model
+    label: "指標を再測定"
+omitted:
+  - item: "競合提案（behavior 層の issue 106 / PR 685）"
+    reason: "伝えたいこと（循環構造と PR 871 草案・後続ガバナンスの境界）と別軸の比較情報のため"
+  - item: "人のロール分離（編集権限と実行権限）"
+    reason: "現版草案にモデル化されていない運用側の要件であり、図の要素を絞るため"
+  - item: "Yahoo 事例のグラフ技術構成"
+    reason: "Apache Ossie の仕様構造とは別の事例であるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "概念構造（意味モデル→Actions 文書→バインディング→ガバナンス 後続→業務システム→意味モデルの循環）"
+  - "提案されている操作定義の主な特徴（文書の分離、実行の外側化）"
+  - "草案の宣言範囲と後続ガバナンスの境界（PR 871 が宣言までで、承認・停止は後続ガバナンスへ送られていること）"

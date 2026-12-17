@@ -1,0 +1,61 @@
+type: structure
+title: "Gemini Decision 2と生成APIの役割分担"
+message: "閉じた判定だけをGemini Decision 2へ切り出し、説明や抽出は生成APIに残す"
+source: "notes/zenn/articles/gemini-decision-google-ai-p1_20261217.md"
+components:
+  - id: shared_input
+    label: "共有入力"
+    meaning: "テキスト・画像・音声・動画・PDF"
+  - id: decision_model
+    label: "Gemini Decision 2"
+    meaning: "出力トークン0で独立評価"
+  - id: three_types
+    label: "3種の閉じた判定"
+    meaning: "二値判定・多肢選択・段階評価"
+  - id: app_control
+    label: "アプリ側の閾値管理"
+    meaning: "版管理と欠落状態の分離"
+  - id: human_gate
+    label: "人手確認"
+    meaning: "低信頼度や高額操作の保護"
+  - id: gen_api
+    label: "生成API"
+    meaning: "理由文・項目抽出・ツール呼び出し"
+groups:
+  - id: decision_lane
+    label: "判断専用の経路"
+    members: [decision_model, three_types]
+  - id: gen_lane
+    label: "生成の経路"
+    members: [gen_api]
+relationships:
+  - from: shared_input
+    to: decision_model
+    label: "1回読み込み"
+  - from: decision_model
+    to: three_types
+    label: "確率と信頼度を返す"
+  - from: three_types
+    to: app_control
+    label: "最大1,000問の結果"
+  - from: app_control
+    to: human_gate
+    label: "低信頼度・高額操作"
+  - from: shared_input
+    to: gen_api
+    label: "自由文・抽出が必要"
+omitted:
+  - item: "Developer APIとGoogle Cloudの認証・料金・エラー挙動の差"
+    reason: "伝えたいこと（判断専用と生成の役割分担）に関係しないため"
+  - item: "Decision 1とDecision 2の仕様・ベンチマーク比較"
+    reason: "構成要素の役割分担を単純に保つため"
+  - item: "PDFの解像度設定やcontent_layersによるトークン削減"
+    reason: "課金見積もりの詳細であり役割分担の骨格から外れるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「3つの質問型と出力トークン0の構造」"
+  - "「1. 期待値の型を先に分け、閾値はアプリ側で版管理する」"
+  - "「2. 理由文・項目抽出・ツール引数は生成API側に残す」"
+  - "「4. 高額執行の保護と安全フィルタ欠落の分離」"

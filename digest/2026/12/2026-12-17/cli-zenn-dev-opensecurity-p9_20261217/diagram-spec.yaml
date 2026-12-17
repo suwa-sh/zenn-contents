@@ -1,0 +1,66 @@
+type: structure
+title: "AI 開発ツールの経路別 3 列審査"
+message: "利用経路ごとにデータ経路・実行権限・監査記録を確認し、欠落や固定不可があれば禁止を維持する"
+source: "notes/zenn/articles/cli-zenn-dev-opensecurity-p9_20261217.md"
+components:
+  - id: route
+    label: "利用経路（1 行）"
+    meaning: "製品名ではなく、クライアント・契約・起動方法の組"
+  - id: data_path
+    label: "データ経路"
+    meaning: "処理者・所在・送信範囲・変換後の残り"
+  - id: permission
+    label: "実行権限"
+    meaning: "読取・書込・実行・承認モード・固定可否"
+  - id: audit
+    label: "監査記録"
+    meaning: "残る範囲・閲覧者・保存期間・検証限界"
+  - id: gate
+    label: "不合格条件の確認"
+    meaning: "欠落・固定不可・迂回経路・自己検証のみ"
+  - id: decision_ng
+    label: "禁止を維持"
+    meaning: "不合格条件に 1 つでも該当する経路"
+  - id: decision_ok
+    label: "利用を許可"
+    meaning: "3 列を確認でき組織で固定できる経路"
+groups:
+  - id: criteria
+    label: "審査の 3 列"
+    members: [data_path, permission, audit]
+relationships:
+  - from: route
+    to: data_path
+    label: "送信先・変換を確認"
+  - from: route
+    to: permission
+    label: "操作・固定可否を確認"
+  - from: route
+    to: audit
+    label: "保存・閲覧・検証を確認"
+  - from: data_path
+    to: gate
+    label: "確認結果"
+  - from: permission
+    to: gate
+    label: "確認結果"
+  - from: audit
+    to: gate
+    label: "確認結果"
+  - from: gate
+    to: decision_ng
+    label: "1 つでも該当"
+  - from: gate
+    to: decision_ok
+    label: "すべてクリア"
+omitted:
+  - item: "ガイド #E1 の 4 禁止分類と 5 条件・比較表の対応づけ"
+    reason: "伝えたいこと（経路単位の 3 列審査と不合格条件の判定構造）を 1 枚に絞るため"
+  - item: "各ツール（Copilot / Gemini / Claude Code / OpenSecurity Code）の個別経路一覧"
+    reason: "要素数が 7 個を超えるため、代表例は本文の具体例表に委ねる"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "製品名ではなく「経路」を1行にした審査票の作り方"
+  - "審査票の不合格条件（3 列のチェック基準）"

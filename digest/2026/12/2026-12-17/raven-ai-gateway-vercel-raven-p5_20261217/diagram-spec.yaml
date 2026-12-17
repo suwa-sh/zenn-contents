@@ -1,0 +1,51 @@
+type: behavior
+title: "Raven 1の2段処理の流れ"
+message: "実行記録を前段で絞り、後段で確率と根拠箇所を出す"
+source: "notes/zenn/articles/raven-ai-gateway-vercel-raven-p5_20261217.md"
+components:
+  - id: input_trace
+    label: "実行記録"
+    meaning: "エージェントのメッセージとツール実行の履歴"
+  - id: input_questions
+    label: "質問（最大10件）"
+    meaning: "二値・選択・段階評価の質問"
+  - id: projection
+    label: "投影モデル"
+    meaning: "128トークン単位で適合度を採点し抜粋する前段モデル"
+  - id: decision
+    label: "決定モデル"
+    meaning: "抜粋した記録と質問から推論する後段モデル"
+  - id: output
+    label: "確率と根拠箇所"
+    meaning: "質問ごとの確率と参照位置"
+groups:
+  - id: two_stage
+    label: "Raven 1の2段処理"
+    members: [projection, decision]
+relationships:
+  - from: input_trace
+    to: projection
+    label: "128トークン単位に分割"
+  - from: input_questions
+    to: projection
+    label: "適合度の判定基準"
+  - from: projection
+    to: decision
+    label: "適合度の高い塊を元の順で渡す"
+  - from: input_questions
+    to: decision
+    label: "質問を入力"
+  - from: decision
+    to: output
+    label: "確率と根拠箇所を返す"
+omitted:
+  - item: "投影モデルのパラメータ数（7,000万）や決定モデルのベース構成（Qwen3.6-35B-A3B、エキスパート数、KVキャッシュ再利用）"
+    reason: "2段処理の情報の流れという1つのメッセージに直接関係しない実装詳細のため"
+  - item: "LangSmith・OpenRouter・Vercel AI Gatewayなどの提供経路"
+    reason: "推論処理の流れではなく提供形態の話のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## Raven 1とは > ### 入出力と質問型"
+  - "## Raven 1とは > ### 処理の2段構成"

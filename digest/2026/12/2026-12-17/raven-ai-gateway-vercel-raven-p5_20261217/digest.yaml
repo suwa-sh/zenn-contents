@@ -1,0 +1,58 @@
+source:
+  title: "エージェントの実行軌跡を採点するRaven 1の仕組みと評価設計の注意点"
+  url: null
+  path: "notes/zenn/articles/raven-ai-gateway-vercel-raven-p5_20261217.md"
+  primary:
+    - title: "LangChain 発表ブログ（2026-12-16）"
+      url: "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+    - title: "LangChain 技術ブログ（2026-12-16）"
+      url: "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories"
+    - title: "LangSmith LLM Gateway 文書"
+      url: "https://docs.langchain.com/langsmith/trajectory-model-llm-gateway"
+    - title: "LangSmith セキュリティ文書"
+      url: "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model-security"
+  retrieved_at: "2026-12-17"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "LangChainのRaven 1は、エージェントの実行記録を前段で絞り、後段で質問の確率と根拠箇所を返します。"
+key_points:
+  - claim: "前段の投影モデルが実行記録を128トークン単位で絞り、後段の決定モデルが抜粋と質問から確率と根拠箇所を返します。"
+    evidence: "## Raven 1とは > ### 処理の2段構成"
+    status: fact
+  - claim: "1回に最大10件の質問を送り、二値・選択・段階評価の3型で確率を得ます。入力は最大500万トークンです。"
+    evidence: "## Raven 1とは > ### 入出力と質問型"
+    status: fact
+  - claim: "投影段階で23,300トークンが1,400トークンへ縮み、ファイル本文の大半が落ちる例があります。"
+    evidence: "## 注意点 > ### ベンチマーク数値と「最大500万トークン」の読み方"
+    status: fact
+  - claim: "顧客の実行記録は学習に使われず、推論内容も保存されません。"
+    evidence: "## Raven 1とは > ### 提供経路・オンライン評価器とデータ保持方針"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "実行記録を前段で絞り、後段で確率と根拠箇所を出す"
+    reason_needed: "最大500万トークンの入力を全文直接読まず、投影モデルで抜粋してから決定モデルに渡す2段構造が、強みと本文脱落の両方を決めるため"
+example:
+  description: "評価観点を3つに切り分ける設計。成果物の正しさは差分テストに残し、禁止行為の有無は二値質問、ツール回数や遠回りの度合いは成否と分けた段階評価にする。"
+  hypothetical: false
+  evidence: "## 成果物差分・禁止チェック・効率採点をどう切り分けるか"
+applicability:
+  - "最終回答だけでなく途中の振る舞いも評価したい場面です。"
+  - "長大な実行記録から関係箇所と根拠を絞りたい場面です。"
+decision_criteria:
+  - "ツール実行順の完全一致を合否条件にしていませんか。"
+  - "秘密情報を送信前にマスクする処理がありますか。"
+  - "米国のみで推論される前提は自社の規定に合いますか。"
+  - "使う手段ごとの提供条件と課金仕様を確認しましたか。"
+limitations:
+  - "公表の精度や低コストの主張はLangChainの自社計測と試算単価に基づき、公開データでの再現結果は未確認です。"
+  - "画像・音声・ファイルの中身は読まれず、テキストのみから答えます。根拠位置は文字単位の符号位置で、バイト位置とは異なります。"
+  - "直接APIはbeta有効化と管理者権限が必要で、オンライン評価器はLangSmith CloudのPlus/Enterprise限定で自社ホスト非対応です。"
+  - "2026年12月17日時点でVercel AI Gatewayの公開一覧・APIでは掲載を確認できません。"
+unknowns:
+  - "同じ入力を繰り返したときの決定性（スコアの再現性・揺れ幅）の保証は未確認です。"
+  - "無料期限後のOpenRouter課金切替仕様とVercelの請求単価は未確認です。"
+  - "RPM・TPM・同時接続数・SLAの専用数値と公式実行ノートブックは未確認です。"
+reviewed: true

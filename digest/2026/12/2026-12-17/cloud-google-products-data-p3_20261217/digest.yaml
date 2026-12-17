@@ -1,0 +1,64 @@
+source:
+  title: "AIの洞察を業務操作へつなぐ意味モデルとApache Ossie草案の現在地"
+  url: null
+  path: "notes/zenn/articles/cloud-google-products-data-p3_20261217.md"
+  primary:
+    - title: "Closing the loop from AI insights to action with one semantic model（Google Cloud Blog、2026-12-17）"
+      url: "https://cloud.google.com/blog/products/data-analytics/one-semantic-model-for-insights-and-actions/"
+    - title: "PR 871: feat(core-spec): add a draft Actions specification（apache/ossie）"
+      url: "https://github.com/apache/ossie/pull/871"
+    - title: "[LAZY CONSENSUS] Actions: a standalone actions document with one host (#871)（dev@ossie.apache.org、2026-12-10）"
+      url: "https://lists.apache.org/thread/2jsrd1bdl49rlztk842omob0qv3ozxqr"
+    - title: "Giving the Semantic Model Verbs: Adding Actions to Apache Ossie（提案ドキュメント）"
+      url: "https://docs.google.com/document/d/1DXBfO_730T-45o7A3yLs9Qyk0Ns7Mi46xq0Yd-DW9pA/edit?tab=t.0"
+  retrieved_at: "2026-12-17"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "Google Cloud の意味モデル操作構想と、仕様の置き場所 Apache Ossie 草案の現在地を整理します。"
+key_points:
+  - claim: "読み取り用の意味モデルに、独立した Actions 文書と接続先のバインディングを加えて、AI の洞察と業務操作を同じ語彙でつなぐ構想です。"
+    evidence: "意味モデルによる洞察と操作の統合とは / 提案されている操作定義の主な特徴 / 概念構造"
+    status: fact
+  - claim: "Actions 文書は業務の語で入力・影響・決定的ルール・可逆性を宣言します。実行や認可、手順の編成は仕様の外側に置かれます。"
+    evidence: "提案されている操作定義の主な特徴"
+    status: fact
+  - claim: "2026年12月17日時点で Actions 仕様は未マージの草案（PR 871）であり、0.3.0 には含まれず 0.4.0 初期での反映を目指しています。"
+    evidence: "Actions 仕様は未マージの草案段階"
+    status: fact
+  - claim: "現版の草案は事前条件を評価せず、承認や確認失敗時の停止といった実行時の強制も後続のガバナンス仕様へ送られています。"
+    evidence: "草案の宣言範囲と後続ガバナンスの境界"
+    status: fact
+  - claim: "草案は定義と接続先のファイルを分けるだけで権限分離は扱わないため、実務では編集権限と実行権限を人のロールで分ける設計が必要です。"
+    evidence: "1. 指標定義を変える権限と操作を実行する権限を分ける"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "草案は操作の宣言と接続先の分離までで、承認や停止の強制は後続のガバナンスへ切り出されている"
+    reason_needed: "意味モデルから業務システム変更までの循環のうち、現版草案（PR 871）の範囲と後続仕様の範囲の境界を一目で示すため"
+example:
+  description: "倉庫の振り替え操作では、業務語の出荷と倉庫を入力にし、変更対象に倉庫・状態・予定到着日を宣言します。輸送中の振り替えは決定的ルールで拒否し、特急運賃のしきい値超過や不可逆な操作では人の確認を求めます。"
+  hypothetical: false
+  evidence: "提案されている操作定義の主な特徴"
+applicability:
+  - "AI の分析と業務システム更新の分断を解消する設計を検討するとき"
+  - "Apache Ossie の導入時期と成熟度を見極めたいとき"
+  - "AI に本番変更を任せる前の安全要件を整理したいとき"
+decision_criteria:
+  - "Actions 仕様が main に入り、ガバナンス適合範囲が定まるまで待てるか"
+  - "指標定義の編集権限と接続先の管理・実行権限を人のロールで分けたか"
+  - "AIへの指示文に頼らず、実行基盤側でルールを検証できるか"
+  - "SQL を文字列結合せず、バインド変数で安全に渡す実装になっているか"
+  - "安全制御を単一機能とみなさず、要素別に確認したか"
+limitations:
+  - "可逆性の宣言は任意で、影響の宣言も推奨扱いのため、操作の影響が常に機械可読で一意に定まるわけではありません。"
+  - "競合する behavior 層の提案（issue 106 / PR 685）が open のまま残っており、別の語彙へ変わる余地があります。"
+  - "提案ドキュメントの優先度表は参加企業間で一致しておらず Decision 列も TBD のため、合意済みの必須要件とはみなせません。"
+  - "ブログで触れられる Yahoo の数週間から数秒への短縮事例はグラフ技術による自己申告であり、Ossie Actions の効果ではありません。"
+unknowns:
+  - "メーリングリストで lazy consensus の結果を確定記録する返信が別スレッドにあるか未確認"
+  - "提案ドキュメントの優先度表が別タブで更新されていないか未確認"
+  - "Google Cloud の関連製品が別名称で同等の制御を持つかは未確認"
+reviewed: true

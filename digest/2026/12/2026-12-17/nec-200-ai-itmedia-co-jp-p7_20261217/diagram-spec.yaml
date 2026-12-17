@@ -1,0 +1,58 @@
+type: behavior
+title: "AIOCの配属・監視・緊急停止フロー"
+message: "AI社員を承認と権限付きで配属し、常時監視とAI一次対処を経て人が緊急停止を判断する"
+source: "notes/zenn/articles/nec-200-ai-itmedia-co-jp-p7_20261217.md"
+components:
+  - id: approval
+    label: "受入検査と人の承認"
+    meaning: "新規AI社員を配属前に検査し人が承認する"
+  - id: assign
+    label: "ID・業務権限で配属"
+    meaning: "個体IDと業務単位のデータ・操作権限で業務を実行する"
+  - id: monitor
+    label: "常時監視"
+    meaning: "稼働・品質・操作ログ・セキュリティを常時監視する"
+  - id: dashboard
+    label: "ダッシュボード"
+    meaning: "担当・権限・成果・コストを一覧で可視化する"
+  - id: triage
+    label: "AI同士の一次対処"
+    meaning: "検知した事象に対してAI社員同士で一次対処する"
+  - id: human_stop
+    label: "人の判断と緊急停止"
+    meaning: "AIで解決できない事象を人が判断し緊急停止する"
+groups:
+  - id: deploy_gate
+    label: "配属と実行"
+    members: [approval, assign]
+  - id: ops_control
+    label: "監視と統制"
+    members: [monitor, dashboard, triage, human_stop]
+relationships:
+  - from: approval
+    to: assign
+    label: "承認後に配属"
+  - from: assign
+    to: monitor
+    label: "実行を監視"
+  - from: assign
+    to: dashboard
+    label: "実績を可視化"
+  - from: monitor
+    to: triage
+    label: "異常を検知"
+  - from: triage
+    to: human_stop
+    label: "未解決を報告"
+omitted:
+  - item: "部門から独立した監査AIとISO/IEC 42001準拠の枠組み"
+    reason: "伝えたいこと（配属から監視・緊急停止までの運用フロー）を6要素に絞るため"
+  - item: "2026年8月発表のAI部門長・AIマネージャー階層"
+    reason: "12月発表のAIOC運用フローと時点が異なるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "### 主な仕組みと運用の枠組み"
+  - "### 概念構造と部門内の役割"
+  - "## 権限・品質・費用の停止条件はどう設計されているか"

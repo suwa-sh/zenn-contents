@@ -1,0 +1,63 @@
+source:
+  title: "チャット許可とCLI型エージェント禁止の差をデータ経路・実行権限・監査記録で審査する"
+  url: null
+  path: "notes/zenn/articles/cli-zenn-dev-opensecurity-p9_20261217.md"
+  primary:
+    - title: "AIコーディングエージェントが規程で止まる理由（OpenSecurity / Zenn, 2026-12-16）"
+      url: "https://zenn.dev/opensecurity/articles/osec-ai-coding-agent-governance"
+    - title: "OpenSecurity Guide #E1（2026-12-16）"
+      url: "https://opensecurity.jp/guides/ai-coding-agent-enterprise-governance.html"
+    - title: "OpenSecurity Guide #E2（2026-12-16）"
+      url: "https://opensecurity.jp/guides/zdr-source-code-encryption-gateway.html"
+    - title: "Anthropic: Claude Code data usage"
+      url: "https://code.claude.com/docs/en/data-usage"
+    - title: "GitHub: Session data"
+      url: "https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data"
+  retrieved_at: "2026-12-17"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "AI 開発ツールの導入審査は、利用経路ごとにデータ経路・実行権限・監査記録の 3 列で判定します。"
+key_points:
+  - claim: "同じ製品でもクライアント・契約・起動方法が変わると仕様が変わるため、審査票の 1 行は製品名ではなく利用経路にする。"
+    evidence: "製品名ではなく「経路」を1行にした審査票の作り方 / 主要ツールの経路別比較（公式文書ベース）"
+    status: fact
+  - claim: "各経路についてデータ経路・実行権限・監査記録の 3 列を列挙・確認できなければ禁止を維持する。"
+    evidence: "製品名ではなく「経路」を1行にした審査票の作り方 / 審査票の不合格条件（3 列のチェック基準）"
+    status: fact
+  - claim: "欄が埋まっていても、組織が設定を技術的に固定できない構成、迂回経路がある構成、発行者しか検証できない記録は不合格にする。"
+    evidence: "製品名ではなく「経路」を1行にした審査票の作り方"
+    status: fact
+  - claim: "端末向け管理設定や権限モードだけでは統制できず、クラウド実行環境・環境変数・間接アクセスで設定が抜ける例がある。"
+    evidence: "審査票の設計で踏みやすい落とし穴（3, 4, 5）"
+    status: fact
+  - claim: "監査ログでプロンプト本文を保存すると第二の保管場所が増えるため、閲覧権限と保存期間を同じ行に明記する必要がある。"
+    evidence: "審査票の設計で踏みやすい落とし穴（1, 2） / 審査票の不合格条件（3 列のチェック基準）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "利用経路ごとにデータ経路・実行権限・監査記録の 3 列を確認し、欠落や固定不可・迂回があれば禁止を維持する"
+    reason_needed: "製品名単位の一律禁止から、経路単位・3 列・不合格条件による入口審査への切り替え構造を一目で理解するため"
+example:
+  description: "同じ製品でも利用経路によって管理設定の到達や送信データの扱いが異なる実例（Claude Code のローカルとクラウド、OpenSecurity Code の API 直結）。"
+  hypothetical: false
+  evidence: "主要ツールの経路別比較（公式文書ベース） / 審査票の設計で踏みやすい落とし穴（4） / ガイドの3点・5条件・比較表の列にあるずれをどう整理するか"
+applicability:
+  - "チャット許可と CLI 禁止の差を整理したいときに使えます。"
+  - "AI 開発ツールの導入審査票を設計したいときに使えます。"
+  - "既存チャットの権限やログの見落としを点検したいときに使えます。"
+decision_criteria:
+  - "許可済みチャットが周辺ファイルや外部ツールを呼ばないか確認しましたか。"
+  - "端末設定が届かないクラウド経路を別行に分けましたか。"
+  - "監査ログの検証の限界を審査票に書きましたか。"
+limitations:
+  - "OpenSecurity の構成・数値・料金・外部転送 0 バイトは事業者自身の自己申告であり、独立した第三者の測定報告書は確認されていない。"
+  - "Tree-sitter による仮名化は識別子とコメントの置換であり暗号化ではない。予約語や制御構造は残り、画像・PDF・バイナリは対象外。"
+  - "HMAC-SHA256 は共有秘密鍵による認証であり第三者公開鍵検証ではない。また本文非保存ではインシデント後の全文追跡ができない。"
+  - "各社の仕様・保持期間・学習利用の扱いは契約やプラン、製品改称によって変わる。"
+unknowns:
+  - "3 列審査方式が誤承認や過剰禁止をどの程度抑えるかを計測した公開一次資料は確認されていない。"
+  - "OpenSecurity の公開セキュリティ仕様書と委託先チェックシート 22 問の本文はガイド HTML 外の資料であり未確認。"
+  - "Gemini Code Assist ログサンプルの client_name: cloudcode_cli がログ設定制限節の「IDE 内」と同一対象かは公開文書上で未確定。"
+reviewed: true
