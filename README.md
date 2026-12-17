@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (786)
+## Articles: 下書き (787)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-17 | [🔗 AIの洞察を業務操作へつなぐ意味モデルとApache Ossie草案の現在地](articles/cloud-google-products-data-p3_20261217.md) | GoogleCloud, ApacheOssie, SemanticLayer, AIAgent, DataAnalytics |
 | 2026-12-17 | [🧭 Gemini Decision 2の仕組みと導入判断 出力トークン0の判断専用モデル](articles/gemini-decision-google-ai-p1_20261217.md) | Gemini, GoogleCloud, LLM, AI, AIAgent |
 | 2026-12-16 | [🦊 GitLabのwork item HTMLに入る非表示のAI contextの仕組みと運用上の判断](articles/gitlab-cli-techno-edge-2026-p8_20261216.md) | GitLab, AIAgent, Security, CLI |
 | 2026-12-16 | [🔐 Google Workspaceの外部AI接続をGoogle MCPへ寄せる新方針と例外管理](articles/google-gmail-ai-japan-cnet-p5_20261216.md) | GoogleWorkspace, MCP, AIAgent, OAuth, Security |
