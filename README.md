@@ -11,10 +11,10 @@
 
 | create date | title | topics |
 |-------------|-------|--------|
-| 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読む。委託開発で何を決め、何を納めるか](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
+| 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読み解く。政府の調達改革から民間での活用まで](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
 | 2026-12-18 | [🏭 CloudflareのADLCとは？ AIエージェントが開発から運用まで担う仕組みと7つの条件](articles/cloudflare-agent-development-lif_20261218.md) | Cloudflare, CloudflareWorkers, AI, DevOps, CICD |
-| 2026-12-18 | [🧭 Claude Codeに席を離れている間の修正を任せるには？ 指示・権限・完了条件の分け方](articles/rethinking-claude-code-best-prac_20261218.md) | ClaudeCode, AI, GitHubActions, CI |
-| 2026-12-18 | [📊 Xで3か月に1億回表示された事例から読む「おすすめ」の予測と実績の違い](articles/studio-yebisu-x-100-m-impression_20261218.md) | X, Recommendation, DataAnalysis |
+| 2026-12-18 | [🧭 Claude Codeのベストプラクティスを指示の書き方から並列作業とマージ判断まで見直す](articles/rethinking-claude-code-best-prac_20261218.md) | ClaudeCode, AI, GitHub, CI |
+| 2026-12-18 | [🔎 Xで「3か月で1億回表示」の技術発信を読み解く。投稿の書き方と推薦の仕組み](articles/studio-yebisu-x-100-m-impression_20261218.md) | X, Recommendation, DataAnalysis, Writing |
 | 2026-12-17 | [🔒 チャット許可とCLI型エージェント禁止の差をデータ経路・実行権限・監査記録で審査する](articles/cli-zenn-dev-opensecurity-p9_20261217.md) | Security, Governance, AIAgent, ClaudeCode, GitHubCopilot |
 | 2026-12-17 | [🔗 AIの洞察を業務操作へつなぐ意味モデルとApache Ossie草案の現在地](articles/cloud-google-products-data-p3_20261217.md) | GoogleCloud, ApacheOssie, SemanticLayer, AIAgent, DataAnalytics |
 | 2026-12-17 | [🧭 Gemini Decision 2の仕組みと導入判断 出力トークン0の判断専用モデル](articles/gemini-decision-google-ai-p1_20261217.md) | Gemini, GoogleCloud, LLM, AI, AIAgent |
