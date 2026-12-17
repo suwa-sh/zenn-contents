@@ -12,7 +12,7 @@
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読む。委託開発で何を決め、何を納めるか](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
-| 2026-12-18 | [🔎 CloudflareのADLCで考える、AIエージェントに保存ボタンを押させる前の7つの問い](articles/cloudflare-agent-development-lif_20261218.md) | Cloudflare, CloudflareWorkers, AI, DevOps |
+| 2026-12-18 | [🏭 CloudflareのADLCとは？ AIエージェントが開発から運用まで担う仕組みと7つの条件](articles/cloudflare-agent-development-lif_20261218.md) | Cloudflare, CloudflareWorkers, AI, DevOps, CICD |
 | 2026-12-18 | [🧭 Claude Codeに席を離れている間の修正を任せるには？ 指示・権限・完了条件の分け方](articles/rethinking-claude-code-best-prac_20261218.md) | ClaudeCode, AI, GitHubActions, CI |
 | 2026-12-18 | [📊 Xで3か月に1億回表示された事例から読む「おすすめ」の予測と実績の違い](articles/studio-yebisu-x-100-m-impression_20261218.md) | X, Recommendation, DataAnalysis |
 | 2026-12-17 | [🔒 チャット許可とCLI型エージェント禁止の差をデータ経路・実行権限・監査記録で審査する](articles/cli-zenn-dev-opensecurity-p9_20261217.md) | Security, Governance, AIAgent, ClaudeCode, GitHubCopilot |
