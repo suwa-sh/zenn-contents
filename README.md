@@ -7,11 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (792)
+## Articles: 下書き (793)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読む。委託開発で何を決め、何を納めるか](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
+| 2026-12-18 | [🔎 CloudflareのADLCで考える、AIエージェントに保存ボタンを押させる前の7つの問い](articles/cloudflare-agent-development-lif_20261218.md) | Cloudflare, CloudflareWorkers, AI, DevOps |
 | 2026-12-18 | [🧭 Claude Codeに席を離れている間の修正を任せるには？ 指示・権限・完了条件の分け方](articles/rethinking-claude-code-best-prac_20261218.md) | ClaudeCode, AI, GitHubActions, CI |
 | 2026-12-17 | [🔒 チャット許可とCLI型エージェント禁止の差をデータ経路・実行権限・監査記録で審査する](articles/cli-zenn-dev-opensecurity-p9_20261217.md) | Security, Governance, AIAgent, ClaudeCode, GitHubCopilot |
 | 2026-12-17 | [🔗 AIの洞察を業務操作へつなぐ意味モデルとApache Ossie草案の現在地](articles/cloud-google-products-data-p3_20261217.md) | GoogleCloud, ApacheOssie, SemanticLayer, AIAgent, DataAnalytics |
