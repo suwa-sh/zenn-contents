@@ -3,7 +3,8 @@ title: "エージェント時代の詰まりは検証にあるとするAddy Osma
 emoji: "🪜"
 type: "tech"
 topics: ["AIAgent", "Productivity", "ProductManagement", "Experimentation"]
-published: false
+published: true
+published_at: 2026-12-17
 ---
 
 Addy Osmani は 2026-12-02 に X Article「[Your Ambition is your Agent's Bottleneck](https://x.com/addyosmani/status/2128026328871952420)」を公開しました。Osmani の X のプロフィールには、取得時点で「Claude Code @anthropicai」とあります。記事は、コーディングエージェントを使う個人や小さなプロダクトチームに向けて書かれています。

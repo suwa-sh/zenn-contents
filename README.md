@@ -7,14 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (786)
+## Articles: 下書き (785)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-16 | [🦊 GitLabのwork item HTMLに入る非表示のAI contextの仕組みと運用上の判断](articles/gitlab-cli-techno-edge-2026-p8_20261216.md) | GitLab, AIAgent, Security, CLI |
 | 2026-12-16 | [🔐 Google Workspaceの外部AI接続をGoogle MCPへ寄せる新方針と例外管理](articles/google-gmail-ai-japan-cnet-p5_20261216.md) | GoogleWorkspace, MCP, AIAgent, OAuth, Security |
 | 2026-12-16 | [📊 OpenAI Enterprise Signalsの「7倍」は何か？コンピュータ操作の定常利用率と棚卸しの設計](articles/openai-index-enterprise-ai-p1_20261216.md) | OpenAI, ChatGPT, AIAgent, Enterprise, DX |
-| 2026-12-16 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
 | 2026-12-16 | [🧮 文脈の途中を要約に替えると、トークンは減っても費用が減らない条件](articles/zenn-dev-fatcorn753-p3_20261216.md) | LLM, PromptCaching, AIAgent, CostOptimization |
 | 2026-12-15 | [🔒 AWS MadPot調査から読み解く公開AIへの攻撃試行増と約13分セッションの実態](articles/ai-aws-xtech-nikkei-atcl-p8_20261215.md) | AWS, AI, Security, MCP |
 | 2026-12-15 | [🧾 AWS Ops Agent for FinOpsの組織横断コスト分析と権限設計](articles/aws-ops-agent-aws-amazon-p4_20261215.md) | AWS, FinOps, IAM, Organizations, CostManagement |
@@ -798,10 +797,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (217)
+## Articles: 公開済み (218)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-17 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
 | 2026-12-12 | [🏭 Open Factory Specで読み解く開発エージェントの役割分担と承認フロー](articles/open-factory-spec-warp.md) | Warp, AI, Git, YAML |
 | 2026-12-10 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
 | 2026-12-08 | [🔺 コーディングエージェントを信頼する順序を手順にしたCursorプラグインpstackの構造と使い方](articles/all-code-is-slop_20261206.md) | AIAgent, Cursor, ClaudeCode, FormalVerification, CodeQuality |
