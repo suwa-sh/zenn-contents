@@ -7,14 +7,17 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (794)
+## Articles: 下書き (797)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-18 | [📚 AgenticRDRAで要件の抜けをどう探すか。図書館の予約で読むAIの修正案](articles/agentic-rdra_20261218.md) | RDRA, Requirements, AI, SoftwareDesign |
 | 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読み解く。政府の調達改革から民間での活用まで](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
+| 2026-12-18 | [🕒 BigQueryを自然言語で集計すると日付と金額がずれるとき](articles/bigquery-utc-zenn-dev-gyahury-p7_20261218.md) | BigQuery, GoogleCloud, SQL, Gemini |
 | 2026-12-18 | [🏭 CloudflareのADLCとは？ AIエージェントが開発から運用まで担う仕組みと7つの条件](articles/cloudflare-agent-development-lif_20261218.md) | Cloudflare, CloudflareWorkers, AI, DevOps, CICD |
 | 2026-12-18 | [🧭 Claude Codeのベストプラクティスを指示の書き方から並列作業とマージ判断まで見直す](articles/rethinking-claude-code-best-prac_20261218.md) | ClaudeCode, AI, GitHub, CI |
 | 2026-12-18 | [🔎 Xで「3か月で1億回表示」の技術発信を読み解く。投稿の書き方と推薦の仕組み](articles/studio-yebisu-x-100-m-impression_20261218.md) | X, Recommendation, DataAnalysis, Writing |
+| 2026-12-18 | [🧩 構造化出力が通っても日次自動マージはデータを壊し得る](articles/zenn-dev-k-s-666-ai-agent-p3_20261218.md) | LLM, GitHubActions, Gemini, JSON |
 | 2026-12-17 | [🔒 チャット許可とCLI型エージェント禁止の差をデータ経路・実行権限・監査記録で審査する](articles/cli-zenn-dev-opensecurity-p9_20261217.md) | Security, Governance, AIAgent, ClaudeCode, GitHubCopilot |
 | 2026-12-17 | [🔗 AIの洞察を業務操作へつなぐ意味モデルとApache Ossie草案の現在地](articles/cloud-google-products-data-p3_20261217.md) | GoogleCloud, ApacheOssie, SemanticLayer, AIAgent, DataAnalytics |
 | 2026-12-17 | [🧭 Gemini Decision 2の仕組みと導入判断 出力トークン0の判断専用モデル](articles/gemini-decision-google-ai-p1_20261217.md) | Gemini, GoogleCloud, LLM, AI, AIAgent |
