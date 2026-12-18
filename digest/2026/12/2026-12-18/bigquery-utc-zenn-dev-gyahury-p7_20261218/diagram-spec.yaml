@@ -1,0 +1,72 @@
+type: structure
+title: "日付と金額の意味を閉じる層"
+message: "日付と金額の意味は、実行が成功する前の層で閉じる"
+source: "notes/zenn/articles/bigquery-utc-zenn-dev-gyahury-p7_20261218.md"
+components:
+  - id: question
+    label: "自然言語の質問"
+    meaning: "昨日や今月、売上といった業務の質問"
+  - id: bind
+    label: "相対日付を暦日に固定"
+    meaning: "昨日や今月を、SQLにする前に利用者の暦日へ展開する"
+  - id: column
+    label: "列の短い規則"
+    meaning: "日本の地域名で日付を切る式と、税率で税抜にしてから合計する規則"
+  - id: view
+    label: "暦日と税抜のビュー"
+    meaning: "業務の暦日と報告用の金額だけを出し、生の日時と税込金額を直接足せないようにする"
+  - id: generate
+    label: "SQLの生成"
+    meaning: "質問、固定した暦日、列の規則、ビューを受けてSQLを作る"
+  - id: execute
+    label: "型と既定で実行"
+    meaning: "生成したSQLを、型と既定のタイムゾーンで実行する"
+  - id: cost
+    label: "費用の上限"
+    meaning: "読みすぎたデータ量を止める。成功した日付や金額の意味は見ない"
+groups:
+  - id: meaning
+    label: "意味を閉じる層"
+    members: [bind, column, view]
+  - id: execution
+    label: "実行"
+    members: [generate, execute]
+  - id: not_meaning
+    label: "意味は見ない"
+    members: [cost]
+relationships:
+  - from: question
+    to: bind
+    label: "昨日や今月"
+  - from: bind
+    to: generate
+    label: "SQLの前に固定"
+  - from: column
+    to: generate
+    label: "生成時に考慮"
+  - from: view
+    to: generate
+    label: "生の列を隠す"
+  - from: generate
+    to: execute
+    label: "生成したSQL"
+  - from: cost
+    to: execute
+    label: "読む量だけ止める"
+omitted:
+  - item: "表やデータセットの説明と、手渡しのマニュアル"
+    reason: "列の短い規則と同じく文章で渡す側なので、この1枚では列の規則にまとめた"
+  - item: "パーティション境界がUTCのままであること、日次上限のリセットが太平洋時間であること"
+    reason: "実行後の注意であり、意味をどの層で閉じるかというこの図のメッセージには不要"
+  - item: "パーティション剪定、Geminiのリクエスト上限、日本の夏時間の年範囲"
+    reason: "未確定または本筋の層の区別に不要"
+  - item: "INFORMATION_SCHEMA と Conversational Analytics"
+    reason: "列説明の監査手段と別製品の補足であり、層の区別には不要"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "BigQueryの自然言語参照とは（自然言語の質問、列の説明、生のTIMESTAMPと税込金額、業務日付と税抜金額のビュー、型と既定のタイムゾーンで実行）"
+  - "意味をどの層に置くか（列の説明、ツール側の展開、計算済みの列またはビュー、費用の上限）"
+  - "費用の上限は数字の意味を見ない"
+  - "自然言語で集計するときの置き方（昨日はSQLの前、生の列を隠す、費用の上限は走査量）"

@@ -1,0 +1,73 @@
+source:
+  title: "BigQueryを自然言語で集計すると日付と金額がずれるとき"
+  url: null
+  path: "notes/zenn/articles/bigquery-utc-zenn-dev-gyahury-p7_20261218.md"
+  primary:
+    - title: "AIがBigQueryを参照するときに見ているもの（gyahury、2026-12-17）"
+      url: "https://zenn.dev/gyahury/articles/bigquery-ai-query-context"
+    - title: "Date functions（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions"
+    - title: "System variables（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/reference/system-variables"
+    - title: "Default configuration（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/default-configuration"
+    - title: "Authorized views（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/authorized-views"
+    - title: "Create custom query quotas（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/custom-quotas"
+    - title: "Write queries with Gemini assistance（Google Cloud）"
+      url: "https://docs.cloud.google.com/bigquery/docs/write-sql-gemini"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: architecture
+  secondary:
+    - incident
+    - decision
+one_liner: "BigQueryの自然言語集計は、成功しても日付と金額が業務の定義と同じとは限りません。"
+key_points:
+  - claim: "報告された事例では、クエリは成功しても二つのずれが出ました。日付を、どの地域の暦日かを指定せずに切り、税込金額を売上として合計しています。"
+    evidence: "冒頭 / BigQueryの自然言語参照とは"
+    status: fact
+  - claim: "注文日時は、地域を持たない一つの時点として保存されます。日本の日付にするには、切るときに地域を指定します。"
+    evidence: "BigQueryの自然言語参照とは"
+    status: fact
+  - claim: "事例の注文金額は税込の整数です。事例の列説明では、売上を注文時点の税率で税抜にしてから合計します。"
+    evidence: "BigQueryの自然言語参照とは / 金額は税込と税抜のどちらを合計したか"
+    status: fact
+  - claim: "「昨日」は、質問をSQLにする前に利用者の暦日へ展開します。"
+    evidence: "日付はどの暦日で切られたか / 自然言語で集計するときの置き方"
+    status: fact
+  - claim: "費用の上限が止めるのは、読みすぎたデータ量です。"
+    evidence: "費用の上限は数字の意味を見ない"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "日付と金額の意味が閉じる範囲は、層ごとに違います。"
+    reason_needed: "相対日付、列の短い規則、計算済みのビュー、実行、費用の上限が別の層だと分からないと、成功したSQLを業務の定義と取り違えるため"
+example:
+  description: "列の説明に日本時間で切る式があっても、比較する「今日」は列の説明とは別に決まります。"
+  hypothetical: false
+  evidence: "日付はどの暦日で切られたか"
+applicability:
+  - "自然言語でBigQueryを集計する仕組みを置く担当に向きます。"
+  - "成功した集計の日付や金額が合わないときの切り分けに向きます。"
+  - "見せる表を、業務の暦日と報告に使う金額だけにするかを決めるときに向きます。"
+decision_criteria:
+  - "見せる日付は業務の暦日だけですか。"
+  - "見せる金額は報告に使う金額だけですか。"
+  - "日付へ切る地域を書かなかったとき、UTCと決める前に既定を見ましたか。"
+  - "生の日時や税込を合計できてしまうなら、元の表は隠し済みですか。"
+  - "費用の上限は、読む量の制限として残していますか。"
+limitations:
+  - "著者の報告は自己申告です。件数、期間、判定基準は未記載です。"
+  - "地域を書かない切り方は、別の既定が無いときだけUTCです。組織かプロジェクトの既定と実行中の時刻設定では、どちらが勝つかは公開資料だけでは決まりません。"
+  - "日本時間の時計をUTCとして入れ、日本の地域で切ると、日付はさらに9時間進みます。取り込み時の解釈は、保存した値と列の説明からは分かりません。"
+  - "使った製品も、税抜の式、端数、返品も記事にありません。"
+  - "列の説明を生成時に考慮することと、毎回税抜の式で計算することは別です。"
+unknowns:
+  - "default_time_zone と @@time_zone を同時に設定したときの優先"
+  - "DATE(timestamp, time_zone) がパーティションを剪定するか"
+  - "記事の社内ツールが Gemini in BigQuery や Conversational Analytics と同一か"
+  - "データセット単位の既定タイムゾーンの有無"
+  - "税抜への換算式、端数、返品の扱い"
+reviewed: true

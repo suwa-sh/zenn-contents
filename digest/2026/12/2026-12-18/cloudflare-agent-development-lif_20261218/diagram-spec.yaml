@@ -1,0 +1,59 @@
+type: structure
+title: "任せる範囲と人の承認"
+message: "最初に任せるのは調査で、公開の前に人の承認を残す"
+source: "notes/zenn/articles/cloudflare-agent-development-lif_20261218.md"
+components:
+  - id: notice
+    label: "障害通知"
+    meaning: "障害の識別子、発生時刻、対象バージョンを受け取る入口"
+  - id: investigate
+    label: "調査"
+    meaning: "読み取り専用の記録から、失敗した場所と再現条件をまとめる"
+  - id: fix
+    label: "修正と検証"
+    meaning: "テスト用の接続先で、修正前に失敗し修正後に通ることを同じテストで確認する"
+  - id: approve
+    label: "人の承認"
+    meaning: "公開の前に人が版と操作を承認する"
+  - id: release
+    label: "段階的な公開"
+    meaning: "承認した版だけを、範囲と停止条件を決めて公開する"
+  - id: watch
+    label: "監視"
+    meaning: "版ごとの失敗率、注文の重複、未処理件数を見る"
+groups:
+  - id: first_scope
+    label: "最初に任せる範囲"
+    members: [investigate]
+relationships:
+  - from: notice
+    to: investigate
+    label: "受け取る"
+  - from: investigate
+    to: fix
+    label: "再現できたとき"
+  - from: fix
+    to: approve
+    label: "本番と分けたとき"
+  - from: approve
+    to: release
+    label: "承認した版だけ"
+  - from: release
+    to: watch
+    label: "失敗率を見る"
+omitted:
+  - item: "7つの性質を工程の箱として並べること"
+    reason: "性質は工程をまたぐ判断基準であり、手順の箱ではない"
+  - item: "旧経路の廃止"
+    reason: "最初に任せる範囲（調査から修正案まで）に含めない"
+  - item: "料金、上限、Workflowsの配置先"
+    reason: "任せる範囲の順序とは別の確認事項"
+  - item: "監視から調査への自動の戻り"
+    reason: "失敗の増加や重複の検出は、人の判断に戻す条件である"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「自動化の範囲を広げる条件」の3段階（調査、修正と検証、承認した変更の公開）"
+  - "「注文APIの不具合なら、こう分担する」の表（通知、再現、修正提案、段階的な公開、監視）"
+  - "監視の行: エージェントが残すものは版ごとの失敗率。人に戻す条件は失敗増加や重複の検出"

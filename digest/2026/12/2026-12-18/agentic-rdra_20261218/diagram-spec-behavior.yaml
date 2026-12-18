@@ -1,0 +1,44 @@
+type: behavior
+title: "孤立した役割を1問にして採否する"
+message: "検査で見つけた孤立は、担当者の1問にしてから採否する"
+source: "notes/zenn/articles/agentic-rdra_20261218.md"
+components:
+  - id: add
+    label: "役割を追加"
+    meaning: "利用者に研究者を1行足して保存する"
+  - id: check
+    label: "検査で孤立"
+    meaning: "画面、イベント、担当作業のどれともつながっていない"
+  - id: ask
+    label: "担当者へ1問"
+    meaning: "研究者だけが申し込める資料はあるか"
+  - id: decide
+    label: "採否"
+    meaning: "あるならその1行を新しい業務を聞く入口にする"
+groups:
+  - id: human
+    label: "人が決める"
+    members: [ask, decide]
+relationships:
+  - from: add
+    to: check
+    label: "保存でエラー"
+  - from: check
+    to: ask
+    label: "孤立を質問にする"
+  - from: ask
+    to: decide
+    label: "答えで決める"
+omitted:
+  - item: "毎朝のタイマーと取り消し機能"
+    reason: "同じ採否の型の別例であり、図の1つのメッセージには不要なため"
+  - item: "RDRAの4つの視点と自動完成の5段階"
+    reason: "孤立した役割を1問にする流れに直接関係しないため"
+  - item: "保存先とAI提供元への送信"
+    reason: "採否の流れとは別の注意であり、この図のメッセージではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 図書館の予約で見る3つの操作 > ### 1. 「研究者」を追加すると、なぜエラーになるのか"
+  - "## まとめ"

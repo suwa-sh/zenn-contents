@@ -1,0 +1,46 @@
+type: structure
+title: "人が口を挟んだ理由の置き場"
+message: "人が口を挟んだ理由で、指示・実行制限・検査・人の判断に分ける"
+source: "notes/zenn/articles/rethinking-claude-code-best-prac_20261218.md"
+components:
+  - id: voice
+    label: "口を挟む"
+    meaning: "作業中に人が足した指示や制止"
+  - id: instruction
+    label: "指示に残す"
+    meaning: "コードを読んでも分からない事情"
+  - id: permission
+    label: "実行を止める"
+    meaning: "取り消せない操作を拒否ルールと実行環境で制限する"
+  - id: check
+    label: "検査にする"
+    meaning: "合否をテストにし、応答終了時と提出時に呼ぶ"
+  - id: human
+    label: "人に戻す"
+    meaning: "その場で決められない判断を人が引き取る"
+relationships:
+  - from: voice
+    to: instruction
+    label: "コードに無い事情"
+  - from: voice
+    to: permission
+    label: "取り消せない操作"
+  - from: voice
+    to: check
+    label: "合否を決められる"
+  - from: voice
+    to: human
+    label: "その場で決められない"
+omitted:
+  - item: "自動承認の分類器、事前許可、サンドボックスの各フラグ"
+    reason: "置き場の分岐が主題であり、許可の内部経路は別の話だから"
+  - item: "Projectのクラウドスレッドが拒否ルールとフックを引き継がない表"
+    reason: "図の1メッセージは振り分けであり、環境差は本文の注意に残すため"
+  - item: "阻止率の比較試験とレビュー人数の例"
+    reason: "振り分けの構造に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "自分のリポジトリでは何から変えるか / 1. 人が途中で出した指示を、理由ごとに分ける"
+  - "まとめ"

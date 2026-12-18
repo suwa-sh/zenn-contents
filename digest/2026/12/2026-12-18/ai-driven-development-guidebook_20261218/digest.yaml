@@ -1,0 +1,54 @@
+source:
+  title: "デジタル庁のAI駆動開発実践ガイドブックを読み解く。政府の調達改革から民間での活用まで"
+  url: null
+  path: "notes/zenn/articles/ai-driven-development-guidebook_20261218.md"
+  primary:
+    - title: "デジタル庁による公表資料（2026年12月17日）"
+      url: "https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79"
+    - title: "AI駆動開発実践ガイドブック 第1.0版（DS-930、PDF）"
+      url: "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf"
+    - title: "デジタル社会の実現に向けた重点計画（2026年7月21日、PDF）"
+      url: "https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/5ecac8cc-50f1-4168-b989-2bcaabffe870/208168e8/20260721_policies_priority_outline_03.pdf"
+    - title: "規制改革実施計画（2026年7月21日、PDF）"
+      url: "https://www8.cao.go.jp/kisei-kaikaku/kisei/publication/program/260721/01_program.pdf"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "10万円ちょうどの承認要否は、人が仕様から決めてテストを固定してから実装します。"
+key_points:
+  - claim: "AIの出力は候補です。人が確認して採用したものだけを成果物とします。"
+    evidence: "「AI駆動開発実践ガイドブックとは」"
+    status: fact
+  - claim: "税込か税抜かは、コードを変える前に人が決めます。"
+    evidence: "「指示をどこで区切るか」"
+    status: fact
+  - claim: "「以上」と「超える」の差は、境界の1件を仕様から期待結果にしないと残ります。"
+    evidence: "「テストが通っても見逃す「10万円ちょうど」」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "境界の期待結果は人が仕様から決めて固定し、そのあと実装する"
+    reason_needed: "テストが通っても境界の1円を見逃す理由と、人が正解を固定する位置を1枚で示すため"
+example:
+  description: "架空の申請。税込総額10万円の境界。仕様は10万円以上で承認が必要。実装が「超えたら必要」だと、境界の1件だけ不一致になる。"
+  hypothetical: false
+  evidence: "「テストが通っても見逃す「10万円ちょうど」」"
+applicability:
+  - "境界のある業務ルールをAIに実装させるとき"
+  - "画面とまとめて登録で、判定に渡す金額が違うとき"
+decision_criteria:
+  - "境界の期待結果を実装前に人が決めましたか。"
+  - "画面とまとめて登録で、同じ金額が判定に渡るか見ましたか。"
+  - "本番操作の権限を、開発用のエージェントから外しましたか。"
+  - "不採用の案と理由を変更記録からたどれますか。"
+  - "承認が必要な申請が、承認前に進まないか見ましたか。"
+limitations:
+  - "このガイドは参考です。すでに定めたセキュリティの規則や既存の規範と食い違うときは、そちらが優先します。"
+  - "政府全体の不具合の割合と、受託者の記録負担の時間は、12月17日の公表資料とガイドブックに測定値がありません。"
+  - "個別案件の開始状況や成果は、その案件の実施記録や評価結果が必要です。"
+  - "民間は、政府が情報に付けた区分をそのまま使いません。自社の規程と契約から決めます。"
+unknowns:
+  - "個別案件の試験導入がどこまで始まったかと、その成果の測定値"
+reviewed: true

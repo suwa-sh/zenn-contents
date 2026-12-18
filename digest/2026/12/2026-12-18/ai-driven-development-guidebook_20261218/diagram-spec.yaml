@@ -1,0 +1,56 @@
+type: behavior
+title: "期待結果を固定してから実装する"
+message: "境界の期待結果は人が仕様から決めて固定し、そのあと実装する"
+source: "notes/zenn/articles/ai-driven-development-guidebook_20261218.md"
+components:
+  - id: draft
+    label: "テスト案"
+    meaning: "AIが入力と期待結果の案を作る"
+  - id: decide
+    label: "人が正解を決める"
+    meaning: "仕様に照らして期待結果を確定できるか"
+  - id: update
+    label: "仕様を更新"
+    meaning: "業務担当者に確認して仕様を直す"
+  - id: lock
+    label: "テストを固定"
+    meaning: "期待結果を固定し、失敗することを確認する"
+  - id: impl
+    label: "AIが実装"
+    meaning: "固定したテストは変更せず実装する"
+  - id: accept
+    label: "人が採否を決める"
+    meaning: "差分と根拠を見て採用するか決める"
+relationships:
+  - from: draft
+    to: decide
+    label: "案を渡す"
+  - from: decide
+    to: update
+    label: "決められない"
+  - from: update
+    to: draft
+    label: "直して戻る"
+  - from: decide
+    to: lock
+    label: "仕様から確定"
+  - from: lock
+    to: impl
+    label: "失敗を確認"
+  - from: impl
+    to: accept
+    label: "差分を提示"
+groups: []
+omitted:
+  - item: "静的解析と継続的インテグレーションの通過判定"
+    reason: "人が期待結果を固定してから実装する順序には必須でない"
+  - item: "純粋関数から一連の操作までのテストの層"
+    reason: "どこまで確かめたかの区別であり、採否の順序そのものではない"
+  - item: "99,999円、100,000円、100,001円の境界表"
+    reason: "具体例の節に残し、図は手順だけにする"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「AIにテスト案を頼むときの分担」の手順図"
+  - "「テストが通っても見逃す「10万円ちょうど」」"

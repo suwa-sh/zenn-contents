@@ -1,0 +1,58 @@
+type: behavior
+title: "スキーマ通過後の自動マージ判定"
+message: "形が通った差分は、減る事実を昨日の値に残し、急減の3条件だけ人へ戻す"
+source: "notes/zenn/articles/zenn-dev-k-s-666-ai-agent-p3_20261218.md"
+components:
+  - id: schema_diff
+    label: "スキーマ適合の差分"
+    meaning: "JSONの形は通ったが、値の正しさは未判定の差分"
+  - id: canon
+    label: "正本で上書き"
+    meaning: "バンド名は設定ファイルの値にする"
+  - id: keep
+    label: "後退は既存値"
+    meaning: "詳細URLの親一覧への後退と、未来の締切が空になる変化は昨日の値を残す"
+  - id: judge
+    label: "急減を判定"
+    meaning: "未来公演の急減、同じ公式ページの未来が全部消える変化、昼夜の片側消失を見る"
+  - id: hold
+    label: "要確認で停止"
+    meaning: "上の3条件のどれかに当たる差分は自動マージしない"
+  - id: merge
+    label: "自動マージ"
+    meaning: "3条件に当たらない差分はマージする"
+groups:
+  - id: code_gate
+    label: "コードの判定"
+    members: [canon, keep, judge]
+relationships:
+  - from: schema_diff
+    to: canon
+    label: "バンド名は設定値"
+  - from: canon
+    to: keep
+    label: "減る変化は昨日の値"
+  - from: keep
+    to: judge
+    label: "残った差分"
+  - from: judge
+    to: hold
+    label: "3条件のどれか"
+  - from: judge
+    to: merge
+    label: "3条件に当たらない"
+omitted:
+  - item: "チャンク分割、会場の前方一致、導出列の削除、未検出の猶予"
+    reason: "形が通ったあとの維持と停止の分岐という1つのメッセージに直接関係しないため"
+  - item: "引用元が描いた、未来の締切消失での停止"
+    reason: "この記事は採用せず、未来の締切が空になる変化は昨日の値を残してマージするため"
+  - item: "ベンダー文書の制約一覧と、事故1から4の原因分け"
+    reason: "判定の流れではなく、形の保証の範囲と事故の切り分けのため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「抽出からマージまでの層」の抽出層（バンド名は設定で上書き）と安定化層（情報の後退は既存値）"
+  - "「人の確認へ戻す残差」（人へ戻すのは急減・同一公式ページの未来消失・昼夜の片側消失の3つ）"
+  - "「自動マージしてよい差分の条件」の表"
+  - "「まとめ」（未来の締切が空になる変化は3つの停止に含めず、既存の期限を残す）"

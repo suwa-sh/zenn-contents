@@ -1,0 +1,59 @@
+source:
+  title: "Xで「3か月で1億回表示」の技術発信を読み解く。投稿の書き方と推薦の仕組み"
+  url: null
+  path: "notes/zenn/articles/studio-yebisu-x-100-m-impression_20261218.md"
+  primary:
+    - title: "Xの「おすすめ」の仕組みと実験設定"
+      url: "https://github.com/xai-org/x-algorithm/blob/309040d8cd96f381f322f477d33d231975821a98/README.md"
+    - title: "重みと候補の条件"
+      url: "https://github.com/xai-org/x-algorithm/blob/309040d8cd96f381f322f477d33d231975821a98/home-mixer/params/param.rs"
+    - title: "Xヘルプの投稿の表示回数"
+      url: "https://help.x.com/en/using-x/view-counts"
+    - title: "Original Content Rewardsの算定対象と参加条件"
+      url: "https://help.x.com/en/using-x/original-content-rewards"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "StudioYebisuの講座は、技術名を、読む人の作業の問いに置き換えます。"
+key_points:
+  - claim: "講座の中心は、専門家のニュースを、その技術を使う人の問いに書き換えることです。"
+    evidence: "## StudioYebisuさんのX運用講座とは"
+    status: fact
+  - claim: "おすすめ欄は、予測した値に重みを掛けて順位を決めます。リンクをコピーする予測に掛ける20は、コピー1件の加点ではありません。"
+    evidence: "## 「おすすめ」はどう投稿を選ぶか > ### リンクのコピーが20、いいねが0.708とはどういう意味か"
+    status: fact
+  - claim: "講座の1億回は、選んだ期間のアカウント全体の表示です。投稿1件の表示とは別です。"
+    evidence: "## 注意点 > ### 表示回数という言葉が指す四つの数"
+    status: fact
+  - claim: "表示が多い日とフォロワーが増えた日は別です。"
+    evidence: "## 表示回数とフォロワー増加数のどちらで選ぶか"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "順位は予測した値に重みを掛けた合計で決まる"
+    reason_needed: "公開された重みを、実際の反応1件の加点と読み違えると、書き方と成果の判断を誤るため"
+example:
+  description: "翻訳モデル公開の同じ発表を、手元で動かす人、翻訳サービスを使う人、翻訳機能を作る人の問いに分ける。"
+  hypothetical: false
+  evidence: "## 同じニュースを誰の言葉で書くか > ### 翻訳モデルの公開をDeepL利用者の話にする"
+applicability:
+  - "技術ニュースを、別の作業の人に届けるときです。"
+  - "おすすめの重みを説明するときです。"
+  - "表示の多い日と、フォローが増えた日のどちらを見るか決めるときです。"
+decision_criteria:
+  - "一文目は、読者が今やる作業の問いになっていますか。"
+  - "おすすめの公開コードの版を、確認した日と一緒に残していますか。"
+  - "期間全体の表示と、投稿1件の表示を分けていますか。"
+  - "ほかのアカウントの収益を、期間全体の表示から見積もっていませんか。"
+  - "フォロー増は、その日の表示とは別に見ていますか。"
+limitations:
+  - "1億回は講座の本文と図が一致しても、Xの集計では確かめられていません。"
+  - "ブックマーク単独の係数は、公開された重みの一覧では確認できません。"
+  - "公開された重みは主要な既定値で、実験で使う値が変わります。"
+  - "この流れはおすすめ欄だけです。検索やプロフィールは別の経路です。"
+unknowns:
+  - "画面の操作と、コード上の予測項目が1対1で対応するかは未確認です。"
+  - "日次のフォロー増が解除を引いた数かは未確認です。"
+reviewed: true

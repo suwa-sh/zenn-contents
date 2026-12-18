@@ -1,0 +1,59 @@
+source:
+  title: "CloudflareのADLCとは？ AIエージェントが開発から運用まで担う仕組みと7つの条件"
+  url: null
+  path: "notes/zenn/articles/cloudflare-agent-development-lif_20261218.md"
+  primary:
+    - title: "CloudflareによるADLCの提案（英語）"
+      url: "https://blog.cloudflare.com/agent-development-lifecycle/"
+    - title: "公式日本語訳"
+      url: "https://blog.cloudflare.com/ja-jp/agent-development-lifecycle/"
+    - title: "ローカルで注文APIの失敗を追う例"
+      url: "https://blog.cloudflare.com/local-tracing/"
+    - title: "Workflowsの上限"
+      url: "https://developers.cloudflare.com/workflows/reference/limits/"
+    - title: "処理の段階ごとの料金"
+      url: "https://developers.cloudflare.com/workflows/reference/pricing/"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "CloudflareのADLCは、開発工程をエージェントが進めるために要る基盤を示します。"
+key_points:
+  - claim: "コードを書いた後は、確認環境が1つだと順番を待ちます。"
+    evidence: "「なぜコードを書いた後が詰まるのか」"
+    status: fact
+  - claim: "変更は1つずつ公開し、その変更の結果だけを観測します。"
+    evidence: "「7つの性質はどの作業に効くのか」（Atomic / 個別性）"
+    status: fact
+  - claim: "手元から本番の保管先へつなぐと、ローカルの削除も本番に届きます。"
+    evidence: "「計画・設計・実装で、失敗した場所を特定する」（Remote bindings）"
+    status: fact
+  - claim: "調査が月6万件、件あたり10ステップ（処理の単位）の試算なら、有料の月50万ステップを超えます。"
+    evidence: "「月間の処理件数を料金に直す」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "最初に任せるのは調査で、公開の前に人の承認を残す"
+    reason_needed: "調査、修正、承認、公開の境界を1枚で示すため"
+example:
+  description: "注文作成の保存が失敗し、配送時間帯の列が手元の表に無かった。列を足す手順はリポジトリにあり、未適用だった。"
+  hypothetical: false
+  evidence: "「計画・設計・実装で、失敗した場所を特定する」"
+applicability:
+  - "公開承認を人に残したまま調査を任せたいときです。"
+  - "確認環境を変更ごとに分けたいときです。"
+  - "本番接続とテスト用接続を分けて検証したいときです。"
+decision_criteria:
+  - "通知から再現条件まで読み取りだけで取れますか。"
+  - "テスト用の接続先は本番と分かれていますか。"
+  - "1つの変更だけを戻せますか。"
+  - "公開は承認した版だけに限定しましたか。"
+  - "同じ障害の識別子と対象のコミットから実行IDを決めて、再調査を減らせますか。"
+limitations:
+  - "外部の不具合報告に含まれるコードには、開発端末の認証情報と本番への接続から切り離した環境が必要です。"
+  - "Workersのログは取り込みまで15〜60秒かかり、保持は最大7日です。"
+  - "2026年12月18日時点の確認用URLは、既存の接続を使う版と、設定をブランチごとに分ける版に分かれます。"
+unknowns:
+  - "処理の進行とコードの保管にどの稼働率保証が適用されるかは、製品ページだけでは確定できません。"
+reviewed: true

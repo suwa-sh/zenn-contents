@@ -1,0 +1,56 @@
+type: behavior
+title: "おすすめの順位の決まり方"
+message: "順位は予測確率に重みを掛けた合計で決まる"
+source: "notes/zenn/articles/studio-yebisu-x-100-m-impression_20261218.md"
+components:
+  - id: open_feed
+    label: "おすすめを開く"
+    meaning: "読者がホームのおすすめを開いた時点"
+  - id: gather
+    label: "候補を集める"
+    meaning: "フォロー中とフォロー外の投稿を候補にする"
+  - id: predict
+    label: "反応を予測"
+    meaning: "その読者が各行動を取る確率を予測する"
+  - id: weighted
+    label: "確率×重み"
+    meaning: "行動ごとの予測確率に重みを掛けて足す"
+  - id: visibility
+    label: "表示できるか確認"
+    meaning: "順位のあと、その読者に表示できるかを確認する"
+  - id: home
+    label: "ホームに出す"
+    meaning: "確認を通った投稿をホームに表示する"
+groups:
+  - id: ranking
+    label: "順位の計算"
+    members: [predict, weighted]
+relationships:
+  - from: open_feed
+    to: gather
+    label: "内側と外側"
+  - from: gather
+    to: predict
+    label: "読者ごとに"
+  - from: predict
+    to: weighted
+    label: "行動ごと"
+  - from: weighted
+    to: visibility
+    label: "順位のあと"
+  - from: visibility
+    to: home
+    label: "通った投稿"
+omitted:
+  - item: "Thunder、Phoenix、SimClusters、最近の人気投稿という候補の供給元の名前"
+    reason: "候補がフォロー中とフォロー外の両方から来る、という一点にまとめたため"
+  - item: "古い投稿の除外、コールドスタート、同じ投稿者が続く調整、フォロー外への調整"
+    reason: "順位が予測確率×重みである、という一つのメッセージに直接関係しない前処理と後調整のため"
+  - item: "リンクのコピー20、いいね0.708などの個別の係数と、動画・通報・表示制限の規則"
+    reason: "係数の一覧は本文の判断材料であり、図は掛け算の位置だけを示すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "## 「おすすめ」はどう投稿を選ぶか > ### フォローしていない人の投稿が候補に入るまで"
+  - "## 「おすすめ」はどう投稿を選ぶか > ### リンクのコピーが20、いいねが0.708とはどういう意味か"

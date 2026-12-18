@@ -1,0 +1,55 @@
+source:
+  title: "構造化出力が通っても日次自動マージはデータを壊し得る"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-k-s-666-ai-agent-p3_20261218.md"
+  primary:
+    - title: "AI エージェントに毎日データを自動更新させたら起きた「データ破壊」とガードレール設計"
+      url: "https://zenn.dev/k_s_666/articles/ai-agent-daily-pipeline-guardrails"
+    - title: "Structured Outputs（Gemini API）"
+      url: "https://ai.google.dev/gemini-api/docs/structured-output"
+    - title: "Structured model outputs（OpenAI）"
+      url: "https://platform.openai.com/docs/guides/structured-outputs"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "公開ページの日次収集では、JSONの形が通っても自動マージはデータを壊し得ます。"
+key_points:
+  - claim: "JSONの形が合うことは必要です。値の正しさは、別のコードが判定します。"
+    evidence: "「自動マージしてよい差分の条件」「ベンダー文書が保証している範囲」"
+    status: fact
+  - claim: "バンド名のように正本がある欄は、モデルの出力を捨てて設定の値で上書きします。"
+    evidence: "「抽出からマージまでの層」の抽出層"
+    status: fact
+  - claim: "詳細ページのURLが同じホストの親の一覧へ戻る変化は、昨日の値を残します。"
+    evidence: "「抽出からマージまでの層」の安定化層"
+    status: fact
+  - claim: "人へ戻すのは、未来公演が2件以上から0件か半分以下、同じバンドの同じ公式ページで全部消え、昼と夜の片方が消えるときです。"
+    evidence: "「人の確認へ戻す残差」"
+    status: fact
+  - claim: "ホテル検索URLのように、公演の事実から作り直せる列は保存しません。"
+    evidence: "「抽出からマージまでの層」の保存層、「自動マージしてよい差分の条件」の5"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "同じホストの親一覧へ戻る変化と未来の空締切は昨日の値に残し、3条件だけ人へ戻す"
+    reason_needed: "スキーマ通過のあと、既存値の維持と人への差し戻しが別の分岐であることを1枚で示すため"
+example:
+  description: "締切が空になる変化は、未来なら昨日の値を残し、期限切れなら空のままマージします。"
+  hypothetical: false
+  evidence: "「自動マージしてよい差分の条件」の表"
+applicability:
+  - "公開ページの収集結果を、毎日本番データへ入れるとき"
+  - "JSONの形が合うことを、自動マージの完了条件にしているとき"
+decision_criteria:
+  - "急減を全体の件数だけで見ていませんか。"
+  - "会場の表記が違っても公演IDを維持しましたか。"
+limitations:
+  - "件数、保存サイズ、テスト結果は引用元の自己申告です。同じ実装の公開リポジトリは確認できていません。"
+  - "1回見えなかった公演を何回残すかは、公開された抜粋に書かれていません。"
+  - "期限切れの空欄や正常な重複統合まで人へ戻すと、確認が続いて更新が止まりかけます。"
+unknowns:
+  - "事故1から5が、急減ガードの前の話か、そのあとにも残った話か"
+  - "警告フラグが、要約ステップの失敗時にどう評価されるか"
+reviewed: true

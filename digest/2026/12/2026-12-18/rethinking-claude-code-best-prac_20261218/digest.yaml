@@ -1,0 +1,55 @@
+source:
+  title: "Claude Codeのベストプラクティスを指示の書き方から並列作業とマージ判断まで見直す"
+  url: null
+  path: "notes/zenn/articles/rethinking-claude-code-best-prac_20261218.md"
+  primary:
+    - title: "Lydia Hallie「Rethinking Claude Code best practices」(2026-12-16)"
+      url: "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+  retrieved_at: "2026-12-19"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "Hallie氏の再考を、口を挟んだ理由を指示・制限・検査・判断へ分ける手順として整理する"
+key_points:
+  - claim: "指示に残すのはコードに無い事情と検査のコマンドで、手順や整形は手順書と検査へ移す"
+    evidence: "6種類の指示を仕分けする"
+    status: fact
+  - claim: "取り消せない操作は拒否ルールと実行環境で止める"
+    evidence: "拒否したいのは、どんな操作か / 許可した操作の影響をどこで制限するか"
+    status: fact
+  - claim: "応答を終える前の失敗は、終了を止める結果に変えて返す"
+    evidence: "Stopフックで失敗を修正につなげる"
+    status: fact
+  - claim: "複数のリポジトリをまとめるクラウドの作業は指示を読めるが、拒否ルールとあらかじめ登録した自動処理は動かない"
+    evidence: "同じリポジトリでも読み込む設定が変わる"
+    status: fact
+  - claim: "席に戻って見るのは合意した範囲、期待値の変更、検査の記録、別の確認、残る決定である"
+    evidence: "4. 席に戻ったら、何を見ればよいか"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "人が口を挟んだ理由で、指示・実行制限・検査・人の判断に分ける"
+    reason_needed: "指示を短くする話と、権限・検査・複数セッションの話が、同じ振り分けの別の置き場だと一目で分かるため"
+example:
+  description: "記事の説明例では、期限切れなら認証情報を1回だけ更新し、更新できなければその先の処理へ進まない。受け入れテストのファイルは、実装中に編集できないようにする。"
+  hypothetical: true
+  evidence: "実装を始める前に、何ができたら合格かを決める"
+applicability:
+  - "作業の途中で人が手順や禁止を口頭で足している開発"
+  - "クラウドの作業へ移す前に、検査が届くかを見たいチーム"
+  - "自動承認を始める前に、取り消せない操作を分けたい現場"
+decision_criteria:
+  - "同じ検査をプルリクエストでも呼んでいますか。"
+  - "提出した変更の検査はクラウドの作業でも動きますか。"
+  - "人がまだ決める項目を依頼文に書きましたか。"
+limitations:
+  - "人と自動承認の阻止率の比較は、研究用に差し込んだ操作への反応であり、普段の出現率は分からない"
+  - "依頼の範囲に入る編集でも、同じファイルの危険な書き換えは自動承認では止まらない"
+  - "実行環境の隔離は既定では無効であり、有効にしても隔離の外側で動く処理が残る"
+  - "必須の検査は、飛ばした結果や成否の無い結果でも満たすことがある"
+  - "敵対的な評価で見つかった穴が2026年12月時点でどこまで直ったかは、引用した資料だけでは分からない"
+unknowns:
+  - "敵対的評価で指摘された問題が、2026年12月時点の製品でどこまで修正されたか"
+  - "GitHub ActionsのレビューがREVIEW.mdを読むかは、今回参照したActionsのガイドでは確認できない"
+reviewed: true
