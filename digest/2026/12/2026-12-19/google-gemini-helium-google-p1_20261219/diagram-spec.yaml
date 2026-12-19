@@ -1,0 +1,45 @@
+type: structure
+title: "計画と作業役の割り当て"
+message: "並列の閉じた修正はHelium、広い設計はNeonかCarbon"
+source: "notes/zenn/articles/google-gemini-helium-google-p1_20261219.md"
+components:
+  - id: planner
+    label: "計画モデル"
+    meaning: "作業を分けて実行役に渡す。個人はNeon、EnterpriseはCarbon"
+  - id: helium
+    label: "Helium"
+    meaning: "並列の調査と閉じた修正。思考は既定のhigh"
+  - id: design
+    label: "NeonかCarbon"
+    meaning: "広い設計と込み入ったデバッグ"
+  - id: region
+    label: "HydrogenかNeon"
+    meaning: "データ所在をeuにする呼び出し"
+groups:
+  - id: destinations
+    label: "作業の行き先"
+    members: [helium, design, region]
+relationships:
+  - from: planner
+    to: helium
+    label: "閉じた修正"
+  - from: planner
+    to: design
+    label: "広い設計"
+  - from: planner
+    to: region
+    label: "eu必須"
+omitted:
+  - item: "Antigravityの既定実行役がHydrogenであること"
+    reason: "伝えたいこと（割り当て）に対し、既定の製品設定は別の確認事項"
+  - item: "単価表、コンテキスト窓、思考の5段"
+    reason: "行き先の分担とは別の仕様"
+  - item: "幻覚率とSWE-benchの戻す条件"
+    reason: "限界と確認項目で扱う"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「作業役の割り当て」の閉じた編集と並列の調査、広い設計、事実の作り込み"
+  - "「計画と実行の分かれ方」の計画はNeonまたはCarbon、実行はHeliumを選べる"
+  - "「文書で割れる数値」のリージョン。eu必須ならHydrogenまたはNeonのまま"

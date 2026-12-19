@@ -1,0 +1,63 @@
+source:
+  title: "Gemini Heliumの仕様と並列サブエージェントへの割り当て"
+  url: null
+  path: "notes/zenn/articles/google-gemini-helium-google-p1_20261219.md"
+  primary:
+    - title: "Introducing Gemini Helium"
+      url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    - title: "Developer's guide to Gemini Helium"
+      url: "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium"
+    - title: "Gemini Helium"
+      url: "https://artificialanalysis.ai/articles/gemini-helium"
+    - title: "Gemini Helium in Google Antigravity"
+      url: "https://antigravity.google/blog/gemini-helium-in-google-antigravity"
+    - title: "Gemini Helium model card"
+      url: "https://deepmind.google/models/model-cards/gemini-helium/"
+  retrieved_at: "2026-12-20"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "GoogleのGemini Heliumは、大量処理と並列の作業役向けのモデルです。"
+key_points:
+  - claim: "標準単価は、100万トークンあたり入力1.50ドル、出力7.50ドルで、Hydrogenと同じです。"
+    evidence: "「Gemini Heliumとは」「コンテキスト窓と単価」"
+    status: fact
+  - claim: "並列の調査と閉じた修正は、Heliumの既定に置きます。"
+    evidence: "「閉じた編集と並列の調査」"
+    status: interpretation
+  - claim: "広い設計と込み入ったデバッグは、NeonかCarbonに残します。"
+    evidence: "「広い設計」"
+    status: interpretation
+  - claim: "節約とみなすのは、既定の推論の強さのまま課金トークンが減ったときだけです。"
+    evidence: "「トークンが減ったときだけ安くなる」「スウォームの既定」"
+    status: interpretation
+  - claim: "事実の事故になる編集では、lowとminimalを既定にしません。"
+    evidence: "「事実の作り込み」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "閉じた修正はHelium、広い設計はNeonかCarbon"
+    reason_needed: "計画モデルから作業の行き先への割り当てを1枚で示すため"
+example:
+  description: "Heliumの既定は、Hydrogenの最も強い推論よりタスク費用が約37%低い。同じ強さでは、この比較の範囲で出力も費用も減らない。"
+  hypothetical: false
+  evidence: "「トークンが減ったときだけ安くなる」"
+applicability:
+  - "並列の調査を実行役へ分けたいときです。"
+  - "リスト価格を上げずに実行役を替えたいときです。"
+decision_criteria:
+  - "実行役の推論の強さは既定のままですか。"
+  - "遅延が厳しい対話的な修正だけmediumですか。"
+  - "データ所在をeuに限る呼び出しですか。"
+  - "仕様を書く前にツール結果を確かめていますか。"
+  - "SWE-benchでHeliumがHydrogenを明確に下回っていますか。"
+limitations:
+  - "Googleのコーディング評価の多くは、自己計測です。"
+  - "幻覚率は、Hydrogenが8%、Heliumのxhighが18%です。"
+  - "同期の既定出力は、文書によって65,536と最大128Kに割れます。"
+  - "euに限る呼び出しは、HydrogenかNeonのままにします。"
+  - "Antigravityの実行役をHeliumにできるのは、有料のProとUltraだけです。"
+unknowns:
+  - "Heliumの288 DPIがPDFのどの解像度段に当たるかは、対応表が置かれていません。"
+reviewed: true

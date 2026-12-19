@@ -1,0 +1,54 @@
+type: structure
+title: "型の契約と描画の分担"
+message: "エージェントはカタログ内の型だけを選び、クライアントが自前の部品で描く"
+source: "notes/zenn/articles/google-ui-a2ui-v0-ui-infoq-p6_20261219.md"
+components:
+  - id: agent
+    label: "エージェント"
+    meaning: "画面の意図をJSONで宣言する側"
+  - id: catalog
+    label: "カタログ"
+    meaning: "エージェントが選べる型と関数の契約"
+  - id: payload
+    label: "型とデータ"
+    meaning: "部品の型、プロパティ、データ。HTMLや実行可能なスクリプトは含めない"
+  - id: client
+    label: "クライアント"
+    meaning: "受け取った型を自前の部品で描く側"
+  - id: widgets
+    label: "ネイティブ部品"
+    meaning: "Web、モバイル、デスクトップの各クライアントが持つ描画部品"
+groups:
+  - id: client_side
+    label: "描画はクライアントに残る"
+    members: [client, widgets]
+relationships:
+  - from: agent
+    to: catalog
+    label: "型を選ぶ"
+  - from: catalog
+    to: payload
+    label: "契約の範囲"
+  - from: agent
+    to: payload
+    label: "送る"
+  - from: payload
+    to: client
+    label: "受け取る"
+  - from: client
+    to: widgets
+    label: "自前で描く"
+omitted:
+  - item: "v0.9の4メッセージ名と隣接リスト"
+    reason: "伝えたいこと（型の契約と描画の分担）に対して手順の詳細である"
+  - item: "MCP Apps、json-render、AG-UIとの対比"
+    reason: "近い仕様との違いは判断節で足り、この1枚の関係ではない"
+  - item: "CVEと検証フラグ"
+    reason: "採用時の確認事項であり、構造の核心ではない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "冒頭: エージェントが画面の意図をJSONで宣言し、クライアントが自分の部品で描く。送るのは部品の型、プロパティ、データであり、HTMLや実行可能なスクリプトではない"
+  - "「A2UIとは」: カタログはJSON Schema。エージェントはカタログに含まれる型と、名前で呼ぶ関数だけを選ぶ。クライアントは自前の部品で描く"
+  - "公開リポジトリの説明: React、Angular、Lit、Flutter、SwiftUI、Jetpack Composeのネイティブ部品で描く"

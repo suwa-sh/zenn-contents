@@ -1,0 +1,52 @@
+type: structure
+title: "対象の文を境界にした変更の置き場"
+message: "対象の文を境界にし、現場の変更を三種類の記録に分ける"
+source: "notes/zenn/articles/ai-iso-iec-42001-monoist-p7_20261219.md"
+components:
+  - id: activity
+    label: "対象の文"
+    meaning: "基盤開発部によるAI Agent基盤の提供"
+  - id: giho
+    label: "技術報告の機能説明"
+    meaning: "入り口の制御、権限の確認、データ接続"
+  - id: inside
+    label: "内側の変更記録"
+    meaning: "エージェント登録、認可、データ接続など提供機能の変更"
+  - id: notify
+    label: "認証機関への通知"
+    meaning: "サイトや部門、運営の範囲が動く変更"
+  - id: outside
+    label: "対象外の活動"
+    meaning: "基盤の提供とは別の活動として出す事業部門のサービス"
+groups:
+  - id: records
+    label: "変更を残す記録"
+    members: [inside, notify, outside]
+relationships:
+  - from: activity
+    to: inside
+    label: "提供機能の変更"
+  - from: activity
+    to: notify
+    label: "対象が動くとき"
+  - from: activity
+    to: outside
+    label: "別の活動として出す"
+  - from: giho
+    to: inside
+    label: "内側に残りうる"
+omitted:
+  - item: "取材の教育、推進役、水平展開の詳細"
+    reason: "伝えたいこと（変更の置き場）に関係しないため"
+  - item: "ゲートウェイ内部のガードレールやエージェント間接続"
+    reason: "技術報告の機能説明を1つの箱にまとめたため"
+  - item: "組織名、登録番号、有効期限"
+    reason: "境界の一文（対象の文）だけを図に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「現場の変更をどの記録に残すか」の三種類"
+  - "登録台帳の登録範囲「自社のAI活用を支える三菱電機AI Agent基盤の提供」"
+  - "技報の層の表（セキュリティー・ゲートウェイ、呼出しごとの認可、データ連携）"
+  - "図の矢印は、活動文が指す基盤を技報がこう説明している、という対応"

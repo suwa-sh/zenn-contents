@@ -1,0 +1,63 @@
+source:
+  title: "三菱電機のAIエージェント基盤とISO/IEC 42001の登録範囲"
+  url: null
+  path: "notes/zenn/articles/ai-iso-iec-42001-monoist-p7_20261219.md"
+  primary:
+    - title: "三菱電機プレス（日本語 PDF、2026-10-26、DI No.2609）"
+      url: "https://www.mitsubishielectric.co.jp/ja/pr/2026/pdf/1026_di.pdf"
+    - title: "ISMS-AC 登録 JP26/00000357"
+      url: "https://isms.jp/aims/lst/ind/CR_JP26_x002F_00000357.html"
+    - title: "三菱電機技報 Vol.100 No.8 2026、2608103"
+      url: "https://www.giho.mitsubishielectric.co.jp/giho/pdf/2026/2608103.pdf"
+    - title: "MONOist（2026-12-18、1ページ目）"
+      url: "https://monoist.itmedia.co.jp/mn/articles/2612/18/news063.html"
+    - title: "ISO/IEC 17021-1:2015 公開全文"
+      url: "https://law.resource.org/pub/us/cfr/ibr/inc/iec/iec.17021-1.2015.pdf"
+  retrieved_at: "2026-12-20"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+    - decision
+one_liner: "三菱電機のISO/IEC 42001の認証は、基盤の提供だけを対象にします。"
+key_points:
+  - claim: "認証の対象は、公開の認証一覧に書かれた対象の文です。"
+    evidence: "冒頭 / 「注意点」"
+    status: fact
+  - claim: "その文は、自社のAI活用を支える三菱電機AI Agent基盤の提供です。"
+    evidence: "「ISO/IEC 42001の登録とは」の登録台帳の表"
+    status: fact
+  - claim: "三菱電機の技術報告が書く入り口の制御、権限の確認、データ接続は、基盤の機能の説明です。"
+    evidence: "「ISO/IEC 42001の登録とは」の技報の層の表 / 「まとめ」"
+    status: fact
+  - claim: "現場が足したスキル、権限、データ接続が対象の内か外かは、公開資料だけでは決まりません。"
+    evidence: "「現場の変更をどの記録に残すか」"
+    status: fact
+  - claim: "変更は、内側の記録、認証を出した機関への通知、対象外の活動に分けます。"
+    evidence: "「現場の変更をどの記録に残すか」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "対象の文を境界にし、現場の変更を三種類の記録に分ける"
+    reason_needed: "認証の境界と、変更を残す記録の置き場を1枚で示すため"
+example:
+  description: "同じ認証機関の別の会社は、提供に加えて、AIを使う活動を独立した行で書いている。三菱電機の現行の文には、その使う活動の行は無い。"
+  hypothetical: false
+  evidence: "「注意点」のABEJA登録との比較（業務効率化に伴うAIの利用）"
+applicability:
+  - "取引先の認証対象を読むときです。"
+  - "基盤への追加を記録に分けたいときです。"
+  - "プレスの見出しと認証対象の文を照合するときです。"
+decision_criteria:
+  - "公開の認証一覧にある対象の文を読みましたか。"
+  - "対象をその文に合わせましたか。"
+  - "技術報告の機能を認証対象と分けましたか。"
+  - "現場の追加を三種類の記録に分けましたか。"
+limitations:
+  - "どの対策を使い、どれを外すかを書いた文書の中身は公開されていません。"
+  - "ISO/IEC 42001の条項本文は、この記事では読んでいません。"
+  - "公開資料では、指摘の一覧を確認できません。"
+  - "三種類の記録の分け方は、公開資料だけでは確定しない作業仮説です。"
+unknowns:
+  - "認証機関への通知の決まりを、別の規格が置き換えるかは分かっていません。"
+reviewed: true

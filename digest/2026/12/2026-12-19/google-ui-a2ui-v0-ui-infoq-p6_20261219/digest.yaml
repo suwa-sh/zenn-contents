@@ -1,0 +1,61 @@
+source:
+  title: "A2UIはカタログの型とデータを送り描画はクライアントに残す"
+  url: null
+  path: "notes/zenn/articles/google-ui-a2ui-v0-ui-infoq-p6_20261219.md"
+  primary:
+    - title: "A2UI v1.0 仕様"
+      url: "https://a2ui.org/specification/v1.0-a2ui/"
+    - title: "Catalogs"
+      url: "https://a2ui.org/concepts/catalogs/"
+    - title: "When to use A2UI"
+      url: "https://a2ui.org/when-to-use-a2ui/"
+    - title: "CVE-2026-10032"
+      url: "https://nvd.nist.gov/vuln/detail/CVE-2026-10032"
+  retrieved_at: "2026-12-20"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "A2UIは、エージェントが型とデータをJSONで送り、描画はクライアントに残す仕様です。"
+key_points:
+  - claim: "送るのは部品の型、プロパティ、データです。"
+    evidence: "冒頭"
+    status: fact
+  - claim: "v0.9では、1つの画面に使う部品一覧の識別子を一度決め、その画面が開いているあいだは変えません。"
+    evidence: "「A2UIとは」（surface と catalogId は生存中固定）"
+    status: fact
+  - claim: "未知の型を拒否するのは、検証を有効にし、一覧に無い型を拒否する指定にしたときだけです。"
+    evidence: "「未知の部品の拒否は、検証を有効にしたときだけ成り立つ」（allowUnknownElements: false）"
+    status: fact
+  - claim: "送るJSONに実行コードが無くても、クライアントは部品一覧に登録した関数を名前で実行します。"
+    evidence: "「任意コードを載せないことは、関数の実行リスクがゼロという意味ではない」"
+    status: fact
+  - claim: "今読む仕様はv1.0で、公式の現行版です。"
+    evidence: "「記事の版の地位は、2026-12 の公式版表と並ばない」（v1.0 は Status: Current）"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "エージェントはカタログ内の型だけを選び、クライアントが自前の部品で描く"
+    reason_needed: "型の契約と描画の分担を1枚で示すため"
+example:
+  description: "エージェントは1つの画面を作り、部品一覧の識別子を固定します。続けて型と、子部品の識別子と、データを送ります。クライアントは部品一覧の型を自前の部品で描きます。"
+  hypothetical: false
+  evidence: "「A2UIとは」のシーケンス図"
+applicability:
+  - "エージェントに部品の型とデータの並びだけ渡したいときです。"
+  - "描画をWebとモバイルで分けたいときです。"
+  - "部品の追加をクライアント側で承認したいときです。"
+decision_criteria:
+  - "今の仕様としてv1.0を読みましたか。"
+  - "クライアントが使えると言った部品一覧の識別子だけを渡しましたか。"
+  - "未知の型を拒否する検証を有効にしましたか。"
+  - "`@a2ui/web_core`の0.9.0以上0.10.2未満を避けましたか。"
+  - "リンクを開く関数に、利用者の操作が要る指定があるか見ましたか。"
+limitations:
+  - "v0.9とv1.0は、送るメッセージの形が合いません。"
+  - "CVE-2026-10032は`@a2ui/web_core`の0.9.0以上0.10.2未満です。版はスキーム検査なしで開き、javascript:を実行します。"
+  - "2026-12-19時点の`@a2ui/web_core` 0.18.0は、CVEの範囲の外です。実行確認はしていません。"
+  - "クライアントが描く実装が本番向けかは、この記事では断定しません。"
+unknowns: []
+reviewed: true
