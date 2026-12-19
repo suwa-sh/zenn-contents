@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (802)
+## Articles: 下書き (804)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-20 | [🛡️ 次のOpusではLLM事前学習の研究が別モデルへ落ちる](articles/anthropic-opus-llm-anthropic-p1_20261220.md) | Claude, LLM, API |
+| 2026-12-20 | [🎤 GPT-Live-1.2の通話で、見ていた画面はどこまで残るか](articles/openai-gpt-live-1-2-openai-p2_20261220.md) | OpenAI, ChatGPT, API, WebRTC |
 | 2026-12-20 | [🔍 Rattleの「検証済み」はどこまで届くのか。関数の契約から実行ファイルまで](articles/rattle_20261220.md) | Rattle, FormalVerification, Compiler, Linux |
 | 2026-12-20 | [🏭 ソフトウェアファクトリーの設計を「通知は5件まで」から考える](articles/software-factories-lauren-tan_20261220.md) | AI, Testing, TypeScript, CI |
 | 2026-12-19 | [🔐 三菱電機のAIエージェント基盤とISO/IEC 42001の登録範囲](articles/ai-iso-iec-42001-monoist-p7_20261219.md) | AIAgent, ISO42001, Governance, AIMS |
