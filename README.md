@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (797)
+## Articles: 下書き (799)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-19 | [🤖 Gemini Heliumの仕様と並列サブエージェントへの割り当て](articles/google-gemini-helium-google-p1_20261219.md) | Gemini, LLM, AIAgent, GoogleAI |
+| 2026-12-19 | [🧩 A2UIはカタログの型とデータを送り描画はクライアントに残す](articles/google-ui-a2ui-v0-ui-infoq-p6_20261219.md) | A2UI, UI, JSON, Google |
 | 2026-12-18 | [📚 AgenticRDRAで要件の抜けをどう探すか。図書館の予約で読むAIの修正案](articles/agentic-rdra_20261218.md) | RDRA, Requirements, AI, SoftwareDesign |
 | 2026-12-18 | [📘 デジタル庁のAI駆動開発実践ガイドブックを読み解く。政府の調達改革から民間での活用まで](articles/ai-driven-development-guidebook_20261218.md) | AI, AIエージェント, ソフトウェア開発, テスト, デジタル庁 |
 | 2026-12-18 | [🕒 BigQueryを自然言語で集計すると日付と金額がずれるとき](articles/bigquery-utc-zenn-dev-gyahury-p7_20261218.md) | BigQuery, GoogleCloud, SQL, Gemini |
