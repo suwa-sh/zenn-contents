@@ -7,11 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (804)
+## Articles: 下書き (806)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-20 | [🛡️ 次のOpusではLLM事前学習の研究が別モデルへ落ちる](articles/anthropic-opus-llm-anthropic-p1_20261220.md) | Claude, LLM, API |
+| 2026-12-20 | [📦 通話記録とチケットと文書をdbtのDAGに載せる](articles/dbt-dag-getdbt-unstructured-p4_20261220.md) | dbt, RAG, Snowflake, BigQuery |
+| 2026-12-20 | [🕸️ Spanner code graphでエージェントの再読込を共有索引にする](articles/google-cloud-spanner-graph-p3_20261220.md) | GoogleCloud, Spanner, MCP, AIAgent |
 | 2026-12-20 | [🎤 GPT-Live-1.2の通話で、見ていた画面はどこまで残るか](articles/openai-gpt-live-1-2-openai-p2_20261220.md) | OpenAI, ChatGPT, API, WebRTC |
 | 2026-12-20 | [🔍 Rattleの「検証済み」はどこまで届くのか。関数の契約から実行ファイルまで](articles/rattle_20261220.md) | Rattle, FormalVerification, Compiler, Linux |
 | 2026-12-20 | [🏭 ソフトウェアファクトリーの設計を「通知は5件まで」から考える](articles/software-factories-lauren-tan_20261220.md) | AI, Testing, TypeScript, CI |
