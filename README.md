@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (801)
+## Articles: 下書き (802)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-20 | [🔍 Rattleの「検証済み」はどこまで届くのか。関数の契約から実行ファイルまで](articles/rattle_20261220.md) | Rattle, FormalVerification, Compiler, Linux |
 | 2026-12-20 | [🏭 ソフトウェアファクトリーの設計を「通知は5件まで」から考える](articles/software-factories-lauren-tan_20261220.md) | AI, Testing, TypeScript, CI |
 | 2026-12-19 | [🔐 三菱電機のAIエージェント基盤とISO/IEC 42001の登録範囲](articles/ai-iso-iec-42001-monoist-p7_20261219.md) | AIAgent, ISO42001, Governance, AIMS |
 | 2026-12-19 | [🤖 Gemini Heliumの仕様と並列サブエージェントへの割り当て](articles/google-gemini-helium-google-p1_20261219.md) | Gemini, LLM, AIAgent, GoogleAI |
