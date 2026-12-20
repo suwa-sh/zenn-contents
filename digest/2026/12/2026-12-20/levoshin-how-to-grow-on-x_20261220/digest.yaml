@@ -1,0 +1,61 @@
+source:
+  title: "Xで週の表示数が約2,000倍になったとき、投稿の中央値はどう動いたか"
+  url: null
+  path: "notes/zenn/articles/levoshin-how-to-grow-on-x_20261220.md"
+  primary:
+    - title: "Max Levoshin著 How to grow on X when nobody knows you exist"
+      url: "https://x.com/maximlevoshin/status/2134111191274328459"
+    - title: "Levoshin本人による英語集計"
+      url: "https://levoshin.com/en/how-to-grow-on-x-from-zero/"
+    - title: "xai-org/x-algorithmの2026年12月18日版"
+      url: "https://github.com/xai-org/x-algorithm/tree/706805eb64838b32149655d53aad106794f71122"
+    - title: "XヘルプのOriginal Content Rewards"
+      url: "https://help.x.com/en/using-x/original-content-rewards"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: decision
+  secondary:
+    - research
+    - algorithm
+one_liner: "Levoshinの9週間では、週の表示合計が約2,000倍、投稿ごとの表示数の中央値は約2.8倍です。"
+key_points:
+  - claim: "9週間の最初と最後を比べると、中央値は約2.8倍、週合計は約1,975倍です。"
+    evidence: "「週合計が約2,000倍になった内訳」>「いつもの1本と週全体を分ける」"
+    status: fact
+  - claim: "同じ期間で、投稿本数は約56倍です。"
+    evidence: "「週合計が約2,000倍になった内訳」>「いつもの1本と週全体を分ける」"
+    status: fact
+  - claim: "全1,722本のうち約71.5%は5,000表示未満です。"
+    evidence: "「週合計が約2,000倍になった内訳」>「いつもの1本と週全体を分ける」"
+    status: fact
+  - claim: "上位10本が全表示の59%を占めました。"
+    evidence: "「週合計が約2,000倍になった内訳」>「いつもの1本と週全体を分ける」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "週合計の伸びを、本数と中央値と上位の集中に分けてから次の30本を決める"
+    reason_needed: "週合計だけを見ると、いつもの1本も同じ倍率で伸びたと誤読するため"
+example:
+  description: "同じ文面の自己紹介。先は1,927、9日後の再掲は176,730。どちらも公開カウンターの累計で、週合計とは直接比べられない。"
+  hypothetical: false
+  evidence: "「週合計が約2,000倍になった内訳」>「同じ文章と、作り直した図の比較」"
+applicability:
+  - "週の表示合計だけが急に伸びたときです。"
+  - "投稿をまとめて題材を比べたいときです。"
+  - "表示の多い投稿と、フォローが増えた投稿を分けたいときです。"
+decision_criteria:
+  - "投稿本数と中央値を並べましたか。"
+  - "中央値の伸びが小さいとき、上位の割合を見ましたか。"
+  - "多く届けたいのか、フォローを増やしたいのか決めましたか。"
+  - "比較する投稿の経過時間をそろえましたか。"
+limitations:
+  - "分布と週ごとの中央値はLevoshinの集計で、独立に再現した値ではありません。"
+  - "公開の表示数から、支払い額は見積もれません。"
+  - "Levoshinの週合計は、締め日も集計範囲も不明です。"
+  - "再掲の前後では、時刻やフォロワー数も変わり得ます。"
+  - "題材だけを変えても、表示数は大きくばらつきます。"
+unknowns:
+  - "本人の週合計の締め日と集計範囲"
+  - "認証済みの判定と、報酬対象の閲覧者プランがどこまで一致するか"
+  - "作図だけを自動化した場合の報酬の扱い"
+reviewed: true

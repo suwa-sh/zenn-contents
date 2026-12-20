@@ -1,0 +1,47 @@
+type: structure
+title: "索引したコミットを共有グラフで渡す"
+message: "共有索引は、索引した1コミットの依存をエージェントへ渡す"
+source: "notes/zenn/articles/google-cloud-spanner-graph-p3_20261220.md"
+components:
+  - id: platform
+    label: "プラットフォーム"
+    meaning: "リポジトリを一度索引する側"
+  - id: commit
+    label: "索引したコミット"
+    meaning: "シンボルと辺の入力。作業ツリーそのものではない"
+  - id: graph
+    label: "共有グラフ"
+    meaning: "Cloud Spanner上のシンボルと呼出関係"
+  - id: agent
+    label: "開発者のエージェント"
+    meaning: "共有インスタンスをMCPで読む"
+groups:
+  - id: shared
+    label: "共有インスタンス"
+    members: [graph]
+relationships:
+  - from: platform
+    to: commit
+    label: "索引する"
+  - from: commit
+    to: graph
+    label: "シンボルと辺を書く"
+  - from: graph
+    to: agent
+    label: "依存を渡す"
+omitted:
+  - item: "ソース本文の保存スイッチ"
+    reason: "伝えたいこと（索引したコミットの依存を渡す）に必須でない"
+  - item: "辺の12種類と出自の3値"
+    reason: "グラフの内部表現であり、共有の流れには必須でない"
+  - item: "ブログの削減率と料金"
+    reason: "判断材料は本文の適用と判断と限界に残す"
+  - item: "作業ツリーの未コミット変更"
+    reason: "シンボルと辺の入力ではないことを、図の説明で本文と結ぶ"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「役割の分かれ方」: プラットフォームが索引し、開発者のエージェントが共有インスタンスを読む"
+  - "「索引の入力」: 入力は index または sync した時点のコミット。未コミット変更は入らない"
+  - "「エージェントが受け取るもの」: MCP で関連ソース、呼出経路、依存先を返す"

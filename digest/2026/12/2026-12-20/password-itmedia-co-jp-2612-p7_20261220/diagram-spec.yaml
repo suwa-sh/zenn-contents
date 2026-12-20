@@ -1,0 +1,50 @@
+type: structure
+title: "採用面接から本番が読む列まで"
+message: "採用面接は、発行済みトークンの手前の段に置く"
+source: "notes/zenn/articles/password-itmedia-co-jp-2612-p7_20261220.md"
+components:
+  - id: human
+    label: "人的プロセス"
+    meaning: "在職者が個人端末で採用課題を実行した"
+  - id: device
+    label: "端末の条件"
+    meaning: "対策の一式が無い業務用Linuxが機微な資源へ入れた"
+  - id: token
+    label: "端末の外のトークン"
+    meaning: "コピーすれば元の端末なしで使えるGitHubの資格情報"
+  - id: change
+    label: "本番を変える権限"
+    meaning: "レビューを経ない印で本番へ出せた"
+  - id: columns
+    label: "権限が読む列"
+    meaning: "本番が読んだアカウント台帳とファイル参照"
+relationships:
+  - from: human
+    to: device
+    label: "業務端末へ移る"
+  - from: device
+    to: token
+    label: "トークンを盗む"
+  - from: token
+    to: change
+    label: "未レビューの印"
+  - from: change
+    to: columns
+    label: "台帳を読む"
+omitted:
+  - item: "保管庫の暗号化設計"
+    reason: "伝えたいこと（台帳の段）に関係しないため"
+  - item: "AI利用の可能性と速度の測り方"
+    reason: "入口から読む列までの段に関係しないため"
+  - item: "集団訴訟と対象人数"
+    reason: "台帳の段を決める材料ではないため"
+  - item: "時系列の細部"
+    reason: "段の並びだけを図に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「採用面接を台帳のどの段に置くか」の5段の表"
+  - "「1Passwordの11月事案とは」の入口とトークン"
+  - "「端末、トークン、リリース」の未レビューの印と本番"
+  - "「本番が読んだ表」の users と file_references"

@@ -1,0 +1,64 @@
+source:
+  title: "次のOpusではLLM事前学習の研究が別モデルへ落ちる"
+  url: null
+  path: "notes/zenn/articles/anthropic-opus-llm-anthropic-p1_20261220.md"
+  primary:
+    - title: "Expanding our safeguards on AI research"
+      url: "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    - title: "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
+      url: "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    - title: "Why Claude switched models in your conversation with Opus 5 or Opus 5.5"
+      url: "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5"
+    - title: "Refusals and fallback"
+      url: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback"
+    - title: "Usage Policy"
+      url: "https://www.anthropic.com/legal/aup"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "依頼が断られたかだけでなく、頼んだモデルと答えたモデルを残します。"
+key_points:
+  - claim: "次のOpusから、LLMを作る最初の段階の研究依頼は止められます。"
+    evidence: "「次のOpusの事前学習遮断とは」"
+    status: fact
+  - claim: "アプリでは、止められたあと以前のClaudeが続けます。"
+    evidence: "「次のOpusの事前学習遮断とは」の動き1"
+    status: fact
+  - claim: "APIでは、別モデルで続ける選択をしたときだけ、そのモデルが答えます。"
+    evidence: "「次のOpusの事前学習遮断とは」の動き1"
+    status: fact
+  - claim: "Fable 5.2以降は、断られなくても同じモデルIDで知る内容が制限されます。"
+    evidence: "「次のOpusの事前学習遮断とは」の動き2 / 「評価ログに残すもの」"
+    status: fact
+  - claim: "HTTP 200は成功とだけ数えません。"
+    evidence: "「評価ログに残すもの」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "止められたあと、答えたモデルが依頼と違うことがある"
+    reason_needed: "アプリ、API、まとめ送りで答えるモデルが分かれる流れを1枚で示すため"
+example:
+  description: "断られた応答では、終わった理由は拒否です。種類は先端のAI開発を速め得る作業のことも、空のこともあります。"
+  hypothetical: false
+  evidence: "「次のOpusの事前学習遮断とは」の拒否JSON"
+applicability:
+  - "評価のためにClaudeの応答を数えるとき"
+  - "研究用エージェントのログを残すとき"
+decision_criteria:
+  - "頼んだモデル名と応答のモデル名を両方残しましたか。"
+  - "終わった理由を残しましたか。"
+  - "APIで別モデルの継続を選んだか記録しましたか。"
+  - "まとめて送った依頼のうち、断られた応答を分けましたか。"
+  - "発売されたら、代わりに答えるモデル名を確認し直しますか。"
+limitations:
+  - "次のOpusの名称と発売日は、元記事にありません。"
+  - "大部分の強化学習とアクセラレータ向け計算コードは、次のOpusでは止めません。"
+  - "遮断する残りの範囲は列挙されていません。"
+  - "理由の説明文が必ず付くとは限りません。"
+  - "誤って止める割合は、9月時点で低いという自己評価以外がありません。"
+unknowns:
+  - "次のOpusのモデルID、発売日、遮断時の落ち先ID"
+  - "APIのopt inが現行のfallbacksそのものか"
+reviewed: true

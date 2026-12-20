@@ -1,0 +1,54 @@
+type: structure
+title: "通話の映像と、あとから残る記録"
+message: "映像はフロントまで届き、委譲先と保存成果物にはフレームの一部か音声だけが残る"
+source: "notes/zenn/articles/openai-gpt-live-1-2-openai-p2_20261220.md"
+components:
+  - id: caller
+    label: "発信者"
+    meaning: "マイクとカメラ、または画面共有を出す側"
+  - id: front
+    label: "フロント"
+    meaning: "聞き、話し、フレームを処理し、委譲するかを決める音声モデル"
+  - id: responses
+    label: "Responses委譲"
+    meaning: "視覚対応モデルへ、サンプルしたフレームを最大8枚渡す経路"
+  - id: app
+    label: "アプリ"
+    meaning: "クライアント委譲で、届いた映像チャンクを保存するかを決める側"
+  - id: wav
+    label: "保存WAV"
+    meaning: "storeがtrueのとき30日ダウンロードできるステレオ音声。映像ファイルではない"
+groups:
+  - id: live
+    label: "通話中"
+    members: [caller, front]
+  - id: remain
+    label: "あとから残るもの"
+    members: [responses, app, wav]
+relationships:
+  - from: caller
+    to: front
+    label: "音声と映像"
+  - from: front
+    to: responses
+    label: "最大8フレーム"
+  - from: front
+    to: app
+    label: "映像チャンク"
+  - from: front
+    to: wav
+    label: "ステレオ音声"
+omitted:
+  - item: "WebRTCのトラック分割"
+    reason: "伝えたいこと（届く先と残る記録の差）に、接続の内部構造は不要なため"
+  - item: "クライアント委譲のガイドとリファレンスの食い違い"
+    reason: "図は届いたチャンクをアプリが残す関係だけを示し、自動送付の有無は本文の確認項目に残すため"
+  - item: "承認とツール結果"
+    reason: "監査タイムラインの項目であり、映像の到達範囲とは別の関係のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「映像トラックと委譲」: 発信者のマイクと映像は同じWebRTC接続の別トラックでフロントに届く。委譲はライブの映像トラックそのものは受け取らない。Responses委譲では最大8枚。クライアント委譲ではリファレンスがvideo.deltaを定義する。"
+  - "「経路ごとに残る記録」: 保存録音はステレオWAVで映像ファイルではない。クライアント委譲のチャンクはアプリが保存していれば残る。"
+  - "「監査のタイムラインに載せるもの」: 保存をオンにしても公開ダウンロードは30日の音声WAV。"

@@ -1,0 +1,63 @@
+source:
+  title: "GPT-Live-1.2の通話で、見ていた画面はどこまで残るか"
+  url: null
+  path: "notes/zenn/articles/openai-gpt-live-1-2-openai-p2_20261220.md"
+  primary:
+    - title: "発表（2026年12月18日）"
+      url: "https://openai.com/index/introducing-gpt-live-1-2"
+    - title: "システムカード（Published December 18, 2026）"
+      url: "https://deploymentsafety.openai.com/gpt-live-1-2"
+    - title: "モデル gpt-live-1.2"
+      url: "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+    - title: "委譲"
+      url: "https://developers.openai.com/api/docs/guides/live-delegation"
+    - title: "ChatGPT Voice（2026年12月20日取得）"
+      url: "https://help.openai.com/en/articles/20001274-chatgpt-voice"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+one_liner: "GPT-Live-1.2（OpenAIの通話モデル）では、保存した音声だけでは見ていた画面は残りません。"
+key_points:
+  - claim: "聞く役と話す役が、別の処理へ任せるかを決めます。"
+    evidence: "「前段のフロントと、その先への委譲」"
+    status: fact
+  - claim: "カメラと画面共有は、iOSとAndroidのChatとWorkに限られます。"
+    evidence: "「載る場所」"
+    status: fact
+  - claim: "任された先は通話中の映像そのものを受け取りません。"
+    evidence: "「映像トラックと委譲」"
+    status: fact
+  - claim: "保存の条件を満たしても、取り出せるのはステレオ音声だけで、期間は30日です。"
+    evidence: "「映像トラックと委譲」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "映像はフロントまで届き、委譲先と保存成果物にはフレームの一部か音声だけが残る"
+    reason_needed: "通話中に見えていた画面と、あとから残る記録の差を1枚で示すため"
+example:
+  description: "視覚対応モデルへ渡すとき、通話中の映像から取った画像を1回最大8枚送る。共有を止めた直後でも、直前の画像はもう一度渡され得る。"
+  hypothetical: false
+  evidence: "「映像トラックと委譲」"
+applicability:
+  - "通話の監査記録を設計するとき"
+  - "通話の画面共有を業務で使うとき"
+  - "APIで映像つきの通話をつなぐとき"
+decision_criteria:
+  - "共有の開始をアプリで記録しましたか。"
+  - "共有の停止をアプリで記録しましたか。"
+  - "渡した画像を保存しましたか。"
+  - "文字起こしを画面の記録と分けましたか。"
+  - "通話以外の画面取得を、通話の記録と分けましたか。"
+limitations:
+  - "カメラにしか映らない危害は、音声の合図が無いと止められないことがあります。"
+  - "映像の自動検査はオフラインです。進行中の返答は止められません。"
+  - "gpt-live-1.2の保存地域は、公開ページだけでは決まりません。"
+  - "クレジット課金の映像追加単価は、公開の料金表にありません。"
+  - "映像ファイルが残るかは、会話履歴と書き出しの経路で確認します。"
+unknowns:
+  - "gpt-live-1.2の保存リージョン"
+  - "Enterpriseの映像クレジット単価"
+  - "Live 1.2の映像ファイルがチャットとエクスポートに残るか"
+reviewed: true

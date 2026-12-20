@@ -1,0 +1,56 @@
+source:
+  title: "ソフトウェアファクトリーの設計を「通知は5件まで」から考える"
+  url: null
+  path: "notes/zenn/articles/software-factories-lauren-tan_20261220.md"
+  primary:
+    - title: "Matt PalmerとLauren Tanの対談"
+      url: "https://www.youtube.com/watch?v=7_kbBlaCQ9k"
+    - title: "Lauren Tanによる7分類"
+      url: "https://x.com/poteto/status/2130046873268334977"
+    - title: "Bombadilの通知件数の例"
+      url: "https://antithesishq.github.io/bombadil/browser/3.7.1-invariant-max-notification-count.html"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "通知の上限は、5件で通り6件で落ちる検査を確かめてから、変更案を出す側へ結果を返す工程を自動化します。"
+key_points:
+  - claim: "件数の検査を自動化しても、上限が不適切なら操作しにくい製品を繰り返し配りかねません。"
+    evidence: "「ソフトウェアファクトリーとは」"
+    status: fact
+  - claim: "機械で判定できることを先に検査へ移し、残る判断だけを変更案を出す側に残します。"
+    evidence: "「Tanが挙げた技術の7分類とその特徴」"
+    status: fact
+  - claim: "5件では違反せず、6件では違反が報告されることを先に確かめます。"
+    evidence: "「自動化の範囲を決める実践指針」"
+    status: fact
+  - claim: "画面をいろいろ動かして一度も上限違反が出なくても、試した範囲の記録にすぎません。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "CIが正常終了し、違反もないときだけ記録を確認します。6件目の通知処理が完了し、その後の画面を検査したと確認できた場合だけ、コードレビューへ進みます。"
+    evidence: "「CIでの運用と失敗の再現」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "件数の検査が実際の表示を捉えると確かめてから、修正の繰り返しを自動化する"
+    reason_needed: "上限の検査と、上限そのものの見直しを分けて示すため"
+example:
+  description: "検査を試す画面で、通知が5件の状態と6件の状態を用意し、5件では違反せず6件では違反が報告されることを確かめる。"
+  hypothetical: false
+  evidence: "「自動化の範囲を決める実践指針」"
+applicability:
+  - "レビューで同じ件数の指摘を繰り返しているとき"
+  - "表示件数の上限をプログラムで検査できるとき"
+decision_criteria:
+  - "画面の通知数と数えた要素数は一致しますか。"
+  - "6件目の通知処理が完了し、その後の画面を検査したと確認できますか。"
+  - "上限を守っても利用者の訴えが残っていませんか。"
+limitations:
+  - "元記事の検査コードの例は、実際に動かした確認がされていません。"
+  - "閉じた通知を非表示のまま残すと、画面に5件でも6件と数えることがあります。"
+  - "通知を見分ける名前が変わると、通知が見えていても0件で検査を通ります。"
+  - "記録した操作をもう一度たどるとき、画面の進み方が前回と違うと、同じ違反にたどり着けないことがあります。"
+unknowns:
+  - "元記事の検査コードの例を実際に動かした結果"
+reviewed: true

@@ -1,0 +1,54 @@
+source:
+  title: "Light SDDの作業役をオープンウェイトで1周させたときの見方"
+  url: null
+  path: "notes/zenn/articles/light-sdd-zenn-dev-kenichi-p9_20261220.md"
+  primary:
+    - title: "三品賢一「Light SDD の手順を GPU 1枚のオープンウェイトのモデルで回してみた」"
+      url: "https://zenn.dev/kenichi_mishina/articles/5b3861e705d038"
+    - title: "Qwen3.8-27B モデルカード"
+      url: "https://huggingface.co/Qwen/Qwen3.8-27B"
+    - title: "vLLM 0.34.0 Release"
+      url: "https://github.com/vllm-project/vllm/releases/tag/v0.34.0"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "この記事は、手順を固定したまま、文書とコードを書くモデルだけを替えたあとの合格を、4つの門で順に見ます。"
+key_points:
+  - claim: "1つ目は、手順が終わり、ツール呼び出しの形が残り、最終の場面が期待どおりかです。"
+    evidence: "「合格を4段に分ける」"
+    status: fact
+  - claim: "2つ目は、承認前に、作業メモと計画の差分を他言語の文字で見たかです。"
+    evidence: "「合格を4段に分ける」"
+    status: fact
+  - claim: "3つ目は、依頼が規約とぶつかるとき、テストを書く前に確認方法の追加を提案して待ったかです。"
+    evidence: "「合格を4段に分ける」"
+    status: fact
+  - claim: "4つ目は、書く役のターン時間の中央値と合計と、会話を短くする操作に使った秒を、先に別の上限にしたかです。"
+    evidence: "「合格を4段に分ける」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "完走は合格の1段目で、言語と規約と時間は別の門で見る"
+    reason_needed: "完走だけで合格としない判定の順序を1枚で示すため"
+example:
+  description: "フルサイクルとは別の、1ターンだけの試行です。依頼はテストを足してよい、で、各5回の範囲です。Qwenは1回がテストを書く前に止まり4回が書き、DevstralとGemmaは5回とも書きました。"
+  hypothetical: false
+  evidence: "「注意点」の規約実験の表"
+applicability:
+  - "仕様、計画、実装、検証の順を固定するときです。"
+  - "文書とコードを書く役のモデルだけを替えるときです。"
+  - "入力が手元の機械に残るかを判断するときです。"
+decision_criteria:
+  - "報告の「直した」「保存した」「指示は飛ばしていない」を、成果物で確かめましたか。"
+limitations:
+  - "最後まで進めたのは Qwen の1本だけで、ばらつきは未測定です。"
+  - "文書を読むもう一方の役は、公開された重みのモデルには替えていません。"
+  - "この走行の入力は、手元の機械の外へ出ています。"
+  - "金額は課金の単位が違うので、モデルの順位に使いません。"
+  - "規約に反した回を、同じモデルでもう1ターンやり直すと提案へ戻るかは未測定です。"
+unknowns:
+  - "同じ読者役の分け方で複数本走らせたときの往復、言語、場面の幅"
+  - "消費者向けの 24〜32GB と 4ビットで、同じ文脈が載るか"
+reviewed: true

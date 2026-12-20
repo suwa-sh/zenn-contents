@@ -1,0 +1,51 @@
+type: structure
+title: "検査を確かめてから自動化する"
+message: "件数の検査が実際の表示を捉えると確かめてから、修正の繰り返しを自動化する"
+source: "notes/zenn/articles/software-factories-lauren-tan_20261220.md"
+components:
+  - id: user
+    label: "利用者の反応"
+    meaning: "通知で画面が隠れて操作できない、などの訴え"
+  - id: criteria
+    label: "検査基準"
+    meaning: "表示件数の上限など、開発者が決める条件"
+  - id: check
+    label: "件数の自動検査"
+    meaning: "変更ごとに上限を守り、実際の表示を捉えているかを調べる"
+  - id: agent
+    label: "修正案を出す"
+    meaning: "違反が出たとき、検査結果を受けて修正案を出す"
+  - id: developer
+    label: "開発者の判断"
+    meaning: "上限そのもので利用者の問題が解消したかを見る"
+groups: []
+relationships:
+  - from: user
+    to: criteria
+    label: "見直す"
+  - from: criteria
+    to: check
+    label: "合否を決める"
+  - from: check
+    to: agent
+    label: "違反を返す"
+  - from: check
+    to: developer
+    label: "通過後に確認"
+  - from: developer
+    to: criteria
+    label: "上限を見直す"
+omitted:
+  - item: "Tanの技術7分類の表"
+    reason: "機械判定を先に移す方針は核心ポイントに残し、図は検査と見直しの関係だけにする"
+  - item: "Bombadilの探索ループとトレース再生"
+    reason: "操作の繰り返しは検査の手段であり、自動化の範囲を決める関係ではない"
+  - item: "製品開発者から言語設計者までの利用関係の図"
+    reason: "フレームワークで上限を共通化する話であり、検査を確かめる順序とは別"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「ソフトウェアファクトリーとは」: 件数の検査を自動化しても、上限そのものが不適切なら操作しにくい製品を繰り返し配布しかねない。利用者の反応を得て検査基準を見直せるようにしてから反復作業を自動化する"
+  - "「システムコンテキスト図」: 開発者は利用者の反応をもとに条件を決め、エージェントは条件を満たす実装を提案し、開発者が配布を判断する"
+  - "「まとめ」: 検査が実際の表示を捉えると確かめてから、エージェントに結果を返す工程を自動化する。5件という上限で利用者の問題が解消したかの判断は開発者に残る"

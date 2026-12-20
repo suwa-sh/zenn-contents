@@ -1,0 +1,63 @@
+type: structure
+title: "生テキストからエージェントまでの流れ"
+message: "生テキストは塊になり、検索結果としてエージェントへ渡る"
+source: "notes/zenn/articles/dbt-dag-getdbt-unstructured-p4_20261220.md"
+components:
+  - id: raw
+    label: "倉庫の生テキスト"
+    meaning: "倉庫に着地した通話記録、チケット、文書"
+  - id: staging
+    label: "ソースごとの前処理"
+    meaning: "ソースごとに1つ置く前処理のモデル"
+  - id: chunk
+    label: "文を割らない塊"
+    meaning: "文の途中で切らず、元の行IDを残す"
+  - id: embed
+    label: "ベクトル列"
+    meaning: "意味の近さで探すときに足す数値列"
+  - id: classify
+    label: "任意の分類"
+    meaning: "短い定型文が上位を埋めるときのフィルタ"
+  - id: search
+    label: "類似検索"
+    meaning: "既定は専用索引なしの全行比較"
+  - id: agent
+    label: "エージェント"
+    meaning: "倉庫クエリか公式サーバ経由で検索結果を読む"
+groups: []
+relationships:
+  - from: raw
+    to: staging
+    label: "着地"
+  - from: staging
+    to: chunk
+    label: "分割"
+  - from: chunk
+    to: embed
+    label: "意味検索のとき"
+  - from: chunk
+    to: classify
+    label: "任意"
+  - from: embed
+    to: search
+    label: "候補を返す"
+  - from: classify
+    to: search
+    label: "絞り込む"
+  - from: search
+    to: agent
+    label: "倉庫クエリか公式サーバ"
+omitted:
+  - item: "引用の部分文字列検査 grounded"
+    reason: "図は渡し方の流れだけにし、検査の範囲は限界・注意点に残す"
+  - item: "読み込み遅れの freshness と文書の有効期限"
+    reason: "鮮度の2段は判断節と注意点で扱い、変換の依存には入れない"
+  - item: "行アクセスポリシーと推論リージョン"
+    reason: "届ける条件は確認項目に残し、変換の流れとは別にする"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「非構造化データを dbt の DAG に載せるとは」: 対象は倉庫に着地した通話記録、サポートチケット、文書。エージェントが読む単位は引用列を持ったチャンク。chunk は元の行 ID を残す。embed はベクトル列。vector_search はコサイン類似。classify は必須ではない"
+  - "同節の依存図: 生テキスト → staging → chunk → embed と classify → vector_search → 倉庫クエリまたは dbt MCP → エージェント"
+  - "「まとめ」: 必須はソース行への引用列、chunk までの変換、引用を返すなら grounded。意味検索をするときだけ embed を足す。classify は必須にしない"

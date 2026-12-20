@@ -1,0 +1,58 @@
+type: structure
+title: "検証済みが届く範囲"
+message: "証明は中間表現を対象とし、外部関数と環境の前提で範囲が変わる"
+source: "notes/zenn/articles/rattle_20261220.md"
+components:
+  - id: source
+    label: "ソースと契約"
+    meaning: "実装と、満たすべき条件"
+  - id: mir
+    label: "中間表現"
+    meaning: "証明が扱うプログラムの振る舞い"
+  - id: proof
+    label: "証明の検査"
+    meaning: "契約を満たす証明を検査する"
+  - id: binary
+    label: "実行ファイル"
+    meaning: "外部コードが無いときに振る舞いが結び付く成果物"
+  - id: axioms
+    label: "外部関数の契約"
+    meaning: "証明せずに前提として受け入れる条件"
+  - id: env
+    label: "CPUとLinuxのモデル"
+    meaning: "実行時の前提"
+groups:
+  - id: verified
+    label: "証明の対象"
+    members: [mir, proof]
+relationships:
+  - from: source
+    to: mir
+    label: "変換"
+  - from: mir
+    to: proof
+    label: "証明を作る"
+  - from: mir
+    to: binary
+    label: "コード生成"
+  - from: proof
+    to: binary
+    label: "外部コードが無いとき結び付く"
+  - from: axioms
+    to: proof
+    label: "前提"
+  - from: env
+    to: proof
+    label: "実行時の前提"
+omitted:
+  - item: "Bazel、フロントエンド、証明検査処理系の個別の箱"
+    reason: "伝えたいこと（証明が届く範囲）に対して要素が増えすぎるため"
+  - item: "TooSmallの再試行手順"
+    reason: "構造図ではなく具体例で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「構造」のコンポーネント図と、外部コードを含む場合の説明"
+  - "「証明が扱うデータ」の情報モデル"
+  - "「注意点」の境界の表"

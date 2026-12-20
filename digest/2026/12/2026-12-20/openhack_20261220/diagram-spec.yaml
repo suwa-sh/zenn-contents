@@ -1,0 +1,47 @@
+type: structure
+title: "画面の伏せ字と保存ファイルの分かれ方"
+message: "保存した報告書は、画面用の置換を通るか、直接コピーされるかで中身が分かれる"
+source: "notes/zenn/articles/openhack_20261220.md"
+components:
+  - id: saved
+    label: "保存した報告書"
+    meaning: "ディスク上の Markdown 報告書。置換前の本文が残る"
+  - id: settings
+    label: "閲覧時の設定値"
+    meaning: "閲覧時点で保存されている診断設定のパスワードと追加ヘッダーの値"
+  - id: redact
+    label: "画面用の置換"
+    meaning: "長さが4以上の登録値を [redacted] に置き換える"
+  - id: dashboard
+    label: "ダッシュボード"
+    meaning: "置換後の文字列を画面に出す"
+  - id: attach
+    label: "添付するファイル"
+    meaning: "保存した報告書を直接コピーしたファイル。置換を通らない"
+relationships:
+  - from: saved
+    to: redact
+    label: "読み込み"
+  - from: settings
+    to: redact
+    label: "長さ4以上"
+  - from: redact
+    to: dashboard
+    label: "画面用の応答"
+  - from: saved
+    to: attach
+    label: "直接コピー"
+groups: []
+omitted:
+  - item: "ワークスペース内の診断記録ファイル一覧"
+    reason: "画面と添付ファイルの分岐という伝えたいことに関係しないため"
+  - item: "モデル提供者への送信とテレメトリ"
+    reason: "外部送信の話であり、画面と保存ファイルの違いではないため"
+  - item: "Docker コンテナと出口プロキシ"
+    reason: "エージェントの隔離であり、ホスト上の報告書の共有判断ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「コンポーネント図」: report.md を読み、閲覧時の設定値で置換し、画面用の応答へ出す。ファイルの直接コピーは置換を通らない"
+  - "「利用時に確認する伏せ字の範囲」: JavaScript の length が4以上の値だけを置換する"

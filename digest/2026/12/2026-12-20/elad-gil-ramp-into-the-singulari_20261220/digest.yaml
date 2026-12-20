@@ -1,0 +1,64 @@
+source:
+  title: "Elad Gilの「2027年にAIが10倍」を読む。モデルの進歩と現場の間にある二つの遅れ"
+  url: null
+  path: "notes/zenn/articles/elad-gil-ramp-into-the-singulari_20261220.md"
+  primary:
+    - title: "Elad GilによるX記事「AI 10X acceleration in 2027」"
+      url: "https://x.com/i/article/2133660391771426816"
+    - title: "Elad Gilのブログ「AI 10X in 2027」"
+      url: "https://blog.eladgil.com/p/ai-10x-in-2027"
+    - title: "OpenAIによるナビエ–ストークス方程式の研究発表"
+      url: "https://openai.com/index/navier-stokes-solution/"
+    - title: "クレイ数学研究所によるミレニアム懸賞問題の進捗報告"
+      url: "https://www.claymath.org/news/millennium-prize-problems-update/"
+    - title: "AnthropicによるClaude Conjecturesの解説"
+      url: "https://www.anthropic.com/conjectures"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "Gilの「10倍」は加速の言い方で、現場では二つの遅れを測ります。"
+key_points:
+  - claim: "「10倍」は加速の大きさを表す言い方で、比較する指標も基準年もありません。"
+    evidence: "「Gilが予測した「10倍」とは」"
+    status: fact
+  - claim: "理解の遅れは、モデルがある仕事をできるようになってから、現場がその能力を知るまでの時間です。"
+    evidence: "「Gilが予測した「10倍」とは」"
+    status: fact
+  - claim: "導入の遅れは、その能力を知ってから、日々の業務に組み込むまでの時間です。"
+    evidence: "「Gilが予測した「10倍」とは」"
+    status: fact
+  - claim: "年換算の売上は、サービスの直近の利用を1年分に延ばした額です。"
+    evidence: "「年換算の売上と実績を読み分ける」"
+    status: fact
+  - claim: "会計上の売上は、対象期間に計上した額です。"
+    evidence: "「年換算の売上と実績を読み分ける」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "知るまでと初回利用までを別の遅れとして測る"
+    reason_needed: "理解の遅れと導入の遅れを、チームが残す日付の順で示すため"
+example:
+  description: "記事にある架空の記録。4月1日の公開例から4月3日に知るまでが理解の遅れ、4月3日から5月6日の初回利用までが導入の遅れ。"
+  hypothetical: true
+  evidence: "「開発チームで二つの遅れを測るには」"
+applicability:
+  - "AIの進歩予測を自分の仕事に引き寄せるとき"
+  - "新しいモデル能力をチームへ入れるとき"
+  - "企業の成長を売上の数字で読むとき"
+decision_criteria:
+  - "不具合修正で、レビューを通って取り込むまでの時間を数えますか。"
+  - "公開例を知った日と、初めて使った日を分けて残しましたか。"
+  - "継続利用の観察期間を、遅れの日数に含めないようにしましたか。"
+  - "年換算の売上と、会計上の売上を分けて読みましたか。"
+  - "「10倍」は、何を何年の値と比べた数字か確かめましたか。"
+limitations:
+  - "Gilの予測の多くは、外れる見込みです。"
+  - "「10倍」は、何を数えるかで意味が変わります。"
+  - "年換算の売上を翌年の予想に使うと、その後の利用量の変化を見落とします。"
+  - "公開前にモデルが能力を得た日は、社外からは特定しにくいです。"
+unknowns:
+  - "公開前にモデルが能力を得た日"
+  - "市販モデルで一般の利用者がどこまで同じ能力を得るか"
+reviewed: true

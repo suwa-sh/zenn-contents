@@ -1,0 +1,60 @@
+source:
+  title: "Spanner code graphでエージェントの再読込を共有索引にする"
+  url: null
+  path: "notes/zenn/articles/google-cloud-spanner-graph-p3_20261220.md"
+  primary:
+    - title: "Google Cloud Blog（2026-12-19）"
+      url: "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/"
+    - title: "cloudspannerecosystem/spannercg"
+      url: "https://github.com/cloudspannerecosystem/spannercg"
+    - title: "Codelab"
+      url: "https://codelabs.developers.google.com/spannercg-code-graphs-ai-agents"
+    - title: "Issue #25"
+      url: "https://github.com/cloudspannerecosystem/spannercg/issues/25"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "クローンしていない他リポジトリの依存を渡すなら、共有グラフを置けます。"
+key_points:
+  - claim: "共有グラフは、索引したコミットのシンボルと呼出関係です。"
+    evidence: "冒頭および「インスタンスの中身」"
+    status: fact
+  - claim: "基盤側が一度書き、各開発者のエージェントが読みます。"
+    evidence: "「役割の分かれ方」"
+    status: fact
+  - claim: "未コミットの変更は、シンボルと呼出関係に入りません。"
+    evidence: "「索引の入力」"
+    status: fact
+  - claim: "Google Cloud のブログのトークン削減率は、公開リポジトリでの社内比較の上限です。"
+    evidence: "「ブログの数字」"
+    status: fact
+  - claim: "索引が新しいかの表示は、いまの最新コミットとの一致ではありません。"
+    evidence: "「辺の正しさと鮮度」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "共有索引は、索引した1コミットの依存をエージェントへ渡す"
+    reason_needed: "プラットフォームが索引し、エージェントが共有グラフを読む分担を1枚で示すため"
+example:
+  description: "開いている1リポジトリの修正なら、ファイル検索かそのチェックアウトの言語サーバで足りる。"
+  hypothetical: false
+  evidence: "「ファイルを渡すか、依存を渡すか」および「導入前に決めること」"
+applicability:
+  - "クローンしていない複数リポジトリの依存を渡すとき"
+decision_criteria:
+  - "ソース本文を、共有グラフと同じ場所に置きますか。"
+  - "鮮度の責任を基盤側に置きましたか。"
+  - "同じ課題でエージェントのトークンと呼出回数を測りましたか。"
+  - "索引の道具を更新したあと、シンボルが残っているか見ましたか。"
+limitations:
+  - "Google Cloud のブログのトークン削減率は、自組織の目標値にしません。"
+  - "約6,500ファイルへの問い合わせは、一度に2〜4分かかります。Cloud Spanner では測っていません。"
+  - "ある版の試験では、差分の反映が成功してもグラフが空になりました。"
+  - "開いている1リポジトリだけなら、共有側の固定費がそのリポジトリのトークンより先に立ちます。"
+  - "ブログの対象リポジトリ名と試行数は、公開されていません。"
+unknowns:
+  - "ブログの対象リポジトリ名、モデル名、試行数、中央値"
+  - "Cloud Spanner での問い合わせ時間"
+reviewed: true

@@ -1,0 +1,55 @@
+source:
+  title: "Rattleの「検証済み」はどこまで届くのか。関数の契約から実行ファイルまで"
+  url: null
+  path: "notes/zenn/articles/rattle_20261220.md"
+  primary:
+    - title: "Rattle 公式ガイド"
+      url: "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md"
+    - title: "バックエンドの定理"
+      url: "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/README.md"
+    - title: "公式の zlib 実装例"
+      url: "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/README.md"
+    - title: "公式の脅威モデル"
+      url: "https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Rattle（性質を証明できる言語）の結果は、契約と証明の届く範囲を分けて読みます。"
+key_points:
+  - claim: "契約は、関数が満たすべき条件です。ビルド時に検査し、実行時には評価しません。"
+    evidence: "「契約の特徴」"
+    status: fact
+  - claim: "証明が扱うのは中間表現です。外部コード（検証せずに呼ぶコード）が無く、実行機会があり強制終了されないときだけ、実行ファイルと結び付きます。"
+    evidence: "「構造」の「コンポーネント図」"
+    status: fact
+  - claim: "外部コードの条件は、証明せずに受け入れる前提になります。誤った前提はメモリ安全性の保証も損ないます。"
+    evidence: "「証明が扱うデータ」の「情報モデル」と「注意点」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "証明は中間表現を対象とし、外部関数と環境の前提で範囲が変わる"
+    reason_needed: "検証済みが中間表現までか実行ファイルまでかを、境界として1枚で示すため"
+example:
+  description: "この言語の公式例では、圧縮データの展開が成功、入力不正、出力先不足の3結果を返す。成功時に一致するのは、返した長さの先頭だけです。正しい入力なら、展開結果の長さには証明した上限があります。"
+  hypothetical: false
+  evidence: "「利用方法」"
+applicability:
+  - "証明が通った実行ファイルを配備するか決めるとき"
+  - "展開の失敗後にバッファを広げて再試行するか決めるとき"
+decision_criteria:
+  - "仕様が呼び出し側の必要な性質を表していますか。"
+  - "外部コードの条件が実際の振る舞いと一致していますか。"
+  - "証明を省かずに作った実行ファイルが対象ですか。"
+  - "いまの実行ファイルは、検査したビルド構成ですか。"
+  - "再試行の打ち切りは、その長さの上限ですか。"
+limitations:
+  - "コンパイラの実行ファイル自体は検証対象外です。構築過程とリンクしたライブラリを信頼します。"
+  - "ソースから中間表現への変換は信頼します。意図と異なる処理でも、変換後の証明が通ることがあります。"
+  - "スタック不足で途中停止しても、その証明は成り立ちます。処理の完遂や所要時間は別に確認します。"
+  - "信頼できないコードの検証や配備には使いません。監査を受けていない研究プレビューです。"
+  - "記事の構築手順は公開資料に基づき、実行は未確認です。"
+unknowns:
+  - "公式の構築手順を実際に動かした結果"
+reviewed: true

@@ -1,0 +1,65 @@
+source:
+  title: "1Passwordが公表した2026年11月の不正アクセスと取得データの範囲"
+  url: null
+  path: "notes/zenn/articles/password-itmedia-co-jp-2612-p7_20261220.md"
+  primary:
+    - title: "1Password. November 2026 Security Incident: Root Cause（2026-12-17）"
+      url: "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026"
+    - title: "1Password. November 2026 Security Incident: Technical Analysis（2026-12-17）"
+      url: "https://1password.com/blog/security-incident-technical-analysis-nov-2026"
+    - title: "1Password. Update on a security incident involving 1Password’s backend systems（2026-11-25）"
+      url: "https://1password.com/blog/update-on-nov-2026-security-incident"
+    - title: "ITmedia NEWS. 1Password、不正アクセスの調査結果を公表（2026-12-19）"
+      url: "https://www.itmedia.co.jp/news/article/2612/19/2000004207/"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: incident
+  secondary:
+    - governance
+    - decision
+one_liner: "1Passwordの11月事案では、米国環境の一部の台帳の行は出て、保管庫の中身（保管した項目）は出ていません。"
+key_points:
+  - claim: "偽の採用面接から個人端末へ入り、業務用Linux上のGitHubトークンが盗まれました。"
+    evidence: "「1Passwordの11月事案とは」"
+    status: fact
+  - claim: "盗まれたトークンで、レビューを経ないコードが本番のバックエンド1つに載りました。"
+    evidence: "「端末、トークン、リリース」"
+    status: fact
+  - claim: "取得された顧客データは、米国環境の一部のアカウント台帳の行と、ファイルの識別子です。ファイルの名前と中身はありません。"
+    evidence: "「取得されたと公式が書くもの」"
+    status: fact
+  - claim: "公式の結論では、保管庫の中身と、それを解く鍵はダウンロードされていません。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "開発者の資格情報の一覧には、候補者だけでなく、発行済みトークンを持つ従業員も書きます。"
+    evidence: "「採用面接を台帳のどの段に置くか」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "採用面接は、発行済みトークンの手前の段に置く"
+    reason_needed: "入口から本番が読む列までの段を、1枚で示すため"
+example:
+  description: "11月14日に個人端末で課題を完了し、11月17日に盗まれたトークンで取得が始まり、11月19日に本番は24分で戻されました。"
+  hypothetical: false
+  evidence: "「時系列」"
+applicability:
+  - "パスワード管理サービスの事案を読むときです。"
+  - "開発者の資格情報の一覧を設計するときです。"
+  - "採用課題を動かす端末の条件を決めるときです。"
+decision_criteria:
+  - "採用課題を、本番の資格情報から離していますか。"
+  - "安全対策が無い端末を、機微な資源から外していますか。"
+  - "端末の外でも使えるトークンを、資格情報の別の項目にしていますか。"
+  - "本番へ出す変更を、レビュー済みのものに限っていますか。"
+  - "本番が読む顧客データを、保管庫の中身と分けて書いていますか。"
+limitations:
+  - "影響を受けた人数は、公表されていません。"
+  - "依頼した外部企業の検証は、12月17日時点で継続中です。"
+  - "顧客のパスワード変更は、この事案の結論からは導きません。"
+  - "連絡先を使ったなりすましへの注意は残します。"
+  - "居住地が日本でも、米国環境の行なら対象に入ります。"
+unknowns:
+  - "対象人数の整数"
+  - "外部調査の公開報告書"
+  - "11月25日の6桁コードと12月17日の確認コードが同じものか"
+reviewed: true

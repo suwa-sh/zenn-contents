@@ -1,0 +1,60 @@
+source:
+  title: "通話記録とチケットと文書をdbtのDAGに載せる"
+  url: null
+  path: "notes/zenn/articles/dbt-dag-getdbt-unstructured-p4_20261220.md"
+  primary:
+    - title: "Unstructured data is your killer AI feature. Here's why it belongs in your DAG."
+      url: "https://www.getdbt.com/blog/unstructured-data-ai-dag"
+    - title: "dbt-labs/dbt-context-engineering"
+      url: "https://github.com/dbt-labs/dbt-context-engineering"
+    - title: "dbt_context_engineering: modeling the context your AI agents read"
+      url: "https://docs.getdbt.com/blog/dbt-context-engineering"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "エージェント向け文書は引用つきの塊として載せ、使えない文書は別列で外します。"
+key_points:
+  - claim: "エージェントが読む単位は、元への引用を持ち、元の行IDを残した塊です。"
+    evidence: "「非構造化データを dbt の DAG に載せるとは」"
+    status: fact
+  - claim: "意味検索をするときは、分割に加えて埋め込みも必須です。"
+    evidence: "「検索して引用を返す文書の必須ゲート」"
+    status: fact
+  - claim: "分類は塊を絞る前段の条件で、必須の段にはしません。"
+    evidence: "「非構造化データを dbt の DAG に載せるとは」"
+    status: fact
+  - claim: "引用の検査は、引用が元テキストに含まれるかだけを見ます。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "文書の期限切れは、倉庫への取り込みの遅れとは別の列で外します。"
+    evidence: "「検索して引用を返す文書の必須ゲート」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "生テキストは塊になり、検索結果としてエージェントへ渡る"
+    reason_needed: "必須の分割と、任意の分類、渡し先の関係を示すため"
+example:
+  description: "架空の物流デモでは、分類なしだと有用な塊は上位10件に1件で、1位は6トークンの断片だった。分類後は上位10件がすべて有用になった。"
+  hypothetical: false
+  evidence: "「注意点」"
+applicability:
+  - "エージェントが倉庫の文書を検索して引用を返すとき"
+  - "引用を返す文書で、引用の実在をビルド時に検査するとき"
+decision_criteria:
+  - "塊は元の行IDを持っていますか。"
+  - "引用を返すなら、引用の実在を検査していますか。"
+  - "期限切れの文書を検索結果から外す列がありますか。"
+  - "配るのは引用つきの塊か、その検索結果だけですか。"
+  - "通話本文の推論を許可した地域に閉じられますか。"
+limitations:
+  - "引用が元にあれば、質問と無関係でも、期限切れでも、同意撤回のあとでも検査は通ります。"
+  - "分類は再ビルドでラベルが変わり得ます。"
+  - "低数百万行を超えて試験段階の索引に頼る文書は、検索対象にしません。"
+  - "全通話分析の約3000ドルは、本数も単価も示されていません。"
+  - "話者ごとの許可を通話側から倉庫へ載せる手順は示されていません。"
+unknowns:
+  - "BigQueryの接続名が実行時に必須か任意か"
+  - "Redshiftで推論を単一リージョンへ固定できるか"
+reviewed: true

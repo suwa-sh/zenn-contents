@@ -1,0 +1,53 @@
+type: behavior
+title: "二つの遅れを日付で分ける"
+message: "知るまでと初回利用までを別の遅れとして測る"
+source: "notes/zenn/articles/elad-gil-ramp-into-the-singulari_20261220.md"
+components:
+  - id: published
+    label: "公開例が出る"
+    meaning: "同種の作業で、モデルができた公開例が出る"
+  - id: known
+    label: "チームが知る"
+    meaning: "公開例を知り、自社での用途を決める"
+  - id: verified
+    label: "社内で検証する"
+    meaning: "自分たちの過去の作業でも再現できると確認する"
+  - id: first_use
+    label: "通常業務で使う"
+    meaning: "担当者が通常の作業で使い始める"
+  - id: continued
+    label: "継続利用を確かめる"
+    meaning: "あらかじめ決めた期間の継続利用を確認する"
+relationships:
+  - from: published
+    to: known
+    label: "理解の遅れ"
+  - from: known
+    to: verified
+    label: "検証する"
+  - from: verified
+    to: first_use
+    label: "初回利用"
+  - from: first_use
+    to: continued
+    label: "観察期間"
+groups:
+  - id: adoption
+    label: "導入の遅れ"
+    members: [known, verified, first_use]
+omitted:
+  - item: "99%、1%、0.0001%の使い方のたとえ"
+    reason: "利用の深さのたとえであり、チームが測る日付の順には必須でない"
+  - item: "年換算売上と会計上の売上の表"
+    reason: "企業の数字の読み分けであり、二つの遅れの測り方とは別の判断"
+  - item: "ナビエ–ストークス方程式とHugging Faceの事例"
+    reason: "候補を探す速さと確かめる速さの例であり、図の1メッセージから外す"
+  - item: "強い再帰的自己改善の四条件"
+    reason: "モデル開発の加速条件であり、現場の遅れの測定とは別"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Gilが予測した「10倍」とは」の理解の遅れと導入の遅れ"
+  - "「開発チームで二つの遅れを測るには」の架空の記録"
+  - "「まとめ」の、公開例を知った日、社内で検証した日、通常業務で初めて使った日、継続利用を確かめた日"

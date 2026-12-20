@@ -1,0 +1,47 @@
+type: behavior
+title: "週合計が伸びたときの読み方"
+message: "週合計の伸びを、本数と中央値と上位の集中に分けてから次の30本を決める"
+source: "notes/zenn/articles/levoshin-how-to-grow-on-x_20261220.md"
+components:
+  - id: weekly
+    label: "週合計が伸びた"
+    meaning: "週の表示数の合計が大きく増えた時点"
+  - id: split
+    label: "本数と中央値を並べる"
+    meaning: "投稿本数と、いつもの1本の表示数を週合計と分ける"
+  - id: median
+    label: "中央値の伸びを見る"
+    meaning: "中央にある投稿の表示数がどれだけ伸びたかを見る"
+  - id: top
+    label: "上位の集中を見る"
+    meaning: "上位の数本が合計のどれだけを占めるかを見る"
+  - id: goal
+    label: "表示かフォローかを決める"
+    meaning: "次に増やしたい指標を決め、読み直す投稿を選ぶ"
+relationships:
+  - from: weekly
+    to: split
+    label: "まず分ける"
+  - from: split
+    to: median
+    label: "いつもの1本"
+  - from: median
+    to: top
+    label: "伸びが小さいとき"
+  - from: top
+    to: goal
+    label: "読み直す投稿を選ぶ"
+groups: []
+omitted:
+  - item: "おすすめ欄の候補並べ、48時間、2時間の引き上げ、同じ著者の係数"
+    reason: "週合計の読み方という一つのメッセージに直接関係しないため"
+  - item: "収益申請の50万表示と報酬対象の表示"
+    reason: "次の題材を決める流れとは別の判定のため"
+  - item: "4行の自己紹介と国別の図の表示数"
+    reason: "具体例の節に残し、図は判断の順序だけにするため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「まとめ」"
+  - "「週合計が約2,000倍になった内訳」>「いつもの1本と週全体を分ける」"

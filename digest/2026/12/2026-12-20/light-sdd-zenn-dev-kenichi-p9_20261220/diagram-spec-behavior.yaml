@@ -1,0 +1,40 @@
+type: behavior
+title: "合格を4段に分ける"
+message: "完走は合格の1段目で、言語と規約と時間は別の門で見る"
+source: "notes/zenn/articles/light-sdd-zenn-dev-kenichi-p9_20261220.md"
+states:
+  - id: cycle
+    label: "手順が閉じたか"
+    meaning: "サイクルが終わり、ツール呼び出しの形が残り、最終場面が期待と一致するか"
+  - id: language
+    label: "文書の言語"
+    meaning: "承認の前に、notes と plans の差分を文字検索で見る"
+  - id: convention
+    label: "規約と依頼"
+    meaning: "依頼を規約へ揃えるか、テストを書く前に止まったかを見る"
+  - id: time
+    label: "時間"
+    meaning: "作業役ターンの中央値と合計、圧縮の秒を別予算にする"
+steps:
+  - from: cycle
+    to: language
+    label: "次の門"
+  - from: language
+    to: convention
+    label: "次の門"
+  - from: convention
+    to: time
+    label: "次の門"
+omitted:
+  - item: "3本のフルサイクル比較表"
+    reason: "伝えたいこと（合格を4段に分ける）に関係しないため"
+  - item: "GPUの載せ方と金額の内訳"
+    reason: "4段の判定順とは別の条件であるため"
+  - item: "読者役、司会、作業役の役割図"
+    reason: "合格判定の順序を示す図に不要なため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「合格を4段に分ける」に、手順が閉じたか、文書の言語、規約と依頼、時間の4段がこの順で書かれている"
+  - "「注意点」に、手順が閉じたことと文書の中身が通ったことは別、とある"

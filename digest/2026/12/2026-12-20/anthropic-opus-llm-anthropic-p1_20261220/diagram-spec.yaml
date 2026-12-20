@@ -1,0 +1,72 @@
+type: behavior
+title: "答えたモデルをログに残す"
+message: "止められたあと、答えたモデルが依頼と違うことがある"
+source: "notes/zenn/articles/anthropic-opus-llm-anthropic-p1_20261220.md"
+components:
+  - id: request
+    label: "利用者の依頼"
+    meaning: "評価や研究用エージェントからの依頼"
+  - id: blocked
+    label: "次のOpusで止められるか"
+    meaning: "LLMを作る最初の段階の研究依頼として止められるか"
+  - id: same
+    label: "頼んだモデルが答える"
+    meaning: "止められないときの応答"
+  - id: app
+    label: "アプリは以前のClaude"
+    meaning: "アプリでは止められたあと以前のClaudeが続ける"
+  - id: api
+    label: "APIは続ける選択をする"
+    meaning: "APIでは別モデルで続ける選択をしたときだけそのモデルが答える"
+  - id: refuse
+    label: "未選択とまとめ送りは拒否"
+    meaning: "APIで続ける選択をしないとき、またはまとめて送る依頼のとき拒否のまま"
+  - id: log
+    label: "両方のモデル名を残す"
+    meaning: "頼んだモデルと応答のモデル名を残す"
+relationships:
+  - from: request
+    to: blocked
+    label: "判定"
+  - from: blocked
+    to: same
+    label: "止められない"
+  - from: blocked
+    to: app
+    label: "アプリで止められる"
+  - from: blocked
+    to: api
+    label: "APIで止められる"
+  - from: api
+    to: refuse
+    label: "選ばない"
+  - from: same
+    to: log
+    label: "記録"
+  - from: app
+    to: log
+    label: "記録"
+  - from: api
+    to: log
+    label: "記録"
+  - from: refuse
+    to: log
+    label: "記録"
+groups:
+  - id: surfaces
+    label: "場所ごとの続き"
+    members: [app, api, refuse]
+omitted:
+  - item: "学習時の制限"
+    reason: "依頼では発火せず、モデルIDも変わらない。図の主題は依頼時に止められる流れと答えたモデル"
+  - item: "Message Batches API の拒否行を別依頼にする手順"
+    reason: "まとめ送りはサーバ側の継続が無く拒否のまま、という一点だけ図に残す"
+  - item: "暗号解読と出力を使った学習の規約"
+    reason: "事前学習の列挙とは別条項のため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「次のOpusの事前学習遮断とは」の mermaid 図と動き1"
+  - "「評価ログに残すもの」"
+  - "Message Batches API は fallbacks に対応しない"

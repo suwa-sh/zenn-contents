@@ -1,0 +1,58 @@
+source:
+  title: "OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い"
+  url: null
+  path: "notes/zenn/articles/openhack_20261220.md"
+  primary:
+    - title: "OpenHack 公開ソース（2026年12月20日時点）"
+      url: "https://github.com/openhackai/OpenHack/tree/e85cfd17236d23b874cdff266553723b3b093b98"
+    - title: "報告書の読み込みと画面への応答"
+      url: "https://github.com/openhackai/OpenHack/blob/e85cfd17236d23b874cdff266553723b3b093b98/src/harnesses/pentest/pentests.ts#L398-L405"
+    - title: "実行履歴の表示と文字列の置換"
+      url: "https://github.com/openhackai/OpenHack/blob/e85cfd17236d23b874cdff266553723b3b093b98/src/harnesses/pentest/activity.ts#L25-L32"
+  retrieved_at: "2026-12-21"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+one_liner: "診断ソフトOpenHackは、登録した長さ4以上の値だけ画面で伏せます。保存した報告書には秘密が残ります。"
+key_points:
+  - claim: "画面は保存した報告書を読み、閲覧時点で登録した値で伏せます。添付するファイルはこの置換を通りません。"
+    evidence: "「コンポーネント図」"
+    status: fact
+  - claim: "伏せるのは、長さが4以上のパスワードと追加したHTTPヘッダーの値だけです。"
+    evidence: "「利用時に確認する伏せ字の範囲」"
+    status: fact
+  - claim: "診断の設定から以前のパスワードが外れると、過去の報告書に残った値は画面で伏せられなくなることがあります。"
+    evidence: "「コンポーネント図」"
+    status: fact
+  - claim: "担当者は、診断設定の原本を共有対象から外します。"
+    evidence: "「情報モデル」"
+    status: fact
+  - claim: "診断で見つかった問題の詳細を出す画面は、報告書の伏せ字処理を使いません。"
+    evidence: "「情報モデル」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "保存した報告書は、画面用の置換を通るか、直接コピーされるかで中身が分かれる"
+    reason_needed: "画面の伏せ字と添付ファイルの違いを、1枚の分岐で示すため"
+example:
+  description: "架空の値。パスワード demo7 は画面で伏せられ、abc は残り、未登録の customer=sample も残る。"
+  hypothetical: false
+  evidence: "「利用時に確認する伏せ字の範囲」"
+applicability:
+  - "画面の伏せ字を見て報告書を共有してよいか決めるとき"
+  - "診断の記録の保存先とバックアップ範囲を決めるとき"
+decision_criteria:
+  - "添付するファイルを開いて中身を読みましたか。"
+  - "登録した値が4文字以上か確かめましたか。"
+  - "診断設定の原本を共有から外しましたか。"
+  - "保存先の閲覧権限を確認しましたか。"
+  - "共有する文書のテスト用の値と顧客名を架空にしましたか。"
+limitations:
+  - "対象は2026年12月20日時点の公開ソースです。実機での動作は未確認です。"
+  - "置換は登録値との一致だけを見ます。未登録の顧客名などは画面にもファイルにも残ります。"
+  - "コンテナで隔離しても、ホスト上の報告書を誰が読めるかは保存先の権限で決まります。"
+
+unknowns:
+  - "実機での動作"
+reviewed: true
