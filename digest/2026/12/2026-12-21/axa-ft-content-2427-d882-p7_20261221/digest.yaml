@@ -1,0 +1,62 @@
+source:
+  title: "AXAのCEOが語った中国製モデルの利用とデータ保管"
+  url: null
+  path: "notes/zenn/articles/axa-ft-content-2427-d882-p7_20261221.md"
+  primary:
+    - title: "Financial Times, Axa chief says using Chinese AI is ‘unavoidable’"
+      url: "https://www.ft.com/content/c95a7bdb-4f0d-4bc4-a3bb-4d0b9cf41b2e"
+    - title: "Microsoft Learn, Foundry Models sold by Azure"
+      url: "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure"
+    - title: "DeepSeek プライバシーポリシー"
+      url: "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
+    - title: "AXA, Being a shareholder"
+      url: "https://www.axa.com/en/investor/being-a-shareholder"
+  retrieved_at: "2026-12-22"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "AXAのCEOは、中国製モデルを今は使わず、利用とデータ保管を分けて語りました。"
+key_points:
+  - claim: "AXAのCEOは、中国で開発されたモデルを今は使っていないと答えました。"
+    evidence: "冒頭 / 「AXAのThomas Buberl氏が語った中国製モデルとデータ保管とは」"
+    status: fact
+  - claim: "アルゴリズムと保管を分けられるとき、その道を開くことは避けられなくなる、とも述べました。根拠は、Microsoftの画面にDeepSeekが載ることです。"
+    evidence: "「AXAのThomas Buberl氏が語った中国製モデルとデータ保管とは」"
+    status: fact
+  - claim: "本人は、どのアルゴリズムを使うかと、データをどこに置くかを分けました。"
+    evidence: "「AXAのThomas Buberl氏が語った中国製モデルとデータ保管とは」"
+    status: fact
+  - claim: "同じモデルでも、公式API、Azureが売る一覧、欧州での自己ホストは、許可を別々に書きます。"
+    evidence: "「同じ重みが届く三つの経路」"
+    status: interpretation
+  - claim: "許可の一行には、どの国の法か、どのデータか、何の処理か、誰が動かすか、どこに置くか、学習に使うかを書きます。"
+    evidence: "「地域、データ区分、処理ごとに列を書く」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "利用と保管を分け、同じモデルの届く経路ごとに一行にする"
+    reason_needed: "問いの分割と、三経路を別行にする関係を1枚で示すため"
+example:
+  description: "英国の請求では、示談の経路と法的手続の費用を比べる処理を、機械学習70%で行うと述べました。"
+  hypothetical: false
+  evidence: "「AXAのThomas Buberl氏が語った中国製モデルとデータ保管とは」"
+applicability:
+  - "保険の顧客データでモデルを選ぶときです。"
+  - "Microsoftの画面に載るモデルの許可を決めるときです。"
+  - "届く経路が複数あるモデルを許可するときです。"
+decision_criteria:
+  - "アルゴリズムと置き場所を、別の欄に書いていますか。"
+  - "公式APIとAzureと自己ホストを分けていますか。"
+  - "書いていない許可を、未許可にしていますか。"
+  - "置き場所と学習の扱いを、同じ一行に書いていますか。"
+limitations:
+  - "Microsoftの画面がFoundryかCopilotかは不明です。"
+  - "英国の70%は口頭の例です。対象はAXAのAI全般で、母数は不明です。"
+  - "AI利益の5億から7億ユーロは期待値です。"
+  - "健康データは国の外に出せない、は本人の要約です。条文は条件付きの移転を書いています。"
+unknowns:
+  - "本人の latest application が Foundry か Copilot か"
+  - "本人が言った Kimi と Kimi-K2-Instruct が同一か"
+  - "英国の機械学習70%の母数"
+reviewed: true

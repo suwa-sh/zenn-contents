@@ -1,0 +1,63 @@
+source:
+  title: "エージェント言及の求人は提示年収が高い。等級に写す前に単位を分ける"
+  url: null
+  path: "notes/zenn/articles/ft-content-c8957bce-be5-fad-p1_20261221.md"
+  primary:
+    - title: "Financial Times, Clara Murray, How AI is warping the job market for software developers"
+      url: "https://www.ft.com/content/c8957bce-8be5-4fad-8567-1c4384f098da"
+    - title: "Brynjolfsson, Chandar, Chen, Canaries in the Coal Mine?"
+      url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"
+    - title: "Jack Kennedy, Indeed Hiring Lab, 2026-09-17"
+      url: "https://hiringlab.indeed.com/2026/09/17/ai-exposure-isnt-squeezing-advertised-pay-in-the-us-its-boosting-it/"
+    - title: "Stack Overflow Developer Survey 2026, AISelect"
+      url: "https://survey.stackoverflow.co/2026/ai/data/ai-select"
+  retrieved_at: "2026-12-22"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "提示年収は等級に入れず、着手前の終わりの文面と、受け取るか戻すかの署名を見ます。"
+key_points:
+  - claim: "英国シニア求人では、作業を任せるAIに言及した広告の提示年収の中央値が、言及なしより57%高いです。"
+    evidence: "「エージェントに関わる報酬とは」"
+    status: fact
+  - claim: "57%は、給与を書いた求人広告の中央値どうしの比です。個人の給与台帳ではありません。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "言及とは別の露出分けです。給与台帳の調整は主に若い人の採用減で、基本給には出ていません。"
+    evidence: "「在職者の基本給」「報道と給与台帳の範囲」"
+    status: fact
+  - claim: "等級で見るのは、着手前に書いた終わりの文面と、成果を受け取るか戻すかの署名です。"
+    evidence: "「等級に置く単位」"
+    status: interpretation
+  - claim: "チャットも委任も含む起動回数、戻した回数、ライセンス枠の有無、求人の言及は、技能の点にしません。"
+    evidence: "「等級に置く単位」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "報道の三つの数字は等級の点数にせず、完了条件と署名を単位にする"
+    reason_needed: "三つの報道の主語と、等級に置く単位が別であることを1枚で示すため"
+example:
+  description: "等級への置き方。57%を個人の技能の値段にする案と、チャットも委任も含む起動回数は採らず、着手前の終わりの文面を採用する。"
+  hypothetical: false
+  evidence: "「等級に置く単位」"
+applicability:
+  - "AIに作業を任せる前提で等級表を設計するとき"
+  - "求人の提示年収を技能の値段に写しそうなとき"
+decision_criteria:
+  - "57%を給与の段階の係数にしていませんか。"
+  - "チャットも委任も含む起動回数を点にしていませんか。"
+  - "ライセンス枠の有無を技能の点にしていませんか。"
+  - "着手前に終わりの文面を書いていますか。"
+  - "受け取るか戻すかの署名を残していますか。"
+limitations:
+  - "金額と割合は、Financial Timesの全文ではなく抜粋と二次媒体から取っています。"
+  - "言及を数えた語の一覧、標本数、基本給か総報酬かは公開されていません。"
+  - "終わりの文面を点にした現場実験は、この記事には含まれていません。"
+  - "職種と企業と給与開示を揃えても、言及の上乗せが残ったら見直します。"
+  - "ライセンス枠で分けた、エージェント利用者と非利用者の基本給が出たら見直します。"
+unknowns:
+  - "Indeedが求人の言及を数えた語の辞書"
+  - "職種、勤務地、企業を固定したあとも57%が残るか"
+  - "席の有無を分けた、エージェント利用者と非利用者の基本給"
+reviewed: true

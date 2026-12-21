@@ -1,0 +1,51 @@
+type: structure
+title: "報道の数字と等級の単位"
+message: "報道の三つの数字は等級の点数にせず、完了条件と署名を単位にする"
+source: "notes/zenn/articles/ft-content-c8957bce-be5-fad-p1_20261221.md"
+components:
+  - id: posted
+    label: "提示年収"
+    meaning: "技術に言及した求人広告の提示年収の中央値"
+  - id: proof
+    label: "使い方の発言"
+    meaning: "使い方を証明できる人についての採用担当と求職者の発言"
+  - id: builders
+    label: "作る職務の報酬"
+    meaning: "大手向けにエージェントを作るシニアの年間報酬"
+  - id: criteria
+    label: "完了条件"
+    meaning: "委任の前に書いた、何をもって完了とするかの文面"
+  - id: signature
+    label: "受諾か差戻し"
+    meaning: "その文面への受諾か差戻しかの署名"
+groups:
+  - id: reported
+    label: "報道の三つの主語"
+    members: [posted, proof, builders]
+  - id: grade
+    label: "等級の単位"
+    members: [criteria, signature]
+relationships:
+  - from: posted
+    to: criteria
+    label: "等級に写さない"
+  - from: proof
+    to: criteria
+    label: "等級に写さない"
+  - from: builders
+    to: criteria
+    label: "等級に写さない"
+omitted:
+  - item: "在職者の基本給と若年の採用減"
+    reason: "伝えたいこと（報道の数字と等級の単位を分ける）に直接は関係しないため"
+  - item: "席とモデル予算"
+    reason: "等級の前提であり、図の単位そのものではないため"
+  - item: "利用回数と差戻し回数"
+    reason: "採らない置き方であり、採用する単位の対比に絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「エージェントに関わる報酬とは」: 提示年収、使い方の証明、作る職務の三つの主語"
+  - "「等級に置く単位」: 57%は写さない。単位は着手前の完了条件と受諾か差戻しかの署名"
+  - "「等級表への書き方」: 57%などは採用市場の報道として扱い、個人の号俸表の係数にはしない"

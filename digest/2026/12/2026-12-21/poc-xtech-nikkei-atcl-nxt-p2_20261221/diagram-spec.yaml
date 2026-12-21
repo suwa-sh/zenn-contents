@@ -1,0 +1,54 @@
+type: structure
+title: "入口で探索と受入を分ける"
+message: "試験のあと、探索メモと本稼働の受入基準を別の文書にする"
+source: "notes/zenn/articles/poc-xtech-nikkei-atcl-nxt-p2_20261221.md"
+components:
+  - id: current
+    label: "現行の部署業務"
+    meaning: "すでに仕事が回っている部署の手順"
+  - id: trial
+    label: "試験と個人利用"
+    meaning: "生成AIの試験や個人の利用。部署の置き換えとは別"
+  - id: explore
+    label: "探索メモ"
+    meaning: "置き換える作業、残す作業、エージェントが要るかを書く"
+  - id: accept
+    label: "本稼働の受入基準"
+    meaning: "精度、監査、権限、費用、停止、対象を書く別紙"
+  - id: stopper
+    label: "止める判断の名前"
+    meaning: "部署に組み込むかを分ける時点で書く役割。受入基準にも残す"
+groups:
+  - id: docs
+    label: "入口の2枚"
+    members: [explore, accept]
+relationships:
+  - from: current
+    to: trial
+    label: "試す"
+  - from: trial
+    to: explore
+    label: "部署に入れるか書く"
+  - from: trial
+    to: stopper
+    label: "名前を書く"
+  - from: explore
+    to: accept
+    label: "別紙にする"
+  - from: accept
+    to: stopper
+    label: "同じ名前を残す"
+omitted:
+  - item: "精度、監査、権限、費用の4箱"
+    reason: "伝えたいことは文書を2枚に分けることであり、4箱の中身は受入基準のラベルに含める"
+  - item: "調査の数値表"
+    reason: "判断に使う分かれ方は本文に残し、図は入口の文書だけにする"
+  - item: "業務評価項目の3分類"
+    reason: "会員限定で未読のため図にしない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「既存業務が成立している大企業の万年PoCとは」の表と企画書の例"
+  - "「入口の文書を2枚に分ける」の探索メモと本稼働の受入基準"
+  - "図の説明にある「止める人を書く」"

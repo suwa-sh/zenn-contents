@@ -1,0 +1,58 @@
+type: structure
+title: "切替の完了と機能の適合は別"
+message: "移行完了は切替の完了であり、機能の基準適合は後から揃うことがある"
+source: "notes/zenn/articles/xtech-nikkei-atcl-nxt-column-p4_20261221.md"
+components:
+  - id: systems
+    label: "対象システム 34366"
+    meaning: "20の基幹業務のシステム件数。2026年3月末時点"
+  - id: done
+    label: "切替済み 24353"
+    meaning: "公式の移行完了。標準準拠システムへの切替を完了した件数。70.9%"
+  - id: hold
+    label: "未完了 10013"
+    meaning: "公式の特定移行支援。移行完了から差し引く側。29.1%"
+  - id: later
+    label: "後から揃える段階"
+    meaning: "公式の経過措置。移行完了の側に載ることがある。全件ではない"
+  - id: fitNow
+    label: "データとつなぎは先"
+    meaning: "経過措置の要件。データ要件と連携要件は機能より先に適合する"
+  - id: reiwa10
+    label: "機能は令和10年度末まで"
+    meaning: "経過措置で遅らせられる機能の基準適合期限"
+groups:
+  - id: official
+    label: "切替済みと未完了"
+    members: [done, hold]
+relationships:
+  - from: systems
+    to: done
+    label: "切替完了"
+  - from: systems
+    to: hold
+    label: "未完了側"
+  - from: done
+    to: later
+    label: "一部が入る"
+  - from: later
+    to: fitNow
+    label: "先に揃える"
+  - from: later
+    to: reiwa10
+    label: "期限"
+omitted:
+  - item: "ガバメントクラウド利用率"
+    reason: "移行完了24353件の内訳ではないため"
+  - item: "標準仕様書の6要件の一覧"
+    reason: "伝えたいこと（切替と適合の二段）に関係しないため"
+  - item: "西東京市の不具合表"
+    reason: "具体例の節で扱うため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "冒頭: 対象34366、移行完了24353（70.9%）、特定移行支援10013（29.1%）"
+  - "「地方公共団体情報システムの標準化とは」: 経過措置は移行完了を前提に一部機能の移行後実装を認める。データと連携は先に適合。機能は令和10年度末まで"
+  - "図の注: 経過措置は移行完了の側に載る段階。24353件のすべてが経過措置付きという意味ではない"
+  - "「移行完了と、機能が基準に揃う時点」: 移行完了は切替工程の完了"

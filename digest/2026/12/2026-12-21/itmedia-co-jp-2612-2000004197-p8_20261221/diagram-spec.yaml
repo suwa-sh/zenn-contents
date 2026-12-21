@@ -1,0 +1,65 @@
+type: structure
+title: "失効日は3つの条件で分かれる"
+message: "対象証明書は、発行経路と再発行または更新発行と重大な影響の確認で3つの日に分かれる"
+source: "notes/zenn/articles/itmedia-co-jp-2612-2000004197-p8_20261221.md"
+components:
+  - id: pool
+    label: "対象の証明書"
+    meaning: "2026年11月5日23時より前に発行された有効なサーバ証明書"
+  - id: acme
+    label: "ACME対応版"
+    meaning: "ACMEで発行する経路の失効対象すべて"
+  - id: replaced
+    label: "19日9時日本時間に再発行または更新発行済み"
+    meaning: "従来版のうち、2026年12月19日9時日本時間時点で再発行または更新発行が完了していたもの"
+  - id: pending
+    label: "その時点では未完了"
+    meaning: "従来版のうち、19日9時日本時間時点で再発行または更新発行が完了していなかったもの"
+  - id: d19
+    label: "12月19日 完了"
+    meaning: "JPRSが完了と告知した失効"
+  - id: d22
+    label: "12月22日 予定"
+    meaning: "19日に失効しなかったもののうち、JPRSが重大な影響を確認できなかったもの"
+  - id: d26
+    label: "12月26日 予定"
+    meaning: "19日に失効しなかったもののうち、JPRSが重大な影響を確認したもの"
+relationships:
+  - from: pool
+    to: acme
+    label: "発行経路"
+  - from: pool
+    to: replaced
+    label: "従来版"
+  - from: pool
+    to: pending
+    label: "従来版"
+  - from: acme
+    to: d19
+    label: "すべて"
+  - from: replaced
+    to: d19
+    label: "再発行または更新発行済み"
+  - from: pending
+    to: d22
+    label: "重大な影響を確認できず"
+  - from: pending
+    to: d26
+    label: "重大な影響を確認"
+groups:
+  - id: jprs
+    label: "JPRSの顧客向け予定"
+    members: [d19, d22, d26]
+omitted:
+  - item: "セコムトラストシステムズの26日までの延期集合"
+    reason: "伝えたいことはJPRSの顧客向け3日の分かれ方であり、セコムの終端は本文の確認項目に残す"
+  - item: "件数表の15,110など"
+    reason: "判断に使う件数は核心ポイントに残し、図は日付の分かれ方だけにする"
+  - item: "ARIによる自動更新"
+    reason: "失効日の分かれ方には関係しない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「サーバ証明書の一斉失効とは」の日程表と分かれ方の図"
+  - "「自分の証明書はどの日に入るか」"

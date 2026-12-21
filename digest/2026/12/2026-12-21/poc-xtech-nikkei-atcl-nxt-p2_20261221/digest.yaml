@@ -1,0 +1,58 @@
+source:
+  title: "既存業務が回る大企業でAIエージェントのPoCを本稼働の手前で分ける"
+  url: null
+  path: "notes/zenn/articles/poc-xtech-nikkei-atcl-nxt-p2_20261221.md"
+  primary:
+    - title: "日経クロステック「AIエージェント開発が『万年PoC』止まり、本格運用に進めるにはどうするか」"
+      url: "https://xtech.nikkei.com/atcl/nxt/column/18/03553/120800006/"
+    - title: "フォーティエンスコンサルティング、書籍情報"
+      url: "https://www.fortience.com/insight/books/260325/"
+    - title: "日経BOOKプラス、書誌と目次"
+      url: "https://bookplus.nikkei.com/atcl/catalog/26/03/12/02520/"
+    - title: "IPA『DX動向2025』"
+      url: "https://www.ipa.go.jp/digital/chousa/dx-trend/dx-trend-2025.html"
+  retrieved_at: "2026-12-22"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "仕事が回る大企業では、PoC開始時に部署の仕事の置き換えと本稼働の受入を分けます。"
+key_points:
+  - claim: "部分適用とチャットと研修は、部署の仕事の置き換えとは別です。"
+    evidence: "「既存業務が成立している大企業の万年PoCとは」の表"
+    status: fact
+  - claim: "PoCのゴールは、業務の中で事業成果が出ることです。"
+    evidence: "「既存業務が成立している大企業の万年PoCとは」"
+    status: fact
+  - claim: "探索メモには、置き換える作業、残す作業、エージェントが要るかを書きます。"
+    evidence: "「入口の文書を2枚に分ける」の探索メモ"
+    status: interpretation
+  - claim: "受入基準は別紙にし、PoCの合格条件にしません。"
+    evidence: "「入口の文書を2枚に分ける」の本稼働の受入基準"
+    status: interpretation
+  - claim: "別紙の精度は100%を前提にせず、人の確認を残す範囲を書きます。"
+    evidence: "「本稼働の受入基準」の精度の欄"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "試験のあと、探索メモと本稼働の受入基準を別の文書にする"
+    reason_needed: "入口で分ける2枚と、止める判断の名前の位置を1枚で示すため"
+example:
+  description: "企画書を5分で100本作れても、企画会議が週1回なら、会議と人の確認が新しい詰まりになる。"
+  hypothetical: false
+  evidence: "「既存業務が成立している大企業の万年PoCとは」"
+applicability:
+  - "既存業務が回っている大企業のとき"
+  - "部署の仕事を置き換えるか決めるとき"
+decision_criteria:
+  - "置き換える部署の作業はありますか。"
+  - "残す作業を、探索メモに書きましたか。"
+  - "置き換える作業にエージェントは要りますか。"
+  - "受入基準をPoCの合格条件にしていませんか。"
+  - "止める人の名前を書きましたか。"
+limitations:
+  - "業務評価項目の3分類の中身は、会員限定のため元記事にありません。"
+  - "文書を2枚に分けても、本稼働へ進む割合が上がる測定はありません。"
+unknowns:
+  - "業務評価項目の3分類の中身"
+reviewed: true

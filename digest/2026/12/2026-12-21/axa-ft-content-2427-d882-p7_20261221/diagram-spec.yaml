@@ -1,0 +1,60 @@
+type: structure
+title: "利用と保管を分け、経路ごとに一行にする"
+message: "同じ重みでも、届く経路ごとに保管と学習利用が違う"
+source: "notes/zenn/articles/axa-ft-content-2427-d882-p7_20261221.md"
+components:
+  - id: algo
+    label: "アルゴリズム"
+    meaning: "どのモデルを使うか"
+  - id: store
+    label: "データ保管"
+    meaning: "データがどこに留まるか"
+  - id: api
+    label: "公式API"
+    meaning: "中国の事業者が運営する公式サービス"
+  - id: azure
+    label: "Azureのカタログ"
+    meaning: "Azureがホストして売る一覧"
+  - id: selfhost
+    label: "欧州の自己ホスト"
+    meaning: "公開された重みを欧州の計算で動かす"
+  - id: rule
+    label: "規則の一行"
+    meaning: "地域、データ区分、処理、運営者、配置、学習を同じ行に書く"
+groups:
+  - id: questions
+    label: "分ける二つの問い"
+    members: [algo, store]
+  - id: paths
+    label: "同じ重みが届く経路"
+    members: [api, azure, selfhost]
+relationships:
+  - from: algo
+    to: rule
+    label: "分けて書く"
+  - from: store
+    to: rule
+    label: "分けて書く"
+  - from: api
+    to: rule
+    label: "別の行"
+  - from: azure
+    to: rule
+    label: "別の行"
+  - from: selfhost
+    to: rule
+    label: "別の行"
+omitted:
+  - item: "英国の機械学習70%とドイツの保険の例"
+    reason: "中国製モデルの適用範囲としては語られていないため"
+  - item: "5億から7億ユーロ"
+    reason: "列の採否の根拠にしない期待値であるため"
+  - item: "健康データの条文の細部"
+    reason: "伝えたいこと（利用と保管の分割と経路の別行）に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「AXAのThomas Buberl氏が語った中国製モデルとデータ保管とは」: どのアルゴリズムを使うか。どのデータ保管場所を使うか。"
+  - "「同じ重みが届く三つの経路」: 公式API、Azureがホストし運営するカタログ、欧州での自己ホスト"
+  - "「地域、データ区分、処理ごとに列を書く」: 規則は組み合わせごとに列を同じ一行へ書く"
