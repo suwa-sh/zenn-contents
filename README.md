@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (810)
+## Articles: 下書き (812)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-21 | [📊 エージェント言及の求人は提示年収が高い。等級に写す前に単位を分ける](articles/ft-content-c8957bce-be5-fad-p1_20261221.md) | AI, AIAgent, Career |
+| 2026-12-21 | [🧭 既存業務が回る大企業でAIエージェントのPoCを本稼働の手前で分ける](articles/poc-xtech-nikkei-atcl-nxt-p2_20261221.md) | AIAgent, Enterprise, DX, Governance |
 | 2026-12-20 | [🛡️ 次のOpusではLLM事前学習の研究が別モデルへ落ちる](articles/anthropic-opus-llm-anthropic-p1_20261220.md) | Claude, LLM, API |
 | 2026-12-20 | [📦 通話記録とチケットと文書をdbtのDAGに載せる](articles/dbt-dag-getdbt-unstructured-p4_20261220.md) | dbt, RAG, Snowflake, BigQuery |
 | 2026-12-20 | [⏱️ Elad Gilの「2027年にAIが10倍」を読む。モデルの進歩と現場の間にある二つの遅れ](articles/elad-gil-ramp-into-the-singulari_20261220.md) | AI, AIAgent, Claude, OpenAI |
