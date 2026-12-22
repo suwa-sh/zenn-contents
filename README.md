@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (817)
+## Articles: 下書き (816)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -24,7 +24,6 @@
 | 2026-12-20 | [🕸️ Spanner code graphでエージェントの再読込を共有索引にする](articles/google-cloud-spanner-graph-p3_20261220.md) | GoogleCloud, Spanner, MCP, AIAgent |
 | 2026-12-20 | [📊 Xで週の表示数が約2,000倍になったとき、投稿の中央値はどう動いたか](articles/levoshin-how-to-grow-on-x_20261220.md) | X, Algorithm, DataAnalysis, MachineLearning |
 | 2026-12-20 | [🎤 GPT-Live-1.2の通話で、見ていた画面はどこまで残るか](articles/openai-gpt-live-1-2-openai-p2_20261220.md) | OpenAI, ChatGPT, API, WebRTC |
-| 2026-12-20 | [🔎 OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い](articles/openhack_20261220.md) | OpenHack, Security, Docker, TypeScript, AI |
 | 2026-12-20 | [🔐 1Passwordが公表した2026年11月の不正アクセスと取得データの範囲](articles/password-itmedia-co-jp-2612-p7_20261220.md) | Security, GitHub, OAuth |
 | 2026-12-20 | [🔍 Rattleの「検証済み」はどこまで届くのか。関数の契約から実行ファイルまで](articles/rattle_20261220.md) | Rattle, FormalVerification, Compiler, Linux |
 | 2026-12-20 | [🏭 ソフトウェアファクトリーの設計を「通知は5件まで」から考える](articles/software-factories-lauren-tan_20261220.md) | AI, Testing, TypeScript, CI |
@@ -829,10 +828,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (218)
+## Articles: 公開済み (219)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-22 | [🔎 OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い](articles/openhack_20261220.md) | OpenHack, Security, Docker, TypeScript, AI |
 | 2026-12-17 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
 | 2026-12-12 | [🏭 Open Factory Specで読み解く開発エージェントの役割分担と承認フロー](articles/open-factory-spec-warp.md) | Warp, AI, Git, YAML |
 | 2026-12-10 | [🔐 OpenSSL 3.5で始める耐量子暗号とCrypto Agilityの移行実践](articles/pqc-crypto-agility_20261205.md) | PQC, OpenSSL, TLS, Security, Cryptography |
