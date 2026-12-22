@@ -1,0 +1,68 @@
+source:
+  title: "SBI系13行の銀行アプリ停止に見るVolt MXの所有者と影響範囲"
+  url: null
+  path: "notes/zenn/articles/sbi-volt-mx-itmedia-co-jp-p4_20261222.md"
+  primary:
+    - title: "SBIネオバンキングシステム 第1報（2026-12-17）"
+      url: "https://www.sbineobanking.co.jp/news/20261217"
+    - title: "SBIネオバンキングシステム 第2報（2026-12-18）"
+      url: "https://www.sbineobanking.co.jp/news/20261218"
+    - title: "ソフトバンク 2026-12-18 告知"
+      url: "https://www.softbank.jp/business/news/2026/1218-01"
+    - title: "山口銀行（2026-12-18）"
+      url: "https://www.yamaguchibank.co.jp/portal/information/archive/016829.html"
+    - title: "ITmedia News（2026-12-21）"
+      url: "https://www.itmedia.co.jp/news/article/2612/21/2000004225/"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: incident
+  secondary:
+    - governance
+    - decision
+one_liner: "SBIネオバンキングが13行の銀行アプリを止めました。台帳には所有者と影響範囲と停止操作を残します。"
+key_points:
+  - claim: "Volt MXは複数OS向けアプリの開発基盤です。HCLが開発し、ソフトバンクが日本で販売し、クラウドを提供します。"
+    evidence: "冒頭 / 「Volt MXとは」"
+    status: fact
+  - claim: "SBIネオバンキングシステムが、この基盤で13行の銀行アプリを運用しています。"
+    evidence: "冒頭"
+    status: fact
+  - claim: "2026年12月18日8時頃、同社は脆弱性を原因として13行すべての銀行アプリを止めました。"
+    evidence: "冒頭 / 「2026年12月に公表された停止」の時系列表"
+    status: fact
+  - claim: "その停止は、同日未明に複数のサーバ環境で痕跡を確認したあとです。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "同じ基盤を使う運用者の台帳には、所有者、影響範囲、停止操作の3列を置きます。"
+    evidence: "冒頭 / 「共通基盤の台帳に残す3列」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "Volt MXの停止で止まったのは銀行アプリで、台帳には所有者と影響範囲と停止操作を残す"
+    reason_needed: "所有者の連鎖と、止まったチャネルと残すチャネルの関係を1枚で示すため"
+example:
+  description: "山口銀行はスマートフォンのポータルアプリを止め、店舗、インターネットバンキング、モバイルバンキング、店舗ATM、コンビニATMを代替に挙げました。"
+  hypothetical: false
+  evidence: "「2026年12月に公表された停止」の代替チャネル表"
+applicability:
+  - "複数法人で同じアプリ基盤を使っているとき"
+  - "共通基盤の採用審査や台帳を書くとき"
+decision_criteria:
+  - "開発元、販売者、運用者、顧客窓口を分けて書けますか。"
+  - "止めたチャネルと残すチャネルを、各行の呼び方で書けますか。"
+  - "自社が先に止める操作を台帳に書けますか。"
+  - "パッチの有無を影響範囲の代わりにしていませんか。"
+  - "再開条件を、復旧の報道待ちではなく自社確認の項目で書けますか。"
+limitations:
+  - "CVE番号と影響バージョンは空欄にします。"
+  - "名前が各行の発表にある行は6行です。残り7行の名前は空欄にします。"
+  - "12月22日までの全13行について、不正な資金の外部流出は無い、とは書きません。"
+  - "12月18日未明に確認された複数サーバ環境の痕跡は、影響が調査中です。"
+  - "SBIネオバンキングシステムの10月の点検で見つかった複数の脆弱性は、12月18日の脆弱性と同じ欠陥として書きません。"
+unknowns:
+  - "CVE番号と影響バージョン"
+  - "残り7行の名前"
+  - "13行が同じ実行環境を共有していたか"
+  - "事象②がどの環境か"
+  - "契約上、パッチを当てる権限が誰にあるか"
+reviewed: true

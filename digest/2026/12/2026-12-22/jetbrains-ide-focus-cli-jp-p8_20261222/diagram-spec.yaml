@@ -1,0 +1,62 @@
+type: structure
+title: "コードの理解の配分と提供状態"
+message: "コードの理解は複数の製品へ配られ、まだ出ていない製品は分けて読む"
+source: "notes/zenn/articles/jetbrains-ide-focus-cli-jp-p8_20261222.md"
+components:
+  - id: engine
+    label: "コード理解"
+    meaning: "人が使う面とエージェントが使う面へ配るコードインテリジェンス"
+  - id: ide
+    label: "いまのIDE"
+    meaning: "いま提供中のJetBrains IDE"
+  - id: ext
+    label: "ほかのエディタ向け拡張"
+    meaning: "他のエディタ向けのコード理解"
+  - id: idecli
+    label: "IDE CLI"
+    meaning: "ウィンドウを開かないコードエンジン。一般提供前"
+  - id: focus
+    label: "Focus"
+    meaning: "二段のデスクトップIDE。一般提供前"
+  - id: air
+    label: "Air"
+    meaning: "エージェントを扱う作業面"
+  - id: aircli
+    label: "Air CLI"
+    meaning: "エージェント通信に認証を足す口。コード理解の配分先ではない"
+groups:
+  - id: ga
+    label: "いま説明がある製品"
+    members: [ide, ext, aircli]
+  - id: pre
+    label: "まだ出ていない製品"
+    members: [focus, idecli]
+relationships:
+  - from: engine
+    to: ide
+    label: "配る"
+  - from: engine
+    to: ext
+    label: "配る"
+  - from: engine
+    to: idecli
+    label: "配る"
+  - from: ide
+    to: air
+    label: "含む"
+  - from: focus
+    to: air
+    label: "含む"
+omitted:
+  - item: "起動中IDEのMCP Server"
+    reason: "伝えたいこと（配分と提供状態の切れ目）に対し、要素数の上限を超えるため"
+  - item: "Focusからコード理解への直接の矢印"
+    reason: "元記事の図が直接の矢印を置いていないため。FocusはAirを含む人の作業面として描く"
+  - item: "効率の数字と見出しの読み分け"
+    reason: "図ではなく本文の具体例と判断で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「JetBrains Focus と IDE CLI とは」: コードインテリジェンスから現行IDE、他エディタ向け拡張、一般提供前のIDE CLIへ配る。現行IDEとFocusはAirを含む。Air CLIはコードインテリジェンスの配分先ではない"
+  - "「どの文書が操作と記録を書いているか」: いま文書がある面と、一般提供前のFocusとIDE CLIを分ける"

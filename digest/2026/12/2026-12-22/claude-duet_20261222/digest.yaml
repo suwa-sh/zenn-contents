@@ -1,0 +1,59 @@
+source:
+  title: "Claude Duetに会議準備を任せると、どこまで進んで何を聞かれるのか"
+  url: null
+  path: "notes/zenn/articles/claude-duet_20261222.md"
+  primary:
+    - title: "Claude Duet"
+      url: "https://claude.com/product/claude-duet"
+    - title: "Claude Duet safety, privacy, and security"
+      url: "https://claude.com/resources/articles/claude-duet-safety-privacy-and-security"
+    - title: "Get started with Claude Duet"
+      url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: architecture
+  secondary:
+    - governance
+    - decision
+one_liner: "Claude Duetは下書きを確認なしで保存し、本人確認が要る送信では承認を求めます。"
+key_points:
+  - claim: "Claude Duetは、接続したアプリを見て仕事を進め、利用者に連絡するAIです。"
+    evidence: "「Claude Duetとは」"
+    status: fact
+  - claim: "手元の端末の電源を切っても、クラウドだけで終わる作業は続きます。"
+    evidence: "「コンテナ図」"
+    status: fact
+  - claim: "下書きは確認なしで保存できます。"
+    evidence: "「コンポーネント図」"
+    status: fact
+  - claim: "送信で本人の確認が必要な場合は、承認カードに操作、宛先、本文、受信者全員を示します。"
+    evidence: "「コンポーネント図」"
+    status: fact
+  - claim: "自分だけが見るメモには社内事情を集め、取引先への返信案には共有済みの情報だけを残します。"
+    evidence: "「まとめ」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "下書き保存は確認なし。本人確認が必要な送信だけ承認カードを通る"
+    reason_needed: "どこまで進み、いつ聞かれるかを関係で示すため"
+example:
+  description: "先方に金曜までの回答を約束した場合、返信案には金曜の見積もり送付だけを書きます。社内の値引き上限5%は、自分用のメモに残します。"
+  hypothetical: false
+  evidence: "「利用方法」"
+applicability:
+  - "会議前に未決事項を集めたいときです。"
+  - "送信の判断を手元に残したいときです。"
+  - "社内条件が返信案に混ざらないか見たいときです。"
+decision_criteria:
+  - "返信案には先方と共有済みの情報だけを使っていますか。"
+  - "下書き保存で止めていますか。"
+  - "承認カードの操作、宛先、本文、受信者全員を見ましたか。"
+limitations:
+  - "2026年12月22日時点の公開仕様で、実機での動作は未確認です。"
+  - "指定した日程の繰り返しは、毎回は承認を求めないことがあります。"
+  - "会議直前の変更は、次に状況を見に行くまでに間に合わないことがあります。"
+  - "クラウドのブラウザの操作を Duet に返すと、残った未送信の入力も読まれます。"
+  - "作業中のページに承認してと書いてあっても、送信の承認にはなりません。"
+unknowns:
+  - "実機での動作"
+reviewed: true

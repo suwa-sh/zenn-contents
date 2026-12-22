@@ -1,0 +1,67 @@
+type: structure
+title: "共通基盤の所有者と止まったチャネル"
+message: "Volt MXの停止で止まったのは銀行アプリで、台帳には所有者と影響範囲と停止操作を残す"
+source: "notes/zenn/articles/sbi-volt-mx-itmedia-co-jp-p4_20261222.md"
+components:
+  - id: hcl
+    label: "HCL"
+    meaning: "Volt MXを開発する"
+  - id: sb
+    label: "ソフトバンク"
+    meaning: "日本で販売し、クラウドを提供する"
+  - id: sbi
+    label: "SBIネオバンキング"
+    meaning: "銀行アプリを運用する"
+  - id: banks
+    label: "13の金融機関"
+    meaning: "顧客に向き合う"
+  - id: app
+    label: "銀行アプリ"
+    meaning: "12月18日8時頃に全13行で停止した"
+  - id: alt
+    label: "代替チャネル"
+    meaning: "各行の告知が挙げた名前"
+  - id: ledger
+    label: "台帳の3列"
+    meaning: "所有者、影響範囲、停止操作"
+groups:
+  - id: owners
+    label: "所有者"
+    members: [hcl, sb, sbi, banks]
+  - id: impact
+    label: "影響範囲"
+    members: [app, alt]
+relationships:
+  - from: hcl
+    to: sb
+    label: "開発"
+  - from: sb
+    to: sbi
+    label: "クラウド提供"
+  - from: sbi
+    to: banks
+    label: "アプリ運用"
+  - from: sbi
+    to: app
+    label: "全13行を停止"
+  - from: banks
+    to: alt
+    label: "告知の名前を残す"
+  - from: ledger
+    to: banks
+    label: "3列を残す"
+omitted:
+  - item: "Volt MX Iris、Foundry、Console、Portal、Admin"
+    reason: "伝えたいこと（所有者と止まったチャネル）に関係しないため"
+  - item: "残り7行の名前、CVE、資金、事象②"
+    reason: "一次が書いていない欄であり、図の主張に使わないため"
+  - item: "10月と11月の別障害"
+    reason: "12月の停止の時系列に混ぜないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "冒頭と「Volt MXとは」の主体表。HCLが開発し、ソフトバンクが日本で販売とクラウドを提供し、SBIネオバンキングシステムが銀行アプリを運用し、各金融機関が顧客に向き合う"
+  - "「2026年12月に公表された停止」。2026年12月18日8時頃、SBIは13行すべての銀行アプリを停止した"
+  - "同節の代替チャネル表。山口銀行などは告知が挙げた代替の名前を残している"
+  - "「共通基盤の台帳に残す3列」。所有者、影響範囲、停止操作の3列を置く"

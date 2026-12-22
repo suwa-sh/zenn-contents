@@ -1,0 +1,71 @@
+type: structure
+title: "仕様書で止まり、旧システムの動きを正解にする"
+message: "仕様書で止まったあと、サーバーとアプリは旧システムの動きを別の形で正解にした"
+source: "notes/zenn/articles/ai-developers-cyberagent-p7_20261222.md"
+components:
+  - id: old
+    label: "旧SNS"
+    meaning: "Javaのサーバーとネイティブアプリ"
+  - id: spec
+    label: "共通の仕様書"
+    meaning: "最初に正解にした共通方針"
+  - id: judge
+    label: "判定者の不在"
+    meaning: "仕様の正否を判定できる人がいない"
+  - id: server
+    label: "サーバーの記録"
+    meaning: "旧Javaの応答と、書き込み後のDBとRedis"
+  - id: app
+    label: "アプリのYAML"
+    meaning: "画面IDと旧コード位置。正は旧iOS"
+  - id: human
+    label: "人の判断"
+    meaning: "移すか、説明できない差分、実機とデザイン"
+  - id: prod
+    label: "本番の層"
+    meaning: "切り戻し、割合配信、出荷前の診断"
+groups:
+  - id: first
+    label: "最初の方針"
+    members: [spec, judge]
+  - id: switched
+    label: "切り替えた正解"
+    members: [server, app]
+relationships:
+  - from: old
+    to: spec
+    label: "仕様書を作る"
+  - from: spec
+    to: judge
+    label: "正否が分からない"
+  - from: judge
+    to: server
+    label: "記録を正解にする"
+  - from: judge
+    to: app
+    label: "画面IDを正解にする"
+  - from: server
+    to: human
+    label: "説明できない差分"
+  - from: app
+    to: human
+    label: "説明できない差分"
+  - from: human
+    to: prod
+    label: "検査の外で出す"
+omitted:
+  - item: "月別のAPI本数と約160本"
+    reason: "伝えたいこと（正解の切り替え）に関係しないため"
+  - item: "タップルの別稿との照合"
+    reason: "出典どうしの照合であり、図の主張に使わないため"
+  - item: "Remote Configの割合とDB移設の日付"
+    reason: "本番の層の細部であり、層の存在だけを示すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「仕様を知る人がいない刷新とは」: 共通の仕様書を正解にするやり方から、旧システムの実際の動きを正解にするやり方へ切り替えた"
+  - "「最初の共通方針はどこで止まったか」: 仕様を知る人がおらず、改善PRを見ても正否が分からない"
+  - "「仕様を知る人がいない刷新とは」: サーバーは旧Javaの応答と書き込み後のDBおよびRedisを正解にする。アプリは旧iOSを正とする"
+  - "「注意点」: 本番で怖さを下げた層は、ハーネスの外にある"
+  - "「方針を切り替えるとき」: 本番の切り戻し、割合を広げる配信、出荷前の診断は、生成のハーネスとは別の層として残す"

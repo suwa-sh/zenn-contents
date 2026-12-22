@@ -1,0 +1,66 @@
+source:
+  title: "JetBrains Focus と IDE CLI の提供範囲を公式から読む"
+  url: null
+  path: "notes/zenn/articles/jetbrains-ide-focus-cli-jp-p8_20261222.md"
+  primary:
+    - title: "JetBrains, Redefining the IDE: Intelligence, Delivered Everywhere"
+      url: "https://blog.jetbrains.com/blog/2026/12/15/redefining-the-ide-intelligence-delivered-everywhere/"
+    - title: "JetBrains Focus: What Changes for IntelliJ Platform Plugin Developers"
+      url: "https://blog.jetbrains.com/platform/2026/12/jetbrains-focus-what-changes-for-intellij-platform-plugin-developers/"
+    - title: "How Netflix Made AI Coding Agents More Efficient with JetBrains IDE Intelligence"
+      url: "https://blog.jetbrains.com/ai/2026/10/how-netflix-made-ai-coding-agents-more-efficient/"
+    - title: "JetBrains Subscription Prices Will Increase on February 1, 2027"
+      url: "https://blog.jetbrains.com/blog/2026/11/30/jetbrains-subscription-prices-will-increase-on-february-1-2027/"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "JetBrainsのFocusとIDE CLIは、一般提供前の製品として分けて読みます。"
+key_points:
+  - claim: "Focusの無料部分は、Air（人がエージェントを扱う面）とバージョン管理の入った軽いエディターです。プラグインは、その上に足します。"
+    evidence: "「JetBrains Focus と IDE CLI とは」"
+    status: fact
+  - claim: "IDE CLIは、使用箇所や診断をウィンドウなしで扱う仕組みです。最初に扱う言語はJavaとKotlinです。"
+    evidence: "「JetBrains Focus と IDE CLI とは」"
+    status: fact
+  - claim: "いま一般提供なのは、2026.3のIDEのAirとほかのエディタ拡張です。"
+    evidence: "「JetBrains Focus と IDE CLI とは」"
+    status: fact
+  - claim: "トークンと時間の効率20%から30%は、Netflixの顧客事例です。"
+    evidence: "「効率 20%〜30% の出所」"
+    status: fact
+  - claim: "購入と移行は、早期アクセス案内、コマンド一覧、プラグイン移行ガイドを待ってからにします。"
+    evidence: "「購入と監査で見ること」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "コードの理解は複数の製品へ配られ、まだ出ていない製品は分けて読む"
+    reason_needed: "配分先と、いま説明がある製品とまだ出ていない製品の切れ目を1枚で示すため"
+example:
+  description: "Publickeyの見出しは、基本無料ですべてのプログラミング言語に対応、と書いています。公式の無料範囲は、Airとバージョン管理の入った軽いエディターです。対象の文は、JetBrainsがサポートするすべての技術です。"
+  hypothetical: false
+  evidence: "「見出しが広げている範囲」"
+applicability:
+  - "JetBrainsの購入や移行を決めるときです。"
+  - "エージェント向けのコード理解を確認するときです。"
+  - "ほかの記事の見出しを判断に使うときです。"
+decision_criteria:
+  - "無料の軽いエディターだけで、コードの理解までできるか確認しましたか。"
+  - "効率の数字をIDE CLIの製品測定として使っていませんか。"
+  - "IDE CLIとAir CLI（認証を足す口）を分けていますか。"
+  - "一般提供日が公式本文にあるか確認しましたか。"
+  - "初期言語を公式本文のJavaとKotlinにしていますか。"
+limitations:
+  - "FocusとIDE CLIの一般提供日は、公式本文にありません。"
+  - "人もエージェントも、同じ契約で使います。契約がIDE向けかAI向けかは特定できません。"
+  - "C#とC++がFocusの早期アクセスに入るかは、公式本文が決めていません。"
+  - "現行IDEの廃止日は、公式本文にありません。"
+  - "IDE CLIの認証、保管地域、SLAは、公式本文にありません。"
+unknowns:
+  - "FocusとIDE CLIの一般提供日"
+  - "同じサブスクリプションがIDEライセンスかJetBrains AIか両方か"
+  - "C#とC++がFocusの最初のプレビューに入るか"
+  - "現行IDEの開発をいつまで並行するか"
+  - "IDE CLIの認証、エラー、データの保管地域、SLA"
+reviewed: true

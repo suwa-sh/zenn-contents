@@ -1,0 +1,56 @@
+type: structure
+title: "標準単価の横に別の確認列を置く"
+message: "既定を5.6へ替えるときは、標準単価の横に費用・作業・応答・保持・精度を別列で置く"
+source: "notes/zenn/articles/anthropic-opus-5-6-sonnet-p1_20261222.md"
+components:
+  - id: price
+    label: "標準単価"
+    meaning: "料金ページではそれぞれの5.5と同じ入出力単価"
+  - id: cost
+    label: "タスク費用"
+    meaning: "単価以外で金額が変わる項目"
+  - id: work
+    label: "作業区分"
+    meaning: "通す作業と止める作業の範囲"
+  - id: surface
+    label: "応答面"
+    meaning: "アプリは続き得て、APIは設定まで止まる"
+  - id: retain
+    label: "保持"
+    meaning: "Opusは原則30日、Sonnetは指定リストに無い"
+  - id: accuracy
+    label: "精度"
+    meaning: "発表の自己申告と第三者の値を混ぜない"
+groups:
+  - id: switch
+    label: "既定を5.6へ替えるとき"
+    members: [price, cost, work, surface, retain, accuracy]
+relationships:
+  - from: price
+    to: cost
+    label: "横に置く"
+  - from: price
+    to: work
+    label: "横に置く"
+  - from: price
+    to: surface
+    label: "横に置く"
+  - from: price
+    to: retain
+    label: "横に置く"
+  - from: price
+    to: accuracy
+    label: "横に置く"
+omitted:
+  - item: "キャッシュと Batch の乗数の内訳"
+    reason: "標準単価と同じ構造であり、切替時の別列の関係に関係しないため"
+  - item: "Sonnet 5.6 のカテゴリ別フォールバック表"
+    reason: "応答面の行き先の細部であり、列を分ける関係に関係しないため"
+  - item: "研究制限の四つの層"
+    reason: "作業区分の列にまとめたため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「既定を替えるときに分ける列」: 標準単価が5.5と同じことを確認したうえで、タスク費用、作業区分、応答面、保持、精度を別の列として置く"
+  - "「まとめ」: 既定を替えるときは、その確認の横に、タスク費用、作業区分、応答面、保持、精度を別の列として置きます"

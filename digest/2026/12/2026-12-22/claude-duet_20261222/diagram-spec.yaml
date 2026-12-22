@@ -1,0 +1,58 @@
+type: structure
+title: "下書き保存と送信時の承認"
+message: "下書き保存は確認なし。本人確認が必要な送信だけ承認カードを通る"
+source: "notes/zenn/articles/claude-duet_20261222.md"
+components:
+  - id: reply
+    label: "返信案"
+    meaning: "会議準備で作った取引先向けの文面"
+  - id: draft
+    label: "下書きを保存"
+    meaning: "確認なしで保存できる"
+  - id: send_op
+    label: "送信操作"
+    meaning: "相手へ送る操作"
+  - id: card
+    label: "承認カード"
+    meaning: "本人確認が必要な場合に、宛先と本文を示して回答を待つ"
+  - id: check
+    label: "機密の検査"
+    meaning: "機密情報と共有への同意を検査する"
+  - id: ready
+    label: "送信可能"
+    meaning: "必要な承認と検査をすべて通過した状態"
+relationships:
+  - from: reply
+    to: draft
+    label: "確認なし"
+  - from: reply
+    to: send_op
+    label: "送信を依頼"
+  - from: send_op
+    to: card
+    label: "本人確認が必要な場合"
+  - from: send_op
+    to: check
+    label: "検査"
+  - from: card
+    to: ready
+    label: "承認"
+  - from: check
+    to: ready
+    label: "共有可能"
+omitted:
+  - item: "依頼と操作の整合性検査"
+    reason: "図の要素を7個以内に収めるため。送信可否の主因は承認カードと機密検査に絞る"
+  - item: "利用者が却下したときの送信中止"
+    reason: "承認カードの意味はラベルで示し、分岐を増やさないため"
+  - item: "機密情報を除いた再提案"
+    reason: "伝えたいこと（下書き保存と送信時の承認）の本線ではないため"
+  - item: "作業用コンピュータと認証プロキシ"
+    reason: "承認の関係を示す図では、実行場所の詳細を省くため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「コンポーネント図」: Duet は下書きを確認なしで保存できます。メールの送信に本人の確認が必要な場合は、操作の内容と宛先、本文、受信者全員を示す承認カードを表示し、利用者の回答を待つ設計です。"
+  - "「コンポーネント図」: 図は本人の承認が必要なメールを例に、送信時に働く仕組みを示し、検査の実行順序は表していません。"
+  - "「コンポーネント図」: 本人が承認しても、機密情報の検査で送信が止まる場合があります。"

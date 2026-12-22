@@ -1,0 +1,54 @@
+type: structure
+title: "計算の器とセッションの台帳を分ける"
+message: "温かいWorker Podは残し、待ちのセッションはActorとして別の台帳に置く"
+source: "notes/zenn/articles/cncf-pod-agent-substrate-p3_20261222.md"
+components:
+  - id: pool
+    label: "WorkerPool"
+    meaning: "温かいWorker Podの台数を合わせる名前空間の資源"
+  - id: worker
+    label: "温かいWorker Pod"
+    meaning: "計算の器。Deploymentとして残る"
+  - id: actor
+    label: "Actor"
+    meaning: "待ちを含むセッション。器を間借りする"
+  - id: snap
+    label: "スナップショット"
+    meaning: "休止中のメモリとディスク。オブジェクトストレージに置く"
+  - id: egress
+    label: "出口ルール"
+    meaning: "Actorがどのホストへ出るか。NetworkPolicyとは別の台帳"
+groups:
+  - id: kube
+    label: "計算の器"
+    members: [pool, worker]
+  - id: ledger
+    label: "セッションの台帳"
+    members: [actor, snap, egress]
+relationships:
+  - from: pool
+    to: worker
+    label: "起動して残す"
+  - from: actor
+    to: worker
+    label: "実行中だけ間借り"
+  - from: actor
+    to: snap
+    label: "休止時に残す"
+  - from: actor
+    to: egress
+    label: "出口を決める"
+omitted:
+  - item: "AccessPolicyとSPIFFE身元"
+    reason: "伝えたいこと（器と台帳の分離）に関係しないため"
+  - item: "密度とresumeの整数"
+    reason: "目標かデモであり、構造の関係ではないため"
+  - item: "サンドボックスランタイムの種類"
+    reason: "器と台帳の分け方には効かないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Agent Substrateとは」: 温かい Worker Pod のプールは Kubernetes の Deployment として残る。待ちを含むセッションは Actor として、別の制御プレーンに置く。"
+  - "「待ち時間の状態はどこに残るか」: 休止中の Actor は Worker のメモリを使わない。Worker Pod 自体は残る。"
+  - "「出口の許可はどの台帳で書くか」: Kubernetes の NetworkPolicy と、Actor の EgressPolicy は別の台帳です。"

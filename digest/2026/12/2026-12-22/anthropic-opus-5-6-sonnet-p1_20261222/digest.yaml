@@ -1,0 +1,66 @@
+source:
+  title: "Claude Opus 5.6とSonnet 5.6を既定にする前の確認列"
+  url: null
+  path: "notes/zenn/articles/anthropic-opus-5-6-sonnet-p1_20261222.md"
+  primary:
+    - title: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
+      url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    - title: "Pricing"
+      url: "https://platform.claude.com/docs/en/about-claude/pricing"
+    - title: "Server-side fallback"
+      url: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback"
+    - title: "Covered Models"
+      url: "https://support.claude.com/en/articles/15425695-covered-models"
+    - title: "Claude Opus 5.6 and Claude Sonnet 5.6 system card"
+      url: "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: decision
+  secondary:
+    - governance
+one_liner: "Claude Opus 5.6とSonnet 5.6は標準単価が前世代と同じで、切替時は費用やデータ保持も見ます。"
+key_points:
+  - claim: "標準の入出力単価は、2026-12-22の料金ページで前世代の同じ系統と同じです。"
+    evidence: "冒頭 / 「Claude Opus 5.6とSonnet 5.6とは」"
+    status: fact
+  - claim: "思考は常時オンです。Anthropic APIはオフを拒否し、Gatewayは低い設定で動かします。"
+    evidence: "「Claude Opus 5.6とSonnet 5.6とは」 / 「既定を替えるときに分ける列」"
+    status: fact
+  - claim: "アプリでは、安全判定で止めた要求のあと前のモデルで続き得ます。APIは別モデルで答えさせる設定まで止まります。"
+    evidence: "「フラグされた要求の行き先」"
+    status: fact
+  - claim: "Opus 5.6は、送ったデータを原則30日残す条件が付きます。Sonnet 5.6はその指定一覧にありません。"
+    evidence: "「既定を替えるときに分ける列」"
+    status: fact
+  - claim: "発表のMainの割合は、思考の強さを最高にした値です。外部の測定値とは混ぜません。"
+    evidence: "「注意点」 / 「既定を替えるときに分ける列」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "標準単価の横に、費用・作業・応答・保持・精度を別列で置く"
+    reason_needed: "切替時に分ける確認列の関係を1枚で示すため"
+example:
+  description: "Claude Codeの既定をSonnet 5.6にすると、ツールを多く読むため費用が約10%増えます。"
+  hypothetical: false
+  evidence: "「注意点」"
+applicability:
+  - "既定の呼び出し先を5.6に替えるときです。"
+  - "APIで止めた要求の行き先を決めるときです。"
+  - "Opus 5.6のデータ保持を決めるときです。"
+decision_criteria:
+  - "標準単価が前世代と同じことを確かめましたか。"
+  - "呼び出しがAPI直か、アプリか、Gatewayかを分けましたか。"
+  - "別のモデルで答えさせる設定を付けるかを決めましたか。"
+  - "Opusなら、自分の面が30日保持か保持なしかを確かめましたか。"
+  - "作業の種類を分けていますか。"
+limitations:
+  - "Opus 5.6が止めた要求を、種類ごとにどのモデルへ回すかは未確認です。"
+  - "Google管理で使うときの高速利用の額は未確認です。"
+  - "発表の性能の数字は自己申告で、外部評価者はブログ本文を見ていません。"
+  - "サイバー関連で任せてよい作業の範囲は、資料ごとに違います。"
+  - "契約ごとの稼働率の数字は、公開のプラン表にありません。"
+unknowns:
+  - "Opus 5.6 の fallbacks default がカテゴリごとにどのモデル ID へ行くか"
+  - "Google Cloud の Google 管理における Opus 5.6 fast mode の額"
+  - "個別契約の可用性。公開の service tiers には両モデル向けの数値 SLA が無い"
+reviewed: true

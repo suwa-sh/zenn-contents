@@ -1,0 +1,60 @@
+source:
+  title: "KubernetesでエージェントをPodに固定しない実行基盤 Agent Substrate"
+  url: null
+  path: "notes/zenn/articles/cncf-pod-agent-substrate-p3_20261222.md"
+  primary:
+    - title: "Abdel Sghiouar, Beyond one Pod per Agent: Inside Agent Substrate on Kubernetes"
+      url: "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/"
+    - title: "Agent Substrate architecture (main f9d30e4)"
+      url: "https://github.com/agent-substrate/substrate/blob/f9d30e4cc289e514b3de056df72ab76fa82bae7f/docs/concepts/architecture.md"
+    - title: "Agent Substrate v1.1.0"
+      url: "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Agent Substrateは、起動済みの計算用Podを残し、待ちのセッションを別の記録に置きます。"
+key_points:
+  - claim: "計算用のPodは起動したまま残ります。待ちのセッションはActorとして、Podとは別の場所に置きます。"
+    evidence: "「Agent Substrateとは」"
+    status: fact
+  - claim: "休止中のActorは、そのPodのメモリを使いません。Podの集まり自体は残ります。"
+    evidence: "「待ち時間の状態はどこに残るか」"
+    status: fact
+  - claim: "Podに付く通信制限と、セッションが出てよいホストの決まりは別です。"
+    evidence: "「出口の許可はどの台帳で書くか」"
+    status: fact
+  - claim: "監査に載るのはセッションの寿命、保存した状態、出てよいホスト、誰が操作できるか、識別子です。"
+    evidence: "「権限の台帳に載るもの」"
+    status: fact
+  - claim: "ツールの許可、人のログイン、子が誰の下で動いたかは、この基盤の外で持ちます。"
+    evidence: "「権限の台帳に載るもの」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "計算の器とセッションの台帳を分ける"
+    reason_needed: "Worker PodとActorとスナップショットの関係を1枚で示すため"
+example:
+  description: "クライアントはヘッダで、戻したいセッションを指定します。止まっていたセッションを、起動済みのPodで動かし直します。"
+  hypothetical: false
+  evidence: "「休止中の Actor にリクエストが届くまで」"
+applicability:
+  - "アイドルが長く、生成コードを信頼できず、セッションが多数のときです。"
+decision_criteria:
+  - "待ち時間にメモリとファイルを残しますか。"
+  - "ノードの終了予告のあいだに、同期で休止できますか。"
+  - "APIキーを出口で差し込めますか。"
+  - "監査をセッションの記録で見ますか。"
+limitations:
+  - "密度や再開の速さの数字は、目標かデモです。"
+  - "既定の休止は保存先への到達を待たず、届く前にノードが消えると記録を失います。"
+  - "同じセッション名をすぐ再利用すると、出てよいホストの決まりが古いまま残り得ます。"
+  - "デモはAPIキーをコンテナの環境変数へ平文で入れます。"
+  - "常にCPUを使うサービスは、通常のDeploymentのままにします。"
+unknowns:
+  - "Kataのagent policyがピンで有効か"
+  - "Cloud Hypervisorの勧告前提に当たるか"
+  - "今のS3資格情報がどこまで絞られているか"
+  - "kagentブログの公開日"
+reviewed: true

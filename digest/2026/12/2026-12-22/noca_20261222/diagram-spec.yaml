@@ -1,0 +1,56 @@
+type: structure
+title: "承認と成否を別記録で追う"
+message: "承認は許可の記録であり、保存の成否は観測で決める"
+source: "notes/zenn/articles/noca_20261222.md"
+components:
+  - id: propose
+    label: "操作の提案"
+    meaning: "モデルが、見た画面に基づいて操作を選ぶ"
+  - id: approve
+    label: "承認"
+    meaning: "利用者が、提示された呼び出しと引数だけを許可する"
+  - id: save
+    label: "保存のクリック"
+    meaning: "操作対象のマシンで保存ボタンを押す"
+  - id: observe
+    label: "一覧の観測"
+    meaning: "保存前後の下書き一覧を読み取る"
+  - id: complete
+    label: "完了判定"
+    meaning: "要件ごとに観測を引用して充足を判断する"
+groups:
+  - id: permission
+    label: "許可の記録"
+    members: [propose, approve]
+  - id: outcome
+    label: "観測と完了判定"
+    members: [observe, complete]
+relationships:
+  - from: propose
+    to: approve
+    label: "引数を提示"
+  - from: approve
+    to: save
+    label: "許可した呼び出し"
+  - from: save
+    to: observe
+    label: "一覧を読む"
+  - from: observe
+    to: complete
+    label: "要件ごとに引用"
+omitted:
+  - item: "ホスト、サンドボックス、Model Router の配置"
+    reason: "伝えたいこと（許可と成否の分離）に関係しないため"
+  - item: "計画役、実行役、評価役の内部分担"
+    reason: "承認と完了判定の材料の分離に絞るため"
+  - item: "識別子 task_id / request_id / call_id の階層"
+    reason: "判断に使う記録の種類は承認と観測で足りるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「特徴」: ユーザーが承認した内容と、実際に保存できたかを判断する材料は、それぞれ別に記録します。"
+  - "「利用方法」: 承認の効力は提示された呼び出しとその引数に限られます。"
+  - "「運用」: 保存操作の応答が途切れたときは、送信済みの操作とターゲットの現状を突き合わせます。"
+  - "「まとめ」: 承認記録から分かるのは何を許可したかです。実際に「週報」が1件増えたかは、ターゲット側の観測から判断します。"
+  - "「運用」: 最終結果には結論と要件ごとの判定、根拠となる観測への参照が必要です。"

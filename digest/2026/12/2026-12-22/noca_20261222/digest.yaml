@@ -1,0 +1,63 @@
+source:
+  title: "NVIDIA NOCAの操作承認と完了判定を「保存」ボタンの例で追う"
+  url: null
+  path: "notes/zenn/articles/noca_20261222.md"
+  primary:
+    - title: "NVIDIA/NOCA のREADME"
+      url: "https://github.com/NVIDIA/NOCA/blob/main/README.md"
+    - title: "NVIDIAによる5つの制御の解説"
+      url: "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope"
+    - title: "NOCAのアーキテクチャ"
+      url: "https://docs.nvidia.com/noca/docs/architecture"
+    - title: "計画と完了判定"
+      url: "https://docs.nvidia.com/noca/docs/how-it-works/agent/planning-and-completion"
+    - title: "タスクの管理と監査"
+      url: "https://docs.nvidia.com/noca/docs/cua-task-management"
+  retrieved_at: "2026-12-23"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "NVIDIAのNOCA（操作エージェント）は、保存の許可と成否を分け、通信断後は操作履歴と保存前後の一覧で判断します。"
+key_points:
+  - claim: "Nativeでは、実行してよいかを、モデルの外側のプログラムが確認します。"
+    evidence: "「特徴」"
+    status: fact
+  - claim: "保存できたかは、操作対象の画面確認で判断します。"
+    evidence: "「まとめ」"
+    status: fact
+  - claim: "通信が切れたら、操作履歴と保存前後の一覧を突き合わせます。"
+    evidence: "「運用」"
+    status: fact
+  - claim: "完了には、必須手順の成功、結果の確定、全要件と制約を裏付ける記録、未回答の質問と承認待ちの解消が要ります。"
+    evidence: "「運用」"
+    status: fact
+  - claim: "開始コマンドが成功しても、依頼を受け付けただけです。"
+    evidence: "「運用」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "承認は許可の記録であり、保存の成否は観測で決める"
+    reason_needed: "許可と成否を別記録で追う関係を1枚で示すため"
+example:
+  description: "タイトルを「週報」にして下書きを1件保存する依頼です。新しい行が今回の下書きなら、再び保存しません。"
+  hypothetical: false
+  evidence: "冒頭 / 「運用」"
+applicability:
+  - "デスクトップ操作をエージェントに任せるときです。"
+  - "保存直後の通信断で再操作を決めるときです。"
+decision_criteria:
+  - "操作対象を隔離したマシンに置けますか。"
+  - "承認時に対象と引数を確認できますか。"
+  - "完了条件を画面やファイルから確かめられますか。"
+  - "保存前後の一覧件数を比較できますか。"
+limitations:
+  - "構成と挙動は公開文書とソースに基づき、実機での動作は未確認です。"
+  - "2026年12月22日時点の v0.0.1 と、更新が続く文書は区別します。"
+  - "画面の状態はメモリ上なので、サービス再起動後は取り直します。"
+  - "事前承認を付けると、保存クリックは個別確認なしで進みます。"
+  - "上書きのファイル転送は、常に明示承認が要ります。"
+unknowns:
+  - "実機での動作"
+  - "CLI既定の latest とクイックスタートのタグが同一版か"
+reviewed: true
