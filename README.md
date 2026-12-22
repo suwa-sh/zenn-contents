@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (820)
+## Articles: 下書き (821)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -15,6 +15,7 @@
 | 2026-12-22 | [🧠 Claude Opus 5.6とSonnet 5.6を既定にする前の確認列](articles/anthropic-opus-5-6-sonnet-p1_20261222.md) | Claude, Anthropic, LLM, AI |
 | 2026-12-22 | [🎼 Claude Duetに会議準備を任せると、どこまで進んで何を聞かれるのか](articles/claude-duet_20261222.md) | Claude, Anthropic, AI, Security |
 | 2026-12-22 | [🧱 KubernetesでエージェントをPodに固定しない実行基盤 Agent Substrate](articles/cncf-pod-agent-substrate-p3_20261222.md) | Kubernetes, AIAgent, MCP, Sandbox |
+| 2026-12-22 | [🧭 JetBrains Focus と IDE CLI の提供範囲を公式から読む](articles/jetbrains-ide-focus-cli-jp-p8_20261222.md) | JetBrains, IntelliJ, Kotlin, AI, CLI |
 | 2026-12-22 | [🖥️ NVIDIA NOCAの操作承認と完了判定を「保存」ボタンの例で追う](articles/noca_20261222.md) | NVIDIA, AIエージェント, OpenShell, Python |
 | 2026-12-22 | [🏦 SBI系13行の銀行アプリ停止に見るVolt MXの所有者と影響範囲](articles/sbi-volt-mx-itmedia-co-jp-p4_20261222.md) | Security, Mobile, Cloud, IncidentResponse |
 | 2026-12-21 | [🏦 AXAのCEOが語った中国製モデルの利用とデータ保管](articles/axa-ft-content-2427-d882-p7_20261221.md) | AI, LLM, Azure, Security |
