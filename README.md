@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (821)
+## Articles: 下書き (823)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-23 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
+| 2026-12-23 | [🛡️ OpenAIのsafety caseが学習ランの開始と停止を決める仕組み](articles/openai-safety-case-openai-p1_20261223.md) | OpenAI, AISafety, LLM, AIGovernance |
 | 2026-12-22 | [🔀 仕様を知る人がいない刷新で、失敗した生成方針を境界にする](articles/ai-developers-cyberagent-p7_20261222.md) | AI, Go, Flutter, AWS |
 | 2026-12-22 | [🧠 Claude Opus 5.6とSonnet 5.6を既定にする前の確認列](articles/anthropic-opus-5-6-sonnet-p1_20261222.md) | Claude, Anthropic, LLM, AI |
 | 2026-12-22 | [🎼 Claude Duetに会議準備を任せると、どこまで進んで何を聞かれるのか](articles/claude-duet_20261222.md) | Claude, Anthropic, AI, Security |
