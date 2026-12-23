@@ -7,12 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (825)
+## Articles: 下書き (826)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-23 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
 | 2026-12-23 | [📊 dbt Chartsでエージェントが作った図表をレビュー済みコードにする](articles/dbt-charts-getdbt-dbt-charts-p5_20261223.md) | dbt, AI, DataEngineering, AnalyticsEngineering, Governance |
+| 2026-12-23 | [🤖 依頼の合間に分析手順を更新するGitHub社内エージェントQubot](articles/github-github-ai-ml-copilot-p6_20261223.md) | GitHub, Copilot, Analytics, AIAgent |
 | 2026-12-23 | [🧩 コーディングエージェント前提で組み直したMarshの開発工程](articles/marsh-itmedia-co-jp-2612-p4_20261223.md) | CodingAgent, SDLC, Scrum, AI, SoftwareEngineering |
 | 2026-12-23 | [🛡️ OpenAIのsafety caseが学習ランの開始と停止を決める仕組み](articles/openai-safety-case-openai-p1_20261223.md) | OpenAI, AISafety, LLM, AIGovernance |
 | 2026-12-22 | [🔀 仕様を知る人がいない刷新で、失敗した生成方針を境界にする](articles/ai-developers-cyberagent-p7_20261222.md) | AI, Go, Flutter, AWS |
