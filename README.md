@@ -7,13 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (828)
+## Articles: 下書き (827)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-24 | [🧭 Anthropicの14日待機とModel 8の能力研究利用0.3%](articles/anthropic-0-3-itmedia-co-p2_20261224.md) | AI, LLM, Anthropic |
 | 2026-12-24 | [🛡️ Cloudflareの対応件数3000%増と非本番とAPIトークンの守り方](articles/cloudflare-3000-cloudflare-p3_20261224.md) | Cloudflare, Security, WAF, API |
-| 2026-12-23 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
 | 2026-12-23 | [📊 dbt Chartsでエージェントが作った図表をレビュー済みコードにする](articles/dbt-charts-getdbt-dbt-charts-p5_20261223.md) | dbt, AI, DataEngineering, AnalyticsEngineering, Governance |
 | 2026-12-23 | [🤖 依頼の合間に分析手順を更新するGitHub社内エージェントQubot](articles/github-github-ai-ml-copilot-p6_20261223.md) | GitHub, Copilot, Analytics, AIAgent |
 | 2026-12-23 | [🧩 コーディングエージェント前提で組み直したMarshの開発工程](articles/marsh-itmedia-co-jp-2612-p4_20261223.md) | CodingAgent, SDLC, Scrum, AI, SoftwareEngineering |
@@ -840,10 +839,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (219)
+## Articles: 公開済み (220)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-24 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
 | 2026-12-22 | [🔎 OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い](articles/openhack_20261220.md) | OpenHack, Security, Docker, TypeScript, AI |
 | 2026-12-17 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
 | 2026-12-12 | [🏭 Open Factory Specで読み解く開発エージェントの役割分担と承認フロー](articles/open-factory-spec-warp.md) | Warp, AI, Git, YAML |

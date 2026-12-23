@@ -3,7 +3,8 @@ title: "1件ずつは無害に見える連続探査を捉えるCloudflare Autono
 emoji: "🛡️"
 type: "tech"
 topics: ["Cloudflare", "WAF", "Security"]
-published: false
+published: true
+published_at: 2026-12-24
 ---
 
 Cloudflare が 2026 年 12 月 22 日に発表した Autonomous WAF は、1 件の HTTP リクエストだけでは無害に見える連続探査を、ゾーン（Cloudflare に登録して WAF を適用する配信の単位）全体のおよそ 10 分周期の振る舞いから見つける機能です。この記事では、既存の WAF のどこを補うのか、Closed Beta で何が動き何が動かないのか、推奨ルールを自動で置く条件と人の承認に残す条件を整理します。
