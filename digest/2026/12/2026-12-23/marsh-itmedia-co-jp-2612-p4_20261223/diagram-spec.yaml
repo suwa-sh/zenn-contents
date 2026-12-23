@@ -1,0 +1,61 @@
+type: structure
+title: "試作品の振る舞いを要件にし、床を通してから反証する"
+message: "試作品の振る舞いを要件にし、人の確認と機械の床を通してから、高リスクだけ反証を足す"
+source: "notes/zenn/articles/marsh-itmedia-co-jp-2612-p4_20261223.md"
+components:
+  - id: proto
+    label: "試作品"
+    meaning: "ドメイン専門家が別リポジトリで動かす"
+  - id: items
+    label: "作業項目"
+    meaning: "振る舞いから書いた項目"
+  - id: confirm
+    label: "人の確認"
+    meaning: "エンジニアと業務側の製品責任者"
+  - id: floor
+    label: "完了の床"
+    meaning: "型、データの形、ルール、自動テスト"
+  - id: owner
+    label: "変更の所有"
+    meaning: "責任を引き受けるエンジニア"
+  - id: refute
+    label: "反証の検査"
+    meaning: "高リスクだけ足す。承認しない"
+groups:
+  - id: discover
+    label: "発見"
+    members: [proto, items]
+  - id: deliver
+    label: "実装と検証"
+    members: [confirm, floor, owner, refute]
+relationships:
+  - from: proto
+    to: items
+    label: "振る舞いを書く"
+  - from: items
+    to: confirm
+    label: "意図を見る"
+  - from: confirm
+    to: floor
+    label: "引き取る"
+  - from: floor
+    to: owner
+    label: "通す"
+  - from: owner
+    to: refute
+    label: "高リスクだけ"
+omitted:
+  - item: "流れを見るエージェントと経営向けの大まかな規模"
+    reason: "伝えたいこと（要件から完了までの床）に関係しないため"
+  - item: "見出しの日程、費用、人数"
+    reason: "工程の流れではなく、数字の定義の話であるため"
+  - item: "仕様を聞くエージェントと抽出するエージェントの分担"
+    reason: "試作品から作業項目までの細部であり、図では1本の流れにまとめたため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Marshの開発工程とは」: 試作品から作業項目を作り、人が確定し、機械の床を通してから、リスクに応じて反証を足す"
+  - "「要件は誰が確定するか」: 残った成果物は試作品のソースではなく、動かした振る舞いと機能仕様。見る人はエンジニアと業務側の製品責任者"
+  - "「完了は何を通ったことか」: すべての変更が通る床は、データの形、静的型、業務ルール、自動テスト"
+  - "「レビューはどこで層を分けるか」: 変更を所有するエンジニアが責任を持ち、高リスクだけ反証エージェントを足す。反証は承認しない"

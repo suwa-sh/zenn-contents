@@ -1,0 +1,62 @@
+source:
+  title: "コーディングエージェント前提で組み直したMarshの開発工程"
+  url: null
+  path: "notes/zenn/articles/marsh-itmedia-co-jp-2612-p4_20261223.md"
+  primary:
+    - title: "Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market"
+      url: "https://arxiv.org/abs/2612.15607"
+    - title: "AI導入でシステム稼働1年前倒し、コスト約6割減──実録・米保険ブローカー大手Marshの開発プロセス刷新　チームの規模も半分に"
+      url: "https://www.itmedia.co.jp/news/article/2612/22/2000004000/"
+    - title: "Marsh launches Broker WorkBench: AI-powered platform to reduce placement times for specialty risks"
+      url: "https://www.marsh.com/en-gb/about/media/marsh-launches-broker-workbench.html"
+  retrieved_at: "2026-12-24"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "Marshの報告は、見積もりをやめ、試作品の振る舞いを要件にし、型とデータの形とルールと自動テストを完了条件にしました。"
+key_points:
+  - claim: "要件の成果物は、動かした振る舞いと機能仕様です。"
+    evidence: "「要件は誰が確定するか」"
+    status: fact
+  - claim: "見積もりと、期間へ完了を約束する計画をやめ、作業項目を引き取る流れにしました。"
+    evidence: "「Marshの開発工程とは」"
+    status: fact
+  - claim: "すべての変更は、型、不正な状態を書けないデータの形、業務ルール、自動テストを通ります。"
+    evidence: "「完了は何を通ったことか」"
+    status: fact
+  - claim: "高リスクの変更だけ、承認せず誤りを探す検査を足します。"
+    evidence: "「レビューはどこで層を分けるか」"
+    status: fact
+  - claim: "ITmediaの見出しの、日程が1年早い、費用が約6割減、人数が半分、は定義が揃っていない数字です。"
+    evidence: "「注意点」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "試作品の振る舞いを要件にし、人の確認と機械の床を通してから、高リスクだけ反証を足す"
+    reason_needed: "発見から完了までの流れと、人の確認と機械の検査の分かれ目を1枚で示すため"
+example:
+  description: "低リスクの例はラベルの修正です。高リスクの例は認証や金銭のワークフローです。"
+  hypothetical: false
+  evidence: "「レビューはどこで層を分けるか」"
+applicability:
+  - "コーディングエージェント前提で、既存の開発工程を組み替える報告を読むときです。"
+  - "見積もりと、期間へ完了を約束する計画をやめるかを判断するときです。"
+  - "ITmediaの見出しの日程、費用、人数を目標値にするか決めるときです。"
+decision_criteria:
+  - "残った定例が月1回のふりかえりだけかを確認しましたか。"
+  - "業務側の製品責任者が意図を最終確認していますか。"
+  - "変更の責任をエンジニアが持っていますか。"
+  - "すべての変更が通る機械の検査を特定しましたか。"
+  - "費用の百分率が要旨と本文で違うことを確認しましたか。"
+limitations:
+  - "単一事例で、道具と人員と要件と役員の後ろ盾が同時に変わっています。"
+  - "費用は論文の要旨が残りの約60%、本文が減り方の約60%で、向きが逆です。"
+  - "2026-09-22の公開発表は、本番開始の月日ではありません。"
+  - "人数の実数は無く、およそ半分です。"
+  - "日程のおよそ12か月は、2026年半ばと2027年半ばの差で、下限の近似です。"
+unknowns:
+  - "費用の計算表、前後の人数の整数、内部の本番開始の月日"
+  - "モデル利用料やトークンが運用費に入るか"
+  - "MOSAICがどの組織単位か"
+reviewed: true

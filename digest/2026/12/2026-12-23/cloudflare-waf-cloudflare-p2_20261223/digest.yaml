@@ -1,0 +1,62 @@
+source:
+  title: "1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF"
+  url: null
+  path: "notes/zenn/articles/cloudflare-waf-cloudflare-p2_20261223.md"
+  primary:
+    - title: "Introducing Autonomous WAF: the attack is in the pattern"
+      url: "https://blog.cloudflare.com/autonomous-waf/"
+    - title: "Lessons from the front lines: Defending against AI-powered cyber attacks"
+      url: "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+  retrieved_at: "2026-12-24"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+    - governance
+one_liner: "CloudflareのAutonomous WAFは、時間をまたぐ探索を登録範囲で見つけ、今は通知とルール案だけです。"
+key_points:
+  - claim: "シグネチャ型のWAFは、1件のリクエストにある既知の攻撃文字列を照合します。"
+    evidence: "「Autonomous WAFとは」"
+    status: fact
+  - claim: "Autonomous WAFは、登録範囲全体を約10分ごとに集計し、その範囲の履歴と比べます。"
+    evidence: "「Autonomous WAFとは」"
+    status: fact
+  - claim: "ルール案はクライアントIPを使わず、TLSの特徴やIPの割当元、パスなどを組み合わせます。"
+    evidence: "「Autonomous WAFとは」"
+    status: fact
+  - claim: "ルール案を出す前に、過去7日間のログへそのルール案を当てて検証します。"
+    evidence: "「Autonomous WAFとは」"
+    status: fact
+  - claim: "2026年12月22日時点のClosed Betaは、通知とルール案だけを出します。"
+    evidence: "「Autonomous WAFとは」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "既存の1件検査の上で、ゾーン全体の連続探査を非同期に見つけ、今は通知とルール案だけ出す"
+    reason_needed: "通過時の検査と、非同期の補完の関係を1枚で示すため"
+example:
+  description: "隠しAPIへの連続アクセスの例です。単発では正規のリクエストと同じに見えます。未公開のAPIや、データの取り出し先へ、続けて来ます。"
+  hypothetical: false
+  evidence: "「連続探査はどこを狙うか」"
+applicability:
+  - "Cloudflare Enterpriseで、時間をまたぐ探索を補うときです。"
+  - "既存WAFの1件検査を残したまま足すときです。"
+  - "Closed Betaを観測と推奨だけで試すときです。"
+decision_criteria:
+  - "非本番を認証ゲートの下へ移しましたか。"
+  - "トークンとセッションの単位でレートを制限していますか。"
+  - "Managed Rulesはブロックになっていますか。"
+  - "ルール案を判定し、適用し、戻す手順はありますか。"
+  - "説明とSLAと実績がそろうまで、自動ブロックを見送りますか。"
+limitations:
+  - "誤報ゼロは、約30時間の静かな通常トラフィックでの初期結果です。"
+  - "約10分周期に人手の承認を足すと、数分で終わる侵入のあとになることがあります。"
+  - "ボディを見ないため、同じパス内の改ざんや権限外の読み取りは区別しにくいです。"
+  - "登録範囲の外や公開元への直通の非本番と隠しAPIは、対象の外です。"
+  - "盗まれた正規トークンの低頻度アクセスは、基準に溶け込みます。"
+unknowns:
+  - "大型リリースやセール、正規のAIエージェントが混ざったときの偽陽性率"
+  - "SLA、追加料金、データ配置、推論ログの保持期間"
+  - "手動ロールバックのAPIと通知チャネルの一覧"
+  - "独立した実測レビュー"
+reviewed: true

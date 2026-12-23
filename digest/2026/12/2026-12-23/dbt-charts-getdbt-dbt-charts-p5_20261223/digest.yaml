@@ -1,0 +1,63 @@
+source:
+  title: "dbt Chartsでエージェントが作った図表をレビュー済みコードにする"
+  url: null
+  path: "notes/zenn/articles/dbt-charts-getdbt-dbt-charts-p5_20261223.md"
+  primary:
+    - title: "dbt Charts: Analytics built for AI agents"
+      url: "https://www.getdbt.com/blog/dbt-charts-analytics-built-for-ai-agents"
+    - title: "dbt-labs/dbt-charts"
+      url: "https://github.com/dbt-labs/dbt-charts"
+    - title: "Support the dbt Semantic Layer as a query source (Issue #1)"
+      url: "https://github.com/dbt-labs/dbt-charts/issues/1"
+  retrieved_at: "2026-12-24"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+    - governance
+one_liner: "dbt Chartsは繰り返し見る画面だけを残し、集計の式は画面の外に置きます。"
+key_points:
+  - claim: "dbt Chartsは、図表の画面をYAMLとSQLで書き、dbtと同じリポジトリに置きます。"
+    evidence: "「dbt Chartsとは」"
+    status: fact
+  - claim: "静的検証は、YAMLの形と参照カラムの実在を見ます。"
+    evidence: "「dbt Chartsとは」"
+    status: fact
+  - claim: "全社で使う指標の定義は、画面から直接参照できません。"
+    evidence: "「Semantic Layer は直接クエリできない」"
+    status: fact
+  - claim: "チーム共有は、認証付きのホスト、画面への埋め込み、ファイル配布です。"
+    evidence: "「dct serve はローカル開発専用」"
+    status: fact
+  - claim: "一度見て終わりの図表はその場のやりとりに残し、繰り返し見る画面だけをプルリクエストにします。"
+    evidence: "「検証が落ちたときに誰が直すか」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "採用した図表だけをリポジトリに載せ、検証とレビューを経て共有する"
+    reason_needed: "探索出力と採用ボード、検証、共有経路の関係を1枚で示すため"
+example:
+  description: "全社の指標定義で転換率を変えても、画面に書いた集計は追従しません。画面は古い数字を出し続けます。"
+  hypothetical: false
+  evidence: "「Semantic Layer は直接クエリできない」"
+applicability:
+  - "エージェントの図表を、採用分だけ固定したいときです。"
+  - "カラム変更と画面の更新を、同じプルリクエストで揃えたいときです。"
+  - "固定の指標や品質の監視画面を、軽く配りたいときです。"
+decision_criteria:
+  - "指標の式を集計用の表に置いていますか。"
+  - "画面のSQLは列選択と並び替えとフィルタまでですか。"
+  - "表の全カラムを取る書き方を禁止していますか。"
+  - "チームへの共有経路を、導入前に1つ決めていますか。"
+  - "項目を切り替えて見るなら、今の分析画面を残していますか。"
+limitations:
+  - "静的検証は、フィルタ漏れや結合の重複、指標式の差を検知できません。"
+  - "手元で見る画面は、開発中の確認専用です。"
+  - "エージェントの入力が減るという主張に、比較の数値はありません。"
+  - "正式版の前で、画面の書き方と操作に破壊的変更が繰り返されています。"
+  - "数十本を超えて1年以上運用した保守の手間は、公開事例から分かりません。"
+unknowns:
+  - "トークン削減率と他方式との比較ベンチマーク"
+  - "数十本を超える規模で1年以上運用した保守コスト"
+  - "Platformの正式な価格とSLA"
+reviewed: true

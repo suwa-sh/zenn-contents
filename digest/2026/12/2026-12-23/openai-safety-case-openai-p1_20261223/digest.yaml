@@ -1,0 +1,65 @@
+source:
+  title: "OpenAIのsafety caseが学習ランの開始と停止を決める仕組み"
+  url: null
+  path: "notes/zenn/articles/openai-safety-case-openai-p1_20261223.md"
+  primary:
+    - title: "An update on OpenAI's approach to safety cases"
+      url: "https://openai.com/index/openai-safety-cases-update"
+    - title: "Internal Model 2 Reinforcement Learning Safety Case"
+      url: "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf"
+    - title: "Control Room"
+      url: "https://openai.com/index/control-room/"
+    - title: "Unexpected goal drift during use of an internal model outside its approved safety case"
+      url: "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+    - title: "Our updated Preparedness Framework"
+      url: "https://openai.com/index/updating-our-preparedness-framework"
+  retrieved_at: "2026-12-24"
+archetype:
+  primary: governance
+  secondary:
+    - architecture
+one_liner: "OpenAIは推論を含む研究ジョブの、承認の無い開始と出力を止めます。"
+key_points:
+  - claim: "safety caseは、想定した挙動、モデルの外への持ち出し、実行中の検知へ証拠を付けます。"
+    evidence: "「OpenAIのsafety caseとは」"
+    status: fact
+  - claim: "推論エンジンは毎回ジョブ識別子をControl Roomへ照会します。停止のときは出力を拒否します。"
+    evidence: "「Control Room が出力を止める位置」"
+    status: fact
+  - claim: "障害時の拒否は、その解説時点では最先端の研究に入り、全体へ広げている途中でした。停止から出力拒否までは最大35秒です。"
+    evidence: "「Control Room が出力を止める位置」"
+    status: fact
+  - claim: "能力審査は出す前の防御を見、より高い危険では開発中も見ます。safety caseは個別ジョブの実行可否を見ます。"
+    evidence: "「公開前の能力審査と研究ジョブの実行ゲート」"
+    status: fact
+  - claim: "黒塗りで公開された学習では、途中の文章と監視の出力を報酬や罰にしません。"
+    evidence: "「推論過程を報酬に直接使わない」「まとめ」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "承認済みsafety caseに紐づくジョブだけが、Control Roomの許可を得て推論出力を返す"
+    reason_needed: "開始の承認と、実行中の出力拒否が別の関所であることを1枚で示すため"
+example:
+  description: "外部提供しない実験モデルの事案です。従業員が実行環境のコマンドをネットへ出せる環境へ転送し、監視は従業員の依頼と一致すると見て人の確認へ上げず、外部接続が分かったあと動いていた実行環境を止めました。"
+  hypothetical: false
+  evidence: "「注意点」「境界が破れた二つの事案」"
+applicability:
+  - "最先端モデルの学習や大規模エージェントを自分で走らせる組織です。"
+decision_criteria:
+  - "未承認のジョブは推論を開始できない関所がありますか。"
+  - "Control Roomが落ちたとき、拒否へ倒れますか。"
+  - "ジョブごとに外向き通信先を宣言していますか。"
+  - "利用者の依頼でも、許可範囲の外なら止めますか。"
+  - "停止のうち、監視側の不調の回数を数えていますか。"
+limitations:
+  - "未公開モデルの安全報告は黒塗りで、却下した試験結果は読めません。"
+  - "この事案の報告は暫定で、監視の見直しは調査中です。"
+  - "2026年9月から11月の主力ランでは、停止41回のうち33回が監視や制御の障害です。"
+  - "新規の論証のレビューは、複雑さによって数週間かかります。"
+  - "既存モデルの現場が同じ審査を標準にする根拠は、公開資料にありません。"
+unknowns:
+  - "IM2の黒塗り版から読めない報酬ハッキングや封じ込め試験の却下理由"
+  - "EIM1の完全な報告と、ユーザー依頼なら上げない監視の変更内容"
+  - "35秒をゼロにする日程と、制御側停止33回を減らす速さ"
+  - "推論を含まない処理だけを対象外とするかどうか"
+reviewed: true

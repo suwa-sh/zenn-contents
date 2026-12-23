@@ -1,0 +1,71 @@
+type: structure
+title: "1件の検査の上で、連続探査のルール案だけ出す"
+message: "既存の1件検査の上で、ゾーン全体の連続探査を非同期に見つけ、今はルール案だけ出す"
+source: "notes/zenn/articles/cloudflare-waf-cloudflare-p2_20261223.md"
+components:
+  - id: zone
+    label: "ゾーンの通信"
+    meaning: "Cloudflareに登録した配信単位のHTTP/HTTPS"
+  - id: inline
+    label: "既存WAF"
+    meaning: "1件のリクエストをその場で検査する"
+  - id: window
+    label: "約10分の集計"
+    meaning: "ゾーン全体を集め、履歴の基準と比べる"
+  - id: stages
+    label: "3段階の分析"
+    meaning: "統計、軽量の機械学習、複数の評価"
+  - id: rule
+    label: "IPを使わない案"
+    meaning: "TLSの特徴や割当元、パスなどを組み合わせたルール案"
+  - id: replay
+    label: "7日ログの検証"
+    meaning: "過去7日間のログへ式を当てる"
+  - id: beta
+    label: "通知と推奨だけ"
+    meaning: "Closed Betaはブロックもチャレンジもしない"
+groups:
+  - id: pass
+    label: "通過時の検査"
+    members: [inline]
+  - id: async
+    label: "非同期の補完"
+    members: [window, stages, rule, replay, beta]
+relationships:
+  - from: zone
+    to: inline
+    label: "その場で見る"
+  - from: zone
+    to: window
+    label: "あとから集計"
+  - from: window
+    to: stages
+    label: "外れ値を絞る"
+  - from: stages
+    to: rule
+    label: "ルール案を出す"
+  - from: rule
+    to: replay
+    label: "過去ログで当てる"
+  - from: replay
+    to: beta
+    label: "適用せず推奨"
+omitted:
+  - item: "Workers AIと第三者AIへ送らないこと"
+    reason: "伝えたいこと（1件検査との役割分担と、今は推奨だけ）に関係しないため"
+  - item: "Review ModeとAutonomous Mode"
+    reason: "GAに向けた計画であり、現行のClosed Betaの動作ではないため"
+  - item: "他社WAFとの比較表"
+    reason: "製品比較は図の1メッセージに入らないため"
+  - item: "JA4、ASN、User-Agentの個別名"
+    reason: "図では「IPを使わない案」にまとめ、本文で役割を書くため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Autonomous WAFとは」: 従来のシグネチャ型WAFは1件のリクエストの既知ペイロードを照合する"
+  - "「Autonomous WAFとは」: ゾーン全体をおよそ10分ごとに集計し、履歴ベースラインと比べる"
+  - "「Autonomous WAFとは」: 分析は3段階。推奨ルールはクライアントIPを条件にしない"
+  - "「Autonomous WAFとは」: 推奨前に過去7日間のログへ式を当ててリプレイ検証する"
+  - "「Autonomous WAFとは」: Closed Betaはブロックもチャレンジもせず、アラートとルール推奨だけ"
+  - "「Autonomous WAFとは」: 既存のWAFの上で非同期に動き、リクエスト通過時の検査を置き換えない"

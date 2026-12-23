@@ -1,0 +1,59 @@
+source:
+  title: "依頼の合間に分析手順を更新するGitHub社内エージェントQubot"
+  url: null
+  path: "notes/zenn/articles/github-github-ai-ml-copilot-p6_20261223.md"
+  primary:
+    - title: "What if your data analytics agent can learn in between requests?"
+      url: "https://github.blog/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+    - title: "How we built an internal data analytics agent"
+      url: "https://github.blog/ai-and-ml/github-copilot/how-we-built-an-internal-data-analytics-agent/"
+  retrieved_at: "2026-12-24"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "GitHubの社内分析エージェントQubotは、依頼の合間に事例と手順を更新します。"
+key_points:
+  - claim: "Qubotは、GitHub社員がデータウェアハウスへ自然言語で質問する分析エージェントです。"
+    evidence: "「Qubotとは」"
+    status: fact
+  - claim: "毎晩は、成功した分析クエリを、複数人と複数日の採用を高く見て事例テーブルへ書きます。"
+    evidence: "「毎晩のクエリ事例ライブラリ」"
+    status: fact
+  - claim: "週次は、セッションログの反復失敗から、データカタログと手順文書の修正PRを1件出します。"
+    evidence: "「週次のセッションログと修正プルリクエスト」"
+    status: fact
+  - claim: "事例テーブルを入れた難しい質問のオフライン評価で、精度が約20パーセントポイント上がりました。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "財務や監査のように定義と権限が先の領域以外では、カタログと手順のPRから始めます。"
+    evidence: "「自社では手順層の承認から始める」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "依頼の合間に、毎晩の事例テーブルと週次の手順修正が別々にQubotへ戻る"
+    reason_needed: "2つのループが何をどの単位で変えるかを1枚で示すため"
+example:
+  description: "Qubotへの質問は最終的に成功していても、週次の集約が古いテーブルパスを見つけ、データカタログ修正のPRを出しました。"
+  hypothetical: false
+  evidence: "「週次のセッションログと修正プルリクエスト」"
+applicability:
+  - "社内エージェントの失敗が週で反復するときです。"
+  - "事例テーブルは、日常クエリの質と量の両方が足りるときです。"
+decision_criteria:
+  - "手順のPRに根拠ログのIDを必須にしていますか。"
+  - "コミットするボットと、マージする所有者を分けていますか。"
+  - "事例テーブルを権限グループごとに分けて検索していますか。"
+  - "事例テーブルの前に、リテラル値のマスキングを決めていますか。"
+  - "スキーマ変更時にパーティションを失効させますか。"
+limitations:
+  - "本番の精度、週次の件数、権限分離の実装は公開されていません。"
+  - "「3倍速い」は、毎晩と週次の更新より前の実験の数字です。"
+  - "誤りの多い日常クエリが大半なら、誤った集計が事例テーブルへ入り得ます。"
+  - "高い権限のクエリに含まれるテーブルや条件が、低い権限の検索へ混ざる余地があります。"
+unknowns:
+  - "問題数、ベースラインの正答率、難しい質問の選定基準"
+  - "本番トラフィックでの長期の誤答率と退行"
+  - "週あたりの起票数、マージ率、却下率、レビュー所要時間"
+  - "権限分離やリテラルのマスキングの実装"
+reviewed: true

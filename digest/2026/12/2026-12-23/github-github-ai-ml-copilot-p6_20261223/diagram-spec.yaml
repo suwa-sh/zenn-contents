@@ -1,0 +1,63 @@
+type: structure
+title: "依頼の合間に事例と手順が戻る"
+message: "依頼の合間に、毎晩の事例テーブルと週次の手順修正が別々にQubotへ戻る"
+source: "notes/zenn/articles/github-github-ai-ml-copilot-p6_20261223.md"
+components:
+  - id: qubot
+    label: "Qubot"
+    meaning: "依頼に答える分析エージェント"
+  - id: qhist
+    label: "クエリ履歴"
+    meaning: "社員が倉庫へ出した生クエリ"
+  - id: slog
+    label: "セッションログ"
+    meaning: "推論、失敗、再試行、訂正"
+  - id: nightly
+    label: "毎晩の事例テーブル"
+    meaning: "意図で先例を探す日次テーブル"
+  - id: weekly
+    label: "週次の修正PR"
+    meaning: "カタログと手順文書への修正1件"
+  - id: ctx
+    label: "Git上の手順層"
+    meaning: "データカタログ、skills、instructions"
+groups:
+  - id: between
+    label: "依頼と依頼のあいだ"
+    members: [nightly, weekly]
+relationships:
+  - from: qhist
+    to: nightly
+    label: "選別して書く"
+  - from: slog
+    to: weekly
+    label: "反復失敗を集約"
+  - from: nightly
+    to: qubot
+    label: "意図で先例を渡す"
+  - from: weekly
+    to: ctx
+    label: "マージの後に反映"
+  - from: ctx
+    to: qubot
+    label: "手順と定義を参照"
+  - from: qubot
+    to: slog
+    label: "実行を残す"
+omitted:
+  - item: "KustoとTrino、MCP接続"
+    reason: "伝えたいこと（依頼の合間の2ループ）に関係しないため"
+  - item: "Slack、VS Code、Copilot CLI"
+    reason: "入口の違いは図の主張に使わないため"
+  - item: "形の選別、fingerprint、品質スコアの内訳"
+    reason: "毎晩ループの内部段取りであり、戻る単位だけを示すため"
+  - item: "指標定義とモデル重みの更新"
+    reason: "続編が更新する対象ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Qubotとは」: 依頼への応答と、依頼と依頼のあいだに動く2ループは、データの置き場と変更の単位が分かれている"
+  - "「毎晩のクエリ事例ライブラリ」: 富化したクエリは日次パーティションテーブルへ書き、依頼が来たときにQubotが先例を探す"
+  - "「週次のセッションログと修正プルリクエスト」: 反復パターンを探し、修正プルリクエストを1件出す。対象はデータカタログ、skills、instructions"
+  - "「変更はどの単位で戻り、誰の承認を通るか」: 週次はプルリクエストのレビューとマージの後に反映する"

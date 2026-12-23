@@ -1,0 +1,64 @@
+type: structure
+title: "承認済みジョブだけが推論出力を返す"
+message: "承認済みsafety caseに紐づくジョブだけが、Control Roomの許可を得て推論出力を返す"
+source: "notes/zenn/articles/openai-safety-case-openai-p1_20261223.md"
+components:
+  - id: job
+    label: "研究ジョブ"
+    meaning: "学習、評価、エージェント実験など、研究者側のジョブ"
+  - id: case
+    label: "safety case"
+    meaning: "整合、境界、監視へ証拠を付けた安全性の論証"
+  - id: engine
+    label: "推論エンジン"
+    meaning: "GPU上でモデルを動かし、トークン生成を受ける層"
+  - id: room
+    label: "Control Room"
+    meaning: "ジョブの継続可否を持つ中央サービス"
+  - id: out
+    label: "モデル出力"
+    meaning: "許可されたときに返す推論結果"
+  - id: halt
+    label: "出力を拒否"
+    meaning: "未承認、停止、サービス障害のときに出力を返さない"
+groups:
+  - id: start
+    label: "開始の関所"
+    members: [job, case]
+  - id: runtime
+    label: "実行中の関所"
+    members: [engine, room]
+relationships:
+  - from: job
+    to: case
+    label: "承認を求める"
+  - from: case
+    to: engine
+    label: "承認済みなら識別子を付ける"
+  - from: engine
+    to: room
+    label: "毎回継続可否を照会"
+  - from: room
+    to: out
+    label: "継続を許可"
+  - from: room
+    to: halt
+    label: "停止または障害"
+omitted:
+  - item: "SAGの助言とSSCの開始前レビュー"
+    reason: "フロンティアのランに加わる審査であり、すべての研究ジョブが通る関所ではないため"
+  - item: "Preparedness Frameworkとの比較"
+    reason: "能力閾値の話であり、実行時の関所の図に入れないため"
+  - item: "EIM1とHugging Face事案"
+    reason: "境界が破れた事例であり、関所の構成そのものではないため"
+  - item: "停止までの最大35秒"
+    reason: "拒否の遅れであり、許可と拒否の分岐を示す図の主張ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「OpenAIのsafety caseとは」: 新しい研究ワークロードを始める前に、前提と必要な防御をレビュアーと合意する。整合、境界、監視の三つの問いへ答える"
+  - "「Control Room が出力を止める位置」: 開始時にジョブ識別子を承認済みsafety caseと結ぶ。以後、サンプルのたびに識別子を付けて推論エンジンへ依頼する"
+  - "「Control Room が出力を止める位置」: エンジンはControl Roomへ許可を問い合わせ、停止済みなら拒否を返す。Control Room自身が落ちた場合や無効化された場合も、エンジンが推論依頼を拒否する"
+  - "「Control Room が出力を止める位置」: 12月22日の更新は、推論を含む研究ジョブは承認済みsafety caseが無いと走らない、と書いている"
+  - "図の注: SAGの助言はフロンティアのランに、SSCの開始前レビューはフロンティアの強化学習ランに加わる。すべての研究ジョブが両委員会を通る意味ではない"

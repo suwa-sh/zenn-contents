@@ -1,0 +1,69 @@
+type: structure
+title: "採用した図表だけを検証とレビューのあとで共有する"
+message: "採用した図表だけをリポジトリに載せ、検証とレビューを経て共有する"
+source: "notes/zenn/articles/dbt-charts-getdbt-dbt-charts-p5_20261223.md"
+components:
+  - id: explore
+    label: "チャットの探索"
+    meaning: "その場限りの図表。リポジトリには残さない"
+  - id: mart
+    label: "マート"
+    meaning: "ビジネス指標の計算を置く場所"
+  - id: board
+    label: "採用したボード"
+    meaning: "charts の YAML と SQL。薄い SELECT でマートを読む"
+  - id: validate
+    label: "静的検証"
+    meaning: "YAML の形と参照カラムの実在を、ウェアハウスに繋がずに見る"
+  - id: review
+    label: "人のレビュー"
+    meaning: "式がマートの外へ出ていないかを先に見る"
+  - id: share
+    label: "チームへの共有"
+    meaning: "ホスト、埋め込み、静的出力のいずれか"
+  - id: preview
+    label: "開発用プレビュー"
+    meaning: "手元の閲覧。チーム共有には使わない"
+groups:
+  - id: repo
+    label: "dbt プロジェクト"
+    members: [mart, board]
+  - id: gate
+    label: "採用の門"
+    members: [validate, review]
+relationships:
+  - from: mart
+    to: board
+    label: "薄いSELECTで読む"
+  - from: board
+    to: validate
+    label: "カラムを検査"
+  - from: validate
+    to: review
+    label: "結果を渡す"
+  - from: review
+    to: share
+    label: "採用して配る"
+  - from: board
+    to: preview
+    label: "開発時だけ"
+omitted:
+  - item: "チャットの探索からボードへの自動昇格"
+    reason: "探索と採用を分けることが主張であり、探索は図の外に置くため"
+  - item: "dct exposures と DAG への戻し"
+    reason: "伝えたいこと（採用の門と共有）に関係しないため"
+  - item: "共有経路の3つの内訳"
+    reason: "経路を先に1つ決めることだけを示せば足りるため"
+  - item: "Semantic Layer 未接続の詳細"
+    reason: "本文の具体例で示し、図は採用の流れに絞るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「dbt Chartsとは」: クエリ、チャート、レイアウトを charts/*.yml に書き、dbt プロジェクトと同じ作業単位になる"
+  - "「指標の計算をマートに閉じ込める」: ビジネス指標の計算はマートに置き、ボード SQL は列選択、並び替え、フィルタまで"
+  - "「dbt Chartsとは」: dct validate はウェアハウスに繋がずに YAML スキーマとカラムの実在を検査する"
+  - "「指標の計算をマートに閉じ込める」: レビューで見るのは、図の見た目より先に、式がマートの外へ出ていないか"
+  - "「検証が落ちたときに誰が直すか」: チャットの探索出力と、リポジトリに残す採用済み図表を分ける"
+  - "「dct serve はローカル開発専用」: 組織に安全に見せる経路は Platform、Streamlit 埋め込み、静的出力"
+  - "「dbt Chartsとは」図: dct serve へ向かう点線は開発中のプレビューに限った経路"
