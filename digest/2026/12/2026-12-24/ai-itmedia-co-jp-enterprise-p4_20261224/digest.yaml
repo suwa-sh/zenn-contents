@@ -1,0 +1,60 @@
+source:
+  title: "大和総研の品質管理部に置かれたAI社員の課Quality-AI課"
+  url: null
+  path: "notes/zenn/articles/ai-itmedia-co-jp-enterprise-p4_20261224.md"
+  primary:
+    - title: "株式会社大和総研「大和総研、品質管理部門に『Quality-AI課』を創設、AIによる新たな業務運営モデルを実現」（2026年12月18日）"
+      url: "https://www.dir.co.jp/release/2026/2026121801.html"
+    - title: "同リリースの組織図"
+      url: "https://www.dir.co.jp/release/2026/gk82va0000004wbm-img/2026121801.png"
+    - title: "ITmedia「大和総研、課長も課員もAIの『Quality-AI課』創設」（2026年12月23日）"
+      url: "https://www.itmedia.co.jp/enterprise/articles/2612/23/news024.html"
+  retrieved_at: "2026-12-25"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "大和総研は月次進捗の前段をAIの課へ移し、確認と最終判断は人の課に残しました。"
+key_points:
+  - claim: "Quality-AI課は品質管理部の直下で、AIが担当する新設の課です。"
+    evidence: "「Quality-AI課とは」"
+    status: fact
+  - claim: "移した仕事は、月次進捗評価の資料確認から報告書作成までです。"
+    evidence: "記事冒頭 / 「公開資料が残している人の仕事」"
+    status: fact
+  - claim: "人の役割は、AIの評価を起点に妥当性を検証し、評価を確定することへ変わりました。"
+    evidence: "「Quality-AI課とは」"
+    status: fact
+  - claim: "開発責任者への初回報告は、12営業日目から3営業日目です。"
+    evidence: "記事冒頭 / 「注意点」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "月次進捗の前段はAIの課が担い、人の課が確認と最終判断を残す"
+    reason_needed: "課の位置と、前段と確認・最終判断の分かれ目を1枚で示すため"
+example:
+  description: "開発責任者への初回報告が12営業日目から3営業日目になり、差は9営業日です。"
+  hypothetical: false
+  evidence: "記事冒頭 / 「注意点」"
+applicability:
+  - "AIが担当する課の発表を読むときです。"
+  - "初回報告の短縮を指標にするか決めるときです。"
+  - "人を減らしてAIに置き換えた事例として使うか決めるときです。"
+decision_criteria:
+  - "移した仕事が資料確認から報告書作成までかを見ましたか。"
+  - "最終判断が人の課に残っているかを見ましたか。"
+  - "初回報告の日と確定の日を分けて見ましたか。"
+  - "短縮の件数が公開されているかを見ましたか。"
+  - "障害分析が9営業日の対象かを見ましたか。"
+limitations:
+  - "9営業日は初回報告の自己申告です。確定日か、人の確認より前に出たかは分かりません。"
+  - "短縮の件数、起点、「従来」の期間は公開されていません。"
+  - "やり直しの回数と、直した割合は、2026年12月24日時点の公開資料にありません。"
+  - "この課は、人を減らしてAIに置き換えた事例としては使えません。"
+  - "障害分析が9営業日の対象かは、公開資料だけでは決められません。"
+unknowns:
+  - "営業日の1日目の起点と、「従来」の件数"
+  - "3営業日目の文書が人の確認の前か後か"
+  - "人が確定するまでの追加日数と、重大な補正の件数"
+  - "監査役のAIエージェントが最終判断の前に何を止めるか"
+reviewed: true

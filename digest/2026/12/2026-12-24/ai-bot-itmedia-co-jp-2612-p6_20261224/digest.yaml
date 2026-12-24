@@ -1,0 +1,62 @@
+source:
+  title: "AI専用カードの初期運用で残る決済拒否と支払主体の不明"
+  url: null
+  path: "notes/zenn/articles/ai-bot-itmedia-co-jp-2612-p6_20261224.md"
+  primary:
+    - title: "ITmedia NEWS「AI専用カード」提供開始2週間の報道（2026年12月22日）"
+      url: "https://www.itmedia.co.jp/news/article/2612/22/2000004303/"
+    - title: "日本クレジット協会「クレジットカード・セキュリティガイドライン」などの資料"
+      url: "https://www.j-credit.or.jp/security/document/index.html"
+  retrieved_at: "2026-12-25"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+    - governance
+one_liner: "スマートバンクのAIカードは上限でも止まり得ます。ウォレットでは店名が残らず、番号共有では明細だけでAIが分かりません。"
+key_points:
+  - claim: "拒否は加盟店のbot対策、不正検知、本人認証、発行側の承認の4層で直列に起きます。"
+    evidence: "「支払いが明細に残るまでの構造」「決済が止まる4つの層」"
+    status: fact
+  - claim: "残高と利用上限は最後の発行側承認で効き、実運用ではその手前で止まります。"
+    evidence: "「支払いが明細に残るまでの構造」"
+    status: fact
+  - claim: "ウォレット経由の明細は、ウォレット名になり、品目が残りません。"
+    evidence: "「ワンバンク AIカードとは」「実店舗名と品目が残らない」"
+    status: fact
+  - claim: "1枚のカード番号を複数のAIで共有すると、明細だけではどのAIが払ったか分かりません。"
+    evidence: "「支払ったAIが残らない」"
+    status: fact
+  - claim: "ブラウザ操作、複数AI、経理では、決済前の記録を先に残します。"
+    evidence: "「先に実装する構成」「まとめ」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "残高と上限は発行側の承認で効き、拒否は手前の3層で起き、通過後も明細から店名と支払ったAIが消える"
+    reason_needed: "拒否の位置と、明細から消える情報を1枚で示すため"
+example:
+  description: "ウォレットが出した海外のカード番号を、加盟店が不審とみなして拒否することがあります。"
+  hypothetical: false
+  evidence: "「ワンバンク AIカードとは」課題1"
+applicability:
+  - "ブラウザでECを操作してAIに決済させるときです。"
+  - "複数のAIで1枚のカードを共有するときです。"
+  - "業務の経理へこの決済を広げるときです。"
+decision_criteria:
+  - "拒否が、残高や上限の確認より前で起きていないかを見ましたか。"
+  - "明細がウォレット名だけになっていませんか。"
+  - "支払ったAIを台帳に残していますか。"
+  - "拒否率の無い公表を、規格投資の根拠にしていませんか。"
+  - "防御が厳しい店か追加認証必須の店で止まったら人へ渡していますか。"
+limitations:
+  - "公表は12月8日から21日の数百件で、初期利用者の試験購買が中心です。"
+  - "bot判定の拒否率と、本人認証の失敗率は公表に含まれていません。"
+  - "このカードの規約では、AIの誤購入も本人の利用で、返金と補償の対象外です。"
+  - "個人が作業ごとの仮想カードを自分で発行する手段は、日本では一般提供されていません。"
+  - "複数AIの取り違え割合と、エージェント決済の規格の最終形は未確認です。"
+unknowns:
+  - "bot判定による拒否率、3Dセキュアの失敗率、どのAIが払ったか分からなかった明細の割合"
+  - "共同実験の商用提供時期、個人や中小企業へのAPI公開、国内決済網との接続範囲"
+  - "国際規格の最終形と、EMV 3-D Secure 2.3.x以降への取り込み時期"
+  - "誤購入や不正利用の責任の業界標準（カード売上の取消しと割賦販売法上の扱い）"
+reviewed: true

@@ -1,0 +1,68 @@
+type: structure
+title: "残高の上限は最後に効き、拒否は手前で起きる"
+message: "残高と上限は発行側の承認で効き、拒否は手前の3層で起き、通過後も明細から店名と支払ったAIが消える"
+source: "notes/zenn/articles/ai-bot-itmedia-co-jp-2612-p6_20261224.md"
+components:
+  - id: agent
+    label: "AIエージェント"
+    meaning: "購買と決済を行う。1体または複数"
+  - id: ledger
+    label: "事前の決済台帳"
+    meaning: "決済前に相関IDとエージェントIDを残す"
+  - id: l1
+    label: "加盟店のbot対策"
+    meaning: "Layer 1。自動アクセスをbotと判定して止める"
+  - id: l2
+    label: "不正検知"
+    meaning: "Layer 2。プリペイドや海外の単回番号を不審とみなす"
+  - id: l3
+    label: "本人認証"
+    meaning: "Layer 3。3DセキュアでAIだけでは完了できない"
+  - id: l4
+    label: "発行側の承認"
+    meaning: "Layer 4。残高と利用上限で承認する"
+  - id: statement
+    label: "カード明細"
+    meaning: "通過後も店名と支払ったAIが残らない"
+groups:
+  - id: reject
+    label: "拒否が起きる4層"
+    members: [l1, l2, l3, l4]
+relationships:
+  - from: agent
+    to: ledger
+    label: "決済前に記録"
+  - from: agent
+    to: l1
+    label: "支払いを試す"
+  - from: l1
+    to: l2
+    label: "通過"
+  - from: l2
+    to: l3
+    label: "通過"
+  - from: l3
+    to: l4
+    label: "通過"
+  - from: l4
+    to: statement
+    label: "承認後"
+  - from: ledger
+    to: statement
+    label: "後から突合"
+omitted:
+  - item: "人間ユーザーの委任と上限設定"
+    reason: "伝えたいこと（拒否の位置と明細の欠落）の手前であり、図ではAIエージェントにまとめたため"
+  - item: "決済ウォレットまたはブラウザ操作"
+    reason: "Layer 1へ入る経路の細部であり、図ではAIエージェントから加盟店のbot対策への1本にまとめたため"
+  - item: "国際規格の一覧と3つの埋め方"
+    reason: "拒否の位置と明細の欠落を示す図の範囲外であるため"
+  - item: "明細の欠落を実店舗名と支払ったAIの2箱に分けること"
+    reason: "要素数を7以内に保つため、カード明細の1箱にまとめたため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「支払いが明細に残るまでの構造」: 拒否は手前から順に4つの層で起きる。残高の上限と利用上限はLayer 4で効き、実運用ではLayer 1からLayer 3で止まる。通過後も明細に実店舗名と支払ったAIは残らない"
+  - "「支払いが明細に残るまでの構造」: アプリ側では決済ツールを動かす前に台帳へ識別子を残し、決済前の記録と後から突合できる"
+  - "「決済が止まる4つの層」: bot判定と海外のワンタイムカード番号は主にLayer 1とLayer 2。3DセキュアはLayer 3。上限超過の理由が届かないのはLayer 4"

@@ -1,0 +1,63 @@
+source:
+  title: "Cloudflareの対応件数3000%増と非本番とAPIトークンの守り方"
+  url: null
+  path: "notes/zenn/articles/cloudflare-3000-cloudflare-p3_20261224.md"
+  primary:
+    - title: "Lessons from the front lines: Defending against AI-powered cyber attacks"
+      url: "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+    - title: "Introducing Autonomous WAF: the attack is in the pattern"
+      url: "https://blog.cloudflare.com/autonomous-waf/"
+    - title: "OWASP API Security Top 10"
+      url: "https://owasp.org/API-Security/"
+  retrieved_at: "2026-12-25"
+archetype:
+  primary: incident
+  secondary:
+    - governance
+    - decision
+one_liner: "この記事は、非本番の放置と取得量上限を先に固定し、Autonomous WAFは後にします。"
+key_points:
+  - claim: "3,000%は、対応部隊REACT（インシデント対応の部隊）への呼び出し件数の増え方です。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "攻撃は、非本番と、失敗の返事を次の手に使う動きと、盗難トークンへ寄っています。"
+    evidence: "「Cloudflare が報告したエージェント型攻撃とは」"
+    status: fact
+  - claim: "読み取り専用トークン1件で、約10時間に28GB超が抜かれました。"
+    evidence: "「Cloudflare が報告したエージェント型攻撃とは」"
+    status: fact
+  - claim: "Enterprise向け試験提供のAutonomous WAFは約10分周期で、通知と止めるルール案までです。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "先に固定するのは、非本番の所有者と廃棄、トークンの期限と取得量上限、観測から始めるトークン単位の制限です。"
+    evidence: "「まとめ」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "先に止めるのは非本番の放置とトークンの取得量で、約10分周期の通知はその後"
+    reason_needed: "狙われる面と、先に固定する守りと、後の監視の分かれ目を1枚で示すため"
+example:
+  description: "その読み取り専用トークンでは、既存の回数制限は速度を落としましたが、取得は約10時間続きました。"
+  hypothetical: false
+  evidence: "「Cloudflare が報告したエージェント型攻撃とは」"
+applicability:
+  - "非本番の公開ホストが残っているときです。"
+  - "読み取り専用トークンの期限が長いときです。"
+  - "トークン単位の制限を観測から入れるときです。"
+decision_criteria:
+  - "公開ホストに所有者と廃棄予定日を付けましたか。"
+  - "非本番と本番の認証情報を分けましたか。"
+  - "読み取り専用トークンに期限を付けましたか。"
+  - "異常なトークンをその場の承認なしで止められますか。"
+  - "制限をかける前に、トークンごとの取得を記録しましたか。"
+limitations:
+  - "3,000%の比較期間と絶対件数は公開されていません。"
+  - "Autonomous WAFの内部ベンチマークでは、攻撃の約半分を捉えます。"
+  - "約10分周期の通知は、10時間の大量取得をその場では止めません。"
+  - "放置された非本番と、期限や量の上限がないトークンは、攻撃にAIを使わなくても残ります。"
+  - "Autonomous WAFが将来自動で止める場合の誤遮断率は未公開です。"
+unknowns:
+  - "3,000%のベースライン期間、絶対件数、顧客の重複、攻撃増と問い合わせ増の内訳"
+  - "他社が同じ2026年12月の急増を独立集計した公開テレメトリ"
+  - "トークン自動失効の誤停止率"
+reviewed: true

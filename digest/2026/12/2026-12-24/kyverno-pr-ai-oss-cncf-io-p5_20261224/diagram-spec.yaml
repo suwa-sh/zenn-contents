@@ -1,0 +1,68 @@
+type: behavior
+title: "自動化を先に置き、AIは隔離してマージを止める"
+message: "決定論の仕分けを先に置き、AIの判断提案は隔離サンドボックス内に閉じ、マージは外のプロキシが止める"
+source: "notes/zenn/articles/kyverno-pr-ai-oss-cncf-io-p5_20261224.md"
+steps:
+  - id: inbox
+    label: "PRとIssue"
+    meaning: "外部から入る受信箱"
+  - id: l0
+    label: "入口の品質"
+    meaning: "Layer 0。規約とレビューの下限"
+  - id: l1
+    label: "決定論の仕分け"
+    meaning: "Layer 1。PRはモデルもシークレットも使わない"
+  - id: facts
+    label: "事実の計算"
+    meaning: "衝突や依存をコードが先に計算する"
+  - id: hermes
+    label: "判断の提案"
+    meaning: "隔離サンドボックス内のアシスタント"
+  - id: proxy
+    label: "マージ拒否"
+    meaning: "サンドボックス外のプロキシが境界を強制する"
+  - id: maintainer
+    label: "メンテナの決定"
+    meaning: "マージは人が決める"
+groups:
+  - id: github
+    label: "GitHub上"
+    members: [l0, l1]
+  - id: sandbox
+    label: "隔離サンドボックス"
+    members: [hermes]
+relationships:
+  - from: inbox
+    to: l0
+    label: "入口を通す"
+  - from: l0
+    to: l1
+    label: "状態を付ける"
+  - from: l1
+    to: facts
+    label: "事実を渡す"
+  - from: facts
+    to: hermes
+    label: "計算結果を渡す"
+  - from: hermes
+    to: proxy
+    label: "書き込みを求める"
+  - from: proxy
+    to: maintainer
+    label: "マージは渡さない"
+omitted:
+  - item: "Issue分類の5つの待ち行列と、セキュリティ報告の計画中再現"
+    reason: "伝えたいこと（仕分けの順と隔離とマージ拒否）に関係しないため"
+  - item: "Landlock、トークン差し替え、deny-by-defaultの細部"
+    reason: "境界の強制手段であり、図ではプロキシの拒否にまとめたため"
+  - item: "メンテナとコントリビュータのプロファイル分離"
+    reason: "処理の順ではなく、箱の分け方であるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「KyvernoのPR洪水対策とは」: 先に自動化し、次にAIを使い、メンテナ端末のアシスタントは隔離サンドボックスの中に閉じる"
+  - "「KyvernoのPR洪水対策とは」: Layer 1のPR側はAIモデルもシークレットも使わない"
+  - "「KyvernoのPR洪水対策とは」: コードが事実を計算し、モデルが判断し、メンテナが決定する"
+  - "「事実を先に計算するエンジン」: マージそのものは、モデルの判断では通らない"
+  - "「OpenShellが外から止めるもの」: プロキシがmergePullRequestとmerge系ツールを拒否する。ルールはサンドボックスの外にある"

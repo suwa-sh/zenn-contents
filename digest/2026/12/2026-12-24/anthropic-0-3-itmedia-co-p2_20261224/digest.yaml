@@ -1,0 +1,63 @@
+source:
+  title: "Anthropicの14日待機とModel 8の能力研究利用0.3%"
+  url: null
+  path: "notes/zenn/articles/anthropic-0-3-itmedia-co-p2_20261224.md"
+  primary:
+    - title: "Piloting a speed limit on AI self-improvement"
+      url: "https://www.anthropic.com/news/piloting-a-speed-limit"
+    - title: "14-Day Capabilities Research Policy for Model 8"
+      url: "https://assets.claude.com/cc7421e93110db606b0674a071fc50a947456496.pdf"
+    - title: "Anthropic、AIの自己改善への“速度制限”を試行　新モデルを14日間、能力向上研究に使わず"
+      url: "https://www.itmedia.co.jp/news/article/2612/23/2000004317/"
+  retrieved_at: "2026-12-25"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "AnthropicはModel 8で主目的が能力向上の四作業を14日止め、0.3%は事後分類の点推定です。"
+key_points:
+  - claim: "主目的が能力向上なら、探索、訓練の高速化、強化学習のデータと環境、止めた作業を他モデルにさせることを止めます。"
+    evidence: "「Model 8の14日待機とは」"
+    status: fact
+  - claim: "数学、評価、製品など、それ以外は既定で許可します。"
+    evidence: "「Model 8の14日待機とは」"
+    status: fact
+  - claim: "使う前に、止めた作業へ使わないと人が誓います。"
+    evidence: "「Model 8の14日待機とは」"
+    status: fact
+  - claim: "0.3%は、除外後の計算量で測った利用のうち、あとから禁止と分類された点推定です。区間は0.1%から1.1%です。"
+    evidence: "「Model 8の14日待機とは」「注意点」"
+    status: fact
+  - claim: "比較の12%は、方針の無いModel 7の最初の14日です。対象モデルに方針が無い場合の率ではありません。"
+    evidence: "「注意点」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "0.3%は方針期間中のModel 8利用を事後分類した点推定で、他モデルでの継続は分母の外"
+    reason_needed: "利用の判定と、事後の数え方が別であること、他モデル継続が割合の外にあることを1枚で示すため"
+example:
+  description: "検出例で、おおむね小さく意図しないものです。方針が不明なままシミュレータへ短時間使ったこと、担当者がエージェントをModel 8へ移して進行中の能力研究が混ざったこと、方針の対象と知らず始めた自動探索を止めたことです。"
+  hypothetical: false
+  evidence: "「注意点」"
+applicability:
+  - "公開後のモデル利用を契約とログで制限するときです。"
+  - "0.3%を次のモデルに入った能力向上の量として読むか決めるときです。"
+  - "利用率の低下を開発の遅れの証拠にするか決めるときです。"
+decision_criteria:
+  - "禁止の文言を、作業の主目的で書きましたか。"
+  - "宣誓、分類、学習投入を別欄にしましたか。"
+  - "0.3%を書く文に、区間の意味を添えましたか。"
+  - "他モデルで進んだ成果を、次の訓練に入れたか数えましたか。"
+  - "人が最終判断であることを契約に書きましたか。"
+limitations:
+  - "次のモデルに入った能力向上の量は、この数字では表せません。"
+  - "分類と人の一致率、誤りの率、標本の大きさは未公表です。"
+  - "学習データへ入った件数は公開されていません。"
+  - "人が最終判断なので、分類が禁止でも運用上は許可のまま終わり得ます。"
+  - "大規模事前学習を少なくとも六週間遅らせる措置は、この14日とは別です。小規模の研究開発は止めていません。"
+unknowns:
+  - "0.3%の標本が方針前の12月3日を含むか"
+  - "違反ジョブの件数と、その計算量"
+  - "方針PDFの黒塗りの中身"
+  - "12月22日のブログ修正が数値を変えたか"
+reviewed: true

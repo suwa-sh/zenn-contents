@@ -1,0 +1,79 @@
+type: structure
+title: "0.3%は事後分類の点推定"
+message: "0.3%は方針期間中のModel 8利用を事後分類した点推定で、他モデルでの継続は分母の外"
+source: "notes/zenn/articles/anthropic-0-3-itmedia-co-p2_20261224.md"
+components:
+  - id: train
+    label: "訓練完了"
+    meaning: "Model 8の訓練が2026年12月3日に終わった"
+  - id: window
+    label: "方針期間"
+    meaning: "12月4日から12月16日まで方針が効く"
+  - id: attest
+    label: "人の宣誓"
+    meaning: "利用前に、止めた種類の作業に使わないと人が宣誓する"
+  - id: purpose
+    label: "主目的の判定"
+    meaning: "将来モデルの能力向上が主目的なら能力研究"
+  - id: other
+    label: "他モデルで継続"
+    meaning: "同じ種類の能力研究をModel 8以外で続ける"
+  - id: use
+    label: "Model 8で実施"
+    meaning: "四系統に当たらないか、人が許可した利用"
+  - id: share
+    label: "事後分類 0.3%"
+    meaning: "標本を分類した禁止ラベルの点推定"
+groups:
+  - id: period
+    label: "14日の待機"
+    members: [train, window]
+  - id: gate
+    label: "利用の判定"
+    members: [attest, purpose]
+  - id: counted
+    label: "分母に入る"
+    members: [use, share]
+  - id: outside
+    label: "分母の外"
+    members: [other]
+relationships:
+  - from: train
+    to: window
+    label: "翌日から方針が効く"
+  - from: window
+    to: attest
+    label: "利用前に宣誓"
+  - from: attest
+    to: purpose
+    label: "主目的を見る"
+  - from: purpose
+    to: other
+    label: "四系統に当たる"
+  - from: purpose
+    to: use
+    label: "当たらないか人が許可"
+  - from: use
+    to: share
+    label: "事後に標本を分類"
+omitted:
+  - item: "二次チェックのエージェント"
+    reason: "施行の補助であり、割合が何を数えるかの図の主張ではないため"
+  - item: "期間後の学習投入制限の解除"
+    reason: "窓のあとの話であり、0.3%の分母の説明に入れないため"
+  - item: "Model 7の12%"
+    reason: "比較対象であり、Model 8の利用判定の流れではないため"
+  - item: "六週間の事前学習延期"
+    reason: "別の措置であり、14日待機の図に入れないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Model 8の14日待機とは」: 訓練は2026年12月3日に終わり、社内方針が効くと書かれているのは12月4日から12月16日まで"
+  - "「Model 8の14日待機とは」: 線引きは作業の主目的。将来のフロンティアモデルをより難しくする、またはより速く訓練することが主目的なら能力研究"
+  - "「Model 8の14日待機とは」: 遅らせたのは compute multiplier、訓練の高速化、データと環境、委譲の四系統。それ以外は既定で許可"
+  - "「Model 8の14日待機とは」: 主要な社内研究ツールで Model 8 を使う前に、止めた種類の作業に使わないと宣誓する"
+  - "「Model 8の14日待機とは」: 方針は、同じ種類の能力研究を Model 8 以外では止めず、その作業をほかのモデルで続ける、と書いている"
+  - "「Model 8の14日待機とは」: 0.3% と 12% は、AI エージェントがトランスクリプトと研究ジョブの無作為標本を分類した推定"
+  - "「Model 8の14日待機とは」: 他モデルでの能力研究と、期間後に学習へ入れてよい成果は、0.3% の分母の外に置かれる"
+  - "図の注: 0.3% は、四系統を他モデルへ分けたあとの残りではなく、事後に禁止ラベルが付いた利用の点推定"

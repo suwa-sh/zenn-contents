@@ -1,0 +1,63 @@
+type: structure
+title: "先に止めるのは非本番とトークンの取得量"
+message: "先に止めるのは非本番の放置とトークンの取得量で、約10分周期の通知はその後"
+source: "notes/zenn/articles/cloudflare-3000-cloudflare-p3_20261224.md"
+components:
+  - id: nonprod
+    label: "非本番の放置"
+    meaning: "監視と入口が本番より薄い"
+  - id: token
+    label: "盗難トークン"
+    meaning: "読み取り専用でも大量取得"
+  - id: inventory
+    label: "所有者と廃棄"
+    meaning: "公開ホストに付ける"
+  - id: quota
+    label: "取得量の上限"
+    meaning: "トークン単位で数える"
+  - id: stopper
+    label: "停止できる人"
+    meaning: "その場の承認なしで止める"
+  - id: watch
+    label: "10分周期の通知"
+    meaning: "遮断しない監視"
+groups:
+  - id: surface
+    label: "狙われる面"
+    members: [nonprod, token]
+  - id: first
+    label: "先に固定する"
+    members: [inventory, quota, stopper]
+  - id: later
+    label: "後の監視"
+    members: [watch]
+relationships:
+  - from: nonprod
+    to: inventory
+    label: "棚卸しで塞ぐ"
+  - from: token
+    to: quota
+    label: "トークン単位で止める"
+  - from: quota
+    to: stopper
+    label: "権限を先に決める"
+  - from: watch
+    to: stopper
+    label: "約10分後に通知"
+omitted:
+  - item: "Managed Rulesの遮断と入力検証"
+    reason: "伝えたいこと（先に止める対象と後の監視）に関係しないため"
+  - item: "Identity-gated edgeの製品名"
+    reason: "所有者と廃棄の棚卸しにまとめたため"
+  - item: "プラン別のレート制限キー"
+    reason: "取得量の上限の細部であり、図の判断には使わないため"
+  - item: "3,000%の倍率そのもの"
+    reason: "守り方の分かれ目ではなく、数字の単位の話であるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Cloudflare が報告したエージェント型攻撃とは」: 非本番が優先して探される。読み取り専用トークン1件で約10時間に28GB超"
+  - "「注意点」: Autonomous WAFは約10分周期、通知とルール提案のみ。28GBを10時間で割ると10分あたり0.5GB弱で、その場では止めない"
+  - "「非本番と API トークンを誰が止めるか」: 先に固定するのは非本番の所有者と廃棄、トークンの短命化と取得量上限、停止してよい人"
+  - "「まとめ」: エッジの一括遮断と Autonomous WAF は、その後の層"

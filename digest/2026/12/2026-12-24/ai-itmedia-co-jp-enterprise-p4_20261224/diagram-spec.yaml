@@ -1,0 +1,52 @@
+type: structure
+title: "前段はAIの課、確認と最終判断は人の課"
+message: "月次進捗の前段はAIの課が担い、人の課が確認と最終判断を残す"
+source: "notes/zenn/articles/ai-itmedia-co-jp-enterprise-p4_20261224.md"
+components:
+  - id: q
+    label: "品質管理課"
+    meaning: "ヒト。品質の判断と基準の整備"
+  - id: p
+    label: "プロジェクト管理課"
+    meaning: "ヒト。対話と最終判断"
+  - id: ai
+    label: "Quality-AI課"
+    meaning: "AI社員。資料確認から報告書作成"
+  - id: report
+    label: "月次の報告書"
+    meaning: "資料確認から作成した報告書"
+  - id: finalize
+    label: "評価の確定"
+    meaning: "人が妥当性を検証して確定する"
+groups:
+  - id: dept
+    label: "品質管理部"
+    members: [q, p, ai]
+  - id: people
+    label: "人の課"
+    members: [q, p]
+relationships:
+  - from: ai
+    to: report
+    label: "資料確認から作成"
+  - from: people
+    to: ai
+    label: "確認・承認（統制）"
+  - from: p
+    to: finalize
+    label: "最終判断"
+omitted:
+  - item: "課長と課員の箱、監査役のAIエージェント"
+    reason: "伝えたいこと（前段と確認・最終判断の分かれ目）に関係しないため"
+  - item: "初回報告の12営業日目と3営業日目"
+    reason: "組織の分かれ目ではなく、数字の読み方の話であるため"
+  - item: "障害分析とその他の活用"
+    reason: "移した月次進捗の前段ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Quality-AI課とは」: 品質管理部の直下。品質管理課とプロジェクト管理課はヒト、Quality-AI課はAI社員で新設"
+  - "記事冒頭: 移した仕事は毎月のプロジェクト進捗評価のうち、資料の確認から報告書の作成まで"
+  - "「Quality-AI課とは」: 人の2課からQuality-AI課への矢印は確認・承認（統制）。必要な承認と最終判断は人が担う"
+  - "「公開資料が残している人の仕事」: 最終判断はプロジェクト管理課の箱にある。人はAIの評価を起点に確定する"
