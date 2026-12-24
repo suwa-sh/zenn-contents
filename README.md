@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (829)
+## Articles: 下書き (830)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-24 | [💳 AI専用カードの初期運用で残る決済拒否と支払主体の不明](articles/ai-bot-itmedia-co-jp-2612-p6_20261224.md) | AIAgent, Payment, Fintech, Security |
 | 2026-12-24 | [🏢 大和総研の品質管理部に置かれたAI社員の課Quality-AI課](articles/ai-itmedia-co-jp-enterprise-p4_20261224.md) | AIAgent, AI, ProjectManagement |
 | 2026-12-24 | [🧭 Anthropicの14日待機とModel 8の能力研究利用0.3%](articles/anthropic-0-3-itmedia-co-p2_20261224.md) | AI, LLM, Anthropic |
 | 2026-12-24 | [🛡️ Cloudflareの対応件数3000%増と非本番とAPIトークンの守り方](articles/cloudflare-3000-cloudflare-p3_20261224.md) | Cloudflare, Security, WAF, API |
