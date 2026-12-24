@@ -7,13 +7,14 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (828)
+## Articles: 下書き (829)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-24 | [🏢 大和総研の品質管理部に置かれたAI社員の課Quality-AI課](articles/ai-itmedia-co-jp-enterprise-p4_20261224.md) | AIAgent, AI, ProjectManagement |
 | 2026-12-24 | [🧭 Anthropicの14日待機とModel 8の能力研究利用0.3%](articles/anthropic-0-3-itmedia-co-p2_20261224.md) | AI, LLM, Anthropic |
 | 2026-12-24 | [🛡️ Cloudflareの対応件数3000%増と非本番とAPIトークンの守り方](articles/cloudflare-3000-cloudflare-p3_20261224.md) | Cloudflare, Security, WAF, API |
+| 2026-12-24 | [🧰 KyvernoのPR洪水対策は自動化を先に、AIは隔離サンドボックスに置く](articles/kyverno-pr-ai-oss-cncf-io-p5_20261224.md) | Kyverno, OpenSource, GitHubActions, Security, AI |
 | 2026-12-23 | [📊 dbt Chartsでエージェントが作った図表をレビュー済みコードにする](articles/dbt-charts-getdbt-dbt-charts-p5_20261223.md) | dbt, AI, DataEngineering, AnalyticsEngineering, Governance |
 | 2026-12-23 | [🤖 依頼の合間に分析手順を更新するGitHub社内エージェントQubot](articles/github-github-ai-ml-copilot-p6_20261223.md) | GitHub, Copilot, Analytics, AIAgent |
 | 2026-12-23 | [🧩 コーディングエージェント前提で組み直したMarshの開発工程](articles/marsh-itmedia-co-jp-2612-p4_20261223.md) | CodingAgent, SDLC, Scrum, AI, SoftwareEngineering |
