@@ -7,11 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (836)
+## Articles: 下書き (837)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-26 | [🎨 MetaのAstryxでReactのボタンにテーマを適用する仕組みと配色の変え方](articles/astryx_20261226.md) | React, TypeScript, CSS, StyleX, DesignSystem |
+| 2026-12-26 | [🌡️ サイバネティクスで考える、AIエージェントが修正を繰り返す条件と止まる条件](articles/cybernetics_20261226.md) | Cybernetics, AIエージェント, ソフトウェア設計, テスト |
 | 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
 | 2026-12-25 | [🔐 Fairwindsの事例に見るKubernetesのCVE対応と更新単位](articles/fairwinds-kubernetes-devops-p6_20261225.md) | Kubernetes, Security, DevOps, SRE |
