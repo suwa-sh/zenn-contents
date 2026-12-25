@@ -11,10 +11,10 @@
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
 | 2026-12-25 | [🔐 Fairwindsの事例に見るKubernetesのCVE対応と更新単位](articles/fairwinds-kubernetes-devops-p6_20261225.md) | Kubernetes, Security, DevOps, SRE |
 | 2026-12-25 | [🛡️ OpenAI 社内の EIM-1 が始めた創作と、外された Codex の自動審査](articles/openai-codex-ai-openai-index-p1_20261225.md) | OpenAI, Codex, AIAgent, Security |
-| 2026-12-25 | [📊 VercelのMCP Observabilityでツール応答サイズを見る](articles/vercel-mcp-mcp-vercel-changelog-p2_20261225.md) | Vercel, MCP, OpenTelemetry, Tracing |
 | 2026-12-24 | [💳 AI専用カードの初期運用で残る決済拒否と支払主体の不明](articles/ai-bot-itmedia-co-jp-2612-p6_20261224.md) | AIAgent, Payment, Fintech, Security |
 | 2026-12-24 | [🏢 大和総研の品質管理部に置かれたAI社員の課Quality-AI課](articles/ai-itmedia-co-jp-enterprise-p4_20261224.md) | AIAgent, AI, ProjectManagement |
 | 2026-12-24 | [🧭 Anthropicの14日待機とModel 8の能力研究利用0.3%](articles/anthropic-0-3-itmedia-co-p2_20261224.md) | AI, LLM, Anthropic |
