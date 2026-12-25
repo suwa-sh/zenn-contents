@@ -1,0 +1,67 @@
+type: behavior
+title: "先頭から一致する区間が覆う画像は埋め込みを飛ばす"
+message: "先頭から一致する区間が覆う画像は埋め込みを飛ばし、4工程で推論する"
+source: "notes/zenn/articles/cloudflare-llm-llm-cloudflare-p4_20261225.md"
+states:
+  - id: tok
+    label: "トークン化"
+    meaning: "入力をトークンの列にする"
+  - id: lookup
+    label: "先頭一致を照会"
+    meaning: "どの計算資源が先頭から一致する区間を持つか聞く"
+  - id: gate
+    label: "区間が画像を覆うか"
+    meaning: "画像用のトークンの長さがその区間に収まるか"
+  - id: enc
+    label: "画像の埋め込み"
+    meaning: "単GPUが画像の埋め込みを作る"
+  - id: skip
+    label: "埋め込み省略"
+    meaning: "覆われた画像は埋め込み処理へ送らない"
+  - id: pf
+    label: "入力側の計算"
+    meaning: "計算結果を埋めるか再利用する"
+  - id: dec
+    label: "出力側の計算"
+    meaning: "出力トークンを足す"
+steps:
+  - from: tok
+    to: lookup
+    label: "入力の識別子を作る"
+  - from: lookup
+    to: gate
+    label: "再利用できるか見る"
+decisions:
+  - id: gate
+    question: "先頭から一致する区間が画像を覆うか"
+    yes: skip
+    no: enc
+transitions:
+  - from: enc
+    to: pf
+    label: "埋め込みを渡す"
+  - from: skip
+    to: pf
+    label: "再利用する"
+  - from: pf
+    to: dec
+    label: "出力する"
+omitted:
+  - item: "APIリクエストとロードバランサ"
+    reason: "入口であり、4工程と省略分岐の要素数を7に収めるため"
+  - item: "KVのL1、L2、L3の3段"
+    reason: "伝えたいこと（覆われた画像の埋め込み省略）に関係しないため"
+  - item: "Encoder CacheとMooncakeのRDMA"
+    reason: "埋め込みの通り道であり、省略判定の分岐ではないため"
+  - item: "画像メタデータ、画像埋め込み、KVの3キャッシュ表"
+    reason: "役割の違いは本文の判断に残し、図はリクエストの通り方に絞るため"
+  - item: "CVEと永久待ちのissue"
+    reason: "自前構成の版照合であり、4工程の流れではないため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「リクエストの通り方」: ロードバランサが受け、先にCPUでトークン化し、KV Lookupに聞き、画像がプレフィックスに含まれていればエンコーダを呼ばない"
+  - "「CloudflareのTEPDとは」: トークナイザはCPU、ビジョンエンコーダは単GPU、prefillとdecodeは言語モデル用GPU"
+  - "「CloudflareのTEPDとは」: 判定は、画像プレースホルダの長さがプレフィックスに収まるか"
+  - "冒頭: プレフィックス（プロンプト先頭から一致している区間）が覆っている画像は、エンコーダへ送らない"

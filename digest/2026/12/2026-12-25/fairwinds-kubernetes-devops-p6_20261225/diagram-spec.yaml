@@ -1,0 +1,66 @@
+type: structure
+title: "CVEの件数と更新単位を分け、待ちを2つに分ける"
+message: "CVEの件数と作業の行を分け、待ちを修正待ちと展開待ちに分ける"
+source: "notes/zenn/articles/fairwinds-kubernetes-devops-p6_20261225.md"
+components:
+  - id: cve
+    label: "CVEと勧告"
+    meaning: "公開された脆弱性と勧告"
+  - id: unit
+    label: "更新単位"
+    meaning: "実際に展開するリリースや成果物"
+  - id: wait_fix
+    label: "修正待ち"
+    meaning: "上流の公開、または配布経路への到着を待つ時間"
+  - id: artifact
+    label: "修正版"
+    meaning: "入手したリリースや成果物"
+  - id: wait_deploy
+    label: "展開待ち"
+    meaning: "検証、メンテナンス枠、承認で止まっている時間"
+  - id: cluster
+    label: "対象クラスタ"
+    meaning: "修正版を適用する環境"
+groups:
+  - id: detect
+    label: "検知"
+    members: [cve]
+  - id: update
+    label: "更新単位"
+    members: [unit, wait_fix, artifact]
+  - id: deploy
+    label: "展開"
+    members: [wait_deploy, cluster]
+relationships:
+  - from: cve
+    to: unit
+    label: "件数と作業を分ける"
+  - from: unit
+    to: wait_fix
+    label: "修正版が未公開"
+  - from: wait_fix
+    to: artifact
+    label: "上流が公開"
+  - from: artifact
+    to: wait_deploy
+    label: "入手したあと"
+  - from: wait_deploy
+    to: cluster
+    label: "デプロイ"
+omitted:
+  - item: "Envoyの13件とeMudhraの5系統の具体名"
+    reason: "伝えたいこと（件数と作業の分け方、2種類の待ち）に関係しないため"
+  - item: "経路差と、環境が限られる露出"
+    reason: "待ちの2分類とは別のずれ方であるため"
+  - item: "AIが作る修正の受け入れレーン"
+    reason: "検知から展開までの流れではないため"
+  - item: "blocking_stageの5つの値"
+    reason: "図では修正待ちと展開待ちの2つにまとめたため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「Fairwindsの複数レイヤー脆弱性対応とは」: 更新単位はCVEの件数ではなく、実際に展開するリリースや成果物"
+  - "「Fairwindsの複数レイヤー脆弱性対応とは」: 修正待ちは上流が修正版を出すまで、または配布経路に成果物が届くまでの時間。展開待ちは修正版を入手したあと、検証、メンテナンス枠、プルリクエストの承認で止まっている時間"
+  - "「Fairwindsの複数レイヤー脆弱性対応とは」の図: 検知、更新単位、展開の3層"
+  - "「CVEの件数と更新作業がずれる形」: 多対一と一対多"

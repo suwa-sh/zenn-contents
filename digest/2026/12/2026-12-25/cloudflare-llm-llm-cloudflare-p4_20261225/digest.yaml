@@ -1,0 +1,64 @@
+source:
+  title: "CloudflareのTEPDはマルチモーダル推論を4工程に分ける"
+  url: null
+  path: "notes/zenn/articles/cloudflare-llm-llm-cloudflare-p4_20261225.md"
+  primary:
+    - title: "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation"
+      url: "https://blog.cloudflare.com/tepd-disaggregation/"
+    - title: "Cloudflare Workers AI, deepseek-v4.1-flash-1214"
+      url: "https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/"
+    - title: "vLLM PR 62802, [EPD] Support DeepSeek-V4.1 image metadata-only inputs"
+      url: "https://github.com/vllm-project/vllm/pull/62802"
+  retrieved_at: "2026-12-26"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "Cloudflareは、推論を4工程に分け、先頭から一致する区間が覆う画像は作り直しません。"
+key_points:
+  - claim: "4つの工程は、トークン化、画像の埋め込み、入力側の計算、出力側の計算です。"
+    evidence: "「CloudflareのTEPDとは」"
+    status: fact
+  - claim: "先頭から一致する区間が画像を覆っていれば、その画像は埋め込み処理へ送りません。"
+    evidence: "「リクエストの通り方」"
+    status: fact
+  - claim: "温めたキャッシュと出力8トークンのとき、埋め込み回数は分ける前の1,485回から81%減りました。"
+    evidence: "「エンコード回数の81%」"
+    status: fact
+  - claim: "分ける前と後で、プロンプトのトークン再利用はどちらも99.36%です。"
+    evidence: "「エンコード回数の81%」"
+    status: fact
+  - claim: "同時に32件処理するとき、リクエストの処理量は分ける前の4.2倍です。温めたキャッシュと出力8トークンと追加の画像用GPUを含みます。"
+    evidence: "「エンコード回数の81%」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "先頭から一致する区間が覆う画像は埋め込みを飛ばし、4工程で推論する"
+    reason_needed: "リクエストが4工程を通る順序と、画像エンコードを省く分岐を1枚で示すため"
+example:
+  description: "DeepSeek-V4.1では、同じ寸法の画像なら、中身が違ってもトークンの長さは同じです。1024×768の例では496トークンです。"
+  hypothetical: false
+  evidence: "「画像寸法からトークン数を決める経路」"
+applicability:
+  - "同じ文書画像を何度も添える対話の費用を見るときです。"
+  - "81%や4.2倍を自前の推論構成へ持ち込むか決めるときです。"
+  - "Cloudflareの推論を呼ぶ側で、見える単価を確認するときです。"
+decision_criteria:
+  - "81%の分母が、分ける前の埋め込み回数かを確認しましたか。"
+  - "キャッシュが温まっているかを確認しましたか。"
+  - "4.2倍の比較に、追加の画像用GPUを入れたかを確認しましたか。"
+  - "画像がほぼ毎回違う条件かを確認しましたか。"
+  - "生成が長いかを確認しましたか。"
+limitations:
+  - "数値はCloudflareの自己申告です。同じ条件の第三者計測は公開されていません。"
+  - "1,485が何回分の数かは不明です。"
+  - "画像がほぼ毎回違う条件や、生成が長い条件の測定は公開されていません。"
+  - "本番の画像処理の型番と時間あたり費用は不明です。"
+  - "再利用できると判断したあと、保存していた計算結果が無くてやり直す割合は不明です。"
+unknowns:
+  - "1,485が3試行の合計か平均か"
+  - "3.16秒と0.49秒の同時実行水準"
+  - "生産エンコーダの型番と時間あたり費用"
+  - "ヒット後にKVが無いときのやり直し割合"
+  - "Mooncake読み出し待ちのパッチ後に486 msが残るか"
+reviewed: true

@@ -1,0 +1,59 @@
+source:
+  title: "Fairwindsの事例に見るKubernetesのCVE対応と更新単位"
+  url: null
+  path: "notes/zenn/articles/fairwinds-kubernetes-devops-p6_20261225.md"
+  primary:
+    - title: "Remediating CVEs across the stack"
+      url: "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/"
+  retrieved_at: "2026-12-26"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+    - incident
+one_liner: "この記事は、Fairwindsの記録から件数と更新を分け、待ちを2種類に分けます。"
+key_points:
+  - claim: "更新単位は、実際に展開するリリースや成果物です。"
+    evidence: "「Fairwindsの複数レイヤー脆弱性対応とは」"
+    status: fact
+  - claim: "Envoyの複数件は、1つのセキュリティリリースに入ります。"
+    evidence: "「CVEの件数と更新作業がずれる形」"
+    status: fact
+  - claim: "修正待ちは公開か配布経路への到着までで、展開待ちは入手後の検証や承認です。"
+    evidence: "「Fairwindsの複数レイヤー脆弱性対応とは」"
+    status: fact
+  - claim: "待機を外すのは、悪用確認、ネット露出、悪用手順の公開に限ります。"
+    evidence: "「AIが作る修正をどの単位で受け入れるか」"
+    status: fact
+  - claim: "開示された、修正を適用したクラスタの割合は、分母が無いので目標値にしません。"
+    evidence: "「注意点」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "CVEの件数と作業の行を分け、待ちを修正待ちと展開待ちに分ける"
+    reason_needed: "件数と更新作業のずれと、2種類の待ちを1枚で示すため"
+example:
+  description: "Envoyの13件は1リリースに入り、中間認証局の鍵の危殆化はノード更新とイメージ再ビルドに分かれます。"
+  hypothetical: false
+  evidence: "「CVEの件数と更新作業がずれる形」"
+applicability:
+  - "複数のKubernetesクラスタで、CVE対応の作業量を見積もるときです。"
+  - "依存更新のプルリクエストを束ねるか決めるときです。"
+  - "開示された適用の割合を、自組織の目標にするか決めるときです。"
+decision_criteria:
+  - "作業を更新単位で数えていますか。"
+  - "監査用に、CVEごとの期限を残していますか。"
+  - "修正待ちと展開待ちを、別の値で記録していますか。"
+  - "通常更新に、3日から7日の待機を入れていますか。"
+  - "緊急更新で、回帰テストを通していますか。"
+limitations:
+  - "Fairwindsの寄稿で、成功した展開が中心です。障害とロールバックの詳細は不明です。"
+  - "Fairwindsの記録では、完了件数と表のCVE件数の差は定義されていません。"
+  - "Envoyの未展開分の理由は不明です。"
+  - "クラスタ数、ダウンタイム、工数は不明です。"
+  - "平均の適用の割合は、残りの環境の危険の低さを保証しません。"
+unknowns:
+  - "未適用が残った理由、ロールバックの発生率"
+  - "本文の21件と表の25件の差分定義"
+  - "BOD 26-04の3暦日が、2027年以降の民間監査で同じ日数になるか"
+reviewed: true
