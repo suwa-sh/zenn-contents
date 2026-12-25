@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (832)
+## Articles: 下書き (833)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
 | 2026-12-25 | [🛡️ OpenAI 社内の EIM-1 が始めた創作と、外された Codex の自動審査](articles/openai-codex-ai-openai-index-p1_20261225.md) | OpenAI, Codex, AIAgent, Security |
 | 2026-12-25 | [📊 VercelのMCP Observabilityでツール応答サイズを見る](articles/vercel-mcp-mcp-vercel-changelog-p2_20261225.md) | Vercel, MCP, OpenTelemetry, Tracing |
 | 2026-12-24 | [💳 AI専用カードの初期運用で残る決済拒否と支払主体の不明](articles/ai-bot-itmedia-co-jp-2612-p6_20261224.md) | AIAgent, Payment, Fintech, Security |
