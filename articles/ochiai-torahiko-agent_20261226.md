@@ -3,7 +3,8 @@ title: "落合陽一さんの「トラ彦」に学ぶ個人AIエージェント�
 emoji: "🐈‍⬛"
 type: "tech"
 topics: ["AI", "AIAgent", "LLM", "自動化"]
-published: false
+published: true
+published_at: 2026-12-26
 ---
 
 落合陽一さんが会場で音声操作を実演していると、AIが先方への連絡を提案しました。遅刻を心配したようですが、本人はすでに会場にいます。[本人が記したこの場面](https://note.com/ochyai/n/n10a49bc09355)では、落合さんが状況を訂正できました。

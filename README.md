@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (841)
+## Articles: 下書き (840)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -17,7 +17,6 @@
 | 2026-12-26 | [🔐 九州電力の事例に見るCopilotエージェント共有とSharePoint権限](articles/copilot-kn-itmedia-co-jp-p2_20261226.md) | Microsoft365, Copilot, SharePoint, Security |
 | 2026-12-26 | [🌡️ サイバネティクスで考える、AIエージェントが修正を繰り返す条件と止まる条件](articles/cybernetics_20261226.md) | Cybernetics, AIエージェント, ソフトウェア設計, テスト |
 | 2026-12-26 | [🔐 露出した攻撃者エージェントの会話と約30ドルの推論コスト](articles/microsoft-itmedia-co-jp-2612-p4_20261226.md) | Security, AI, LLM |
-| 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
 | 2026-12-25 | [🔐 Fairwindsの事例に見るKubernetesのCVE対応と更新単位](articles/fairwinds-kubernetes-devops-p6_20261225.md) | Kubernetes, Security, DevOps, SRE |
 | 2026-12-25 | [🛡️ OpenAI 社内の EIM-1 が始めた創作と、外された Codex の自動審査](articles/openai-codex-ai-openai-index-p1_20261225.md) | OpenAI, Codex, AIAgent, Security |
@@ -853,10 +852,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (220)
+## Articles: 公開済み (221)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-24 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
 | 2026-12-22 | [🔎 OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い](articles/openhack_20261220.md) | OpenHack, Security, Docker, TypeScript, AI |
 | 2026-12-17 | [🪜 エージェント時代の詰まりは検証にあるとするAddy Osmaniの野心の倍率を読む](articles/your-ambition-is-agents-bottlene_20261216.md) | AIAgent, Productivity, ProductManagement, Experimentation |
