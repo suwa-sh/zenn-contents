@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (840)
+## Articles: 下書き (841)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -17,6 +17,7 @@
 | 2026-12-26 | [🔐 九州電力の事例に見るCopilotエージェント共有とSharePoint権限](articles/copilot-kn-itmedia-co-jp-p2_20261226.md) | Microsoft365, Copilot, SharePoint, Security |
 | 2026-12-26 | [🌡️ サイバネティクスで考える、AIエージェントが修正を繰り返す条件と止まる条件](articles/cybernetics_20261226.md) | Cybernetics, AIエージェント, ソフトウェア設計, テスト |
 | 2026-12-26 | [🔐 露出した攻撃者エージェントの会話と約30ドルの推論コスト](articles/microsoft-itmedia-co-jp-2612-p4_20261226.md) | Security, AI, LLM |
+| 2026-12-26 | [🔭 成功で終わる差し戻しをOpenTelemetryの子スパンに残す](articles/opentelemetry-cncf-io-2026-p8_20261226.md) | OpenTelemetry, Observability, GenAI |
 | 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
 | 2026-12-25 | [🔐 Fairwindsの事例に見るKubernetesのCVE対応と更新単位](articles/fairwinds-kubernetes-devops-p6_20261225.md) | Kubernetes, Security, DevOps, SRE |
 | 2026-12-25 | [🛡️ OpenAI 社内の EIM-1 が始めた創作と、外された Codex の自動審査](articles/openai-codex-ai-openai-index-p1_20261225.md) | OpenAI, Codex, AIAgent, Security |
