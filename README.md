@@ -7,11 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (837)
+## Articles: 下書き (839)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-26 | [🎨 MetaのAstryxでReactのボタンにテーマを適用する仕組みと配色の変え方](articles/astryx_20261226.md) | React, TypeScript, CSS, StyleX, DesignSystem |
+| 2026-12-26 | [🔐 AWS GreenlightでAIエージェントの行動境界を外部から強制する](articles/aws-ai-xtech-nikkei-atcl-p1_20261226.md) | AWS, AIAgent, Bedrock, Security |
+| 2026-12-26 | [🔐 九州電力の事例に見るCopilotエージェント共有とSharePoint権限](articles/copilot-kn-itmedia-co-jp-p2_20261226.md) | Microsoft365, Copilot, SharePoint, Security |
 | 2026-12-26 | [🌡️ サイバネティクスで考える、AIエージェントが修正を繰り返す条件と止まる条件](articles/cybernetics_20261226.md) | Cybernetics, AIエージェント, ソフトウェア設計, テスト |
 | 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-25 | [🔀 CloudflareのTEPDはマルチモーダル推論を4工程に分ける](articles/cloudflare-llm-llm-cloudflare-p4_20261225.md) | Cloudflare, LLM, vLLM, Multimodal |
