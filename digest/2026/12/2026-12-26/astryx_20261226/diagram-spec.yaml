@@ -1,0 +1,72 @@
+type: structure
+title: "指定する場所で、連動する色が分かれる"
+message: "Themeは適用範囲を決め、独自テーマで基準色を指定すると背景と文字を組で生成する"
+source: "notes/zenn/articles/astryx_20261226.md"
+components:
+  - id: theme
+    label: "Theme"
+    meaning: "適用範囲を示す属性を付ける"
+  - id: scope
+    label: "適用範囲"
+    meaning: "ボタンを囲む要素。テーマのCSSが属性に一致する"
+  - id: button
+    label: "保存ボタン"
+    meaning: "継承したCSS変数で描画するprimaryボタン"
+  - id: accent_base
+    label: "基準色"
+    meaning: "color.accentに渡す配色の基準"
+  - id: accent
+    label: "強調色"
+    meaning: "primaryの背景に使う生成色"
+  - id: on_accent
+    label: "前景色"
+    meaning: "強調色の上の文字に使う生成色"
+  - id: tokens
+    label: "個別の上書き"
+    meaning: "生成後に個別の値を差し替える指定"
+groups:
+  - id: apply
+    label: "テーマの適用"
+    members: [theme, scope, button]
+  - id: generate
+    label: "配色の生成"
+    members: [accent_base, accent, on_accent, tokens]
+relationships:
+  - from: theme
+    to: scope
+    label: "属性を設定"
+  - from: scope
+    to: button
+    label: "CSS変数を継承"
+  - from: accent_base
+    to: accent
+    label: "背景を生成"
+  - from: accent_base
+    to: on_accent
+    label: "文字色を生成"
+  - from: accent
+    to: button
+    label: "背景に使う"
+  - from: on_accent
+    to: button
+    label: "文字に使う"
+  - from: tokens
+    to: accent
+    label: "背景だけ上書き"
+omitted:
+  - item: "core と theme-neutral のパッケージ分割、CLI、doctor"
+    reason: "伝えたいこと（指定場所で連動範囲が分かれる）に関係しないため"
+  - item: "ライトはトーン40、ダークはトーン80という既定の明るさ"
+    reason: "生成規則の細部であり、組で生成することの図示には不要なため"
+  - item: "薄い強調色 --color-accent-muted が var(--color-accent) を参照すること"
+    reason: "前景色が生成時に固定される注意であり、図の主題ではないため"
+  - item: "最上位の Theme が html 要素へ同期すること"
+    reason: "適用範囲の確認箇所を二つに絞る説明の細部であるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「コンポーネント図」: Theme は data-astryx-theme を設定し、テーマの CSS がその属性を手がかりに CSS 変数へ値を与え、ボタンが継承する"
+  - "「概念モデル」: color.accent の基準色から強調色と前景色を生成し、primary の背景と文字に使う。生成後に背景だけを上書きすると文字には生成時の色が残る"
+  - "「情報モデル」: extends で土台を引き継ぎ、color.accent で配色を生成し、tokens で個別の値を上書きできる"
+  - "「ブランドカラーから配色を作る」: color.accent を変えると中立色も基準色の色相から生成する"

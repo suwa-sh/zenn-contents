@@ -1,0 +1,62 @@
+source:
+  title: "九州電力の事例に見るCopilotエージェント共有とSharePoint権限"
+  url: null
+  path: "notes/zenn/articles/copilot-kn-itmedia-co-jp-p2_20261226.md"
+  primary:
+    - title: "AvePoint Japan: 九州電力の導入事例"
+      url: "https://www.avepoint.co.jp/case-studies/kyushuelectricpower/"
+    - title: "ITmedia キーマンズネット: 九州電力が Copilot エージェントを全社展開"
+      url: "https://kn.itmedia.co.jp/kn/article/2612/25/2000004367/"
+    - title: "Share and manage agents built in Agent Builder"
+      url: "https://learn.microsoft.com/en-us/plugins/agent-builder-share-manage-agents"
+    - title: "Add knowledge sources to an agent in Agent Builder"
+      url: "https://learn.microsoft.com/en-us/plugins/agent-builder-add-knowledge"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: governance
+  secondary: [architecture]
+one_liner: "Copilotの全社展開では、SharePointとTeamsの権限縮小と共有境界を分けます。"
+key_points:
+  - claim: "エージェントを開けることと、答えの根拠の資料を読めることは別です。エージェントを共有しただけでは、参照する資料のすべてが見えるわけではありません。"
+    evidence: "Copilotエージェントの共有とは"
+    status: fact
+  - claim: "所有者がそのファイルとフォルダを共有できるときだけ、指定分の閲覧権が付きます。この同時共有では、サイト全体の権限は付きません。"
+    evidence: "Copilotエージェントの共有とは / 注意点"
+    status: fact
+  - claim: "端末から入れたファイルは、秘密度ラベルが許す範囲で、開ける人への応答に使われます。部門をまたぐ共有の制限は効きません。"
+    evidence: "Copilotエージェントの共有とは / 権限がずれる4つの操作"
+    status: fact
+  - claim: "Copilot Studioで作成者の資格情報を使う設定では、共有された人の操作が作成者の権限で接続先に届きます。SharePointの権限一覧では見えません。"
+    evidence: "権限がずれる4つの操作"
+    status: fact
+  - claim: "公開事例で確認できる対策は、TeamsとSharePointの申請、棚卸、設定の自動復元です。"
+    evidence: "注意点 / まとめ"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "エージェントを開ける権限と、参照データの権限は別々に動く"
+    reason_needed: "共有操作と、データ側のアクセス権が別の層だと一目で分かるようにするため"
+example:
+  description: "ファイルの共有に失敗しても、エージェント自体の共有は完了します。エージェントのアクセスを外しても、付いたファイルとフォルダの権限は残ります。"
+  hypothetical: false
+  evidence: "Copilotエージェントの共有とは / 権限がずれる4つの操作"
+applicability:
+  - "Copilotのエージェントを全社に広げる前です。"
+  - "SharePointサイトを資料にするか判断するときです。"
+  - "社内でAIの利用を審査して記録する一覧を見直すときです。"
+decision_criteria:
+  - "サイト指定とファイル指定で、共有後に相手の権限が増えるかを分けて見ましたか。"
+  - "外部ユーザーを除く全社員へ権限が付いたサイトを洗い出しましたか。"
+  - "エージェントの共有設定の現行値を控えましたか。"
+  - "審査の一覧に、共有できる人を足しましたか。"
+  - "共有解除時にSharePoint権限を回収する担当を決めましたか。"
+limitations:
+  - "作られたエージェント約2,000個は、漏えいがなかった証拠ではありません。"
+  - "端末から入れたファイルと、作成者のアカウントでつなぐ設定は、公開事例の対策の対象外です。"
+  - "事例では、どの追加の制御を併用したかは分かりません。"
+  - "サイトの権限を狭めても、製品側の公開済みの不具合は残ります。"
+  - "ライセンス費用、構築費、第三者監査は事例に含まれていません。"
+unknowns:
+  - "九州電力が、秘密度ラベルとCopilot向けDLPとSharePoint Advanced Managementをどの範囲で併用したかは、事例本文からは確定できません。"
+  - "自テナントでサイトを指定したとき、共有後に相手の権限が増えるかは、自テナントで確かめる必要があります。"
+reviewed: true

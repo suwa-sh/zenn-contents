@@ -1,0 +1,61 @@
+type: structure
+title: "エージェント共有と参照データの権限は別"
+message: "エージェントを開ける権限と、参照データの権限は別々に動く"
+source: "notes/zenn/articles/copilot-kn-itmedia-co-jp-p2_20261226.md"
+components:
+  - id: maker
+    label: "作成者"
+    meaning: "Agent Builderでエージェントを作り、ナレッジを結ぶ人"
+  - id: agent
+    label: "エージェント"
+    meaning: "指示とナレッジを持つCopilotエージェント。作成直後は作成者だけが使える"
+  - id: recipient
+    label: "共有先"
+    meaning: "Can chatで対話だけできる相手"
+  - id: linked
+    label: "リンク参照のファイル"
+    meaning: "SharePointやOneDriveへのリンク参照。既存のファイル権限と秘密度ラベルが応答に効く"
+  - id: embedded
+    label: "埋め込みファイル"
+    meaning: "端末から上げたファイル。エージェントのアクセス権に従い、Information Barriersは適用されない"
+  - id: makercred
+    label: "作成者資格情報"
+    meaning: "Copilot Studioで、接続先を作成者の資格情報で実行する設定。SharePointの棚卸では見えない"
+groups:
+  - id: share
+    label: "エージェントを開ける権限"
+    members: [maker, agent, recipient]
+  - id: data
+    label: "参照データの権限"
+    members: [linked, embedded, makercred]
+relationships:
+  - from: maker
+    to: agent
+    label: "ナレッジを結ぶ"
+  - from: maker
+    to: recipient
+    label: "Can chatを渡す"
+  - from: recipient
+    to: agent
+    label: "権限の範囲で応答"
+  - from: agent
+    to: linked
+    label: "既存のファイル権限"
+  - from: agent
+    to: embedded
+    label: "エージェントのアクセス権"
+  - from: agent
+    to: makercred
+    label: "作成者の権限で実行"
+omitted:
+  - item: "もとから広いサイト権限、同時共有で付くファイル権限、組織カタログ、全社共有"
+    reason: "伝えたいこと（開ける権限と参照データの権限が別）に関係しないため"
+  - item: "CVEの一覧とAvePointの運用自動化"
+    reason: "権限の二層構造の理解に直接は効かないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Copilotエージェントの共有とは"
+  - "権限がずれる4つの操作"
+  - "記事内の3層の図"

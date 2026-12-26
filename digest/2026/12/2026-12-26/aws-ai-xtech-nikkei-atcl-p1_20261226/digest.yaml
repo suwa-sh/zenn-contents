@@ -1,0 +1,62 @@
+source:
+  title: "AWS GreenlightでAIエージェントの行動境界を外部から強制する"
+  url: null
+  path: "notes/zenn/articles/aws-ai-xtech-nikkei-atcl-p1_20261226.md"
+  primary:
+    - title: "AWS Greenlight for Agents User Guide"
+      url: "https://docs.aws.amazon.com/greenlight/latest/userguide/"
+    - title: "Amazon Bedrock AgentCore Developer Guide"
+      url: "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/"
+    - title: "AWS builds for more ambitious agents"
+      url: "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/"
+    - title: "日経クロステック: AWSクック副社長『専門知識は不要』、自動推論でAIエージェントの逸脱制御"
+      url: "https://xtech.nikkei.com/atcl/nxt/column/18/03840/122400008/"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: governance
+  secondary: [architecture]
+one_liner: "AWS Greenlightは、手順書からポリシーを下書きし、人の承認のあとモデルの外でツール呼び出しを止めます。"
+key_points:
+  - claim: "手順書と実行履歴からポリシーを下書きし、検査と人の承認のあと、モデルの外側でツール呼び出しを止めます。"
+    evidence: "AWS Greenlightとは"
+    status: fact
+  - claim: "検査が見るのは、書いたルールが指定した条件を満たすかです。手順書の網羅や、回答の正しさは見ません。"
+    evidence: "検証が保証するのはポリシーの性質である"
+    status: fact
+  - claim: "検査結果が時間切れで未確定なら、人の確認で止めます。"
+    evidence: "検証が保証するのはポリシーの性質である"
+    status: fact
+  - claim: "構造化した引数と、同一セッション内の最大24時間の順序と回数は、モデルの外側で止められます。"
+    evidence: "ツール呼び出しから出力までの境界"
+    status: fact
+  - claim: "2026年12月のプレビューでは、東京リージョンが対象外です。"
+    evidence: "固定クォータとプレビューの制約"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "検証済みのポリシーを、モデルの外側でツール呼び出しに適用する"
+    reason_needed: "下書き、検査、承認、実行時の遮断が別の段だと一目で分かるようにするため"
+example:
+  description: "直近1時間以内に本人確認が成功しているときだけ支払いを許す、という時間の条件です。この条件は、実行境界で支払いの呼び出しに使います。"
+  hypothetical: false
+  evidence: "AWS Greenlightとは"
+applicability:
+  - "エージェントのツール呼び出しを、モデルの外側で止めたいときです。"
+  - "プレビュー中のサービスを本番へ載せるか判断するときです。"
+  - "プロンプトの禁止文と、外側の強制を分けたいときです。"
+decision_criteria:
+  - "ツール一覧を、機械で止められる操作と人に残す操作に分けましたか。"
+  - "前提が崩れたときの止め方を決めましたか。"
+  - "検証環境の試行は、止めずに記録だけ取るところから始めていますか。"
+  - "実行環境への直接呼び出しを、境界を通すようにしてありますか。"
+  - "時間の条件は、ポリシーを置く単位あたり20件以内ですか。"
+limitations:
+  - "手順書からルールへの翻訳は、言語モデルに依存します。"
+  - "自由テキストの中身は、この境界だけでは止まりません。"
+  - "検査が成立と出ても、過去の呼び出しが正しかった仮定の下だけのときがあります。"
+  - "時間の条件を付けたときの遅延増分は、未公開です。"
+  - "2026年12月時点では、本番の重要な経路への全面導入は見送ります。"
+unknowns:
+  - "正式提供後のGreenlight単体の料金表は未公表です。"
+  - "公開資料の状態名だけでは、個別の強制適用と全体の強制適用が両方そろったときに呼び出しが止まるとまでは読めません。"
+reviewed: true

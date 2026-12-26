@@ -1,0 +1,62 @@
+source:
+  title: "署名アルゴリズムは、最後の検証側が旧方式を拒否するまで退役できない"
+  url: null
+  path: "notes/zenn/articles/cncf-io-2026-when-can-you-p10_20261226.md"
+  primary:
+    - title: "When can you retire a signing algorithm? CNCF Blog, 2026-12-25"
+      url: "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/"
+    - title: "SPIRE v1.17.0 リリースノート"
+      url: "https://github.com/spiffe/spire/releases/tag/v1.17.0"
+    - title: "NIST IR 8547, Transition to Post-Quantum Cryptography Standards"
+      url: "https://csrc.nist.gov/pubs/ir/8547/final"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "CNCFの記事は、正当な旧方式トークンを方式理由で最後の検証側が拒んだ日を退役とします。"
+key_points:
+  - claim: "退役の完了は、最後の検証側が正当な旧方式トークンを方式理由で拒否した日です。"
+    evidence: "「署名アルゴリズムの退役とは」"
+    status: fact
+  - claim: "SPIRE 1.17.0 では、トークン署名を受け手ごとに分けられません。遅い検証側が残ると、旧方式を止められません。"
+    evidence: "「発行側の切替日と、検証側の拒否日は別になる」"
+    status: fact
+  - claim: "新旧を同時に受理する期間は、終了日がないと弱い方式へ落とす余地が残ります。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "耐量子の署名は長く、途中の通信上限で正当なトークンが落ちます。"
+    evidence: "「注意点」の ML-DSA の長さと KeyManager"
+    status: fact
+  - claim: "発行側が短い楕円曲線から長い楕円曲線へ既定を変えても、NISTの楕円曲線署名の期限は変わりません。"
+    evidence: "「注意点」の P-256 から P-384"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "退役は、最後の検証側が旧方式を拒否したときに完了する"
+    reason_needed: "発行側の切替と検証側の拒否を分け、完了条件を1枚で示すため"
+example:
+  description: "CNCFの例では、病院が検査機関と放射線科へトークンを送ります。検査機関が先に新方式を受理できても、放射線科が半年遅れると、発行側は旧方式を止められません。"
+  hypothetical: false
+  evidence: "「発行側の切替日と、検証側の拒否日は別になる」"
+applicability:
+  - "署名アルゴリズムの退役日を台帳に書くとき"
+  - "発行側の既定変更のあと、検証側の受理を確かめるとき"
+decision_criteria:
+  - "最後の検証側が正当な旧方式を方式理由で拒否しましたか。"
+  - "新旧を同時に受理する期間に終了日がありますか。"
+  - "期限内の新方式受理と旧方式拒否を分けて試しましたか。"
+  - "長い署名が途中の上限で落ちないか見ましたか。"
+  - "鍵の保管先が新方式を扱えますか。"
+limitations:
+  - "ソフトに組み込んだ暗号の一覧だけでは、実行時に使う方式までは分かりません。"
+  - "NISTの楕円曲線署名は2030年より後に非推奨、2035年より後は規格上使用不可です。"
+  - "米国の民生機関の高価値・高影響区分に入るかは、この記事だけでは決まりません。"
+  - "日本政府の暗号移行の工程表は、まだ公開されていません。"
+  - "SPIRE が受け手ごとに分けられる時期は、公開情報では分かりません。"
+unknowns:
+  - "閣僚級の工程表が民間へ義務づける方式と時期"
+  - "受け手ごとに署名アルゴリズムを分けられる時期"
+  - "aws_kms 以外の HSM や KMS プラグインが ML-DSA を扱う版"
+  - "長期アーカイブ署名を耐量子の時刻証明へ載せ替える時期"
+reviewed: true

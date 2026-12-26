@@ -1,0 +1,60 @@
+type: structure
+title: "同じ一文が三つの問いに分かれる"
+message: "同じ一文は三つの問いに分かれ、種類のあとに欄が残る"
+source: "notes/zenn/articles/claude-zenn-dev-timnish-why-p5_20261226.md"
+components:
+  - id: line
+    label: "一行"
+    meaning: "種類の見出しが無い短い規範文"
+  - id: defn
+    label: "定義"
+    meaning: "これは何か、に答える読み"
+  - id: duty
+    label: "責任"
+    meaning: "これは誰のものか、に答える読み"
+  - id: ban
+    label: "制約"
+    meaning: "これはしてよいか、に答える読み"
+  - id: slots
+    label: "主語・時期・例外・優先"
+    meaning: "種類を書いたあとに残る欄"
+  - id: stop
+    label: "hookか検査"
+    meaning: "止めたい行為を置く層"
+groups:
+  - id: three_reads
+    label: "三つの読み"
+    members: [defn, duty, ban]
+relationships:
+  - from: line
+    to: defn
+    label: "これは何か"
+  - from: line
+    to: duty
+    label: "これは誰のものか"
+  - from: line
+    to: ban
+    label: "これはしてよいか"
+  - from: duty
+    to: slots
+    label: "欄を埋める"
+  - from: ban
+    to: slots
+    label: "欄を埋める"
+  - from: slots
+    to: stop
+    label: "止めたい行為"
+omitted:
+  - item: "定義から残る欄への矢印"
+    reason: "定義の文には禁止を混ぜず、欄は制約と責任について書くため"
+  - item: "人がレビューするときの読みとエージェントが実行するときの読み"
+    reason: "伝えたいこと（三つの問いと残る欄）に関係しないため"
+  - item: "学校の寓話の三人（レビュアー、新同僚、Claude）"
+    reason: "読みの分岐そのものではなく、読み手の例であるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "短い規範文とは：一文が三つの種類として読まれ、種類ごとに別の問いへ使われる"
+  - "種類を書いたあとに残る欄：制約と責任について、主語、時期、例外、優先を書く"
+  - "次に書くときの順序：止めたい行為は hook か差分の検査に置く"

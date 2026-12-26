@@ -1,0 +1,61 @@
+type: structure
+title: "検証済みポリシーをモデルの外で適用する"
+message: "検証済みのポリシーを、モデルの外側でツール呼び出しに適用する"
+source: "notes/zenn/articles/aws-ai-xtech-nikkei-atcl-p1_20261226.md"
+components:
+  - id: sop
+    label: "手順書と履歴"
+    meaning: "業務手順書と、過去のツール呼び出し履歴"
+  - id: draft
+    label: "ポリシー下書き"
+    meaning: "手順書と履歴から作ったポリシー案"
+  - id: analyzer
+    label: "形式検査"
+    meaning: "ポリシーが指定した性質を満たすかを数理論理で調べる検査"
+  - id: human
+    label: "人の承認"
+    meaning: "反例と前提を確認して承認する"
+  - id: agent
+    label: "AIエージェント"
+    meaning: "ツールを呼ぶ側"
+  - id: gate
+    label: "実行境界"
+    meaning: "クラウドのゲートウェイ、またはローカルのサンドボックス。モデルの外側で呼び出しを止める"
+  - id: tools
+    label: "ツール"
+    meaning: "許可された呼び出しだけが届く先"
+groups:
+  - id: authoring
+    label: "設計と検証"
+    members: [sop, draft, analyzer, human]
+  - id: runtime
+    label: "実行時"
+    members: [agent, gate, tools]
+relationships:
+  - from: sop
+    to: draft
+    label: "下書き"
+  - from: draft
+    to: analyzer
+    label: "検査"
+  - from: analyzer
+    to: human
+    label: "確認"
+  - from: human
+    to: gate
+    label: "検証済みポリシー"
+  - from: agent
+    to: gate
+    label: "ツール呼び出し"
+  - from: gate
+    to: tools
+    label: "許可した呼び出し"
+omitted:
+  - item: "ガードレール、通信経路の検証、記録だけの状態、クォータ"
+    reason: "伝えたいこと（検証済みポリシーを外側で適用する）に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "AWS Greenlightとは"
+  - "記事内の設計と形式検証、実行時の強制適用の図"

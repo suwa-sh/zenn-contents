@@ -1,0 +1,48 @@
+type: structure
+title: "防御側が見るのは外に出た操作"
+message: "防御側が見るのは攻撃者の会話ではなく、境界と業務ログに出た操作です"
+source: "notes/zenn/articles/microsoft-itmedia-co-jp-2612-p4_20261226.md"
+components:
+  - id: chat
+    label: "攻撃者の会話"
+    meaning: "露出サーバーに残った指示とやり直し"
+  - id: microsoft
+    label: "Microsoftの調査"
+    meaning: "設定不備で出た会話と利用統計を回収"
+  - id: leaked
+    label: "外に出た操作"
+    meaning: "再試行、横展開、異常な業務遷移"
+  - id: victim
+    label: "被害組織のログ"
+    meaning: "境界と業務の監査で読める記録"
+groups:
+  - id: attacker
+    label: "攻撃者側"
+    members: [chat]
+  - id: outside
+    label: "外部の観測"
+    members: [microsoft]
+  - id: defender
+    label: "被害組織"
+    members: [leaked, victim]
+relationships:
+  - from: chat
+    to: microsoft
+    label: "設定不備で露出"
+  - from: leaked
+    to: victim
+    label: "監査できる"
+omitted:
+  - item: "攻撃者側の制御層、作業担当、模擬環境、推論API"
+    reason: "伝えたいこと（防御側が見る範囲）に関係しない内部構成であるため"
+  - item: "約30ドルの内訳と料金表"
+    reason: "費用の範囲は本文で扱い、図は観測範囲の分かれ目に絞るため"
+  - item: "会話ログから被害組織のログへの矢印"
+    reason: "元記事は、攻撃者の内部会話は被害組織のログには出ないと書いているため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「露出した攻撃者エージェントとは」: 攻撃者側のインフラ、推論API、標的組織、外部の観測者は別々の領域。会話ログは設定不備でMicrosoftの調査へ露出"
+  - "「攻撃者の内部会話は、被害組織のログには出ない」: 被害組織のWAF、APIゲートウェイ、IAM、SIEMからは、攻撃者側のLLM呼び出し回数やチャット上のやり直しは読めない"
+  - "「自社ログで見る外部の兆候」: 監査項目は、攻撃者の内部会話ではなく、外に出た操作で定義する"

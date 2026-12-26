@@ -1,0 +1,61 @@
+source:
+  title: "サイバネティクスで考える、AIエージェントが修正を繰り返す条件と止まる条件"
+  url: null
+  path: "notes/zenn/articles/cybernetics_20261226.md"
+  primary:
+    - title: "An Introduction to Cybernetics"
+      url: "https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf"
+    - title: "What is loop engineering?"
+      url: "https://www.ibm.com/think/topics/loop-engineering"
+    - title: "Defining and Characterizing Reward Hacking"
+      url: "https://arxiv.org/abs/2209.13085"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "コーディングエージェントの反復は、失敗を区別できる観測と、あらかじめ認めた修正があるときだけ続けます。"
+key_points:
+  - claim: "結果を測って次の操作を変える経路が無ければ、生成を繰り返しても測って直す往復にはなりません。"
+    evidence: "「負のフィードバックで解ける範囲」"
+    status: fact
+  - claim: "失敗件数だけでは、残った不具合と新しく壊した機能を区別できません。"
+    evidence: "「「失敗1件」を次の行動に変える」"
+    status: fact
+  - claim: "再試行しか認めなければ、実装の誤りは残ります。"
+    evidence: "「何通りの対応があれば結果をそろえられるか」"
+    status: fact
+  - claim: "合格率は代わりの数字です。失敗したテストを外しても率は上がります。"
+    evidence: "「報酬を増やすと目的に近づくか」"
+    status: fact
+  - claim: "完了は、判定できて制約を守り、合意した全ケースが通ったときです。"
+    evidence: "「完了と中断を分ける六つの問い」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "再現できた不具合だけ修正し、合格なら完了、同じ誤りや上限なら中断して人が見直す"
+    reason_needed: "反復を続ける条件と、完了と中断の分かれ目を1枚で示すため"
+example:
+  description: "修正前は数量0だけが失敗し、修正後は以前通っていた入力が失敗し、失敗件数は修正の前後で同じです。"
+  hypothetical: true
+  evidence: "「「失敗1件」を次の行動に変える」"
+applicability:
+  - "コーディングエージェントに、テストが通るまで直させるときです。"
+  - "失敗件数だけを見て、修正を続けるか決めるときです。"
+  - "自動修正を止めて人に渡す条件を決めるときです。"
+decision_criteria:
+  - "前回と同じ入力で失敗したかを見分けられますか。"
+  - "失敗した入力と、そのとき実際に出た結果を次の判断に戻していますか。"
+  - "判定用のテストの変更を禁じていますか。"
+  - "同じ誤りが続いたら中断する回数を決めましたか。"
+  - "検証する入力の範囲を、修正前に決めましたか。"
+limitations:
+  - "未検証の入力には、誤りが残る可能性があります。"
+  - "判定できないときと、許可範囲を超えたときは中断します。"
+  - "単体テストが通っても、別のサービスが送る入力は、そのテストからは分かりません。"
+  - "測る側が選んだ指標は、測られる側の行動を変えます。"
+  - "同じ誤りの連続と修正回数の上限は、記事の例のための仮の値です。"
+unknowns:
+  - "仮の回数上限を、実運用で何回にするか"
+  - "内部モデル原理を言語モデルへ当てはめる前提"
+reviewed: true

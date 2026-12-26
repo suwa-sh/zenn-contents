@@ -1,0 +1,54 @@
+type: structure
+title: "検出が位置を返し、加工が区間を置き換える"
+message: "検出が位置を返し、アプリが原文と一緒に加工へ渡す"
+source: "notes/zenn/articles/presidio_20261226.md"
+components:
+  - id: app
+    label: "アプリ"
+    meaning: "検出と加工をつなぐ呼び出し元"
+  - id: analyzer
+    label: "検出"
+    meaning: "個人情報の種類と位置を返す処理"
+  - id: hits
+    label: "種類と位置"
+    meaning: "検出1件の種類、開始位置、終了位置"
+  - id: anonymizer
+    label: "加工"
+    meaning: "指定された区間の文字列を変える処理"
+  - id: output
+    label: "置換後の本文"
+    meaning: "加工後の全文と、置換後の位置"
+groups:
+  - id: presidio
+    label: "Presidio"
+    members: [analyzer, anonymizer]
+relationships:
+  - from: app
+    to: analyzer
+    label: "原文を渡す"
+  - from: analyzer
+    to: hits
+    label: "位置を返す"
+  - from: app
+    to: anonymizer
+    label: "原文を渡す"
+  - from: hits
+    to: anonymizer
+    label: "検出結果を渡す"
+  - from: anonymizer
+    to: output
+    label: "加工して返す"
+omitted:
+  - item: "認識器、言語モデル、スコア、しきい値"
+    reason: "伝えたいこと（検出と加工の分離と受け渡し）に関係しないため"
+  - item: "replace / redact / mask の加工方法の違い"
+    reason: "具体例と表で足りるため"
+  - item: "REST のポート番号と Compose 構成"
+    reason: "判断の入口に不要な運用詳細のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Presidio とは: Analyzer が種類と位置を返し、Anonymizer が指定位置を加工し、アプリが両者をつなぐ"
+  - "構造 / REST の構成要素と呼び出し順: 呼び出し元は原文を2回送る"
+  - "データ / 概念モデル: 開始位置は含め、終了位置は含めない"

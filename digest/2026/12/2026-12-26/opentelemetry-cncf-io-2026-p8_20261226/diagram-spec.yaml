@@ -1,0 +1,71 @@
+type: structure
+title: "差し戻しは新しい子スパンに残す"
+message: "差し戻しは1回目を開き直さず、同じ親の下に2回目の段階スパンを並べる"
+source: "notes/zenn/articles/opentelemetry-cncf-io-2026-p8_20261226.md"
+components:
+  - id: run
+    label: "ワークフロー実行"
+    meaning: "1回の実行全体。トレースの親"
+  - id: plan
+    label: "計画 1回目"
+    meaning: "段階の試行"
+  - id: ex1
+    label: "実装 1回目"
+    meaning: "差し戻し前の実装"
+  - id: rv1
+    label: "レビュー 1回目"
+    meaning: "判定が差し戻し。エラーにしない"
+  - id: ex2
+    label: "実装 2回目"
+    meaning: "1回目を開き直さず新しく始める"
+  - id: rv2
+    label: "レビュー 2回目"
+    meaning: "差し戻し後の再レビュー"
+  - id: done
+    label: "完了"
+    meaning: "実行の終わり。outcome は complete"
+groups:
+  - id: first
+    label: "差し戻し前"
+    members: [plan, ex1, rv1]
+  - id: second
+    label: "差し戻し後"
+    members: [ex2, rv2, done]
+relationships:
+  - from: run
+    to: plan
+    label: "子"
+  - from: run
+    to: ex1
+    label: "子"
+  - from: run
+    to: rv1
+    label: "子"
+  - from: run
+    to: ex2
+    label: "新しい子"
+  - from: run
+    to: rv2
+    label: "子"
+  - from: run
+    to: done
+    label: "子"
+  - from: rv1
+    to: ex2
+    label: "差し戻し"
+omitted:
+  - item: "各段階の下のツールスパン"
+    reason: "伝えたいこと（差し戻しで2回目を新しい子にする）に関係しないため"
+  - item: "ツール例外でERRORになる経路"
+    reason: "差し戻しとの対比は本文の表に任せ、図は成功して終わる差し戻しに絞るため"
+  - item: "プロバイダの自動リトライ"
+    reason: "段階スパンの切り方とは別の層であるため"
+  - item: "スパン属性名とexporter"
+    reason: "木の形の理解に使わないため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "「多段ワークフローのトレースとは」: 差し戻しが1回ある実行では、段階スパンはどれもワークフローの直接の子。2回目の実装は1回目のスパンを開き直さない"
+  - "「多段ワークフローのトレースとは」: レビューの verdict が bounce のとき status はエラーにしない。ルート属性 outcome は complete"
+  - "「やり直しとして残すのは bounce だけ」: ランナーは bounce_target へ戻し、その段階の attempt を増やし、新しいスパンを始める"

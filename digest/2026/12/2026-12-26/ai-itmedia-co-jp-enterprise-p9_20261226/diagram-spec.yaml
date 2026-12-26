@@ -1,0 +1,66 @@
+type: structure
+title: "確認と評価を先に引き、残りを四つの勘定で数える"
+message: "減った工数から確認と評価を先に引き、残りを四つの勘定で数える"
+source: "notes/zenn/articles/ai-itmedia-co-jp-enterprise-p9_20261226.md"
+components:
+  - id: saved
+    label: "減った工数"
+    meaning: "AIで人の時間や工数が減った分"
+  - id: keep
+    label: "確認と評価"
+    meaning: "出力の確認と修正、評価と改善。先に引く"
+  - id: rest
+    label: "残りの時間"
+    meaning: "確認と評価を引いたあとに残る時間"
+  - id: quality
+    label: "品質"
+    meaning: "既存業務の品質向上・高度化"
+  - id: neu
+    label: "新規"
+    meaning: "創造性を必要とする業務や新商品・サービスの立ち上げ"
+  - id: edu
+    label: "教育"
+    meaning: "人材育成やスキル向上"
+  - id: cut
+    label: "削減"
+    meaning: "労働時間の削減、および再配置や兼務"
+groups:
+  - id: before
+    label: "先に引く"
+    members: [keep]
+  - id: accounts
+    label: "四つの勘定"
+    members: [quality, neu, edu, cut]
+relationships:
+  - from: saved
+    to: keep
+    label: "先に引く"
+  - from: keep
+    to: rest
+    label: "残り"
+  - from: rest
+    to: quality
+    label: "品質"
+  - from: rest
+    to: neu
+    label: "新規"
+  - from: rest
+    to: edu
+    label: "教育"
+  - from: rest
+    to: cut
+    label: "削減"
+omitted:
+  - item: "処理量の増加、例外案件、対話と調整"
+    reason: "四つの勘定の外で担当の周辺に残る項目であり、伝えたい勘定の分かれ目に関係しないため"
+  - item: "ITRの10項目の割合一覧"
+    reason: "図は勘定の分け方を示し、割合は本文の表に任せるため"
+  - item: "白書、IPA、韓国銀行、IT投資動向の別設問"
+    reason: "余力の振り向け先ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「AIで生まれた余力の振り向け先とは」: 減った時間から、AIを使い続けるための確認と評価を先に引き、残りを区分する"
+  - "「余った時間を四つの勘定で分ける」: 四つの勘定は品質改善、新規、教育、削減。確認・修正と評価・改善は四つの勘定へ渡す前に引く"
+  - "「削減が見えた時点で勘定を書く」: 削減できる工数が見えた時点で、その時間の回収勘定を決める"

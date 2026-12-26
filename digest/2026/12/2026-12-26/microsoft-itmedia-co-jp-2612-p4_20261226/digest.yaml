@@ -1,0 +1,66 @@
+source:
+  title: "露出した攻撃者エージェントの会話と約30ドルの推論コスト"
+  url: null
+  path: "notes/zenn/articles/microsoft-itmedia-co-jp-2612-p4_20261226.md"
+  primary:
+    - title: "Behind the prompts: What agentic attackers' own conversations reveal"
+      url: "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+    - title: "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks"
+      url: "https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/"
+    - title: "Protect against Agentic Offensive Frameworks with Microsoft Defender and Microsoft Perception"
+      url: "https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/protect-against-agentic-offensive-frameworks-with-microsoft-defender-and-microso/4583399"
+    - title: "Models & Pricing"
+      url: "https://api-docs.deepseek.com/quick_start/pricing"
+    - title: "Microsoft、AIサイバー攻撃の舞台裏を公開"
+      url: "https://www.itmedia.co.jp/news/article/2612/25/2000004400/"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: incident
+  secondary:
+    - governance
+one_liner: "Microsoftは攻撃者側の露出サーバーの利用統計から、推論費用を約30ドルと推定しました。"
+key_points:
+  - claim: "約30ドルは、入力の約95%を再利用分として安く数えた、安い料金のモデルによる推論APIの推定です。"
+    evidence: "「露出した攻撃者エージェントとは」"
+    status: fact
+  - claim: "この金額に、サーバー運用、初期アクセス、人の確認、後始末は入りません。"
+    evidence: "「約 30 ドルは推論 API の推定で、攻撃の総費用ではない」"
+    status: fact
+  - claim: "被害組織のログからは、攻撃者側の会話は原則読めません。侵害ホストが推論APIへ出した通信だけ残ります。"
+    evidence: "「攻撃者の内部会話は、被害組織のログには出ない」"
+    status: fact
+  - claim: "監査は、エラー直後の再試行、短い時間に並ぶ偵察から横展開、全額移動、大量抽出、直後の取消です。"
+    evidence: "「先に整える監査と自動封じ込め」"
+    status: fact
+  - claim: "急増の検知より先に、正規スキャナ、レッドチーム、CI、自組織のエージェントを識別します。"
+    evidence: "「先に整える監査と自動封じ込め」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "防御側が見るのは攻撃者の会話ではなく、境界と業務ログに出た操作です"
+    reason_needed: "露出した会話と、被害組織が監査できるログの分かれ目を1枚で示すため"
+example:
+  description: "ある攻撃者側の会話では、100%確かめてから移すよう指示した人へ、エージェントが加盟店の残高全額の移動を報告しました。指示した人は、少額で試さなかったことを咎めました。100%確かめる指示は、残高の全額移動として読まれました。"
+  hypothetical: false
+  evidence: "「露出した攻撃者エージェントとは」"
+applicability:
+  - "約30ドルを侵入の総費用として読むかを判断するときです。"
+  - "攻撃者の内部会話を自社ログで探そうとするときです。"
+  - "人がアラートを仕分ける前提の監査を見直すときです。"
+decision_criteria:
+  - "約30ドルを攻撃の総費用にしていませんか。"
+  - "正規スキャナ、レッドチーム、CI、自組織のエージェントを台帳化しましたか。"
+  - "エラー直後の再試行をログに残していますか。"
+  - "資金の一括移動の直後の取消を監査していますか。"
+  - "確度の高い検知からアカウント隔離まで自動化していますか。"
+limitations:
+  - "分析対象は、設定不備で出ていた攻撃者側のサーバー数百台です。短命のインフラは入りにくいです。"
+  - "記録に出た金融機関のホスト名25件は、侵入成功件数ではありません。"
+  - "約30ドルが推論APIの閑散時間帯とピーク時間帯のどちらで積まれたかは不明です。"
+  - "Microsoftの調査公開から数日で、第三者による再検証はまだ薄いです。"
+  - "その数百台のうち、犯罪、実験、演習、ハニーポットの割合は不明です。"
+unknowns:
+  - "約30ドルの積算が閑散料金かピーク料金か"
+  - "露出サーバーの主体の内訳"
+  - "ホスト名25件に対する侵入成功件数"
+reviewed: true

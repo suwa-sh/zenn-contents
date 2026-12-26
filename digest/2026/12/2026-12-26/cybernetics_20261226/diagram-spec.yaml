@@ -1,0 +1,67 @@
+type: behavior
+title: "再現できた不具合だけ修正し、完了と中断を分ける"
+message: "再現できた不具合だけ修正し、合格なら完了、同じ誤りや上限なら中断して人が見直す"
+source: "notes/zenn/articles/cybernetics_20261226.md"
+states:
+  - id: repro
+    label: "再現確認"
+    meaning: "報告された入力で誤請求を再現できるか確かめる"
+  - id: fix
+    label: "許された修正"
+    meaning: "料金計算の実装の編集と検証"
+  - id: observe
+    label: "結果の観測"
+    meaning: "入力、期待値、実測値、変更箇所を記録する"
+  - id: done
+    label: "完了"
+    meaning: "判定可能で制約を守り、合意した全ケースが通る"
+  - id: stop
+    label: "中断"
+    meaning: "判定不能、制約違反、同じ誤りの連続、上限到達"
+  - id: human
+    label: "人の見直し"
+    meaning: "目標や制御則を再検討する"
+transitions:
+  - from: repro
+    to: fix
+    label: "再現できた"
+  - from: repro
+    to: stop
+    label: "再現できない"
+  - from: fix
+    to: observe
+    label: "検証する"
+  - from: observe
+    to: done
+    label: "全ケース合格"
+  - from: observe
+    to: stop
+    label: "同じ誤りか上限"
+  - from: observe
+    to: fix
+    label: "それ以外"
+  - from: stop
+    to: human
+    label: "引き継ぐ"
+  - from: done
+    to: human
+    label: "利用時に不具合"
+omitted:
+  - item: "制限時間超過から中断への経路"
+    reason: "中断の一種であり、伝えたい分かれ目に含められるため"
+  - item: "判定不能か制約違反から中断への経路"
+    reason: "同じ誤りか上限と同じく中断へ入るため、図では中断にまとめた"
+  - item: "人が再開する場合に目標へ戻る経路"
+    reason: "伝えたいこと（続ける条件と完了と中断）の後段であるため"
+  - item: "エアコン、体温、顧客対応との対応表"
+    reason: "エージェントの反復設計の図に関係しないため"
+  - item: "必要多様性の数表"
+    reason: "図の主題は反復の分かれ目であり、数表は本文の具体例に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「行動を変えるか、判断のルールを変えるか」の図: 再現できなければ止め、合格なら完了、同じ誤りか上限なら止め、人が目標や制御則を再検討する"
+  - "「完了と中断を分ける六つの問い」: 判定可能で制約を守り、合意した全ケースが通れば完了。判定不能、制約違反、同じ誤りの連続、未解決での上限到達は中断"
+  - "同節: 修正前に報告された入力で誤請求を再現できるかを確認する。再現できなければ人に引き継ぐ"
+  - "同節: 完了扱いにした修正のうち、後から不具合が見つかったものを外側で調べる"

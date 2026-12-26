@@ -1,0 +1,60 @@
+type: structure
+title: "退役が完了する条件"
+message: "最後の検証側が旧方式を拒否したときに退役が完了する"
+source: "notes/zenn/articles/cncf-io-2026-when-can-you-p10_20261226.md"
+components:
+  - id: issuer
+    label: "発行側"
+    meaning: "秘密鍵で署名を作る"
+  - id: artifact
+    label: "配布物"
+    meaning: "署名済みの身元や公開鍵の束"
+  - id: verifier
+    label: "検証側"
+    meaning: "公開鍵で署名を確かめ、受理するか拒否する"
+  - id: accept
+    label: "新方式を受理"
+    meaning: "新しい方式の正当なトークンを受け取る"
+  - id: reject
+    label: "旧方式を拒否"
+    meaning: "古い方式の正当なトークンを方式を理由に拒む"
+  - id: done
+    label: "退役完了"
+    meaning: "最後の検証側まで受理と拒否がそろった状態"
+groups:
+  - id: test
+    label: "退役の確認"
+    members: [accept, reject]
+relationships:
+  - from: issuer
+    to: artifact
+    label: "署名する"
+  - from: artifact
+    to: verifier
+    label: "渡す"
+  - from: verifier
+    to: accept
+    label: "新方式"
+  - from: verifier
+    to: reject
+    label: "旧方式"
+  - from: accept
+    to: done
+    label: "最後の検証側まで"
+  - from: reject
+    to: done
+    label: "最後の検証側まで"
+omitted:
+  - item: "制度の期限（NIST、米国機関、デジタル庁）"
+    reason: "伝えたいこと（退役の完了条件）に対して要素が増えすぎるため"
+  - item: "SPIRE の設定名と鍵の種類"
+    reason: "具体例と注意点で扱うため"
+  - item: "併用期間とダウングレード"
+    reason: "限界・注意点で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「署名アルゴリズムの退役とは」の3役割の表"
+  - "「署名アルゴリズムの退役とは」の、新方式は受理され旧方式は明示的に拒否される確認"
+  - "「発行側の切替日と、検証側の拒否日は別になる」の拒否テスト"

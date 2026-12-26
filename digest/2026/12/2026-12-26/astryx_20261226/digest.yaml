@@ -1,0 +1,58 @@
+source:
+  title: "MetaのAstryxでReactのボタンにテーマを適用する仕組みと配色の変え方"
+  url: null
+  path: "notes/zenn/articles/astryx_20261226.md"
+  primary:
+    - title: "Astryx"
+      url: "https://github.com/meta/astryx"
+    - title: "Theme の実装"
+      url: "https://github.com/meta/astryx/blob/main/packages/core/src/theme/Theme.tsx"
+    - title: "テーマ定義の型と配色の生成規則"
+      url: "https://github.com/meta/astryx/blob/main/packages/core/src/theme/defineTheme.ts"
+    - title: "色の展開処理"
+      url: "https://github.com/meta/astryx/blob/main/packages/core/src/theme/expandColorScale.ts"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: architecture
+  secondary:
+    - decision
+one_liner: "MetaのAstryx（Reactの部品と配色）では、色を指定する場所で、一緒に変わる色が分かれます。"
+key_points:
+  - claim: "テーマを当てる指定は、効かせる範囲を決め、そのテーマ用のCSSが範囲内の色の変数へ値を入れます。"
+    evidence: "「コンポーネント図」"
+    status: fact
+  - claim: "独自テーマで配色の基準（color.accent）を指定すると、強調色とその上の文字色を組で生成します。"
+    evidence: "「概念モデル」"
+    status: fact
+  - claim: "生成後にボタンの背景だけを上書きすると、文字には生成時の色が残ります。"
+    evidence: "「概念モデル」"
+    status: fact
+  - claim: "独自テーマで配色の基準を指定すると、本文や境界線の色もその色相から作ります。"
+    evidence: "「ブランドカラーから配色を作る」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "Themeは適用範囲を決め、独自テーマで基準色を指定すると背景と文字を組で生成する"
+    reason_needed: "テーマ適用と配色生成で、連動して変わる範囲が違うことを1枚で示すため"
+example:
+  description: "保存ボタンを主な操作にし、用意済みテーマのNeutralで明るい表示にします。自分の配色では、明るい画面用の濃い青と暗い画面用の明るい青を配色の基準にします。"
+  hypothetical: false
+  evidence: "「保存ボタンに Neutral を適用する」/「ブランドカラーから配色を作る」"
+applicability:
+  - "既成テーマをReactの画面へ手で載せるときです。"
+  - "ブランドカラーから保存ボタンの配色を作るときです。"
+  - "背景だけを個別に変えたあとの文字色を見るときです。"
+decision_criteria:
+  - "既成テーマを手で載せるとき、テーマ用のCSSがページに読み込まれていますか。"
+  - "対象のボタンはテーマを当てる指定の内側にありますか。"
+  - "文字色も個別に変えるとき、背景と文字を対で指定していますか。"
+  - "配色の基準を指定したとき、残したい本文や境界線の色を個別指定していますか。"
+  - "配色の基準を変えたとき、明暗の両方で見ましたか。"
+limitations:
+  - "記事のコード例は実行未確認です。"
+  - "指定した基準色と、実際のボタン背景は異なる場合があります。"
+  - "強調色を参照する薄い色を変えても、その上の文字色は生成時のままです。"
+  - "Astryxはベータ版として公開されています。"
+unknowns:
+  - "ブランド色を指定したときの、生成後の実際の背景色と文字色"
+reviewed: true

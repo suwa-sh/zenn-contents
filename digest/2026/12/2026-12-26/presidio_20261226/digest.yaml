@@ -1,0 +1,58 @@
+source:
+  title: "Presidioの個人情報検出と匿名化を電話番号の置換例で理解する"
+  url: null
+  path: "notes/zenn/articles/presidio_20261226.md"
+  primary:
+    - title: "Presidio"
+      url: "https://github.com/data-privacy-stack/presidio"
+    - title: "Presidio 公式ドキュメント"
+      url: "https://presidio.dataprivacystack.org/"
+    - title: "公式のテキスト処理例"
+      url: "https://raw.githubusercontent.com/data-privacy-stack/presidio/main/docs/getting_started/getting_started_text.md"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: architecture
+  secondary: [algorithm]
+one_liner: "Presidioは個人情報の検出と加工を分け、置換前後の位置を追います。"
+key_points:
+  - claim: "検出は個人情報の種類と位置を返し、加工は指定された区間の文字列を変えます。アプリが両者をつなぎます。"
+    evidence: "Presidio とは"
+    status: fact
+  - claim: "開始位置は区間に含め、終了位置は含めません。位置は先頭を0として数え、例の電話番号は19以上31未満です。"
+    evidence: "データ / 概念モデル"
+    status: fact
+  - claim: "番号全体を置き換えた場合、終了位置は置換文字列の長さで決まります。"
+    evidence: "利用方法 / Python で電話番号を置換する"
+    status: fact
+  - claim: "RESTでは原文を検出と加工へ2回送ります。間で原文を変えると区間がずれます。"
+    evidence: "構造 / REST の構成要素と呼び出し順 / 利用方法"
+    status: fact
+  - claim: "電話番号が残る見逃しと、注文番号まで消える過剰な置換は、正しい位置と比べて分けます。"
+    evidence: "ベストプラクティス / 見逃しと過剰な置換を分けて数える"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "検出が位置を返し、アプリが原文と一緒に加工へ渡す"
+    reason_needed: "検出と加工が分かれ、位置が置換の前後で変わる関係を1枚で示すため"
+example:
+  description: "番号全体が1件として検出されたとき、My phone number is 212-555-5555 は位置19以上31未満、既定の置換後は19以上33未満になる。"
+  hypothetical: false
+  evidence: "利用方法 / Python で電話番号を置換する"
+applicability:
+  - "電話番号そのものを消し、種類だけ残したいときです。"
+  - "置換の前に検出結果を点検したいときです。"
+  - "見逃しと過剰な置換を分けて数えたいときです。"
+decision_criteria:
+  - "検出対象の種類を、除去したい項目とそろえていますか。"
+  - "要求の言語を、用意した言語モデルと認識器にそろえていますか。"
+  - "検出と加工のあいだで、同じ原文を渡していますか。"
+  - "見逃した番号が残る全文を、ログへ出す前提ですか。"
+  - "種類ごとの基準を残すとき、要求ではしきい値を省略していますか。"
+limitations:
+  - "既定の言語モデルは英語用です。日本語には対応する言語モデルと認識器（候補を探す処理）が必要です。"
+  - "電話番号だけを指定すると、氏名やメールアドレスは原文に残ります。"
+  - "スコアはしきい値の判定に使う値です。正解率としては読みません。"
+  - "記事のコードとコマンドは実行未確認です。"
+unknowns:
+  - "記事のコードとコマンドは実行未確認です。"
+reviewed: true

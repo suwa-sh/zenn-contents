@@ -1,0 +1,57 @@
+source:
+  title: "同じ規約の一文を、レビュアーと新同僚とClaudeが別の意味で読む"
+  url: null
+  path: "notes/zenn/articles/claude-zenn-dev-timnish-why-p5_20261226.md"
+  primary:
+    - title: "レビュアーと新しい同僚と Claude で、同じ文の読み方が違うのはなぜか"
+      url: "https://zenn.dev/timnish/articles/why-readers-read-the-same-sentence-differently"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "timnish氏の短い規範文は、これは何か、これは誰のものか、これはしてよいか、のどれで読むかで実行が変わります。"
+key_points:
+  - claim: "採点は教師が行う、という一文は、定義（これは何か）、責任（これは誰のものか）、制約（これはしてよいか）に読めます。"
+    evidence: "短い規範文とは / 種類の表"
+    status: fact
+  - claim: "想像済みの相手への禁止は、その相手にしかかかりません。"
+    evidence: "短い規範文とは / 種類を書かないときの誤り 3"
+    status: fact
+  - claim: "定義の文には、禁止を混ぜません。"
+    evidence: "種類を書いたあとに残る欄"
+    status: fact
+  - claim: "プロジェクトの指示ファイルは、強制の層ではありません。"
+    evidence: "注意点 / Claude Code の memory の説明"
+    status: fact
+  - claim: "時期を空けると、読者は常に効くと補います。"
+    evidence: "種類を書いたあとに残る欄 / 時期の欄"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "責任と制約のあとに欄が残る"
+    reason_needed: "読みの分岐と、種類のあとに残る欄を一枚で示すため"
+example:
+  description: "製品別 adapter の一行では、生成物という定義と手修正しないという禁止が一つの括弧に入っています。"
+  hypothetical: false
+  evidence: "定義と禁止が一つの括弧に入るとき"
+applicability:
+  - "規約や、エージェント向け指示の一行を書くとき"
+  - "レビューで同じ文の読みが割れたとき"
+  - "指すものが未定義のまま、禁止だけを足すとき"
+decision_criteria:
+  - "その語が何を指すかを、禁止とは別の文に書きましたか。"
+  - "責任と制約に、主語を書きましたか。"
+  - "優先する文を、衝突する相手の名前で書きましたか。"
+  - "止めたい行為を、呼び出し直前の停止か差分の検査に置きましたか。"
+  - "例外を、定義とは別の欄に書きましたか。"
+limitations:
+  - "定義が無い語への同じ直しが十回以上続いた、という回数は著者の自己申告です。"
+  - "定義、責任、制約を書いても、その文の中身と、無視してよいかまでは決まりません。"
+  - "欄を埋めたあと、エージェントがどれだけ守るかは未測定です。"
+  - "本文と取り込む文書の更新がずれたとき、どちらが動くかは未測定です。"
+  - "優先を文面で宣言した試験は、今の Claude Code の遵守率ではありません。"
+unknowns:
+  - "欄を埋めたあとの、今の Claude Code での遵守率"
+  - "本文と別紙の更新がずれたとき、どちらの文が実行になるか"
+reviewed: true

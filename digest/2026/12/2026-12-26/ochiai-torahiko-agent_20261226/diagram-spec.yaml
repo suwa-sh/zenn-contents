@@ -1,0 +1,64 @@
+type: behavior
+title: "送信の前に本人が可否を選ぶ"
+message: "取り消しにくい操作は関所で止め、本人が可否を選ぶ"
+source: "notes/zenn/articles/ochiai-torahiko-agent_20261226.md"
+components:
+  - id: request
+    label: "本人の依頼"
+    meaning: "本人が担当へ渡す仕事"
+  - id: material
+    label: "資料"
+    meaning: "メールやWeb。依頼や承認と区別して読む"
+  - id: work
+    label: "担当の作業"
+    meaning: "下書きや整理を進める"
+  - id: gate
+    label: "関所"
+    meaning: "送信、削除、公開、購入の前に止める"
+  - id: owner
+    label: "本人"
+    meaning: "宛先と全文を読んで可否を選ぶ"
+  - id: done
+    label: "完了"
+    meaning: "証拠を添えて依頼の行を閉じる"
+  - id: stop
+    label: "中止"
+    meaning: "却下が来た操作は行わない"
+relationships:
+  - from: request
+    to: work
+    label: "仕事を渡す"
+  - from: material
+    to: work
+    label: "資料として読む"
+  - from: work
+    to: gate
+    label: "送信などが必要"
+  - from: work
+    to: done
+    label: "下書きで完了"
+  - from: gate
+    to: owner
+    label: "可否を求める"
+  - from: owner
+    to: done
+    label: "承認して操作"
+  - from: owner
+    to: stop
+    label: "却下して中止"
+omitted:
+  - item: "人格、担当の分業、記憶と手順書、朝晩の見直し"
+    reason: "伝えたいこと（関所で本人へ判断を戻す）に関係しないため"
+  - item: "頼みの表の一行作成"
+    reason: "完了の証拠は本文で示し、図は操作の分岐に絞るため"
+  - item: "Museとdotsの製品機能"
+    reason: "製品比較は図の主張に使わないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「トラ彦とは」: 送信などの取り消しにくい操作が必要になると、関所が作業を止め、本人に判断を求める"
+  - "「トラ彦とは」: メールやWebページ、他のツールの出力は資料として読む。本文の承認は関所の承認ボタンの代わりにならない"
+  - "「トラ彦とは」: 下書きで完了する場合は、証拠を添えて依頼の行を完了にする"
+  - "「トラ彦とは」の表: 関所では送信、削除、公開、購入の前に本人が可否を選ぶ"
+  - "英語のエッセイの第6節: 下書きや整理はそのまま進め、外部へ送る直前にソフトウェアが止める。本人は宛先と全文を読んで判断できる"

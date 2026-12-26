@@ -1,0 +1,62 @@
+source:
+  title: "AIで生まれた余力の振り向け先は既存業務の品質向上が最多"
+  url: null
+  path: "notes/zenn/articles/ai-itmedia-co-jp-enterprise-p9_20261226.md"
+  primary:
+    - title: "DeNAでさえ苦戦した　『AIで生まれた余力』、どう再配分するか問題を考える"
+      url: "https://www.itmedia.co.jp/enterprise/articles/2612/25/news018.html"
+    - title: "ITR 掲載案内 2026年12月25日"
+      url: "https://www.itr.co.jp/topics/ma-20261225-1"
+    - title: "DeNA 南場智子インタビュー 2026年11月13日"
+      url: "https://fullswing.dena.com/archives/100216/"
+    - title: "DeNA 統合報告書2026"
+      url: "https://asset.dena.com/files/jp/ir/pdf/report/00_2026.pdf"
+  retrieved_at: "2026-12-27"
+archetype:
+  primary: decision
+  secondary:
+    - research
+one_liner: "調査では、本番利用企業の推進役の42.2%が、最大3つまでの中で品質向上を選び最多でした。"
+key_points:
+  - claim: "42.2%は、最大3つまでの中で既存業務の品質向上を選んだ回答者の比率です。"
+    evidence: "「注意点」"
+    status: fact
+  - claim: "確認と修正、評価と改善は、品質、新しい仕事、教育、削減へ渡す前に引きます。"
+    evidence: "「AIで生まれた余力の振り向け先とは」"
+    status: fact
+  - claim: "減った工数が見えた時点で、残りを四つの行き先のどれで数えるか決めます。"
+    evidence: "「削減が見えた時点で勘定を書く」"
+    status: interpretation
+  - claim: "DeNAは新しい仕事という使い道を示しても、やりたくてもできなかった仕事を詰め、人の移動は遅れました。"
+    evidence: "「AIで生まれた余力の振り向け先とは」"
+    status: fact
+  - claim: "品質が最多だったことは、品質向上に使ってよい状況を消しません。"
+    evidence: "「削減が見えた時点で勘定を書く」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "減った工数から確認と評価を先に引き、残りを四つの行き先で数える"
+    reason_needed: "余力を配る前に引く仕事と、残りの行き先の分かれ目を1枚で示すため"
+example:
+  description: "DeNAは2025年2月に現業を半分の人員で回し残りで新しい仕事を行うと語り、2026年には人の移動が進んでいないと述べました。"
+  hypothetical: false
+  evidence: "「AIで生まれた余力の振り向け先とは」"
+applicability:
+  - "AIで減った工数の行き先を読むときです。"
+  - "余った時間をどの行き先で数えるか決めるときです。"
+  - "42.2%を時間のシェアとして使うか判断するときです。"
+decision_criteria:
+  - "42.2%を、最大3つまでの中で選んだ回答者の割合として読みましたか。"
+  - "確認と修正、評価と改善を、分ける前の時間から引きましたか。"
+  - "減った工数が見えた時点で、残りの行き先を書きましたか。"
+  - "この比率の対象を、本番利用企業の推進役251人と書きましたか。"
+  - "競争力を上げるなら、品質向上に使ってよいかを見ましたか。"
+limitations:
+  - "回答者は、本番利用企業の推進役251人です。日本企業全体の比率ではありません。"
+  - "調査票、抽出方法、業種、従業員規模は、調査の公開案内にありません。"
+  - "DeNAで人が移った人数は資料にありません。"
+unknowns:
+  - "ITRの調査票、抽出方法、業種、従業員規模"
+  - "DeNAで現業を離れた人数と新規へ移った人数"
+  - "推進室を置いた日付と異動した人数"
+reviewed: true
