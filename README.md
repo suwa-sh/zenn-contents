@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (844)
+## Articles: 下書き (846)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-27 | [📊 部門のエージェント利用67%と自律17%は別の問い](articles/itmedia-co-jp-enterprise-p2_20261227.md) | AIAgent, Enterprise, Governance, ROI |
+| 2026-12-27 | [🧭 Claude Opus 5.6の規則過敏は、作業のどこを止めてどこを黙って変えるか](articles/opus-5-6-anthropic-2026-dec-p4_20261227.md) | Claude, LLM, AIAgent, API |
 | 2026-12-26 | [📊 AIで生まれた余力の振り向け先は既存業務の品質向上が最多](articles/ai-itmedia-co-jp-enterprise-p9_20261226.md) | AI, DX, Enterprise, Management |
 | 2026-12-26 | [🎨 MetaのAstryxでReactのボタンにテーマを適用する仕組みと配色の変え方](articles/astryx_20261226.md) | React, TypeScript, CSS, StyleX, DesignSystem |
 | 2026-12-26 | [🔐 AWS GreenlightでAIエージェントの行動境界を外部から強制する](articles/aws-ai-xtech-nikkei-atcl-p1_20261226.md) | AWS, AIAgent, Bedrock, Security |
