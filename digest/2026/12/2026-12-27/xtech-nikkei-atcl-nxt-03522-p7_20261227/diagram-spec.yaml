@@ -1,0 +1,55 @@
+type: structure
+title: "署名方式は4つのゲートが揃ったときだけ退役させる"
+message: "署名方式は4つのゲートが揃ったときだけ退役させる"
+source: "notes/zenn/articles/xtech-nikkei-atcl-nxt-03522-p7_20261227.md"
+components:
+  - id: ownership
+    label: "所有権ゲート"
+    meaning: "対象の署名方式を使う箇所に、自動更新できる一覧と責任者が紐づいている"
+  - id: baseline
+    label: "基準ゲート"
+    meaning: "政府工程表、CRYPTREC、NIST IR 8547 に非推奨または廃止の期日があるかを見る"
+  - id: platform
+    label: "基盤ゲート"
+    meaning: "移行先について、鍵装置、証明書、サイズ上限の通過を自社の検証環境で確認済みである"
+  - id: switch
+    label: "切替ゲート"
+    meaning: "古い方式への戻りを止める期限と、過去の署名を検証専用へ隔離する手順がある"
+  - id: retire
+    label: "退役"
+    meaning: "4つのゲートが揃ったときに、古い署名方式を退役させる"
+groups:
+  - id: gates
+    label: "退役の条件"
+    members: [ownership, baseline, platform, switch]
+relationships:
+  - from: ownership
+    to: retire
+    label: "揃う"
+  - from: baseline
+    to: retire
+    label: "揃う"
+  - from: platform
+    to: retire
+    label: "揃う"
+  - from: switch
+    to: retire
+    label: "揃う"
+omitted:
+  - item: "PQCタスクフォースの4チームと成果物"
+    reason: "伝えたいこと（署名の退役条件）に関係しないため"
+  - item: "国内外の期限表とプロトコル上限の内訳"
+    reason: "具体例と限界の節で足りるため"
+  - item: "日付だけで強制退役させる経路"
+    reason: "記事は日付だけの強制退役を置かないため。図に描くと退役経路に見える"
+  - item: "4ゲートの実施順序"
+    reason: "記事は4つが揃ったときに退役させると書いており、順番は指定していない"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "退役は4つのゲートが揃ってから: 日付だけで古い署名方式を強制退役させません。次の4つが揃ったときに退役させます。"
+  - "所有権ゲート: 自動更新できるインベントリと責任者が紐づいている"
+  - "基準ゲート: 日本政府の工程表、CRYPTREC 暗号リスト、NIST IR 8547 を見る。書いただけではゲートの通過でも退役でもない"
+  - "基盤ゲート: HSM と KMS、WebPKI、Cookie、HTTP ヘッダ、中継装置の通過を自社の検証環境で確認済み。PQC サンドボックスの完成は条件にしない"
+  - "切替ゲート: フォールバックを無効にする期限と、過去の署名は検証専用へ隔離する手順が定義されている"

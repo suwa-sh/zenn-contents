@@ -1,0 +1,65 @@
+type: structure
+title: "指摘0件の意味は対象範囲と完了と報告条件で決まる"
+message: "指摘0件の意味は、対象範囲とスキャナ完了と報告条件で決まる"
+source: "notes/zenn/articles/secure-agent-playbook_20261227.md"
+components:
+  - id: developer
+    label: "開発者"
+    meaning: "範囲と報告条件を渡し、結果を確認する人"
+  - id: agent
+    label: "担当エージェント"
+    meaning: "手順書に従い、スキャナ出力を所見と報告書にまとめる"
+  - id: play
+    label: "監査の手順書"
+    meaning: "入力、判断の順序、出力を記した手順"
+  - id: scanner
+    label: "依存関係スキャナ"
+    meaning: "ロックファイルなどを照合する既存ツール"
+  - id: lock
+    label: "依存関係ファイル"
+    meaning: "定義ファイルまたはロックファイル。監査はロックを優先"
+  - id: report
+    label: "所見と報告書"
+    meaning: "開発者が受け取る監査結果"
+groups:
+  - id: audit
+    label: "依存関係の監査"
+    members: [agent, play, scanner]
+relationships:
+  - from: developer
+    to: agent
+    label: "範囲と報告条件"
+  - from: play
+    to: agent
+    label: "手順を渡す"
+  - from: agent
+    to: scanner
+    label: "照合を依頼"
+  - from: lock
+    to: scanner
+    label: "対象を渡す"
+  - from: scanner
+    to: agent
+    label: "検出結果"
+  - from: agent
+    to: report
+    label: "まとめる"
+  - from: report
+    to: developer
+    label: "結果を返す"
+omitted:
+  - item: "マーケットプレイスの2プラグイン構成"
+    reason: "伝えたいこと（0件の読み方）に関係しないため"
+  - item: "所見テンプレートの項目一覧"
+    reason: "具体例と判断項目で足りるため"
+  - item: "導入手順とZIP配布"
+    reason: "判断の入口に不要な運用詳細のため"
+  - item: "CWEとOpenCREの対応表"
+    reason: "0件の意味を決める条件ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "構造 / システムコンテキスト図: 開発者が範囲と報告条件を渡し、エージェントがスキャナへ照合を依頼し、所見と報告書を返す"
+  - "利用方法: ロックファイルを優先し、無い場合は定義ファイルも含める。報告下限の既定はMEDIUM"
+  - "ベストプラクティス / まとめ: 0件は全ファイル完了と報告対象0件のときだけ"

@@ -1,0 +1,59 @@
+source:
+  title: "部門のエージェント利用67%と自律17%は別の問い"
+  url: null
+  path: "notes/zenn/articles/itmedia-co-jp-enterprise-p2_20261227.md"
+  primary:
+    - title: "The Adaptive Advantage: Who's Winning with AI and How（2026 AI Adoption Report, PDF）"
+      url: "https://knowledge.wharton.upenn.edu/wp-content/uploads/2026/10/Wharton-GBK-AI-Adoption-Report-2026.pdf"
+    - title: "Knowledge at Wharton. 2026 AI Adoption Report. October 13, 2026"
+      url: "https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/"
+    - title: "GBK Collective. Press release, October 13, 2026"
+      url: "https://www.gbkcollective.com/thoughtleadership/wharton-gbk-ai-study-2026-press-release"
+    - title: "ITmedia エンタープライズ. 人間の『逐次承認』がボトルネックに？"
+      url: "https://www.itmedia.co.jp/enterprise/articles/2612/25/news034.html"
+  retrieved_at: "2026-12-28"
+archetype:
+  primary: research
+  secondary:
+    - decision
+one_liner: "部門が今使っている67%と、報告書が自律と呼ぶ17%は、母数も問いも違います。"
+key_points:
+  - claim: "67%は、管理職以上1,007人のうち、部門が仕事を終えるか流れを回すAIを今使っていると答えた割合です。"
+    evidence: "「利用と、許す自律の上限」 USE3c"
+    status: fact
+  - claim: "17%は、段階を選んだ984人のうち、事後抜き取りとリアルタイム監視の和です。"
+    evidence: "「利用と、許す自律の上限」 AG1"
+    status: fact
+  - claim: "人の承認が残っていても、今使っていると答えられます。行動を許すのは実行前承認と抜き取りと監視で、1,007人中636人、67%より小さいです。"
+    evidence: "「注意点」"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "67%と17%は別の問いで、17%は事後抜き取りとリアルタイム監視の和です"
+    reason_needed: "利用の割合と、許す上限の和を一つの割合として読む誤読を、1枚で分けるため"
+example:
+  description: "実行前承認を選んだ人のうち、中核への完全な組み込みと、今の利用と、流れの大きな変化を同時に満たすのは16%です。提案まででは同じ条件で25%、事後抜き取りでは18%です。この割合は、提案までが抜き取りより高く、実行前承認が最も低いです。"
+  hypothetical: false
+  evidence: "「注意点」の段階別の変革の印の表"
+applicability:
+  - "67%と17%を同じ割合として読むか判断するときです。"
+  - "段階別の率を投資対効果として使うか判断するときです。"
+  - "承認を外す作業を分けるときです。"
+decision_criteria:
+  - "67%の母数を、管理職以上1,007人と書きましたか。"
+  - "17%を、抜き取りと監視の和として書きましたか。"
+  - "16%や25%を、3つの条件を同時に満たした割合として読みましたか。"
+  - "どこまで任せるかを、4段階の言葉のまま残しましたか。"
+  - "影響の大きい作業の承認を、一括で外していませんか。"
+limitations:
+  - "強いプラスの投資対効果は自己申告です。監査済みの財務数値ではありません。"
+  - "段階ごとの投資対効果の表は、公開資料にありません。"
+  - "承認を外した記録は、成果の予測ではありません。外したあとの成果は、この調査では追えていません。"
+  - "リアルタイム監視を選んだ68人のうち、同じ条件を満たしたのは31%です。16%より高く、人数が少ないので方向の目安です。"
+  - "外す候補は、取り消せて少額で、顧客や外部への副作用が小さい作業に限ります。調査が勧めた切り方ではありません。"
+unknowns:
+  - "自律の4段階ごとの強いプラスの投資対効果"
+  - "17%の業種と職能の内訳"
+  - "回答への加重、回収率、パネルの種類、査読の有無"
+  - "承認を外した操作がその後の投資対効果を変えたかという追跡"
+reviewed: true

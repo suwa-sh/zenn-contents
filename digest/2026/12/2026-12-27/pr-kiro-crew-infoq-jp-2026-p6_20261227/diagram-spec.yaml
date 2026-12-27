@@ -1,0 +1,60 @@
+type: structure
+title: "コードを変える作業の終点はDraft PRまで"
+message: "コードを変える作業の終点はDraft PRまで。マージと本番変更は人の側に残す"
+source: "notes/zenn/articles/pr-kiro-crew-infoq-jp-2026-p6_20261227.md"
+components:
+  - id: unattended
+    label: "コードを変える作業"
+    meaning: "専用ブランチでの変換とテスト"
+  - id: draft
+    label: "Draft PR"
+    meaning: "無人実行の終点"
+  - id: deny
+    label: "拒否コマンド"
+    meaning: "承認より先に評価する禁止操作"
+  - id: sandbox
+    label: "厳格なサンドボックス"
+    meaning: "クラウド認証情報とSSH鍵を隠す設定"
+  - id: perms
+    label: "GitHubとIAM"
+    meaning: "マージ権限を付けず、読み取り専用ロールにする"
+  - id: human
+    label: "人の承認"
+    meaning: "マージ、本番変更、認証情報への到達"
+groups:
+  - id: allowed
+    label: "任せてよい範囲"
+    members: [unattended, draft]
+  - id: reserved
+    label: "人の側に残す"
+    members: [human]
+relationships:
+  - from: unattended
+    to: draft
+    label: "終点"
+  - from: deny
+    to: human
+    label: "禁止を残す"
+  - from: sandbox
+    to: human
+    label: "鍵を隠す"
+  - from: perms
+    to: human
+    label: "権限を残す"
+omitted:
+  - item: "8層の評価パイプライン全体"
+    reason: "伝えたいこと（無人の終点と人の承認の境界）に関係しないため"
+  - item: "操作面、ゲートウェイ、実行エンジン、永続ストレージ"
+    reason: "構成の全体像は元記事の図に任せ、判断の入口に不要なため"
+  - item: "脆弱性の識別子とIssue番号"
+    reason: "限界・注意点で扱い、図の関係には入れないため"
+  - item: "調査ブリーフ、コメントの下書き、修正案の提示"
+    reason: "図はコードを変える作業の終点に絞るため。ほかの業務の終点は本文の下書きに含める"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "見ていない間に任せる作業を分ける: コード移行の終点は専用ブランチでの変換、テスト、Draft PR の作成まで"
+  - "まとめ: 見ていない間に任せてよいのは、読み取り、分類、検証、専用ブランチでの変換と Draft PR まで"
+  - "まとめ: マージ、本番変更、認証情報への到達は、Denied Commands、strict なサンドボックス、GitHub と IAM の権限で人の側に残す"
+  - "承認、停止、マージを分けて置く: 見ていない間に絶対に許さない操作は、Denied Commands と Governance Ceiling に書く"

@@ -1,0 +1,47 @@
+type: behavior
+title: "取りこぼした問いを取り方で分ける"
+message: "つながりを辿る仕組みは、先の取り方で解けない複数文書の問いだけに使う"
+source: "notes/zenn/articles/rag-zenn-dev-sakura-internet-p5_20261227.md"
+components:
+  - id: failed
+    label: "取りこぼした問い"
+    meaning: "検索を添えた言語モデルが答えを落とした質問"
+  - id: hybrid
+    label: "語句と意味の検索"
+    meaning: "1文書で足りる問いへ先に回す、語句と意味の近さの検索"
+  - id: rdb
+    label: "表のデータベース"
+    meaning: "帳票の項目照合と金額集計へ先に回す置き場"
+  - id: longctx
+    label: "まとめて渡す"
+    meaning: "関連文書が一度に渡せる長さに収まる文書またぎへ回す取り方"
+  - id: graph
+    label: "つながりを辿る仕組み"
+    meaning: "長さを超える複数文書の問いだけに使う、必要な関係だけを持つ仕組み"
+relationships:
+  - from: failed
+    to: hybrid
+    label: "1文書で足りる"
+  - from: failed
+    to: rdb
+    label: "帳票の集計"
+  - from: failed
+    to: longctx
+    label: "長さに収まる文書またぎ"
+  - from: failed
+    to: graph
+    label: "長さを超える複数文書"
+omitted:
+  - item: "標準のベクトルRAG"
+    reason: "取りこぼしたあとに先へ回す取り方ではないため"
+  - item: "承認する3人と索引同期の4型"
+    reason: "伝えたいこと（問いの分け方とつながりを辿る仕組みを入れる条件）に関係しないため"
+  - item: "業務データの出どころと設計図の内部"
+    reason: "問いの種類で取り方を選ぶ判断に不要なため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「失敗した問いを3つの答えの単位に分ける」"
+  - "「5つの経路を問いの型で選ぶ」"
+  - "「最小のグラフを選ぶ手順」"

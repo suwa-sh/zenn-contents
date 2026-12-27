@@ -1,0 +1,61 @@
+source:
+  title: "Kiro Crewで見ていない間に任せる作業の境界"
+  url: null
+  path: "notes/zenn/articles/pr-kiro-crew-infoq-jp-2026-p6_20261227.md"
+  primary:
+    - title: "Introducing Kiro Crew"
+      url: "https://kiro.dev/blog/introducing-kiro-crew"
+    - title: "Kiro Crew Security"
+      url: "https://kiro.dev/docs/crew/security"
+    - title: "Kiro Crew"
+      url: "https://github.com/kirodotdev/KiroCrew"
+  retrieved_at: "2026-12-28"
+archetype:
+  primary: governance
+  secondary: [decision, architecture]
+one_liner: "Kiro Crewで見ていない間は、読み取りと下書きまでです。マージは人か順番待ちです。"
+key_points:
+  - claim: "見ていない間の終点は、読み取り、分類、検証、専用ブランチでのコード書き換えとDraft PRまでです。"
+    evidence: "見ていない間に任せる作業を分ける / まとめ"
+    status: fact
+  - claim: "マージ、本番変更、鍵への到達は、拒否コマンド（禁止する操作の一覧）、厳しいサンドボックス、権限で止めます。"
+    evidence: "まとめ"
+    status: fact
+  - claim: "既定のサンドボックスは、.aws と .ssh と .kube へのアクセスを許します。"
+    evidence: "注意点 / 防御が抜ける条件"
+    status: fact
+  - claim: "Kiro Crewをv0.17.0へ上げると、組み込みの拒否コマンドが一括でオフになります。"
+    evidence: "注意点 / 防御が抜ける条件"
+    status: fact
+  - claim: "見ていない間に絶対に許さない操作は、拒否コマンドと、組織と利用者の許可の共通上限に書きます。"
+    evidence: "承認、停止、マージを分けて置く"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "コードを変える作業の終点はDraft PRまで。マージと本番変更は人の側に残す"
+    reason_needed: "任せてよい範囲と、人が残す操作の境界を1枚で示すため"
+example:
+  description: "インシデント調査では、ログの横断、仮説の絞り込み、調査ブリーフまでを無人にします。"
+  hypothetical: false
+  evidence: "見ていない間に任せる作業を分ける"
+applicability:
+  - "長時間の調査を常時監視なしで続けるか決めるときです。"
+  - "チケット仕分けやPR監視を読み取りと下書きに限るときです。"
+  - "既存の定期実行へ、拒否を先に見る順序を取り込むときです。"
+decision_criteria:
+  - "業務ごとの無人の終点を書いていますか。"
+  - "サンドボックスを、鍵を隠す厳しい設定に変えていますか。"
+  - "v0.17.0以上へ上げたあと、組み込みの拒否コマンドは有効ですか。"
+  - "Kiro Crewにマージ権限を付けていませんか。"
+  - "利用量の上限のほかに、外側のスケジューラの時間切れがありますか。"
+limitations:
+  - "使う版は、公開された不具合を直した版に固定します。"
+  - "Windowsではサンドボックスがありません。隔離なしの実行を許さないと作業が止まります。"
+  - "一部のLinuxと非特権コンテナでも、サンドボックスが動かないことがあります。"
+  - "アイドル時の消費は、利用量の上限のあとでも止まらない公開Issueが残っています。"
+  - "操作ごとの確認を省いても、取り消せないクラウド操作の確認が残るかは未確定です。"
+unknowns:
+  - "承認モードがautoでも、不可逆なクラウド操作の確認が残るかは公開文書だけでは決まりません。"
+  - "gh pr merge を製品が常に拒否するかは、公開文書だけでは確定できません。"
+  - "最初から付くクレジット量と、1クレジットがトークン数か応答1回かは書かれていません。"
+reviewed: true

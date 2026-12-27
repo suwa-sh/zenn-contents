@@ -1,0 +1,52 @@
+type: structure
+title: "利用67%と自律17%は別の問い"
+message: "67%と17%は別の問いで、17%は事後抜き取りとリアルタイム監視の和です"
+source: "notes/zenn/articles/itmedia-co-jp-enterprise-p2_20261227.md"
+components:
+  - id: use
+    label: "今使っている 67%"
+    meaning: "部門が今使っていると答えた管理職以上の割合"
+  - id: advise
+    label: "提案まで 35%"
+    meaning: "許す上限として提案までを選んだ人の割合。最終判断は人"
+  - id: approve
+    label: "実行前承認 48%"
+    meaning: "許す上限として実行前の人の承認を選んだ人の割合"
+  - id: sample
+    label: "事後抜き取り 10%"
+    meaning: "許す上限として事後の抜き取りを選んだ人の割合"
+  - id: watch
+    label: "リアルタイム監視 7%"
+    meaning: "許す上限としてリアルタイム監視とガードレールを選んだ人の割合"
+  - id: autonomy
+    label: "自律と呼ぶ 17%"
+    meaning: "報告書が自律と呼ぶ、事後抜き取り10%とリアルタイム監視7%の和"
+groups:
+  - id: q_use
+    label: "利用の問い 1007人"
+    members: [use]
+  - id: q_cap
+    label: "上限の問い 984人"
+    members: [advise, approve, sample, watch]
+relationships:
+  - from: sample
+    to: autonomy
+    label: "和に含む"
+  - from: watch
+    to: autonomy
+    label: "和に含む"
+omitted:
+  - item: "段階別の、仕事の流れが変わった印（25%、16%、18%、31%）"
+    reason: "選んだ人の割合と足すと、17%の意味が変わる。本文の具体例に残す"
+  - item: "強いプラスの投資対効果 28%（286人）と、変わった印の全体 20%（203人）"
+    reason: "伝えたいことは二つの問いの分離と、17%が抜き取りと監視の和であること"
+  - item: "5つの取り組み、業種別の投資対効果、職能別の利用率、HPEの別調査"
+    reason: "二つの問いの分離に直接いらない"
+  - item: "本番前の表の3列と、承認を外す作業の切り方"
+    reason: "図のメッセージは調査の二つの問いの分離"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「利用と、許す自律の上限」（USE3c の67%、AG1 の4段階、984人、17%）"
+  - "「利用と、許す自律の上限」の表（35%、48%、10%、7%。後の二つの和が17%）"

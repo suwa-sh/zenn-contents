@@ -1,0 +1,62 @@
+source:
+  title: "複数文書と帳票で落ちるRAGを、答えの単位から設計する"
+  url: null
+  path: "notes/zenn/articles/rag-zenn-dev-sakura-internet-p5_20261227.md"
+  primary:
+    - title: "さくらのAI Engineで学ぶナレッジグラフとオントロジー"
+      url: "https://zenn.dev/sakura_internet/articles/40f1f3884c0d59"
+    - title: "MultiHop-RAG"
+      url: "https://arxiv.org/abs/2401.15391"
+    - title: "FinanceBench"
+      url: "https://arxiv.org/abs/2311.11944"
+    - title: "Introducing Contextual Retrieval"
+      url: "https://www.anthropic.com/news/contextual-retrieval"
+  retrieved_at: "2026-12-28"
+archetype:
+  primary: decision
+  secondary:
+    - architecture
+one_liner: "取りこぼした問いは取り方で分け、長さを超え複数段を辿り、突き合わせられる番号がある残りだけ仕組みにします。"
+key_points:
+  - claim: "意味の近さだけで探す検索は、複数文書の事実と帳票の項目対応を取りこぼします。"
+    evidence: "「複数文書と帳票のRAGをオントロジーで補う設計とは」"
+    status: fact
+  - claim: "1文書で足りる問いは、語句と意味の検索へ先に回します。"
+    evidence: "「1つの文書の中で足りる問い」"
+    status: fact
+  - claim: "項目が固定で、集計や条件の照合が主目的の帳票は、表のデータベースで計算します。"
+    evidence: "「帳票の項目や合計を聞く問い」"
+    status: fact
+  - claim: "長さに収まる文書またぎは、検索が失敗したときだけ関連文書を渡します。"
+    evidence: "「文書をまたぐ問い」"
+    status: fact
+  - claim: "長さを超え、複数文書を順に辿り、突き合わせられる番号がある残りだけを、つながりを辿る仕組みへ回します。"
+    evidence: "「文書をまたぐ問い」"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "取りこぼした問いを取り方で分け、つながりを辿る仕組みは長さを超える複数文書の残りだけに使う"
+    reason_needed: "問いの種類ごとに先に試す取り方と、つながりを辿る仕組みを入れる条件を1枚で示すため"
+example:
+  description: "「A社の案件で出張した人の所属部署はどこか」は、案件一覧、出張申請書、社員名簿の順に辿らないと答えになりません。"
+  hypothetical: false
+  evidence: "「文書をまたぐ問い」"
+applicability:
+  - "既存の検索で答えを取りこぼした質問の原因を切り分けるときです。"
+  - "帳票の合計や項目の照合を聞くときです。"
+  - "つながりを辿る仕組みを入れる前に、先に試す取り方を選ぶときです。"
+decision_criteria:
+  - "失敗は1文書の語句のずれにとどまりますか。"
+  - "主目的は帳票の集計や条件の照合ですか。"
+  - "1案件の関連文書は、一度に渡せる長さに収まりますか。"
+  - "規則が頻繁に変わり、承認者と保守者を置き続けられませんか。"
+  - "残った文書またぎに、突き合わせられる番号がありますか。"
+limitations:
+  - "帳票を決まった形で取り出しても、金額や日付の値が正しいとは限りません。"
+  - "1文書の事実では、全文を先に要約するグラフ方式が、並べ替え付きの通常検索と同等以下になる報告があります。"
+  - "全文を先に要約して索引を作る方式は、構築費が高いです。"
+  - "結合セルなど複雑な日本語の申請書や稟議書を同一条件で比べた査読済み数値は、公開文献では未確認です。"
+unknowns:
+  - "設計図のずれによる精度の劣化率と、継続保守の人月"
+  - "日本語帳票での表のデータベース、つながりを辿る仕組み、まとめて渡す方法の同一条件比較"
+reviewed: true

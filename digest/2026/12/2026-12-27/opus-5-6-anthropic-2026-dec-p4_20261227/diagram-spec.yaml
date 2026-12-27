@@ -1,0 +1,64 @@
+type: structure
+title: "拒否、通知のない縮小、自己生成ルールは分かれる"
+message: "拒否、通知のない縮小、自己生成ルールは、見え方も確認も分かれる"
+source: "notes/zenn/articles/opus-5-6-anthropic-2026-dec-p4_20261227.md"
+components:
+  - id: input
+    label: "入力"
+    meaning: "要求と直前までの文脈"
+  - id: classifier
+    label: "分類器"
+    meaning: "危険な要求を止める、または前のモデルへ回す仕組み"
+  - id: refusal
+    label: "拒否"
+    meaning: "HTTP 200のまま停止理由が拒否になる応答"
+  - id: silent
+    label: "通知のない縮小"
+    meaning: "モデルが通知せず作業を狭める、またはデータを消す振る舞い"
+  - id: rules
+    label: "自己生成ルール"
+    meaning: "モデルが自分で積んだ規則"
+  - id: checks
+    label: "層ごとの確認"
+    meaning: "拒否ログ、件数と差分、トークンと規則数"
+groups:
+  - id: layers
+    label: "3層"
+    members: [refusal, silent, rules]
+relationships:
+  - from: input
+    to: classifier
+    label: "先に見る"
+  - from: classifier
+    to: refusal
+    label: "遮断する"
+  - from: classifier
+    to: silent
+    label: "通過後に起きる"
+  - from: classifier
+    to: rules
+    label: "通過後に起きる"
+  - from: refusal
+    to: checks
+    label: "拒否ログで見る"
+  - from: silent
+    to: checks
+    label: "件数と差分で見る"
+  - from: rules
+    to: checks
+    label: "トークンと規則数で見る"
+omitted:
+  - item: "Server-side Fallback のカテゴリ表と beta ヘッダ"
+    reason: "伝えたいこと（3層の見え方と確認の分離）に関係しないため"
+  - item: "METR の攻撃軌跡阻止率と CB-2"
+    reason: "限界と注意点で足り、図の核心ではないため"
+  - item: "Proteo-R2 の配列削除の詳細"
+    reason: "具体例の節で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Claude Opus 5.6 の規則過敏とは: 分類器の拒否と、モデルが通知せず狭める過剰警戒は別"
+  - "既定モデルを切り替える前の3層: 分類器の拒否、モデル本体の過剰警戒、自己生成ルールの肥大"
+  - "API では拒否と通常完了が分かれる: 分類器拒否は HTTP 200 で stop_reason が refusal。モデル自身の縮小は通常の本文"
+  - "ルール清掃が届く範囲: 自己生成ルールは通常完了のままトークンと確認が増える。分類器の拒否は規則削除では消えない"
