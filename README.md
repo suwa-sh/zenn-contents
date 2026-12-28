@@ -7,14 +7,16 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (854)
+## Articles: 下書き (856)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-28 | [🔎 履歴書PDFの隠し文字は約100件に1件。採点前に描画との差を見る](articles/100-llm-itmedia-co-jp-2612-p7_20261228.md) | LLM, Security, PDF |
 | 2026-12-28 | [🧪 コーディングエージェントが書いたテストをどう確かめるか](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
+| 2026-12-28 | [🔐 エージェントに渡すデータ範囲を保有部門から分ける条件](articles/itmedia-co-jp-enterprise-p9_20261228.md) | AIAgent, AIGovernance, Security, Privacy |
 | 2026-12-28 | [🧩 Skills over MCPで手順をサーバーから配る](articles/mcp-skills-over-mcp-zenn-p4_20261228.md) | MCP, AgentSkills, ClaudeCode, Python |
 | 2026-12-28 | [🔐 エージェントのSQL接続をRead-Onlyユーザーだけでは閉じない](articles/sql-read-only-zenn-dev-p5_20261228.md) | PostgreSQL, BigQuery, Snowflake, Security |
+| 2026-12-28 | [🪟 一台のWindowsで並列エージェントが同じファイルを開き止まる4場面](articles/windows-zenn-dev-ai-banto-p10_20261228.md) | Python, Windows, SQLite, ClaudeCode |
 | 2026-12-27 | [📊 部門のエージェント利用67%と自律17%は別の問い](articles/itmedia-co-jp-enterprise-p2_20261227.md) | AIAgent, Enterprise, Governance, ROI |
 | 2026-12-27 | [🧭 Claude Opus 5.6の規則過敏は、作業のどこを止めてどこを黙って変えるか](articles/opus-5-6-anthropic-2026-dec-p4_20261227.md) | Claude, LLM, AIAgent, API |
 | 2026-12-27 | [🤖 Kiro Crewで見ていない間に任せる作業の境界](articles/pr-kiro-crew-infoq-jp-2026-p6_20261227.md) | AWS, AI, Security, OSS |
