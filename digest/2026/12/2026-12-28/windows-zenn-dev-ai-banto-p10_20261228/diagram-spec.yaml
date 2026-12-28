@@ -1,0 +1,65 @@
+type: structure
+title: "Windowsで同じファイルを触ると止まる4場面"
+message: "4場面は止まり方が違い、待ちが効くのは相手がすぐ閉じるときだけ"
+source: "notes/zenn/articles/windows-zenn-dev-ai-banto-p10_20261228.md"
+components:
+  - id: agents
+    label: "並列エージェント"
+    meaning: "同じ共有パスを触る複数のコーディングエージェント"
+  - id: replace
+    label: "状態ファイルの置換"
+    meaning: "一時ファイルを宛先へ置き換える操作"
+  - id: excel
+    label: "Excelの読み取り"
+    meaning: "ブックを読んでから同じ処理が置換する操作"
+  - id: sqlite
+    label: "SQLiteの段階コピー"
+    meaning: "ページ単位でデータベースをコピーする操作"
+  - id: shell
+    label: "実行中スクリプトの編集"
+    meaning: "実行中のシェルスクリプトへ行を足す操作"
+  - id: wait
+    label: "有限の待ち"
+    meaning: "相手がすぐ閉じるときだけ通る再試行"
+  - id: stop
+    label: "戻らない停止"
+    meaning: "再試行では戻らない停止"
+groups:
+  - id: shared
+    label: "共有パスの操作"
+    members: [replace, excel, sqlite, shell]
+relationships:
+  - from: agents
+    to: replace
+    label: "実行"
+  - from: agents
+    to: excel
+    label: "実行"
+  - from: agents
+    to: sqlite
+    label: "実行"
+  - from: agents
+    to: shell
+    label: "実行"
+  - from: replace
+    to: wait
+    label: "宛先が開いているとき"
+  - from: excel
+    to: stop
+    label: "自分のハンドル"
+  - from: sqlite
+    to: stop
+    label: "別接続の更新"
+  - from: shell
+    to: stop
+    label: "読んだ位置がずれる"
+omitted:
+  - item: "macOSとの差、WALのスナップショット読み、openpyxlのパッチ差"
+    reason: "伝えたいこと (4場面の止まり方と待ちの届く範囲) に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Windowsで同じファイルを触ると止まる4場面とは"
+  - "各APIが止める範囲"
+  - "並列を増やす前の分け方"

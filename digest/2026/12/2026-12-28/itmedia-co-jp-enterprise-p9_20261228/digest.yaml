@@ -1,0 +1,65 @@
+source:
+  title: "エージェントに渡すデータ範囲を保有部門から分ける条件"
+  url: null
+  path: "notes/zenn/articles/itmedia-co-jp-enterprise-p9_20261228.md"
+  primary:
+    - title: "京部康男「『AIが鉄砲なら、データは火薬と鉛』」ITmedia エンタープライズ、2026-12-25（前編）"
+      url: "https://www.itmedia.co.jp/enterprise/articles/2612/25/news027.html"
+    - title: "同（後編）"
+      url: "https://www.itmedia.co.jp/enterprise/articles/2612/25/news027_2.html"
+    - title: "金融庁「金融分野におけるサイバーセキュリティに関するガイドライン」"
+      url: "https://www.fsa.go.jp/common/law/cybersecurity_guideline.pdf"
+    - title: "厚生労働省「医療情報システムの安全管理に関するガイドライン」第7.0版"
+      url: "https://www.mhlw.go.jp/stf/shingi/0000516275_00006.html"
+    - title: "個人情報保護委員会「ガイドライン（通則編）」"
+      url: "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: governance
+  secondary:
+    - decision
+one_liner: "この記事は、エージェントに渡すデータの範囲を、処理と記録まで広げます。許可者を別にするかは結論にしません。"
+key_points:
+  - claim: "データ主権は、置き場所と従う法とコントロール範囲を企業自身が決める状態です。"
+    evidence: "「データ主導権とは」"
+    status: fact
+  - claim: "データ主導権は、渡すデータ、置き場所、許す処理、残す証跡を企業自らが決める力です。"
+    evidence: "「データ主導権とは」"
+    status: fact
+  - claim: "共有設定と文書保管の決めごとに、渡してよいデータと許す処理と残す記録を足します。"
+    evidence: "「共有と保管を、渡すデータと許す処理と証跡まで広げる」"
+    status: interpretation
+  - claim: "鼎談の登壇者の一人は、データの所在の把握と処理の許可は、経営者と部門リーダーの役割だと述べています。"
+    evidence: "「データ主導権とは」"
+    status: fact
+  - claim: "データを持つ部門と、処理を許す人を分けるかは、分野ごとの公的な文書を見たうえで、別に設計します。"
+    evidence: "「保有部門と許可者を分けるかは、分野の文書で決める」"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "共有と保管を、渡すデータと許す処理と残す証跡まで広げる"
+    reason_needed: "広げる先の三つと、席の分け方を鼎談の結論にしないことを1枚で示すため"
+example:
+  description: "個人データの処理を外部に委託するとき、委託先の監督は自社に残ります。確認が必須なのは委託先の選定です。"
+  hypothetical: false
+  evidence: "「個人データを外部の計算へ出すとき、監督は取扱事業者に残る」"
+applicability:
+  - "エージェントへ渡すデータの範囲を決めるときです。"
+  - "共有設定を処理の許可と証跡まで広げるときです。"
+  - "データを持つ部門と許可する人を分けるか判断するときです。"
+decision_criteria:
+  - "渡してよいデータの範囲を書きましたか。"
+  - "許す処理を書きましたか。"
+  - "何を参照し何を外へ出したかを残しますか。"
+  - "金融機関なら、独立したリスク管理部門が牽制していますか。"
+  - "個人データを委託するなら、委託先を確認しましたか。"
+limitations:
+  - "この整理は、鼎談の三人の合意ではありません。"
+  - "鼎談のスライドと逐語の記録は取れていません。"
+  - "金融向けのFISC安全対策基準が、エージェントの許可者をどう定めるかは未確認です。"
+unknowns:
+  - "講演スライドと逐語録"
+  - "みずほの個人と法人の顧客数の定義、およびDAICHIの開始時点"
+  - "FISC第14版がエージェントへ渡す許可を誰に置けと書くか"
+  - "AI事業者ガイドライン第1.2版でデータ提供者の扱いが変わったか"
+reviewed: true

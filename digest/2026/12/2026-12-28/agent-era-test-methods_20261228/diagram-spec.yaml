@@ -1,0 +1,40 @@
+type: structure
+title: "仕様と検証環境の往復"
+message: "担当者が仕様を渡し、検証環境が反例と差分を返す"
+source: "notes/zenn/articles/agent-era-test-methods_20261228.md"
+components:
+  - id: owner
+    label: "仕様の担当者"
+    meaning: "送料無料の条件を決め、反例と差分を見て修正を指示する"
+  - id: agent
+    label: "エージェント"
+    meaning: "変更案とテストを書く"
+  - id: env
+    label: "検証環境"
+    meaning: "変更案とテストを試し、反例と差分を返す"
+relationships:
+  - from: owner
+    to: env
+    label: "送料無料の条件"
+  - from: agent
+    to: env
+    label: "変更案とテスト"
+  - from: env
+    to: owner
+    label: "反例と差分"
+  - from: owner
+    to: agent
+    label: "修正の指示"
+omitted:
+  - item: "プロパティベーステスト、ミューテーションテスト、シャドウテスト、記録再生の個別手順"
+    reason: "伝えたいこと（担当者と検証環境の往復）に関係しないため"
+  - item: "Istio、Hypothesis、PIT、GoReplay の構成"
+    reason: "判断の入口に不要な道具の詳細のため"
+  - item: "割引前5,200円と割引額300円の計算"
+    reason: "具体例は境界の表で足りるため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "構造 / システムコンテキスト図: 仕様の担当者が送料無料の条件を検証環境へ渡し、エージェントが変更案とテストを渡し、検証環境が反例と差分を担当者へ返し、担当者が修正の指示をエージェントへ出す"
+  - "特徴: 実装とテストの両方をエージェントが書くと、同じ読み違いが両方に入り得る。期待値は仕様から独立して決める"

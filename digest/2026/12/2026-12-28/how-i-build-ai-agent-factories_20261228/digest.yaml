@@ -1,0 +1,56 @@
+source:
+  title: "Greg IsenbergのAIエージェント設計を10枚の図で読む。8つの仕事で何を人が承認するか"
+  url: null
+  path: "notes/zenn/articles/how-i-build-ai-agent-factories_20261228.md"
+  primary:
+    - title: "Greg Isenbergによる原図10枚と投稿本文"
+      url: "https://x.com/gregisenberg/status/2137196360676069418"
+    - title: "Guらによる言語モデルを使った評価手法の調査"
+      url: "https://arxiv.org/abs/2411.15594"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: architecture
+  secondary: [decision]
+one_liner: "Isenbergの設計は、評価役の採点のあと、人が承認する対象を用途ごとに分けます。"
+key_points:
+  - claim: "素材を順に変える3つの作業のあと、評価役（採点する役）が一つの問いで採点します。"
+    evidence: "AIエージェントの「工場」とは / 画像1｜共通の流れ"
+    status: fact
+  - claim: "3点以下なら最初の工程に戻り、4点か5点なら人が確認します。"
+    evidence: "画像1｜共通の流れ"
+    status: fact
+  - claim: "人が直した内容をルールに加えて、最初からやり直します。"
+    evidence: "画像1｜共通の流れ"
+    status: fact
+  - claim: "人が承認する対象は、広告なら予算、調査なら見つかった変化のどれに対応するかです。"
+    evidence: "AIエージェントの「工場」とは / 画像4｜広告制作 / 画像6｜調査"
+    status: fact
+  - claim: "評価の問いだけを用途で変えても足りません。入力、作業、承認対象、出力も用途に合わせます。"
+    evidence: "画像10｜8つの用途の比較表 / 注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "評価役の点数で再試行か人の確認に分かれ、人の修正はルールになって最初へ戻る"
+    reason_needed: "採点、承認、差し戻しの行き先を1枚で示すため"
+example:
+  description: "全主張にリンクがある調査の要約を4点と仮定して、人が確認する側へ進む。出典に誤りがあれば、公式料金表へリンクする、というルールを次の試行へ渡す。"
+  hypothetical: false
+  evidence: "月曜日の調査要約での利用例"
+applicability:
+  - "評価役の採点と人の承認を分けたいときです。"
+  - "用途ごとに人が承認する対象を決めたいときです。"
+  - "差し戻しを次の試行のルールとして残したいときです。"
+decision_criteria:
+  - "評価役の問いを一つにしていますか。"
+  - "3点以下は最初の工程へ戻していますか。"
+  - "4点か5点のあと、人が承認する対象を書いていますか。"
+  - "人の修正を次の試行のルールに残していますか。"
+limitations:
+  - "元の図が決めるのは3点以下と4点か5点の行き先です。採点範囲と再試行の上限は実装側で決めます。"
+  - "調査の評価役はリンクの有無だけを見ます。主張とリンク先の一致は別に照合します。"
+  - "分岐を示すコードの実行結果は未確認です。"
+  - "リンクの有無を点数に換算する基準は、元の図では未定義です。"
+unknowns:
+  - "リンクの有無を点数に換算する基準は、元の図では未定義です。"
+  - "分岐を示すコードの実行結果は未確認です。"
+reviewed: true

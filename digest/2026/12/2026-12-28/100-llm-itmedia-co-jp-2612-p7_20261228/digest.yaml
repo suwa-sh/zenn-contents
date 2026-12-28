@@ -1,0 +1,62 @@
+source:
+  title: "履歴書PDFの隠し文字は約100件に1件。採点前に描画との差を見る"
+  url: null
+  path: "notes/zenn/articles/100-llm-itmedia-co-jp-2612-p7_20261228.md"
+  primary:
+    - title: "Zhang ら、arXiv HTML v1（2026年5月27日）"
+      url: "https://arxiv.org/html/2605.28999v1"
+    - title: "USENIX Security 2026、Zhang らの発表ページ"
+      url: "https://www.usenix.org/conference/usenixsecurity26/presentation/zhang-mohan"
+    - title: "ITmedia、山下（Seamless）、2026年12月27日"
+      url: "https://www.itmedia.co.jp/news/article/2612/27/2000004423/"
+    - title: "Mu ら、arXiv HTML v2"
+      url: "https://arxiv.org/html/2512.20164v2"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: research
+  secondary: [governance, incident]
+one_liner: "履歴書PDFの隠し文字の検出は約1%で、審査の前に描画との差を見ます。"
+key_points:
+  - claim: "対象は、人が読みにくく抽出では残る履歴書PDFの文字です。合計196,682件のうち、立てた検出は2,030件です。"
+    evidence: "LLM審査向けの隠し文字とは"
+    status: fact
+  - claim: "約1%は隠し文字として立てた検出の割合です。採否への影響は測っていません。"
+    evidence: "注意点"
+    status: fact
+  - claim: "検出の多数は、隠したスキルなどを足した文字です。検出のうち、審査を変えようとする文は1割未満です。"
+    evidence: "LLM審査向けの隠し文字とは / 注意点"
+    status: fact
+  - claim: "審査の前に、描画に無い抽出文字列を隔離し、担当者に見せます。"
+    evidence: "採点前に隔離する差分"
+    status: interpretation
+  - claim: "審査を変えようとする文を見る検出は、足した文字の多数を取りこぼします。"
+    evidence: "注意点 / 命令文フィルタの届く範囲"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "採点の前に、抽出のうち描画に無い部分を隔離する"
+    reason_needed: "人が見る紙面と審査モデルが受け取る文字列が分かれ、差分を採点前に隔離する関係を1枚で示すため"
+example:
+  description: "マッチング製品は83,277件中993件（1.19%）、採用管理は113,405件中1,037件（0.91%）が検出です。"
+  hypothetical: false
+  evidence: "LLM審査向けの隠し文字とは"
+applicability:
+  - "応募PDFを言語モデルの審査へ渡すときです。"
+  - "PDFが混ざる受付のときです。"
+decision_criteria:
+  - "抽出と描画の差を、審査の前に隔離していますか。"
+  - "見た目のルールで切った候補は、担当者が見てから扱っていますか。"
+  - "約1%は、検出の割合としてだけ使っていますか。"
+  - "隠したスキルの確認を、足した文字の検出でもしていますか。"
+  - "PDF以外の様式を、この検出の対象から外していますか。"
+limitations:
+  - "約1%は下限として読みます。再現率の数値はありません。"
+  - "検出の正しさは、全件の人手確認ではありません。人手確認は一部です。"
+  - "測定は一つのサービスのPDFです。日本の全応募へ同じ手順を必須にしません。"
+  - "集団の率で、応募者を先に落としません。"
+  - "確定稿との件数の一致は未確認です。"
+unknowns:
+  - "会議に載る最終版のUSENIX PDFとarXiv v1で、件数が一致するか。"
+  - "2,030件が、hireEZの採点や採否を変えたか。"
+  - "日本の応募がPDF、Word、Excel、フォーム、手書きのどれか、という公的な割合。"
+reviewed: true

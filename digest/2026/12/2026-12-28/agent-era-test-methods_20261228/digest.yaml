@@ -1,0 +1,62 @@
+source:
+  title: "コーディングエージェントが書いたテストをどう確かめるか"
+  url: null
+  path: "notes/zenn/articles/agent-era-test-methods_20261228.md"
+  primary:
+    - title: "QuickCheck の原論文"
+      url: "https://doi.org/10.1145/351240.351266"
+    - title: "Maaz ら"
+      url: "https://arxiv.org/abs/2510.09907"
+    - title: "Tanaka ら"
+      url: "https://arxiv.org/html/2510.25297v1"
+    - title: "MutGen"
+      url: "https://arxiv.org/html/2506.02954v8"
+    - title: "1978年の論文"
+      url: "https://doi.org/10.1109/C-M.1978.218136"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: decision
+  secondary: [architecture, research]
+one_liner: "エージェントが書いたテストは、仕様から決めた期待値と境界で確かめます。"
+key_points:
+  - claim: "実装とテストを同じエージェントが書くと、同じ読み違いが両方に入り得ます。"
+    evidence: "特徴"
+    status: fact
+  - claim: "プロパティベーステスト（性質を試す検査）は、常に満たすべき性質を生成した入力で試し、破れる例を探します。"
+    evidence: "概要"
+    status: fact
+  - claim: "ミューテーションテスト（実装を変えて試す）は、実装を少し変えた版で、既存のテストが失敗するかを見ます。"
+    evidence: "概要 / 利用方法 / 境界をずらしてテストを評価する"
+    status: fact
+  - claim: "送料の計算が割引後の金額だけを受け取るなら、割引前を渡す誤りはその計算のテストでは見つかりません。"
+    evidence: "利用方法 / 注文単位で差を見る"
+    status: fact
+  - claim: "本番の注文を、いまの版と新しい版の両方に送り、送料が違う注文を探します。利用者にはいまの版の応答を返します。"
+    evidence: "概要"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "担当者が仕様を渡し、検証環境が反例と差分を返す"
+    reason_needed: "仕様の担当者とエージェントと検証環境の往復を1枚で示すため"
+example:
+  description: "割引後の合計が5,000円以上なら送料無料、未満なら500円です。4,000円と6,000円のテストは通ります。「以上」を「超」に変えても、この2つの結果は変わりません。5,000円を固定したテストは、変異体が返す500円を見て失敗します。"
+  hypothetical: false
+  evidence: "冒頭 / 利用方法 / 境界をずらしてテストを評価する"
+applicability:
+  - "エージェントが実装とテストの両方を書いたときです。"
+  - "境界の金額で送料が変わる仕様を確かめるときです。"
+  - "本番の注文で、生成した入力に無いものを探すときです。"
+decision_criteria:
+  - "5,000円の送料を、仕様から先に0円と決めていますか。"
+  - "比較演算子を変えたとき、どのテストが失敗するか説明できますか。"
+  - "判定に渡す金額が、割引後の合計になっていますか。"
+  - "新しい版を、決済の経路から外していますか。"
+  - "修正後に、同じ注文を同じ料金規則と時刻で新しい版へ送り直していますか。"
+limitations:
+  - "送料の比較には、新しい版の応答の記録が要ります。"
+  - "新しい版が実行した決済は、取り消せません。"
+  - "どの入力でも、元の実装と同じ結果になる変え方は、テストを増やしても区別できません。"
+  - "元記事のコードは、ここでは動かして確かめていません。"
+unknowns:
+  - "元記事のコードは、ここでは動かして確かめていません。"
+reviewed: true

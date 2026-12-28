@@ -1,0 +1,60 @@
+type: structure
+title: "採点前に描画との差を隔離する"
+message: "採点の前に、抽出のうち描画に無い部分を隔離する"
+source: "notes/zenn/articles/100-llm-itmedia-co-jp-2612-p7_20261228.md"
+components:
+  - id: pdf
+    label: "応募PDF"
+    meaning: "審査に渡す履歴書PDF"
+  - id: render
+    label: "ページ描画"
+    meaning: "人が見る紙面になる描画"
+  - id: extract
+    label: "テキスト抽出"
+    meaning: "審査モデルが受け取る文字列の抽出"
+  - id: diff
+    label: "描画に無い文字列"
+    meaning: "抽出側にだけある文字列"
+  - id: review
+    label: "担当者の確認"
+    meaning: "隔離した差分を人が見る"
+  - id: model
+    label: "審査モデル"
+    meaning: "採点に使う言語モデル"
+groups:
+  - id: intake
+    label: "受付"
+    members: [pdf, render, extract]
+relationships:
+  - from: pdf
+    to: render
+    label: "描画する"
+  - from: pdf
+    to: extract
+    label: "抽出する"
+  - from: render
+    to: diff
+    label: "紙面と比べる"
+  - from: extract
+    to: diff
+    label: "差分を取る"
+  - from: diff
+    to: review
+    label: "隔離して見せる"
+  - from: review
+    to: model
+    label: "確認後に渡す"
+omitted:
+  - item: "HCDのルール段と意味確認、VDA"
+    reason: "伝えたいこと（採点前の差分隔離）に関係しない測定器のため"
+  - item: "隠し方の4分類と注入の内訳"
+    reason: "核心ポイントと具体例で足りるため"
+  - item: "命令文フィルタと実験室の成功率"
+    reason: "判断の入口に不要な比較詳細のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "LLM審査向けの隠し文字とは: 人が見るのは描画。審査モデルが受け取るのは抽出して平らにした文字列"
+  - "採点前に隔離する差分: パースの直後、採点の直前に、抽出文字列のうち描画に無い部分を隔離し、担当者が見てから渡す"
+  - "採点前に隔離する差分: 人が見る紙面に無い文字列を、見える職歴と同じ根拠として渡さない"

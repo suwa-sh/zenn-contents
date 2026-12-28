@@ -1,0 +1,61 @@
+source:
+  title: "エージェントのSQL接続をRead-Onlyユーザーだけでは閉じない"
+  url: null
+  path: "notes/zenn/articles/sql-read-only-zenn-dev-p5_20261228.md"
+  primary:
+    - title: "AIツールをSQLに繋ぐとき「Read-Only権限のDBユーザー」だけでは不十分な4つの理由と5つの防御策"
+      url: "https://zenn.dev/datahashi/articles/1bbe3af5961383"
+    - title: "Row Security Policies"
+      url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+    - title: "Custom quotas"
+      url: "https://cloud.google.com/bigquery/docs/custom-quotas"
+    - title: "CVE-2026-85620"
+      url: "https://nvd.nist.gov/vuln/detail/CVE-2026-85620"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: governance
+  secondary: [architecture]
+one_liner: "この記事は、SQL接続を資格情報、生SQLを渡すか、読める範囲、実行量の4層で制限します。"
+key_points:
+  - claim: "Read-Onlyユーザーは書き込みを拒否します。自由なSELECTでは、課金、レプリカ負荷、共有資格情報、越境閲覧が残ります。"
+    evidence: "Read-OnlyユーザーのSQL接続とは"
+    status: fact
+  - claim: "接続は資格情報、生SQLを渡すか、読める範囲、実行量の4層に分けます。"
+    evidence: "Read-OnlyユーザーのSQL接続とは"
+    status: fact
+  - claim: "定型の集計と本番では、固定クエリかAPI、または指標名と次元の問い合わせに限定します。"
+    evidence: "生SQLを許す範囲を決める"
+    status: fact
+  - claim: "探索で生SQLを許すときだけ、資格情報、データ境界、実行量をデータベース側で必須にします。"
+    evidence: "まとめ / 接続審査の4点"
+    status: fact
+  - claim: "SQL文字列の検査は見落としで破られた例があり、止める場所はデータベースの権限にします。"
+    evidence: "注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "接続を4層に分け、停止点は資格情報と実行量に置く"
+    reason_needed: "書き込み不可の一点ではなく、4層と停止点の関係を1枚で示すため"
+example:
+  description: "接続ロールがファイル読取権限を持つとき、FROM句の関数呼び出しへ関数名の検査が及ばず、読み取り専用モードでもファイル読取関数を実行できた。"
+  hypothetical: false
+  evidence: "注意点"
+applicability:
+  - "本番業務や顧客向けレポートでは、生SQLを渡しません。"
+  - "数本までで専用の実行先がある探索なら、多層制御で足ります。"
+  - "横断の停止が要る複数ツールなら、中継を上乗せします。"
+decision_criteria:
+  - "生SQLを渡すかを接続ごとに記録していますか。"
+  - "ツールごとに専用ロールかサービスアカウントがありますか。"
+  - "ベーステーブルへの直接参照を避けていますか。"
+  - "課金モデルに合う上限を固定していますか。"
+  - "機密の読み取りと外部送信を、別のエージェントに分けていますか。"
+limitations:
+  - "権限と上限を通しても、結合誤りによる誤った業務数値はエラーにならず残ります。"
+  - "探索を整備済みビューや固定ツールだけに閉じると、CSVか管理外アカウントへ迂回します。"
+  - "小規模で単一テナントなら、中継の仕組みを最初から必須にしなくてよいです。"
+  - "MCPのデータベースサーバを使うなら、版を固定し、最小権限と併用します。"
+  - "採算が合う接続数、頻度、月額課金の一般的な線は、記事にありません。"
+unknowns:
+  - "採算が合う接続数、頻度、月額課金の一般的な線は、記事にありません。"
+reviewed: true

@@ -1,0 +1,63 @@
+source:
+  title: "Skills over MCPで手順をサーバーから配る"
+  url: null
+  path: "notes/zenn/articles/mcp-skills-over-mcp-zenn-p4_20261228.md"
+  primary:
+    - title: "仕様 specification/beta/skills.mdx"
+      url: "https://github.com/modelcontextprotocol/ext-skills/blob/main/specification/beta/skills.mdx"
+    - title: "SEP-2640: Skills Extension"
+      url: "https://modelcontextprotocol.io/seps/2640-skills-extension"
+    - title: "Agent Skills 仕様"
+      url: "https://agentskills.io/specification"
+    - title: "Python SDK: Serve and use Skills over MCP"
+      url: "https://py.sdk.modelcontextprotocol.io/advanced/skills/"
+    - title: "Claude Code: Use skills from MCP servers"
+      url: "https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: architecture
+  secondary: [governance]
+one_liner: "サーバーは手順書を配り、ホスト（受け取るアプリ）が照合してから使います。"
+key_points:
+  - claim: "サーバーの関数はそのまま残し、複数手順は手順ファイルのディレクトリで配ります。"
+    evidence: "Skills over MCPとは / まとめ"
+    status: fact
+  - claim: "識別子は、ホストがサーバーに付けた識別と、手順ファイルのURIの組です。"
+    evidence: "特徴"
+    status: fact
+  - claim: "一覧はURI、名前、説明、digest（照合用の値）を返します。"
+    evidence: "Skills over MCPとは / 運用 / ファイルを取るタイミング"
+    status: fact
+  - claim: "digestの一致は、読んだ中身と一覧が同じことです。"
+    evidence: "運用 / digest が保証するもの"
+    status: fact
+  - claim: "保存した承認は、URIとdigestの集合が変わると失効します。"
+    evidence: "特徴 / 運用 / 承認が失効する条件"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "サーバーは手順の一覧を配り、ホストは照合と承認のあとだけモデルへ渡す"
+    reason_needed: "一覧、照合、承認、本文取得の境界を1枚で示すため"
+example:
+  description: "例として、返品の手順を skills/refunds/ に置きます。公式の Python 例では、AIへ先に出すのは名前、URI、説明だけです。"
+  hypothetical: false
+  evidence: "構築方法 / ディレクトリと SKILL.md / 利用方法 / 一覧をシステムプロンプトに載せる"
+applicability:
+  - "サーバーの使い方を一緒に配るときです。"
+  - "複数の呼び出しにまたがる手順を配るときです。"
+  - "サーバー説明に収まらない手順を配るときです。"
+decision_criteria:
+  - "識別キーにサーバーの識別を含めていますか。"
+  - "保存する承認をURIとdigestの集合に結んでいますか。"
+  - "手順ファイルは使うときだけ読んでいますか。"
+  - "同名の手順を区別して残していますか。"
+  - "digest一致のあと、安全性を別に見ていますか。"
+limitations:
+  - "この配り方はまだ試験段階で、Pythonから使う部品は変わり得ます。"
+  - "一覧と中身を揃えて書き換えると、照合は成功します。"
+  - "Claude Codeでは、届いた手順が権限を広げる指定は対象外です。"
+  - "サーバーにつながっていても、手順の中身の正しさは別に確かめます。"
+  - "Codexがこの配り方に対応するかは、公開の対応表からは分かりません。"
+unknowns:
+  - "Partialの不足内容は、行列の読みからは決まりません。"
+reviewed: true

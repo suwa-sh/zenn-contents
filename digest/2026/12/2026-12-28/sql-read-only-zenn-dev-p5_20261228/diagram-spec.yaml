@@ -1,0 +1,61 @@
+type: structure
+title: "接続を4層に分け、停止点は資格情報と実行量に置く"
+message: "接続を4層に分け、停止点は資格情報と実行量に置く"
+source: "notes/zenn/articles/sql-read-only-zenn-dev-p5_20261228.md"
+components:
+  - id: agent
+    label: "エージェント"
+    meaning: "AIエージェントやノートブック"
+  - id: auth
+    label: "資格情報"
+    meaning: "統合先ごとの専用ロール"
+  - id: iface
+    label: "渡し方"
+    meaning: "定型ツールか生SQLか"
+  - id: scope
+    label: "データ境界"
+    meaning: "権限、ビュー、行の制限"
+  - id: quota
+    label: "実行量"
+    meaning: "タイムアウトと上限"
+  - id: db
+    label: "データベース"
+    meaning: "PostgreSQL、BigQuery、Snowflake"
+  - id: kill
+    label: "緊急停止"
+    meaning: "その接続だけを止められる停止点"
+relationships:
+  - from: agent
+    to: auth
+    label: "接続する"
+  - from: auth
+    to: iface
+    label: "渡す"
+  - from: iface
+    to: scope
+    label: "範囲を決める"
+  - from: scope
+    to: quota
+    label: "量を制限する"
+  - from: quota
+    to: db
+    label: "実行する"
+  - from: kill
+    to: auth
+    label: "止める"
+  - from: kill
+    to: quota
+    label: "止める"
+omitted:
+  - item: "製品ごとの制御名の一覧"
+    reason: "伝えたいこと（4層と停止点）に関係しないため"
+  - item: "残る4現象の内訳"
+    reason: "核心ポイントで足りるため"
+  - item: "MCP勧告の個別CVE"
+    reason: "具体例で1件だけ示すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Read-OnlyユーザーのSQL接続とは: 接続は書き込み不可の一点ではなく4層に分ける。緊急停止と監査は資格情報と実行量へ点線"
+  - "まとめ: 定型業務は生SQLを渡さず、探索で生SQLを許すときだけ資格情報、データ境界、実行量をデータベース側で必須にする"

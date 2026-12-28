@@ -1,0 +1,62 @@
+type: structure
+title: "共有と保管を渡すデータと処理と証跡まで広げる"
+message: "共有と保管を、渡すデータと許す処理と残す証跡まで広げる"
+source: "notes/zenn/articles/itmedia-co-jp-enterprise-p9_20261228.md"
+components:
+  - id: sov
+    label: "データ主権"
+    meaning: "置き場所と従う法とコントロール範囲を企業自身が決める"
+  - id: lead
+    label: "データ主導権"
+    meaning: "共有するデータと置く場所と許す処理と残す証跡を企業自らが決める"
+  - id: share
+    label: "共有と保管"
+    meaning: "どのデータを共有するか、データをどこに置くか"
+  - id: pass
+    label: "渡すデータ"
+    meaning: "エージェントに渡してよいデータの範囲"
+  - id: proc
+    label: "許す処理"
+    meaning: "見る、要約する、外部の計算へ出す、学習に残す"
+  - id: trace
+    label: "残す証跡"
+    meaning: "何を参照し、何を外へ出したか"
+  - id: seats
+    label: "席の分け方"
+    meaning: "保有部門と処理を許す人を分けるか。鼎談の結論ではない"
+groups:
+  - id: lead_scope
+    label: "主導権で広げる先"
+    members: [pass, proc, trace]
+relationships:
+  - from: sov
+    to: lead
+    label: "土台"
+  - from: share
+    to: pass
+    label: "広げる"
+  - from: share
+    to: proc
+    label: "広げる"
+  - from: share
+    to: trace
+    label: "広げる"
+  - from: lead
+    to: seats
+    label: "結論にしない"
+omitted:
+  - item: "登壇者ごとの発言の配置"
+    reason: "伝えたいことは広げる先であり、発言者の席の配置ではないため"
+  - item: "VSP 360 と Hitachi iQ Studio の製品手順"
+    reason: "講演上の例と製品機能であり、広げる先の三つに関係しないため"
+  - item: "口頭の顧客数と頁数"
+    reason: "事実の欄に置かない数値であり、図の主張に使わないため"
+  - item: "金融、医療、個人情報の分野別の監督の中身"
+    reason: "席を分けるときの分野文書であり、図の1つの伝えたいことから外すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "「データ主導権とは」: データ主権は置き場所と従う法とコントロール範囲。データ主導権は共有するデータ、置く場所、許す処理、残す証跡"
+  - "「共有と保管を、渡すデータと許す処理と証跡まで広げる」: 広げる先は渡してよいデータの範囲、許す処理、あとから追える証跡"
+  - "「保有部門と許可者を分けるかは、分野の文書で決める」: 役職の分離は鼎談の合意ではない。席を分けるかは分野の監督文書を見たうえでの別の設計"

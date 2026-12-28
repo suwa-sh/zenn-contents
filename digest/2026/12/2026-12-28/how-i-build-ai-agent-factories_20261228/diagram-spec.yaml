@@ -1,0 +1,53 @@
+type: structure
+title: "採点のあと、人が承認するか差し戻すか"
+message: "評価役の点数で再試行か人の確認に分かれ、人の修正はルールになって最初へ戻る"
+source: "notes/zenn/articles/how-i-build-ai-agent-factories_20261228.md"
+components:
+  - id: jobs
+    label: "3つの作業"
+    meaning: "素材を順に成果物の案へ変える工程"
+  - id: judge
+    label: "評価役"
+    meaning: "一つの問いで成果物を採点する役"
+  - id: human
+    label: "人の確認"
+    meaning: "黄色い枠で人が決める確認"
+  - id: done
+    label: "成果物"
+    meaning: "人が承認したあとの完成物"
+  - id: rule
+    label: "追加ルール"
+    meaning: "人の修正を次の試行へ渡す記録"
+relationships:
+  - from: jobs
+    to: judge
+    label: "案を渡す"
+  - from: judge
+    to: jobs
+    label: "3点以下"
+  - from: judge
+    to: human
+    label: "4点か5点"
+  - from: human
+    to: done
+    label: "承認"
+  - from: human
+    to: rule
+    label: "修正"
+  - from: rule
+    to: jobs
+    label: "最初からやり直す"
+omitted:
+  - item: "8つの用途それぞれの入力、作業、評価の問い"
+    reason: "伝えたいこと（採点と人の判断の分かれ方）に関係しないため"
+  - item: "点数を状態へ変えるコードとJSONの記録例"
+    reason: "具体例と限界で足りるため"
+  - item: "再試行回数の上限と保留"
+    reason: "原図ではなく記事の実装側の運用のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "画像1｜共通の流れ: 3つの作業のあと評価役が採点し、3点以下は最初へ戻り、4点か5点は人が確認する。承認で完成、修正はルールに加えてやり直す"
+  - "AIエージェントの「工場」とは: 黄色い枠は人が決めること"
+  - "評価と承認のデータ / 概念モデル: 点数は行き先を決め、人の修正は次の試行のルールとして残す"

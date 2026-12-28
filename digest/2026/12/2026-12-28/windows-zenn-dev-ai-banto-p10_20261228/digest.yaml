@@ -1,0 +1,64 @@
+source:
+  title: "一台のWindowsで並列エージェントが同じファイルを開き止まる4場面"
+  url: null
+  path: "notes/zenn/articles/windows-zenn-dev-ai-banto-p10_20261228.md"
+  primary:
+    - title: "AI番頭ノート「AI エージェントを並べて動かすと止まる、ファイルの書き換え 4 つの場面（Windows）」"
+      url: "https://zenn.dev/ai_banto_note/articles/f0cf06b29cbb18"
+    - title: "SQLite backup"
+      url: "https://www.sqlite.org/c3ref/backup_finish.html"
+    - title: "python/cpython#90161"
+      url: "https://github.com/python/cpython/issues/90161"
+    - title: "openpyxl #2122"
+      url: "https://foss.heptapod.net/openpyxl/openpyxl/-/issues/2122"
+  retrieved_at: "2026-12-29"
+archetype:
+  primary: incident
+  secondary: [architecture]
+one_liner: "一台のWindowsで、並列エージェントが同じファイルを触ると4種類の停止が起きます。"
+key_points:
+  - claim: "状態ファイルの置換は、宛先を他が読み取りで開いているとアクセス拒否で止まります。"
+    evidence: "Windowsで同じファイルを触ると止まる4場面とは / 各APIが止める範囲"
+    status: fact
+  - claim: "Excelを読み取り専用で開いた処理自身は、閉じるまで同じファイルの置換が止まります。"
+    evidence: "各APIが止める範囲"
+    status: fact
+  - claim: "SQLiteの段階コピーの途中で、別の接続がコピー元を更新すると、コピーを最初からやり直します。"
+    evidence: "各APIが止める範囲"
+    status: fact
+  - claim: "実行中のシェルスクリプトの先頭に行を足すと、後ろの行が途中から読まれます。"
+    evidence: "各APIが止める範囲"
+    status: fact
+  - claim: "再試行が通るのは、相手がすぐファイルを放すときだけです。"
+    evidence: "各APIが止める範囲"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "4場面は止まり方が違い、待ちが効くのは相手がすぐ閉じるときだけ"
+    reason_needed: "4種類の操作と、待ちが届く停止・届かない停止の分かれ方を1枚で示すため"
+example:
+  description: "実行中のスクリプトの先頭に行を足すと、sleep の先頭1文字が欠け、leep として失敗する。"
+  hypothetical: false
+  evidence: "Windowsで同じファイルを触ると止まる4場面とは"
+applicability:
+  - "一台のWindowsで複数エージェントを動かすときです。"
+  - "共有パスの状態ファイルを置き換えるときです。"
+  - "更新中のSQLiteをコピーするときです。"
+decision_criteria:
+  - "読み手はファイルをすぐ閉じていますか。"
+  - "Excelは開いた処理の中で閉じていますか。"
+  - "SQLiteのコピーを区切らずに終えていますか。"
+  - "実行中のスクリプトを編集していませんか。"
+  - "再試行が失敗した停止を記録していますか。"
+limitations:
+  - "記事中の秒数とページ数は著者の自己申告です。独立した測定としては扱いません。"
+  - "Excelを読むライブラリが3.1.3未満だと、閉じたあとも置換が止まりえます。"
+  - "SQLiteの変更の残し方は未確認です。"
+  - "同じアクセス拒否は、権限拒否やウイルス対策でも起きます。"
+unknowns:
+  - "openpyxl のパッチ番号"
+  - "著者 DB の journal_mode と page_size"
+  - "当該の WinError 5 が共有、ACL、ウイルス対策のどれだったか"
+  - "Python 3.13 の同梱 SQLite が 3.50 か"
+  - "記事中の秒数とページ数は著者の自己申告"
+reviewed: true

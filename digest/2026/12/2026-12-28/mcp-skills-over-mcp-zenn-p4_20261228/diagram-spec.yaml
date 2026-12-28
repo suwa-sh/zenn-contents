@@ -1,0 +1,51 @@
+type: structure
+title: "一覧を配り、照合と承認のあとで本文を渡す"
+message: "サーバーは手順の一覧を配り、ホストは照合と承認のあとだけモデルへ渡す"
+source: "notes/zenn/articles/mcp-skills-over-mcp-zenn-p4_20261228.md"
+components:
+  - id: server
+    label: "サーバー"
+    meaning: "ツールと並べてスキルのエントリを配る"
+  - id: entry
+    label: "一覧"
+    meaning: "名前、説明、ファイルのURIとdigest。本文は含まない"
+  - id: host
+    label: "ホスト"
+    meaning: "識別、照合、承認を行う"
+  - id: files
+    label: "本文"
+    meaning: "ロード時に読むSKILL.mdと、参照された補助ファイル"
+  - id: model
+    label: "モデル"
+    meaning: "ホストが見せた手順を使う"
+relationships:
+  - from: server
+    to: entry
+    label: "一覧を返す"
+  - from: entry
+    to: host
+    label: "識別する"
+  - from: host
+    to: files
+    label: "ロード時に読む"
+  - from: files
+    to: host
+    label: "digestで照合"
+  - from: host
+    to: model
+    label: "承認後に渡す"
+omitted:
+  - item: "利用者、MCPクライアント、ファイルシステム上のスキル"
+    reason: "伝えたいこと（一覧と照合と承認の境界）に関係しないため"
+  - item: "resources/directory/read と dynamic"
+    reason: "判断の入口では、配列の一覧とロード時読み取りで足りるため"
+  - item: "Claude Code の呼び出し名と表示上限"
+    reason: "ホスト固有の運用であり、拡張の通り道ではないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Skills over MCPとは: 一覧と skills/get で frontmatter と resources を受け取り、本文はロード時に resources/read で読む"
+  - "特徴: 識別子はホストが付けたサーバー識別と SKILL.md の URI。digest は生バイトの SHA-256。承認は URI と digest の集合に束縛"
+  - "運用 / ファイルを取るタイミング: 接続時、一覧時、承認時に先読みしない"
+  - "構造 / システムコンテキスト図: ホストが検証と承認のあとモデルへ渡す"
