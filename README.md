@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (850)
+## Articles: 下書き (852)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-28 | [🧩 Skills over MCPで手順をサーバーから配る](articles/mcp-skills-over-mcp-zenn-p4_20261228.md) | MCP, AgentSkills, ClaudeCode, Python |
+| 2026-12-28 | [🔐 エージェントのSQL接続をRead-Onlyユーザーだけでは閉じない](articles/sql-read-only-zenn-dev-p5_20261228.md) | PostgreSQL, BigQuery, Snowflake, Security |
 | 2026-12-27 | [📊 部門のエージェント利用67%と自律17%は別の問い](articles/itmedia-co-jp-enterprise-p2_20261227.md) | AIAgent, Enterprise, Governance, ROI |
 | 2026-12-27 | [🧭 Claude Opus 5.6の規則過敏は、作業のどこを止めてどこを黙って変えるか](articles/opus-5-6-anthropic-2026-dec-p4_20261227.md) | Claude, LLM, AIAgent, API |
 | 2026-12-27 | [🤖 Kiro Crewで見ていない間に任せる作業の境界](articles/pr-kiro-crew-infoq-jp-2026-p6_20261227.md) | AWS, AI, Security, OSS |
