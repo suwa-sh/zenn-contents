@@ -1,0 +1,65 @@
+source:
+  title: "日本語ビジネス文書のLLM評価を6タスクで先に定義する"
+  url: null
+  path: "notes/zenn/articles/llm-zenn-dev-apitory-p9_20261229.md"
+  primary:
+    - title: "Apitory. 日本語ビジネス文書でLLMを評価するなら何を測るか、6タスク設計の記録（結果はまだ無い）"
+      url: "https://zenn.dev/apitory/articles/0d6ccefb8781e2"
+    - title: "Weights & Biases Japan. Nejumi Leaderboard 4 README"
+      url: "https://github.com/wandb/llm-leaderboard/blob/main/README.md"
+    - title: "Gao, Yen, Yu, Chen. Enabling Large Language Models to Generate Text with Citations"
+      url: "https://arxiv.org/abs/2305.14627"
+    - title: "Chen et al. Benchmarking Large Language Models in Retrieval-Augmented Generation"
+      url: "https://ar5iv.labs.arxiv.org/html/2309.01431"
+    - title: "Card et al. With Little Power Comes Great Responsibility"
+      url: "https://ar5iv.labs.arxiv.org/html/2010.06595"
+  retrieved_at: "2026-12-30"
+archetype:
+  primary: decision
+  secondary: [research]
+one_liner: "この記事は、公開重みのLLMを日本語の業務文書で比べる前に、測る仕事を6つに分けます。"
+key_points:
+  - claim: "測る仕事は、要約、抽出、敬語、表記統一、根拠引用、答えなし判定です。"
+    evidence: "日本語ビジネス文書の6タスク評価とは"
+    status: fact
+  - claim: "答えなし判定は、答えの無い質問に記載なしと返させます。"
+    evidence: "日本語ビジネス文書の6タスク評価とは"
+    status: fact
+  - claim: "根拠引用と答えなし判定は、総合点へ平均せず、捏造率（文書に無い内容を答える失敗）として別に出します。"
+    evidence: "日本語ビジネス文書の6タスク評価とは"
+    status: fact
+  - claim: "引用の自動採点は、段落 ID の正誤と、引用文が原文にあるかまでです。"
+    evidence: "根拠引用が見る失敗"
+    status: fact
+  - claim: "各タスク100問の順位は、差が大きい不合格を見つける用途に限ります。"
+    evidence: "日本語ビジネス文書の6タスク評価とは / 100問の順位の読み方 / 採点前に決めること"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "6つの契約に分け、根拠引用と答えなしは捏造率として別に出す"
+    reason_needed: "総合点へ入れる契約と、別に出す契約の分かれ方を1枚で示すため"
+example:
+  description: "RGBの英語ChatGPTでは、決めた一文の完全一致は24.67、言い換えを含む判定は45.00です。"
+  hypothetical: false
+  evidence: "答えなし判定が見る問い"
+applicability:
+  - "公開重みのLLMを、日本語の業務文書で比べる前です。"
+  - "根拠引用の採点を設計するときです。"
+  - "答えなしを、存在しない事物への拒否と分けて見るときです。"
+decision_criteria:
+  - "根拠引用と答えなしを、総合点と別に出しますか。"
+  - "引用が回答を支えるかを、原文にあるかと別に見ますか。"
+  - "答えなしは、決めた一文か言い換えかを先に決めますか。"
+  - "捏造率の式を、採点の前に決めますか。"
+  - "採点コードの場所を、続報か公開セットで確かめますか。"
+limitations:
+  - "順位、モデル名、問題ファイル、採点コードは、この記事からは確認できません。"
+  - "試作120問の完了は、著者の申告です。"
+  - "公開300問と非公開300問の、タスクごとの割り方は分かりません。"
+  - "各タスク100問では、近いモデルの小さな差を有意とは読めません。"
+  - "入力は合成文書だけです。"
+unknowns:
+  - "順位、型番、問題ファイル、採点コードの場所"
+  - "公開300問と非公開300問のタスクごとの内訳"
+  - "捏造率の合算式と、記載なしの一致条件"
+reviewed: true

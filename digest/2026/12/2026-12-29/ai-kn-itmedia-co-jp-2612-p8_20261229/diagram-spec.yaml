@@ -1,0 +1,78 @@
+type: structure
+title: "6つの作業と人の判断"
+message: "AIは作業を担い、判断は人が担う"
+source: "notes/zenn/articles/ai-kn-itmedia-co-jp-2612-p8_20261229.md"
+components:
+  - id: wf
+    label: "全体ワークフロー管理"
+    meaning: "日程で全工程をつなぐ"
+  - id: pd
+    label: "商品開発"
+    meaning: "既存原料と過去配合から提案する"
+  - id: lb
+    label: "表示相談"
+    meaning: "法規と内規に沿った表示を相談する"
+  - id: sp
+    label: "原料規格書確認"
+    meaning: "規格書の不備を照合する"
+  - id: ig
+    label: "イングレ確認"
+    meaning: "原材料表示の計算を確認する"
+  - id: hn
+    label: "版下確認"
+    meaning: "表示内容と版下を照合する"
+  - id: hm
+    label: "人の判断"
+    meaning: "各エージェントの出力を受けて判断する"
+groups:
+  - id: agents
+    label: "AIの作業"
+    members: [wf, pd, lb, sp, ig, hn]
+relationships:
+  - from: wf
+    to: pd
+    label: "つなぐ"
+  - from: wf
+    to: lb
+    label: "つなぐ"
+  - from: wf
+    to: sp
+    label: "つなぐ"
+  - from: wf
+    to: ig
+    label: "つなぐ"
+  - from: wf
+    to: hn
+    label: "つなぐ"
+  - from: pd
+    to: hm
+    label: "作業結果"
+  - from: lb
+    to: hm
+    label: "作業結果"
+  - from: sp
+    to: hm
+    label: "作業結果"
+  - from: ig
+    to: hm
+    label: "作業結果"
+  - from: hn
+    to: hm
+    label: "作業結果"
+  - from: wf
+    to: hm
+    label: "作業結果"
+omitted:
+  - item: "事業部門とICTの分担"
+    reason: "伝えたいこと（作業はAI、判断は人）に関係しないため"
+  - item: "2026年10月時点の基盤図の部品"
+    reason: "判断の入口に不要な基盤の詳細のため"
+  - item: "原料規格書確認のルール改善ループ"
+    reason: "具体例の表で足りるため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "ロッテの6つのAIエージェントとは: 全体ワークフロー管理AIはスケジュールで全工程をつなぐ。残る5つはその工程の切片。図の注記どおり、エージェントは作業、人は判断"
+  - "工程をどの切片で切るか: ロッテの図では、6つの作業エージェントの出力が、いずれも人の判断へ戻る"
+  - "表: 各エージェントの仕事（日程、提案、法規相談、規格照合、原材料表示の計算、表示と版下の照合）"

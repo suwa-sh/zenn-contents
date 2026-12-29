@@ -1,0 +1,55 @@
+type: structure
+title: "6契約と捏造率の分け方"
+message: "6つの契約に分け、根拠引用と答えなしは捏造率として別に出す"
+source: "notes/zenn/articles/llm-zenn-dev-apitory-p9_20261229.md"
+components:
+  - id: docs
+    label: "合成文書"
+    meaning: "実在の企業や個人情報を含まない日本語ビジネス文書"
+  - id: four
+    label: "要約・抽出・敬語・表記"
+    meaning: "6つのうち、捏造率へは進まない4つの仕事"
+  - id: cite
+    label: "根拠引用"
+    meaning: "回答と引用箇所を出す仕事"
+  - id: none
+    label: "答えなし"
+    meaning: "答えが無い質問に記載なしと返す仕事"
+  - id: fake
+    label: "捏造率"
+    meaning: "文書に無い内容を答える失敗を、総合点とは別に見る数字"
+groups:
+  - id: contracts
+    label: "6つの契約"
+    members: [four, cite, none]
+relationships:
+  - from: docs
+    to: four
+    label: "入力"
+  - from: docs
+    to: cite
+    label: "入力"
+  - from: docs
+    to: none
+    label: "入力"
+  - from: cite
+    to: fake
+    label: "別掲"
+  - from: none
+    to: fake
+    label: "別掲"
+omitted:
+  - item: "公開300問と非公開300問、難易度3段"
+    reason: "伝えたいこと（捏造率として別に出す分け方）に関係しない運用の層のため"
+  - item: "要約と敬語のLLM補助判定"
+    reason: "採点手段の話であり、分け方の図には不要なため"
+  - item: "総合点の箱"
+    reason: "元記事の図は総合点への矢印を描いておらず、根拠引用と答えなしから捏造率への別掲だけを示すため"
+  - item: "ALCE、RAGAS、HalluLens、RGBなどの公開評価との照合"
+    reason: "判断の入口はApitoryの切り方であり、公開評価の詳細は本文の注意に残すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "日本語ビジネス文書の6タスク評価とは: 6つの仕事は要約、抽出、敬語、表記統一、根拠引用、答えなし判定。根拠引用と答えなし判定は総合点へ平均せず捏造率として別に出す"
+  - "同節の図: 合成の日本語ビジネス文書から6契約へ分かれ、根拠引用と答えなしが捏造率として別掲へ進む"

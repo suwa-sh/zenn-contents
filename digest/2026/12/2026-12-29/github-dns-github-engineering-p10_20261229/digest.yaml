@@ -1,0 +1,57 @@
+source:
+  title: "GitHubが内部DNSを系統ごとに組み直した構成"
+  url: null
+  path: "notes/zenn/articles/github-dns-github-engineering-p10_20261229.md"
+  primary:
+    - title: "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack"
+      url: "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+    - title: "DNS Infrastructure at GitHub"
+      url: "https://blog.github.com/engineering/infrastructure/dns-infrastructure-at-github/"
+    - title: "PowerDNS/lightningstream の README"
+      url: "https://github.com/PowerDNS/lightningstream/blob/main/README.md"
+  retrieved_at: "2026-12-30"
+archetype:
+  primary: architecture
+  secondary: [decision]
+one_liner: "GitHubの内部DNSは、問い合わせと名前データの届け方を分けました。"
+key_points:
+  - claim: "各ホストは、権威サーバと、ゾーンとレコードのコピーを持ちます。"
+    evidence: "GitHubの内部DNSとは"
+    status: fact
+  - claim: "再帰リゾルバは、転送先の設定に従い、同じホストの権威サーバへ聞きます。"
+    evidence: "GitHubの内部DNSとは"
+    status: fact
+  - claim: "同期は、そのコピーのスナップショットを共有ストレージ経由で配ります。"
+    evidence: "GitHubの内部DNSとは"
+    status: fact
+  - claim: "共有ストレージは、問い合わせの経路には入りません。"
+    evidence: "GitHubの内部DNSとは"
+    status: fact
+  - claim: "ゾーンの増減に合わせ、転送先の設定を書き換える処理があります。"
+    evidence: "GitHubの内部DNSとは"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "問い合わせは手元のコピーで答え、名前データは別の経路で届く"
+    reason_needed: "問い合わせ経路と名前データの届け方の分離を1枚で示すため"
+example:
+  description: "名前が解決しないときは、そのホストのコピーと転送先の順に見ます。転送先が向いているのに応答が失敗するかを、その次に見ます。レコードが無いか他ホストと違うときだけ、スナップショットを見ます。"
+  hypothetical: false
+  evidence: "障害時にどの信号を見るか"
+applicability:
+  - "内部の名前が解決しない原因を切り分けるときです。"
+  - "解決できていても、コピーの遅れを失敗にしないときです。"
+decision_criteria:
+  - "コピーがあるとき、ストレージ障害を第一候補から外していますか。"
+  - "インターネット向けの名前を、この切り分けの外に置いていますか。"
+limitations:
+  - "障害件数や復旧時間は、公開記事の本文にありません。"
+  - "空のコピーの新しいホストは、スナップショットが無いとゾーンを得られません。"
+  - "転送先を書き換える処理の間隔と失敗時の動きは、公開記事からは決まりません。"
+  - "インターネット向けの名前は、Route 53 と NS1（公開用のDNS）のままです。"
+  - "スナップショットが全ホストへ届くまで、ホスト間でデータが違い得ます。"
+unknowns:
+  - "本番の伝播秒数は、公開記事からは分かりません。"
+  - "転送先を書き換える処理の間隔と失敗時の挙動は決まりません。"
+  - "1台にまとめる範囲がサイトかクラスタかは決まりません。"
+reviewed: true

@@ -1,0 +1,59 @@
+source:
+  title: "ロッテの6つのAIエージェントと事業部門、ICTの分担"
+  url: null
+  path: "notes/zenn/articles/ai-kn-itmedia-co-jp-2612-p8_20261229.md"
+  primary:
+    - title: "Google Cloud 公式ブログ（2026年11月24日）「ロッテ:『作業』は AI に、『価値創造』は人に。」"
+      url: "https://cloud.google.com/blog/ja/topics/customers/lotte-takes-on-manufacturing-reform-through-the-use-of-ai-agents"
+    - title: "ITmedia キーマンズネット（2026年12月1日）"
+      url: "https://kn.itmedia.co.jp/kn/article/2612/01/2000003567/"
+  retrieved_at: "2026-12-30"
+archetype:
+  primary: decision
+  secondary: [architecture, governance]
+one_liner: "ロッテは、判断は人が担い、AIは作業を担う分担を示します。"
+key_points:
+  - claim: "6つの作業の出力は、いずれも人の判断へ戻ります。"
+    evidence: "ロッテの6つのAIエージェントとは / 工程をどの切片で切るか"
+    status: fact
+  - claim: "仕事の中身の主導は、事業部門のマネジャーです。"
+    evidence: "ロッテの6つのAIエージェントとは / 自社で先に固定する定義"
+    status: fact
+  - claim: "基盤の選定と実装の説明は、ロッテHDのICT部が担います。"
+    evidence: "ロッテの6つのAIエージェントとは"
+    status: fact
+  - claim: "作業の切片は、日程、提案、法規と内規の相談、規格照合、原材料表示の計算、表示と別成果物の照合です。"
+    evidence: "工程をどの切片で切るか"
+    status: fact
+  - claim: "規格書確認は、取引先の書類を読み、社内基準と法規を照合します。"
+    evidence: "ロッテの6つのAIエージェントとは"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "AIは作業を担い、判断は人が担う"
+    reason_needed: "6つの作業エージェントの出力が人の判断へ戻る関係を1枚で示すため"
+example:
+  description: "規格書確認は、取引先の規格書を照合します。AIが書類を読み、プログラムが社内基準と法規を見ます。不備があれば、AIが再依頼の下書きを作ります。"
+  hypothetical: false
+  evidence: "ロッテの6つのAIエージェントとは"
+applicability:
+  - "非IT部門が業務の作業をAIに持たせるときです。"
+  - "工程を、人が判断する単位に分けたいときです。"
+  - "工数の試算を、採用根拠にする前です。"
+decision_criteria:
+  - "各作業に、人の判断を1つ置いていますか。"
+  - "仕事の主導と、仕組みの担当を分けていますか。"
+  - "ルール改善の承認者を、1名置いていますか。"
+  - "本来業務の時間に何を含めるかを、導入前に決めましたか。"
+  - "廃止と改修の分け方を、一文にしましたか。"
+limitations:
+  - "約50人分の効果は、6つが動いた場合の試算です。"
+  - "2026年10月時点で、本番に向けて進むのは3つです。"
+  - "名前と仕組みがそろうのは、日程と規格書確認の2つです。"
+  - "照合の記録は、規格書原本や衛生管理の記録の代わりになりません。"
+  - "本番に向かう3つのうち、残り1つの名前は決まりません。"
+unknowns:
+  - "本番に向かう3つのうち、残り1つの名前は決まりません。"
+  - "ルール改善の承認者の役職は、事例が特定していません。"
+  - "版下側がどの成果物かは、事例が名指ししていません。"
+reviewed: true

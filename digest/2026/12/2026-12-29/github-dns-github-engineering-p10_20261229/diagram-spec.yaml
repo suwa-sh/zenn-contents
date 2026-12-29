@@ -1,0 +1,71 @@
+type: structure
+title: "問い合わせと同期の分離"
+message: "問い合わせは手元の正本で答え、同期は別の経路で届く"
+source: "notes/zenn/articles/github-dns-github-engineering-p10_20261229.md"
+components:
+  - id: client
+    label: "クライアント"
+    meaning: "内部名の問い合わせを出す"
+  - id: recursor
+    label: "再帰リゾルバ"
+    meaning: "転送先の設定に従い、同じホストの権威へ聞く"
+  - id: auth
+    label: "ローカル権威"
+    meaning: "手元の正本に基づいて応答する"
+  - id: lmdb
+    label: "ローカル正本"
+    meaning: "このホストが持つレコードのデータベース"
+  - id: stream
+    label: "同期"
+    meaning: "正本のスナップショットをホスト間で揃える"
+  - id: blob
+    label: "共有ストレージ"
+    meaning: "スナップショットの調整点。問い合わせ経路には入らない"
+  - id: updater
+    label: "更新役"
+    meaning: "ゾーンの増減に合わせて転送先の設定を書き換える"
+groups:
+  - id: query
+    label: "問い合わせの経路"
+    members: [client, recursor, auth, lmdb]
+  - id: delivery
+    label: "状態を届ける経路"
+    members: [stream, blob, updater]
+relationships:
+  - from: client
+    to: recursor
+    label: "問い合わせ"
+  - from: recursor
+    to: auth
+    label: "転送先の設定"
+  - from: auth
+    to: lmdb
+    label: "正本を読む"
+  - from: stream
+    to: lmdb
+    label: "スナップショット"
+  - from: stream
+    to: blob
+    label: "調整"
+    style: dashed
+  - from: updater
+    to: auth
+    label: "ゾーンの増減を見る"
+  - from: updater
+    to: recursor
+    label: "転送先を書く"
+omitted:
+  - item: "旧構成の Unbound、NSD、hidden primary、ゾーン転送"
+    reason: "伝えたいこと（問い合わせと同期の分離）に関係しないため"
+  - item: "dnsdist、公開ゾーンの Route 53 と NS1"
+    reason: "内部の問い合わせ経路に無い経由点と、外側の正本のため"
+  - item: "キャッシュ既定の秒数、Generation ID、ツール記録の4フィールド"
+    reason: "判断の入口に不要な詳細のため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "GitHubの内部DNSとは: PowerDNS Recursor が Unbound を置き換え、PowerDNS Authoritative が NSD と以前の権威を置き換える。各ホストが持つのは同じ権威スタックと複製された状態"
+  - "GitHubの内部DNSとは: Recursor は forward-zones に従い権威へ聞く。Zone Updater は権威 REST をポーリングし、forward-zones を書き換える"
+  - "GitHubの内部DNSとは: Lightning Stream は LMDB を共有ストレージ上のスナップショットとして読み書きする。Azure Blob Storage は調整点で、名前解決の経路には入らない"
+  - "GitHubの内部DNSとは: 問い合わせの経路と、状態を届ける経路は別。Blob は問い合わせの矢印の上にはない"
