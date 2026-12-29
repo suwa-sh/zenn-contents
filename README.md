@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (860)
+## Articles: 下書き (861)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-30 | [🎬 ショート動画の台本を5つの問いで見直す。技術デモの冒頭から共有まで](articles/tuanle-viral-video-5-steps_20261230.md) | YouTube, TikTok, Marketing, 動画制作 |
 | 2026-12-29 | [🍫 ロッテの6つのAIエージェントと事業部門、ICTの分担](articles/ai-kn-itmedia-co-jp-2612-p8_20261229.md) | AI, GoogleCloud, Gemini |
 | 2026-12-29 | [🌐 GitHubが内部DNSを系統ごとに組み直した構成](articles/github-dns-github-engineering-p10_20261229.md) | GitHub, DNS, Infrastructure, PowerDNS |
 | 2026-12-29 | [🔒 KyvernoとGateway APIで共有クラスタの推論先を制約する](articles/kyverno-gateway-api-cncf-p2_20261229.md) | Kubernetes, Kyverno, GatewayAPI, Security, LLM |
