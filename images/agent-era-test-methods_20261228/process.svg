@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1036" viewBox="0 0 680 1036" role="img" aria-labelledby="title desc">
+<title id="title">開発工程と4つのテスト手法</title>
+<desc id="desc">CIで性質と変異を調べ、隔離環境で記録を再生し、切り替え前に実際の注文を複製する。</desc>
+<rect width="680" height="1036" rx="18" fill="#fff"/>
+<g font-family="Hiragino Sans, YuGothic, Noto Sans CJK JP, sans-serif" text-anchor="middle">
+<text x="146" y="48" font-size="29" fill="#233349" font-weight="600">開発工程</text>
+<text x="487" y="48" font-size="29" fill="#125594" font-weight="600">検証手法</text>
+<rect x="14" y="84" width="264" height="76" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="132" font-size="27" fill="#233349" font-weight="600">要求と仕様</text>
+<path d="M146 161 V182" stroke="#526477" stroke-width="3"/><path d="M138 178 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="193" width="264" height="76" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="241" font-size="27" fill="#233349" font-weight="600">実装</text>
+<path d="M146 270 V291" stroke="#526477" stroke-width="3"/><path d="M138 287 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="302" width="264" height="228" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="426" font-size="27" fill="#233349" font-weight="600">テスト（CI）</text>
+<rect x="310" y="302" width="356" height="105" rx="14" fill="#eaf4ff" stroke="#8ebbe3" stroke-width="2"/>
+<text x="488" y="344" font-size="27" fill="#125594" font-weight="600">プロパティベーステスト</text>
+<text x="488" y="384" font-size="25" fill="#233349" font-weight="400">反例を探す</text>
+<path d="M278 354 h32" stroke="#4380b7" stroke-width="3"/>
+<rect x="310" y="425" width="356" height="105" rx="14" fill="#eaf4ff" stroke="#8ebbe3" stroke-width="2"/>
+<text x="488" y="467" font-size="27" fill="#125594" font-weight="600">ミューテーションテスト</text>
+<text x="488" y="507" font-size="25" fill="#233349" font-weight="400">検出力を確かめる</text>
+<path d="M278 477 h32" stroke="#4380b7" stroke-width="3"/>
+<path d="M146 531 V552" stroke="#526477" stroke-width="3"/><path d="M138 548 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="563" width="264" height="76" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="611" font-size="27" fill="#233349" font-weight="600">コードレビュー</text>
+<path d="M146 640 V661" stroke="#526477" stroke-width="3"/><path d="M138 657 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="672" width="264" height="105" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="734.5" font-size="27" fill="#233349" font-weight="600">検証環境に配置</text>
+<rect x="310" y="672" width="356" height="105" rx="14" fill="#eaf4ff" stroke="#8ebbe3" stroke-width="2"/>
+<text x="488" y="714" font-size="27" fill="#125594" font-weight="600">記録再生</text>
+<text x="488" y="754" font-size="25" fill="#233349" font-weight="400">過去の注文で再現</text>
+<path d="M278 724 h32" stroke="#4380b7" stroke-width="3"/>
+<path d="M146 778 V799" stroke="#526477" stroke-width="3"/><path d="M138 795 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="810" width="264" height="105" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="872.5" font-size="27" fill="#233349" font-weight="600">切り替え判定</text>
+<rect x="310" y="810" width="356" height="105" rx="14" fill="#eaf4ff" stroke="#8ebbe3" stroke-width="2"/>
+<text x="488" y="852" font-size="27" fill="#125594" font-weight="600">シャドウテスト</text>
+<text x="488" y="892" font-size="25" fill="#233349" font-weight="400">今の注文で比較</text>
+<path d="M278 862 h32" stroke="#4380b7" stroke-width="3"/>
+<path d="M146 916 V936" stroke="#526477" stroke-width="3"/><path d="M138 932 h16 l-8 12Z" fill="#526477"/>
+<rect x="14" y="947" width="264" height="74" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="146" y="994" font-size="27" fill="#233349" font-weight="600">本番運用</text>
+</g>
+</svg>

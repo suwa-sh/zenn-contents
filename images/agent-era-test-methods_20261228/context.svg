@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="566" viewBox="0 0 680 566" role="img" aria-labelledby="title desc">
+<title id="title">変更の検証に関わる人とシステム</title>
+<desc id="desc">CIから候補版とテスト、本番から実際の注文を受け取り、担当者が仕様に照らして検証結果を判断する。</desc>
+<rect width="680" height="566" rx="18" fill="#fff"/>
+<g font-family="Hiragino Sans, YuGothic, Noto Sans CJK JP, sans-serif" text-anchor="middle">
+<rect x="16" y="16" width="312" height="158" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<rect x="352" y="16" width="312" height="158" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="172" y="60" font-size="30" fill="#233349" font-weight="600">開発環境の CI</text>
+<text x="172" y="106" font-size="26" fill="#526477" font-weight="400">エージェントの</text>
+<text x="172" y="142" font-size="26" fill="#526477" font-weight="400">実装案とテスト</text>
+<text x="508" y="60" font-size="30" fill="#233349" font-weight="600">本番サービス</text>
+<text x="508" y="106" font-size="26" fill="#526477" font-weight="400">複製した注文と</text>
+<text x="508" y="142" font-size="26" fill="#526477" font-weight="400">保存済みの入力</text>
+<path d="M172 175 V211" stroke="#526477" stroke-width="3"/><path d="M164 207 h16 l-8 12Z" fill="#526477"/>
+<path d="M508 175 V211" stroke="#526477" stroke-width="3"/><path d="M500 207 h16 l-8 12Z" fill="#526477"/>
+<rect x="16" y="222" width="648" height="122" rx="14" fill="#135a9c" stroke="#135a9c" stroke-width="2"/>
+<text x="340" y="273" font-size="34" fill="white" font-weight="600">変更の検証</text>
+<text x="340" y="317" font-size="26" fill="white" font-weight="400">反例・見逃した変更・新旧の差</text>
+<path d="M340 345 V382" stroke="#526477" stroke-width="3"/><path d="M332 378 h16 l-8 12Z" fill="#526477"/>
+<rect x="16" y="394" width="648" height="154" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
+<text x="340" y="444" font-size="30" fill="#233349" font-weight="600">開発者と仕様の担当者</text>
+<text x="340" y="490" font-size="26" fill="#526477" font-weight="400">結果を仕様と照らし合わせ、</text>
+<text x="340" y="526" font-size="26" fill="#526477" font-weight="400">修正するか、切り替えるかを決める</text>
+</g>
+</svg>
