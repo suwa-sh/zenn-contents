@@ -7,7 +7,7 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (861)
+## Articles: 下書き (860)
 
 | create date | title | topics |
 |-------------|-------|--------|
@@ -16,7 +16,6 @@
 | 2026-12-29 | [🔒 KyvernoとGateway APIで共有クラスタの推論先を制約する](articles/kyverno-gateway-api-cncf-p2_20261229.md) | Kubernetes, Kyverno, GatewayAPI, Security, LLM |
 | 2026-12-29 | [📐 日本語ビジネス文書のLLM評価を6タスクで先に定義する](articles/llm-zenn-dev-apitory-p9_20261229.md) | LLM, Benchmark, NLP, RAG |
 | 2026-12-28 | [🔎 履歴書PDFの隠し文字は約100件に1件。採点前に描画との差を見る](articles/100-llm-itmedia-co-jp-2612-p7_20261228.md) | LLM, Security, PDF |
-| 2026-12-28 | [🧪 コーディングエージェントが書いたテストをどう確かめるか？4つのテスト手法とその使い分け](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
 | 2026-12-28 | [🏭 Greg IsenbergのAIエージェント設計を10枚の図で読む。8つの仕事で何を人が承認するか](articles/how-i-build-ai-agent-factories_20261228.md) | AI, AIAgent, LLM, Workflow |
 | 2026-12-28 | [🔐 エージェントに渡すデータ範囲を保有部門から分ける条件](articles/itmedia-co-jp-enterprise-p9_20261228.md) | AIAgent, AIGovernance, Security, Privacy |
 | 2026-12-28 | [🧩 Skills over MCPで手順をサーバーから配る](articles/mcp-skills-over-mcp-zenn-p4_20261228.md) | MCP, AgentSkills, ClaudeCode, Python |
@@ -873,10 +872,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (221)
+## Articles: 公開済み (222)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-29 | [🧪 コーディングエージェントが書いたテストをどう確かめるか？4つのテスト手法とその使い分け](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
 | 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-24 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |
 | 2026-12-22 | [🔎 OpenHackの診断記録はどこに残るのか？画面の伏せ字と保存ファイルの違い](articles/openhack_20261220.md) | OpenHack, Security, Docker, TypeScript, AI |
