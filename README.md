@@ -16,7 +16,7 @@
 | 2026-12-29 | [🔒 KyvernoとGateway APIで共有クラスタの推論先を制約する](articles/kyverno-gateway-api-cncf-p2_20261229.md) | Kubernetes, Kyverno, GatewayAPI, Security, LLM |
 | 2026-12-29 | [📐 日本語ビジネス文書のLLM評価を6タスクで先に定義する](articles/llm-zenn-dev-apitory-p9_20261229.md) | LLM, Benchmark, NLP, RAG |
 | 2026-12-28 | [🔎 履歴書PDFの隠し文字は約100件に1件。採点前に描画との差を見る](articles/100-llm-itmedia-co-jp-2612-p7_20261228.md) | LLM, Security, PDF |
-| 2026-12-28 | [🧪 コーディングエージェントが書いたテストをどう確かめるか](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
+| 2026-12-28 | [🧪 コーディングエージェントが書いたテストをどう確かめるか？4つのテスト手法とその使い分け](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
 | 2026-12-28 | [🏭 Greg IsenbergのAIエージェント設計を10枚の図で読む。8つの仕事で何を人が承認するか](articles/how-i-build-ai-agent-factories_20261228.md) | AI, AIAgent, LLM, Workflow |
 | 2026-12-28 | [🔐 エージェントに渡すデータ範囲を保有部門から分ける条件](articles/itmedia-co-jp-enterprise-p9_20261228.md) | AIAgent, AIGovernance, Security, Privacy |
 | 2026-12-28 | [🧩 Skills over MCPで手順をサーバーから配る](articles/mcp-skills-over-mcp-zenn-p4_20261228.md) | MCP, AgentSkills, ClaudeCode, Python |

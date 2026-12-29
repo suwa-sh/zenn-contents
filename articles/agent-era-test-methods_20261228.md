@@ -1,5 +1,5 @@
 ---
-title: "コーディングエージェントが書いたテストをどう確かめるか"
+title: "コーディングエージェントが書いたテストをどう確かめるか？4つのテスト手法とその使い分け"
 emoji: "🧪"
 type: "tech"
 topics: ["AI", "Test", "PropertyBasedTesting", "MutationTesting", "Python"]
