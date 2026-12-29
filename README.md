@@ -7,11 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (858)
+## Articles: 下書き (860)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-29 | [🍫 ロッテの6つのAIエージェントと事業部門、ICTの分担](articles/ai-kn-itmedia-co-jp-2612-p8_20261229.md) | AI, GoogleCloud, Gemini |
+| 2026-12-29 | [🔒 KyvernoとGateway APIで共有クラスタの推論先を制約する](articles/kyverno-gateway-api-cncf-p2_20261229.md) | Kubernetes, Kyverno, GatewayAPI, Security, LLM |
+| 2026-12-29 | [📐 日本語ビジネス文書のLLM評価を6タスクで先に定義する](articles/llm-zenn-dev-apitory-p9_20261229.md) | LLM, Benchmark, NLP, RAG |
 | 2026-12-28 | [🔎 履歴書PDFの隠し文字は約100件に1件。採点前に描画との差を見る](articles/100-llm-itmedia-co-jp-2612-p7_20261228.md) | LLM, Security, PDF |
 | 2026-12-28 | [🧪 コーディングエージェントが書いたテストをどう確かめるか](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
 | 2026-12-28 | [🏭 Greg IsenbergのAIエージェント設計を10枚の図で読む。8つの仕事で何を人が承認するか](articles/how-i-build-ai-agent-factories_20261228.md) | AI, AIAgent, LLM, Workflow |
