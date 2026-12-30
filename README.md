@@ -7,10 +7,12 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (861)
+## Articles: 下書き (863)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-30 | [🔐 試験環境から複製された Gemini 4 Hydrogen と Carbon のコード](articles/google-gemini-google-innovation-p1_20261230.md) | Gemini, GoogleCloud, Security, LLM |
+| 2026-12-30 | [🧠 共有MCPメモリをレプリカとリースとガードレールで運用するClickHouse Loom](articles/mcp-mcp-cncf-io-2026-running-p3_20261230.md) | MCP, Kubernetes, ClickHouse, Helm, AIAgent |
 | 2026-12-30 | [🎬 ショート動画の台本を5つの問いで見直す。技術デモの冒頭から共有まで](articles/tuanle-viral-video-5-steps_20261230.md) | YouTube, TikTok, Marketing, 動画制作 |
 | 2026-12-29 | [🍫 ロッテの6つのAIエージェントと事業部門、ICTの分担](articles/ai-kn-itmedia-co-jp-2612-p8_20261229.md) | AI, GoogleCloud, Gemini |
 | 2026-12-29 | [🌐 GitHubが内部DNSを系統ごとに組み直した構成](articles/github-dns-github-engineering-p10_20261229.md) | GitHub, DNS, Infrastructure, PowerDNS |
