@@ -7,12 +7,13 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (866)
+## Articles: 下書き (867)
 
 | create date | title | topics |
 |-------------|-------|--------|
 | 2026-12-30 | [🩺 Amazon Health AIは対話の文脈から実装説明を返した](articles/amazon-ai-ft-content-fe31862-p8_20261230.md) | AI, Security, Amazon, LLM |
 | 2026-12-30 | [🔐 試験環境から複製された Gemini 4 Hydrogen と Carbon のコード](articles/google-gemini-google-innovation-p1_20261230.md) | Gemini, GoogleCloud, Security, LLM |
+| 2026-12-30 | [🔐 北朝鮮IT労働者のAI身分偽装とリモート開発の境界統制](articles/it-ai-nikkei-p9_20261230.md) | Security, AI, Governance |
 | 2026-12-30 | [🧠 共有MCPメモリをレプリカとリースとガードレールで運用するClickHouse Loom](articles/mcp-mcp-cncf-io-2026-running-p3_20261230.md) | MCP, Kubernetes, ClickHouse, Helm, AIAgent |
 | 2026-12-30 | [🔬 Microsoft ResearchのPDD Kitは生成コードの何を証明するか](articles/microsoft-research-pdd-kit-p5_20261230.md) | FormalVerification, AIAgent, GitHub, Rust |
 | 2026-12-30 | [📐 増え続けるナレッジをSkillありなし比較で定期採点する](articles/skill-agent-skills-zenn-dev-p6_20261230.md) | AgentSkills, ClaudeCode, LLM, KnowledgeManagement |
