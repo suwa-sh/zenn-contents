@@ -1,12 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="1036" viewBox="0 0 680 1036" role="img" aria-labelledby="title desc">
-<title id="title">開発工程と4つのテスト手法</title>
-<desc id="desc">CIで性質と変異を調べ、隔離環境で記録を再生し、切り替え前に実際の注文を複製する。</desc>
+<title id="title">開発工程における形式仕様、形式検証と4つのテスト手法</title>
+<desc id="desc">形式仕様で条件を定め、形式検証で設計を確かめる。CIで性質と変異を調べ、隔離環境で記録を再生し、切り替え前に実際の注文を複製する。</desc>
 <rect width="680" height="1036" rx="18" fill="#fff"/>
 <g font-family="Hiragino Sans, YuGothic, Noto Sans CJK JP, sans-serif" text-anchor="middle">
 <text x="146" y="48" font-size="29" fill="#233349" font-weight="600">開発工程</text>
 <text x="487" y="48" font-size="29" fill="#125594" font-weight="600">検証手法</text>
 <rect x="14" y="84" width="264" height="76" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
 <text x="146" y="132" font-size="27" fill="#233349" font-weight="600">要求と仕様</text>
+<path d="M278 122 h32" stroke="#327968" stroke-width="3"/>
+<rect x="310" y="72" width="356" height="100" rx="14" fill="#e7f6ef" stroke="#6aa996" stroke-width="2"/>
+<text x="488" y="112" font-size="27" fill="#155c4b" font-weight="600">形式仕様と形式検証</text>
+<text x="488" y="150" font-size="25" fill="#233349" font-weight="400">条件を定めて設計を検証</text>
 <path d="M146 161 V182" stroke="#526477" stroke-width="3"/><path d="M138 178 h16 l-8 12Z" fill="#526477"/>
 <rect x="14" y="193" width="264" height="76" rx="14" fill="#f1f4f7" stroke="#d3dbe4" stroke-width="2"/>
 <text x="146" y="241" font-size="27" fill="#233349" font-weight="600">実装</text>
