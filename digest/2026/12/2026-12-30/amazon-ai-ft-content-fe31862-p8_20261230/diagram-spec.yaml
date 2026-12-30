@@ -1,0 +1,62 @@
+type: structure
+title: "同種のエージェントで分ける境界"
+message: "利用者向けエージェントの実行可否はモデルの外で判定し、実装の参照は別の経路に分ける"
+source: "notes/zenn/articles/amazon-ai-ft-content-fe31862-p8_20261230.md"
+components:
+  - id: input
+    label: "対話とメモリ"
+    meaning: "利用者の対話と、セッション開始時に読み込むメモリや要約。未信頼の入力"
+  - id: schema
+    label: "ツールの名前・説明・入力形式"
+    meaning: "呼び出しのためにモデルへ渡してよい情報"
+  - id: agent
+    label: "利用者向けエージェント"
+    meaning: "利用者と対話するエージェント"
+  - id: gate
+    label: "モデルの外の判定"
+    meaning: "認証済みの利用者と呼び出しの内容で、ツール実行の可否を決める層"
+  - id: backend
+    label: "予約・処方・記録"
+    meaning: "ツールが操作する対象"
+  - id: impl
+    label: "実装・設定・既知の不具合"
+    meaning: "利用者向けの応答に含めない情報"
+  - id: separate
+    label: "別の身元と監査の経路"
+    meaning: "利用者のセッションとは別の身元で読み、呼び出しと閲覧を別に監査する経路"
+groups:
+  - id: user_side
+    label: "利用者向けの経路"
+    members: [input, schema, agent, gate, backend]
+  - id: other_side
+    label: "実装を読む経路"
+    members: [impl, separate]
+relationships:
+  - from: input
+    to: agent
+    label: "未信頼の入力"
+  - from: schema
+    to: agent
+    label: "呼び出し用に渡す"
+  - from: agent
+    to: gate
+    label: "実行を要求"
+  - from: gate
+    to: backend
+    label: "許可時に実行"
+  - from: separate
+    to: impl
+    label: "読み出す"
+omitted:
+  - item: "別の監査の独立した箱"
+    reason: "要素を7個以内に収めるため、別の身元の経路と1つにまとめた"
+  - item: "Amazon公式の構成 (core、sub-agents、auditor、sentinel)"
+    reason: "図は同種のエージェントに勧める分離を示すため"
+  - item: "人が拒否する形"
+    reason: "モデルの外の判定に含まれる別の形であり、代表的な判定だけを示すため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "利用者向けエージェントで分ける境界 (mermaid図と分ける点1〜4)"
+  - "発注側が許すときの既定 (1〜4)"

@@ -1,0 +1,55 @@
+source:
+  title: "ショート動画の台本を5つの問いで見直す。技術デモの冒頭から共有まで"
+  url: null
+  path: "notes/zenn/articles/tuanle-viral-video-5-steps_20261230.md"
+  primary:
+    - title: "Tuan Leの投稿と5ステップ"
+      url: "https://x.com/tuanle/status/2127094045239566601"
+    - title: "YouTubeショートの指標"
+      url: "https://support.google.com/youtube/answer/12220281?hl=en"
+  retrieved_at: "2026-12-31"
+archetype:
+  primary: decision
+  secondary: [research]
+one_liner: "Tuan Le（動画制作会社の創業者）の5段階で、ショート動画の台本を視聴の始まりから共有まで点検できます。"
+key_points:
+  - claim: "1段階目では、左右比較のような多くの人が見たことのある動画の構成を借り、何の動画かを一目で伝えます。"
+    evidence: "Stopで見慣れたものを置く"
+    status: interpretation
+  - claim: "2段階目では、その構成に予想外の出来事を一つ置き、視聴者が答えを待つ問いを作ります。"
+    evidence: "Stayで分からない部分を絞る"
+    status: interpretation
+  - claim: "3段階目では、視聴者の経験と重なる困りごとを見せてから、必要な機能を出します。"
+    evidence: "Feelで機能の先にある経験を描く / 心理学の結果を動画に使うときの限界"
+    status: interpretation
+  - claim: "4段階目では、「しかし」で障害を、「だから」で次の行動をつなぎ、冒頭の問いに答えます。"
+    evidence: "Finishで冒頭の違いに答える"
+    status: interpretation
+  - claim: "5段階目では、視聴者が誰に何と言って動画を送れるかを考えます。"
+    evidence: "Tuan Leの5ステップとは / Sendで送り手の一言を考える"
+    status: interpretation
+mental_models:
+  - type: behavior
+    key_message: "視聴者に起きてほしいことを5段階に分け、その順に台本を点検する"
+    reason_needed: "5段階の中身と点検の順番を1枚で示すため"
+example:
+  description: "架空の製品デモは、作成者と承認者の画面を左右に並べ、同じファイル名の見積書で金額が違う理由を問います。承認者が開いた添付は更新前のコピーだったと明かし、そのため承認済みの版へのリンクを送ります。見終わった人が同僚に送る一文は「送る前に版番号を見よう」です。"
+  hypothetical: true
+  evidence: "Stopで見慣れたものを置く / 技術デモを30秒の台本にする / まとめ"
+applicability:
+  - "短い動画で製品の機能を紹介するときです。"
+  - "YouTubeショートの視聴データから直す場面を選ぶときです。"
+decision_criteria:
+  - "冒頭で視聴者に持ってほしい疑問を先に書きましたか。"
+  - "答えを最後まで待たせるなら、途中で答えの手がかりを見せていますか。"
+  - "公開前に、動画の目的に合う評価指標を決めましたか。"
+  - "同じ長さで似た題材の動画より冒頭の視聴継続が低いとき、冒頭を見直しましたか。"
+  - "同じ比較で冒頭が同程度なのに平均視聴時間が短いとき、展開を見直しましたか。"
+limitations:
+  - "Tuan Le側が掲げる動画の累計再生数40億回超は自己申告です。"
+  - "編集の効果を見積もるには、同じ題材で構成だけを変えた比較が必要です。"
+  - "見慣れた構成で視聴者がスクロールを止めるかは、冒頭の視聴データで確かめます。"
+  - "購入が目的なら、共有よりも購入につながる行動を最後に置くほうが、動画の意図と測定が揃います。"
+unknowns:
+  - "YouTubeとTikTokの推薦で共有がどれだけ重視されるかは、両社の公式説明からは分かりません。"
+reviewed: true

@@ -1,0 +1,45 @@
+type: behavior
+title: "台本を点検する5つの段階"
+message: "視聴者に起きてほしいことを5段階に分け、その順に台本を点検する"
+source: "notes/zenn/articles/tuanle-viral-video-5-steps_20261230.md"
+steps:
+  - id: stop
+    label: "何の動画か分かる"
+    meaning: "Stop。一目でどんな場面か分かる"
+  - id: stay
+    label: "答えが気になる"
+    meaning: "Stay。視聴者が答えを待つ"
+  - id: feel
+    label: "自分の経験と重なる"
+    meaning: "Feel。視聴者の経験と重なる"
+  - id: finish
+    label: "問いの答えが分かる"
+    meaning: "Finish。最初に見せたものがどう役に立つか分かる"
+  - id: send
+    label: "誰かに伝えたくなる"
+    meaning: "Send。誰に何と言って送れるか"
+transitions:
+  - from: stop
+    to: stay
+    label: ""
+  - from: stay
+    to: feel
+    label: ""
+  - from: feel
+    to: finish
+    label: ""
+  - from: finish
+    to: send
+    label: ""
+omitted:
+  - item: "Stop、Stay、Feel、Finish、Send という英語の段階名"
+    reason: "日本語の説明だけで各段階の意味が伝わるため"
+  - item: "各段階の根拠となる心理学の研究"
+    reason: "伝えたいこと（5段階の点検順）に関係しないため"
+  - item: "視聴データと見直す場所の対応"
+    reason: "本文の核心ポイントで扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Tuan Leの5ステップとは: 5段階の図と「図は台本を上から点検する順番を示します」"

@@ -1,0 +1,50 @@
+type: structure
+title: "委託先と扱うデータで分ける備え"
+message: "全委託先に共通の確認を置き、契約の相手と扱うデータに応じて備えを分ける"
+source: "notes/zenn/articles/it-ai-nikkei-p9_20261230.md"
+components:
+  - id: client
+    label: "発注元"
+    meaning: "リモート開発を発注する側"
+  - id: common
+    label: "名義の照合と再委託の承認"
+    meaning: "契約者と振込先の名義を照合し、再委託を事前承認にする"
+  - id: company
+    label: "受託会社に本人確認を任せる"
+    meaning: "本人確認などを受託法人の契約上の義務にする"
+  - id: person
+    label: "発注時に確認手順を示す"
+    meaning: "本人確認の手順などを発注時の書面などで明示する"
+  - id: sensitive
+    label: "隔離環境などで権限を絞る"
+    meaning: "本番の実データを原則渡さず、ダミーデータの環境か権限を絞った隔離環境で作業させる"
+relationships:
+  - from: client
+    to: common
+    label: "すべての委託先"
+  - from: client
+    to: company
+    label: "会社への業務委託"
+  - from: client
+    to: person
+    label: "個人への直接発注"
+  - from: client
+    to: sensitive
+    label: "機微なデータや本番"
+omitted:
+  - item: "仕様変更の意図をその場で対話すること"
+    reason: "共通の確認を、名義と再委託の代表例に絞るため"
+  - item: "口座確認、再委託の管理、端末管理、定期的な適合宣言"
+    reason: "受託会社に任せる内容を本人確認で代表させたため"
+  - item: "署名付きコミット、複製の監査、接続元IPの通知"
+    reason: "権限を絞る備えに絞るため。複製の監査は本文で扱う"
+  - item: "海外の活動主体から開発環境への経路"
+    reason: "読者が選ぶ備えの分け方を示す図にするため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "契約の形で分ける検証の強さ: 検証は、契約の形と、触れるデータの重さで段階を分ける"
+  - "全委託先に共通する基盤: 契約主体と振込先の名義を一致させる。再委託は事前承認にする"
+  - "契約の形による分離: 個人のフリーランスへは発注時の書面などで本人確認の手順を明示。法人間の請負と準委任では受託法人に本人確認などの実施義務を課す"
+  - "機微なデータと本番を扱う場合: ダミーデータの環境か、権限を絞ったクラウドの隔離環境で作業させる"

@@ -1,0 +1,46 @@
+type: structure
+title: "PDD Kitの検査報告の4区分"
+message: "検査の報告は、証明済み、テスト済み、信頼、対象外を分けて示す"
+source: "notes/zenn/articles/microsoft-research-pdd-kit-p5_20261230.md"
+components:
+  - id: report
+    label: "検査の報告"
+    meaning: "PDD Kitが結果と仮定を示す報告"
+  - id: proven
+    label: "証明済み"
+    meaning: "仕様が覆うすべての入力で、仮定の下で証明が通った"
+  - id: tested
+    label: "テスト済み"
+    meaning: "特定の例でテストが通った"
+  - id: trusted
+    label: "信頼"
+    meaning: "証明が検査しない仮定に依存する"
+  - id: na
+    label: "対象外"
+    meaning: "その性質は仕様の外"
+relationships:
+  - from: report
+    to: proven
+    label: ""
+  - from: report
+    to: tested
+    label: ""
+  - from: report
+    to: trusted
+    label: ""
+  - from: report
+    to: na
+    label: ""
+omitted:
+  - item: "Proven、Tested、Trusted、Not applicable の英語名"
+    reason: "本文の日本語の呼び名とそろえるため"
+  - item: "送料の例の各行"
+    reason: "図の文字を減らすため"
+  - item: "計画からCIへの追加までの流れ"
+    reason: "伝えたいこと（報告の4区分）に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "PDD Kitとは: 検査の報告は Proven、Tested、Trusted、Not applicable の四つのラベルに分かれる。四ラベルの意味の表"
+  - "マージ条件に証明を入れるとき: 四ラベルが、証明、例、信頼、対象外を同じ報告の中で分ける"

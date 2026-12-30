@@ -1,0 +1,55 @@
+source:
+  title: "北朝鮮IT労働者のAI身分偽装とリモート開発の境界統制"
+  url: null
+  path: "notes/zenn/articles/it-ai-nikkei-p9_20261230.md"
+  primary:
+    - title: "日本経済新聞「北朝鮮IT技術者、AIで身分偽り帯広企業に潜入 核開発の外貨稼ぎか」（2026年12月29日、有料）"
+      url: "https://www.nikkei.com/article/DGXZQOUE2540X0V21C26A1000000/"
+    - title: "警察庁「北朝鮮IT労働者に関する各国・企業等に対する注意喚起」（2026年7月31日）"
+      url: "https://www.npa.go.jp/bureau/security/northkorea_IT/NK_IT_202607.html"
+    - title: "FBI / IC3, North Korean IT Workers Expanding Use of Facilitators（PSA261013）"
+      url: "https://www.ic3.gov/PSA/2026/PSA261013"
+    - title: "Anthropic, Detecting and countering misuse of AI: August 2025"
+      url: "https://www.anthropic.com/news/detecting-countering-misuse-aug-2025"
+  retrieved_at: "2026-12-31"
+archetype:
+  primary: governance
+  secondary: [incident, decision]
+one_liner: "北朝鮮IT労働者の身分偽装に備え、発注元は契約中も相手を確かめ、権限を絞ります。"
+key_points:
+  - claim: "外貨を稼ぐ北朝鮮のIT労働者は、経歴の偽装と採用後のコード作成の両方に生成AIを使います。そのため、面談と成果物だけの審査は突破されやすくなります。"
+    evidence: "五つの特徴 / 契約の形で分ける検証の強さ / 同一主体の確認を入れる理由と、入れ方の制約"
+    status: fact
+  - claim: "海外の作業者が国内の受託会社にあるPCを遠隔操作すると、発注元には振込先の口座も接続元IPも国内でそろって見えます。"
+    evidence: "注意点 3 / まとめ"
+    status: fact
+  - claim: "会社間の請負や準委任（業務の遂行を委ねる契約）では、作業者の本人確認を契約で受託会社に任せます。発注元が身分証の写しを受け取ると、本人の同意などが要るためです。"
+    evidence: "契約の形による分離 / 注意点 4 / 同一主体の確認を入れる理由と、入れ方の制約"
+    status: interpretation
+  - claim: "機微なデータや本番を扱う委託では、本番の実データを原則として渡しません。作業はダミーデータの環境か、権限を絞った隔離環境で行います。"
+    evidence: "機微なデータと本番を扱う場合"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "全委託先に共通の確認を置き、契約の相手と扱うデータに応じて備えを分ける"
+    reason_needed: "共通の確認と、契約の相手や扱うデータで分かれる備えの対応を1枚で示すため"
+example:
+  description: "帯広の受託会社には、北朝鮮のIT技術者とみられる人物が、AIで作った顔写真などで身分を偽って入り込んでいました。この会社の事務所には、遠隔操作のPCが置かれていました。この会社の作業者は、発注元のシステムで数百人分の個人情報を閲覧できる状態でした。"
+  hypothetical: false
+  evidence: "冒頭 / 五つの特徴 / 帯広の事案で二次報道が一致している範囲 / 同一主体の確認を入れる理由と、入れ方の制約"
+applicability:
+  - "リモート開発を外部へ発注するときです。"
+  - "リモート開発を受託する会社が体制を見直すときです。"
+decision_criteria:
+  - "契約者と振込先の名義を、初回と変更のたびに照合していますか。"
+  - "再委託を事前承認にしていますか。"
+  - "個人への直接発注では、本人確認の手順を発注時に書面などで示していますか。"
+  - "本番を扱う委託で、リポジトリの外部への大量複製を監査していますか。"
+limitations:
+  - "海外居住やVPNの利用だけで相手を外すと、正当な委託先まで排除しやすくなります。"
+  - "個別の契約文案と委託先を監視する規程には、弁護士と社会保険労務士の確認が要ります。"
+  - "帯広の事案は、複数の二次報道が一致した範囲です。個人情報が実際に流出したかは不明です。"
+unknowns:
+  - "帯広の事案で個人情報が実際に流出したか。"
+  - "帯広の事案の発注元の社名と、使われたAIの製品名。"
+reviewed: true

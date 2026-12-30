@@ -1,0 +1,62 @@
+type: structure
+title: "Geminiのコードが複製された範囲"
+message: "侵入先は試験環境で、持ち出されたのは2モデルのコードの複製"
+source: "notes/zenn/articles/google-gemini-google-innovation-p1_20261230.md"
+components:
+  - id: attacker
+    label: "攻撃者"
+    meaning: "試験環境へ侵入した主体"
+  - id: weakness
+    label: "従業員の認証情報に関わる脆弱性"
+    meaning: "悪用された脆弱性。種類は公表されていない"
+  - id: hydrogen
+    label: "Hydrogenの版のコード"
+    meaning: "試験環境にあった Gemini 4 Hydrogen の版のコード"
+  - id: carbon
+    label: "Carbonの版のコード"
+    meaning: "試験環境にあった Gemini 4 Carbon の版のコード"
+  - id: copies
+    label: "コードの複製"
+    meaning: "攻撃者が取得したもの"
+  - id: data
+    label: "顧客、利用者、学習のデータ"
+    meaning: "不正アクセスの兆候はないとされたデータ"
+  - id: others
+    label: "他のモデル"
+    meaning: "未公開の次世代モデルを含む、アクセスの兆候はないとされたモデル"
+groups:
+  - id: testenv
+    label: "独立したクラウド試験環境"
+    members: [hydrogen, carbon]
+  - id: nosigns
+    label: "アクセスの兆候なし"
+    members: [data, others]
+relationships:
+  - from: attacker
+    to: weakness
+    label: "悪用"
+  - from: weakness
+    to: testenv
+    label: "侵入"
+  - from: hydrogen
+    to: copies
+    label: "取得"
+  - from: carbon
+    to: copies
+    label: "取得"
+omitted:
+  - item: "広く提供されている配信面と、そこからの点線"
+    reason: "配信面への侵入や接続と誤読されやすいため。提供済みであることは本文で扱う"
+  - item: "モデルの改ざん、内部者の関与"
+    reason: "アクセスの兆候なしの枠に混ぜると意味が変わるため"
+  - item: "モデルの重み"
+    reason: "複製に含まれるかが未確定のため、どちらの側にも置かない"
+  - item: "Gemini Helium、各モデルの提供範囲、自社向けの台帳"
+    reason: "伝えたいこと（侵入先と持ち出された範囲）に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "試験環境から出たコードの複製とは: 攻撃者は従業員の認証情報に絡む脆弱性を使い、独立したクラウド試験環境から Hydrogen と Carbon の版のコードの複製を取得した"
+  - "試験環境から出たコードの複製とは: 顧客データ、利用者データ、学習データへの不正アクセスの signs は無い。他のモデルへのアクセスの indication は無い"
+  - "試験環境から出たコードの複製とは: 顧客データ、利用者データ、学習データ、他のモデルは、取得物の箱に入っていない"

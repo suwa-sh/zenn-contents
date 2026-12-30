@@ -1,0 +1,69 @@
+type: structure
+title: "知識を点検する2つの層"
+message: "全件の静的検査と、固定課題で知識の有無を比べる採点を分担させる"
+source: "notes/zenn/articles/skill-agent-skills-zenn-dev-p6_20261230.md"
+components:
+  - id: kb
+    label: "知識ベース"
+    meaning: "増え続けるノートやエージェント用の手順"
+  - id: static
+    label: "静的検査"
+    meaning: "モデルを使わず、リンク切れや削除済みコードへの参照を全件調べる"
+  - id: tasks
+    label: "固定課題"
+    meaning: "業務上重要な課題を固定した問題集"
+  - id: with
+    label: "知識ありで実行"
+    meaning: "対象の知識を渡した独立セッション"
+  - id: without
+    label: "知識なしで実行"
+    meaning: "対象の知識を渡さない独立セッション"
+  - id: trend
+    label: "両方の合格率の推移"
+    meaning: "採点した合格率を、あり側となし側の組で記録する"
+  - id: action
+    label: "保守の判断"
+    meaning: "知識の改訂・廃止や課題の更新を決める"
+groups:
+  - id: layer1
+    label: "第1層：全件"
+    members: [static]
+  - id: layer2
+    label: "第2層：低頻度"
+    members: [tasks, with, without, trend, action]
+relationships:
+  - from: kb
+    to: static
+    label: "リンク切れなどを検査"
+  - from: kb
+    to: with
+    label: "対象の知識を渡す"
+  - from: tasks
+    to: with
+    label: "同じ課題"
+  - from: tasks
+    to: without
+    label: "同じ課題"
+  - from: with
+    to: trend
+    label: "採点"
+  - from: without
+    to: trend
+    label: "採点"
+  - from: trend
+    to: action
+    label: "原因の仮説"
+omitted:
+  - item: "周期の無作為抽出"
+    reason: "転用の基本形にあり、記事の結論である二層構成では固定課題を使うため"
+  - item: "採点器、集計、時系列ログの個別の箱"
+    reason: "採点は矢印に、集計と記録は「両方の合格率の推移」にまとめた"
+  - item: "検索で正しいノートを引けるかの測定"
+    reason: "二層とは別枠の測定で、本文の注意点で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "静的検査と比較採点の分担: 第 1 層の静的検査は常時、全件、決定論。第 2 層は低頻度の固定課題"
+  - "自己増殖型ナレッジの定期採点とは: 評価定義から with_skill と without_skill へ、知識は with_skill だけへ。採点、集計、時系列ログ、両側の推移、改訂・廃止・評価更新"
+  - "知識ありと知識なしの推移を組にする: 両方の推移を組にして残し、まず置く仮説と次の保守を決める"

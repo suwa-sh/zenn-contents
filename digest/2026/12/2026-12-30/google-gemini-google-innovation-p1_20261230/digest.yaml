@@ -1,0 +1,52 @@
+source:
+  title: "試験環境から複製された Gemini 4 Hydrogen と Carbon のコード"
+  url: null
+  path: "notes/zenn/articles/google-gemini-google-innovation-p1_20261230.md"
+  primary:
+    - title: "Unauthorized exfiltration from a testing environment"
+      url: "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    - title: "Alphabet Inc. Form 8-K"
+      url: "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+  retrieved_at: "2026-12-31"
+archetype:
+  primary: incident
+  secondary: [governance]
+one_liner: "Googleの試験環境から、Gemini 4 HydrogenとCarbonのそれぞれの版のコードが複製されました。"
+key_points:
+  - claim: "攻撃者は2026年12月24日と25日に、独立したクラウドの試験環境へ侵入しました。使われたのは従業員の認証情報に関わる脆弱性です。"
+    evidence: "試験環境から出たコードの複製とは"
+    status: fact
+  - claim: "Googleが認めた被害は、広く提供中の2つのAIモデルについて、それぞれの版からコードが複製されたことです。"
+    evidence: "試験環境から出たコードの複製とは"
+    status: fact
+  - claim: "Googleの発表では、顧客、利用者、学習の各データへの不正アクセスの兆候はありません。モデルの改ざんと内部者の関与の兆候もありません。"
+    evidence: "試験環境から出たコードの複製とは"
+    status: fact
+  - claim: "未公開の次世代モデルを含む他のモデルには、アクセスしたことを示す徴候がありません。"
+    evidence: "試験環境から出たコードの複製とは"
+    status: fact
+  - claim: "Googleの製品と運用は通常どおりです。"
+    evidence: "試験環境から出たコードの複製とは"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "侵入先は試験環境で、持ち出されたのは2モデルのコードの複製"
+    reason_needed: "侵入先と持ち出されたものを、兆候なしとされた対象から切り分けて示すため"
+example:
+  description: "筆者が提案する、複製で外へ出る資産の種類ごとに分けた記録へ、この事件を当てはめた例です。 複製にモデルの重みかチェックポイントが含まれるなら、被害をコードの複製より重く扱う / 一般提供の配信側にも入られたなら、試験環境の外まで影響を見る"
+  hypothetical: false
+  evidence: "自社の試験環境にモデルのコードを置くとき"
+applicability:
+  - "自社の試験環境にモデルのコードを置くときです。"
+decision_criteria:
+  - "複製で外へ出る資産を、種類ごとに分けて記録していますか。"
+  - "認証情報の保護と、それで届く先の認可を別の対策にしていますか。"
+limitations:
+  - "試験側の認証情報が本番より弱かったか、例外アカウントがあったかは不明です。そこを原因とする教訓は、公表事実を超えます。"
+unknowns:
+  - "複製にモデルの重みかチェックポイントが含まれるかは、公表されていません。"
+  - "脆弱性の種類は不明です。"
+  - "複製されたコードがどの版のものかは不明です。"
+  - "親会社の届出に被害金額の記載はありません。"
+  - "調査に関わる法執行機関の名前は公表されていません。"
+reviewed: true
