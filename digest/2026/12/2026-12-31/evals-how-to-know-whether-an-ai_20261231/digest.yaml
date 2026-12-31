@@ -1,0 +1,59 @@
+source:
+  title: "合格率はどちらも70%。LLMの返信の合否が変わった14件をEvalsで追う"
+  url: null
+  path: "notes/zenn/articles/evals-how-to-know-whether-an-ai_20261231.md"
+  primary:
+    - title: "Sergii Makarevych「Evals: how to know whether an AI system actually works」"
+      url: "https://x.com/sermakarevich/status/2106453816757354947"
+    - title: "公開教材の全体像"
+      url: "https://github.com/sermakarevich/ai_knowledge_wiki/blob/deafa7384a29f52a41fbab0f553b5e7fc32bbe63/knowledge_base/evaluation_and_benchmarks/tutorials/evals/index.md"
+    - title: "公開された比較結果"
+      url: "https://github.com/sermakarevich/ai_knowledge_wiki/blob/deafa7384a29f52a41fbab0f553b5e7fc32bbe63/knowledge_base/evaluation_and_benchmarks/tutorials/evals/project/runs/07_ab_answer_v2_vs_v1/predictions.jsonl"
+  retrieved_at: "2027-01-01"
+archetype:
+  primary: research
+  secondary: [decision]
+one_liner: "合格率の比較は、合否が入れ替わった返信を問い合わせIDで追います。"
+key_points:
+  - claim: "自動の採点では、プロンプト変更の前後とも合格は60件中42件です。"
+    evidence: "問い合わせごとに比較する評価の特徴"
+    status: fact
+  - claim: "合格から不合格へ7件、逆方向も7件で、差は相殺されます。"
+    evidence: "問い合わせごとに比較する評価の特徴"
+    status: fact
+  - claim: "不合格の理由は、未回答、必要な事実の欠落、根拠のない主張、必要な規約の取得漏れです。"
+    evidence: "問い合わせごとに比較する評価の特徴"
+    status: fact
+  - claim: "変更前に合格した依頼を見るなら、変更後に落ちた7件を先に読みます。"
+    evidence: "問い合わせごとに比較する評価の特徴"
+    status: interpretation
+  - claim: "試験用で、参照が必要な事実の欠落とした15件のうち、事実欠けの採点は2件しか拾えませんでした。"
+    evidence: "評価を改善するための実践指針"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "合格率が同じでも、合否が入れ替わった返信をIDで見つける"
+    reason_needed: "合格率の差がゼロでも、入れ替わった判定が残ることを1枚で示すため"
+example:
+  description: "架空の店舗の例では、未使用のテントの返品で、顧客はラベル代と手数料を聞きました。変更前は合格し、ラベル代の請求理由として返送料は顧客負担だと説明しました。変更後は未回答として不合格になり、負担者の説明が抜けていました。"
+  hypothetical: false
+  evidence: "利用例として返品の返信を読み比べる"
+applicability:
+  - "プロンプトを変えた前後で、同じ問い合わせを比べるときです。"
+  - "合格率の差が小さいまま、入れ替わりを見たいときです。"
+  - "自動の採点の合否を、変更の判断に使うときです。"
+decision_criteria:
+  - "自動の採点を固定したまま、変更の前後を比べましたか。"
+  - "変更前後の判定を、問い合わせIDで突き合わせましたか。"
+  - "合格から不合格になった返信を読みましたか。"
+  - "変更後の返信を、人が改めて採点しましたか。"
+  - "不合格を拾えた件数と、不合格だった件数を一緒に残しましたか。"
+limitations:
+  - "差の見積もりの幅は約−11.7〜＋11.7ポイントです。5ポイントの低下を許容できないなら、この幅だけでは判断できません。"
+  - "この幅はこの比較の60件に基づきます。問い合わせの偏りと、同じ問い合わせで返信を再生成したときのばらつきは含みません。"
+  - "変更後の正解には、変更後の返信へ人が付けた合否を使います。"
+  - "返品の例の採点記録は、未回答とラベル代の説明不足までを示します。"
+  - "教材の既定では、返信の作成と採点に同じモデルを使います。"
+unknowns:
+  - "返品の例で、判定器が足りないと判断した説明の内訳は分かりません。"
+reviewed: true

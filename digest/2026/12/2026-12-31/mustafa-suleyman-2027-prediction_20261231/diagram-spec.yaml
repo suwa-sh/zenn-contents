@@ -1,0 +1,54 @@
+type: structure
+title: "予測を事実と期限と提案に分ける"
+message: "予測を開発計画に使うときは、事実、期限のある予測、提案を分けて記録する"
+source: "notes/zenn/articles/mustafa-suleyman-2027-prediction_20261231.md"
+components:
+  - id: prediction
+    label: "15の予測"
+    meaning: "Suleyman氏が投稿から今後12か月について示した予測"
+  - id: fact
+    label: "事実"
+    meaning: "すでに確認できる現在の状態"
+  - id: dated
+    label: "期限のある予測"
+    meaning: "何が起きれば確かめられるかを添える予測"
+  - id: proposal
+    label: "提案"
+    meaning: "求める制度や方針。成立した法律とは分ける"
+  - id: counted
+    label: "何を数えたか"
+    meaning: "数字の比較相手と測定条件"
+  - id: confirm
+    label: "何が起きれば確かめられるか"
+    meaning: "期限付き予測の検証条件"
+relationships:
+  - from: prediction
+    to: fact
+    label: "分けて記録"
+  - from: prediction
+    to: dated
+    label: "分けて記録"
+  - from: prediction
+    to: proposal
+    label: "分けて記録"
+  - from: fact
+    to: counted
+    label: "数字に添える"
+  - from: dated
+    to: confirm
+    label: "期限に添える"
+omitted:
+  - item: "15項目それぞれのテーマ分け"
+    reason: "伝えたいこと（記録の分け方）に関係しないため"
+  - item: "週次報告の4作業"
+    reason: "具体例は本文で扱うため"
+  - item: "診断精度やロボット台数などの個別の数字"
+    reason: "図は読み方を示し、数字の範囲は本文の注意点で扱うため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "開発チームで予測をどう検証するか: 事実、期限のある予測、提案を別々に記録する"
+  - "まとめ: 数字の横に何を数えたか、期限の横に何が起きれば確かめられるかを書き添える"
+  - "Suleyman氏の15の予測とは: 投稿から今後12か月。封じ込めを2027年の最優先に掲げる"
+  - "税率の分母と政策の段階: 提案、提出済みの法案、成立して適用される法律を区別する"

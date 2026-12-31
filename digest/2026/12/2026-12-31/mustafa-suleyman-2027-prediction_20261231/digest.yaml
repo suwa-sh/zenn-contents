@@ -1,0 +1,60 @@
+source:
+  title: "Microsoft AIのMustafa Suleyman氏が描く2027年を15の予測と一次資料から読む"
+  url: null
+  path: "notes/zenn/articles/mustafa-suleyman-2027-prediction_20261231.md"
+  primary:
+    - title: "Mustafa Suleyman氏の15の予測（X、2026年12月29日）"
+      url: "https://x.com/mustafasuleyman/status/2137942334503370810"
+    - title: "Noriらの診断研究 Sequential diagnosis with language models（Science）"
+      url: "https://doi.org/10.1126/science.aeh7930"
+    - title: "Financial Timesのインタビュー"
+      url: "https://www.youtube.com/watch?v=7pX-oQ8LDDU"
+  retrieved_at: "2027-01-01"
+archetype:
+  primary: decision
+  secondary: [governance, research]
+one_liner: "Suleyman氏の2027年予測は、数字が何を数えたかと、何が起きれば確かめられるかで読みます。"
+key_points:
+  - claim: "Suleyman氏は2026年12月29日に、今後12か月の15の予測を示しました。"
+    evidence: "冒頭 / Suleyman氏の15の予測とは"
+    status: fact
+  - claim: "15の予測は、計算、現場への適用、事故、会社経営、仕事と税にまたがります。"
+    evidence: "Suleyman氏の15の予測とは（図のテーマ分け）"
+    status: interpretation
+  - claim: "2027年の最優先は、安全性、意図との整合、封じ込めです。封じ込めは、開発中でも導入する段階でも、人間がペースを落とすか止められる状態です。"
+    evidence: "Suleyman氏の15の予測とは"
+    status: fact
+  - claim: "予測に出る診断の80%は、AIが過去の救急入院例で診断した正解率です。"
+    evidence: "6. AIの診断精度「80%対47%」の内訳 / 測定値が支える範囲"
+    status: fact
+  - claim: "AI研究の実験を自動化しても、結果を採用する権限は人間が持てます。"
+    evidence: "まとめ"
+    status: interpretation
+mental_models:
+  - type: structure
+    key_message: "予測を開発計画に使うときは、事実、期限のある予測、提案を分けて記録する"
+    reason_needed: "3種類の記録と、数字と期限に添える確認を1枚で示すため"
+example:
+  description: "プロジェクト管理の週次報告についての架空の例です。直近12週のうち11週以上、期限内に進捗記録と一致し、人の修正も承認もなければ自動化済みと数えます。自動化した作業が全体の短い部分なら、確認が増えなくても短縮時間の割合は件数の割合より小さくなります。"
+  hypothetical: true
+  evidence: "開発チームで予測をどう検証するか"
+applicability:
+  - "2027年のAI予測を開発計画に使うときです。"
+  - "比較相手と測定条件をそろえて導入判断するときです。"
+decision_criteria:
+  - "数字の横に、何を数えたかを書きましたか。"
+  - "期限の横に、何が起きれば確かめられるかを書きましたか。"
+  - "予測を開発計画に使うとき、事実と予測と提案を分けていますか。"
+  - "承認を残す操作を記録していますか。"
+  - "想定外のときに止める人を記録していますか。"
+limitations:
+  - "予測の計算量100倍は、訓練と実行時の利用を掛け合わせた本人の見積もりです。"
+  - "診断の80%は、専門医の合同チームとの優劣や実際の治療結果を測っていません。"
+  - "予測にある米中のAI事故の連絡窓口は、2026年12月末時点で設置したことまでが確認できます。"
+  - "労働の約25%とソフトウェアの約5%は、分母が違う政策提案です。"
+  - "人型ロボットは10万台を超える出荷の予測です。工場への設置台数とは別です。"
+unknowns:
+  - "上位3研究所の選定基準と、3〜4GWが各研究所か合計か。"
+  - "米中の連絡で通報が必要になる重大性の基準と通報期限。"
+  - "ソフトウェア税率5%の分母。"
+reviewed: true

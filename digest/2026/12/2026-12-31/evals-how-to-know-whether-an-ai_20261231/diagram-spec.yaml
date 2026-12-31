@@ -1,0 +1,60 @@
+type: structure
+title: "合格率が同じでも合否は入れ替わる"
+message: "合格率が同じでも、合否が入れ替わった返信をIDで見つける"
+source: "notes/zenn/articles/evals-how-to-know-whether-an-ai_20261231.md"
+components:
+  - id: tickets
+    label: "同じ60件"
+    meaning: "比較に使う同じ問い合わせ"
+  - id: old
+    label: "旧版の合否"
+    meaning: "旧版の返信に対する自動判定"
+  - id: new
+    label: "新版の合否"
+    meaning: "新版の返信に対する自動判定"
+  - id: join
+    label: "IDで突き合わせ"
+    meaning: "同じ問い合わせIDで新旧の判定を組にする"
+  - id: drop
+    label: "合格から不合格 7件"
+    meaning: "旧版で合格し、新版で不合格になった問い合わせ"
+  - id: rise
+    label: "不合格から合格 7件"
+    meaning: "旧版で不合格し、新版で合格になった問い合わせ"
+groups:
+  - id: swap
+    label: "合否が変わった14件"
+    members: [drop, rise]
+relationships:
+  - from: tickets
+    to: old
+    label: "判定"
+  - from: tickets
+    to: new
+    label: "判定"
+  - from: old
+    to: join
+    label: "組にする"
+  - from: new
+    to: join
+    label: "組にする"
+  - from: join
+    to: drop
+    label: "先に読む"
+  - from: join
+    to: rise
+    label: "効果を見る"
+omitted:
+  - item: "両方合格35件と両方不合格11件"
+    reason: "伝えたいこと（入れ替わり）に関係しないため"
+  - item: "検索して返信を作る流れ、保存項目、比較用コード"
+    reason: "合否の突き合わせという1つの主張に不要なため"
+  - item: "信頼区間と判定器の一致度"
+    reason: "図の主張は入れ替わりの検出に限るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "問い合わせごとに比較する評価の特徴: 判定器を固定し、同じ60件を組にして集計する。合格は新旧とも42件"
+  - "問い合わせごとに比較する評価の特徴: 右上の7件は旧版で通っていたのに新版で落ちた。左下の7件は逆に合格へ変わった"
+  - "問い合わせごとに比較する評価の特徴: リリース前に旧版で合格していた依頼を確認したいなら、まず右上の7件を読む。変更の効果を知りたいなら、左下の7件についても新旧の返信を読む"
