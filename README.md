@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (867)
+## Articles: 下書き (868)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2026-12-31 | [🔎 合格率はどちらも70%。LLMの返信の合否が変わった14件をEvalsで追う](articles/evals-how-to-know-whether-an-ai_20261231.md) | LLM, AI, テスト, RAG |
 | 2026-12-30 | [🩺 Amazon Health AIは対話の文脈から実装説明を返した](articles/amazon-ai-ft-content-fe31862-p8_20261230.md) | AI, Security, Amazon, LLM |
 | 2026-12-30 | [🔐 試験環境から複製された Gemini 4 Hydrogen と Carbon のコード](articles/google-gemini-google-innovation-p1_20261230.md) | Gemini, GoogleCloud, Security, LLM |
 | 2026-12-30 | [🔐 北朝鮮IT労働者のAI身分偽装とリモート開発の境界統制](articles/it-ai-nikkei-p9_20261230.md) | Security, AI, Governance |
