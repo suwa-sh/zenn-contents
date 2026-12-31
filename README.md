@@ -7,11 +7,10 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (868)
+## Articles: 下書き (867)
 
 | create date | title | topics |
 |-------------|-------|--------|
-| 2026-12-31 | [🔭 Microsoft AIのMustafa Suleyman氏が描く2027年を15の予測と一次資料から読む](articles/mustafa-suleyman-2027-prediction_20261231.md) | AI, Microsoft, LLM, AIAgent |
 | 2026-12-30 | [🩺 Amazon Health AIは対話の文脈から実装説明を返した](articles/amazon-ai-ft-content-fe31862-p8_20261230.md) | AI, Security, Amazon, LLM |
 | 2026-12-30 | [🔐 試験環境から複製された Gemini 4 Hydrogen と Carbon のコード](articles/google-gemini-google-innovation-p1_20261230.md) | Gemini, GoogleCloud, Security, LLM |
 | 2026-12-30 | [🔐 北朝鮮IT労働者のAI身分偽装とリモート開発の境界統制](articles/it-ai-nikkei-p9_20261230.md) | Security, AI, Governance |
@@ -880,10 +879,11 @@
 |  | [🛡️ Gemini 3.5 Flashのコンピュータ操作内蔵化と、企業導入で必要な「委任契約」設計](articles/gemini-flash-computer-use-governance-20260625.md) | Gemini, AIAgent, Security, Governance, ComputerUse |
 |  | [🧭 UbieのRemocoとUvinに学ぶ、障害から再開できるエージェントと共有権限の設計](articles/ubie-remoco-uvin-cloud-agents.md) | AI, Temporal, GKE, Slack |
 
-## Articles: 公開済み (222)
+## Articles: 公開済み (223)
 
 | date | title | topics |
 |------|-------|--------|
+| 2026-12-31 | [🔭 Microsoft AIのMustafa Suleyman氏が描く2027年を15の予測と一次資料から読む](articles/mustafa-suleyman-2027-prediction_20261231.md) | AI, Microsoft, LLM, AIAgent |
 | 2026-12-29 | [🧪 コーディングエージェントが書いたテストをどう確かめるか？4つのテスト手法とその使い分け](articles/agent-era-test-methods_20261228.md) | AI, Test, PropertyBasedTesting, MutationTesting, Python |
 | 2026-12-26 | [🐈‍⬛ 落合陽一さんの「トラ彦」に学ぶ個人AIエージェントの設計と送信前の確認](articles/ochiai-torahiko-agent_20261226.md) | AI, AIAgent, LLM, 自動化 |
 | 2026-12-24 | [🛡️ 1件ずつは無害に見える連続探査を捉えるCloudflare Autonomous WAF](articles/cloudflare-waf-cloudflare-p2_20261223.md) | Cloudflare, WAF, Security |

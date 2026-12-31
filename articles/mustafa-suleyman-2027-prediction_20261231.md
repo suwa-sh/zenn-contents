@@ -3,7 +3,8 @@ title: "Microsoft AIのMustafa Suleyman氏が描く2027年を15の予測と一�
 emoji: "🔭"
 type: "tech"
 topics: ["AI", "Microsoft", "LLM", "AIAgent"]
-published: false
+published: true
+published_at: 2026-12-31
 ---
 
 AIが研究用のコードを書き、次のモデルに採用する改良まで決めるようになったら、開発を止めるのは誰でしょうか。
