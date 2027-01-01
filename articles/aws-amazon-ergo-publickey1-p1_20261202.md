@@ -9,7 +9,7 @@ published_at: 2026-12-05
 
 AWS は 2026 年 12 月 1 日、ソフトウェア開発とエージェント作業向けのオープンウェイト基盤モデル **Amazon Ergo-1.0** の提供開始を告知しました。Amazon Bedrock からのマネージド API 利用に加えて、Hugging Face 上で公開されている重みを自前の計算機やクラウド環境で動かすこともできます。
 
-この記事では、Amazon Ergo-1.0 の仕様と全体構成を整理したうえで、ベンチマークや価格表現を読むときの注意点、さらに「Bedrock（外部 API）」「公開重みをクラウドで自前サーブ」「閉域での自前実行」という 3 つの推論先をどう切り分けるかの判断基準をまとめます。記載している仕様・単価・契約条件は、2026 年 12 月 2 日時点で公開されている AWS および Hugging Face の一次資料に基づきます。
+この記事では、Amazon Ergo-1.0 の仕様と全体構成を整理したうえで、ベンチマークや価格表現を読むときの注意点、さらに「Bedrock（外部 API）」「オープンウェイトをクラウドで自前サーブ」「閉域での自前実行」という 3 つの推論先をどう切り分けるかの判断基準をまとめます。記載している仕様・単価・契約条件は、2026 年 12 月 2 日時点で公開されている AWS および Hugging Face の一次資料に基づきます。
 
 ![記事の全体像](/images/aws-amazon-ergo-publickey1-p1_20261202/overview.png)
 *この記事の全体像。以下、順に解説します。*
@@ -30,7 +30,7 @@ Amazon は 2026 年 12 月 1 日に [AWS What's New](https://aws.amazon.com/abou
 | パラメータ数 | 総パラメータ 1.1T、トークンあたりの活性パラメータ 55B（ルーティング対象 256 エキスパートのうち 8 が活性、共有エキスパート 1） |
 | コンテキスト / 出力長 | コンテキスト長 100 万トークン、最大出力 128K（131,072）トークン |
 | モダリティ | テキスト入力・テキスト出力（画像・スクリーンショット・図は非対応） |
-| 公開重みの精度とサイズ | 数値精度ごとに MXFP4（既定、626 GB）、MXFP8（1.17 TB）、BF16（2.22 TB）。公開の MXFP4 は `Amazon-FMR/Ergo-bf16` を量子化したもの |
+| オープンウェイトの精度とサイズ | 数値精度ごとに MXFP4（既定、626 GB）、MXFP8（1.17 TB）、BF16（2.22 TB）。公開の MXFP4 は `Amazon-FMR/Ergo-bf16` を量子化したもの |
 | 知識カットオフ | Bedrock モデルカードは May 2026、Hugging Face カードは June 2026 |
 | Bedrock モデル ID | ベース ID は `amazon.ergo-1.0` |
 | Bedrock 推論プロファイル | US Geo（`us.amazon.ergo-1.0`）と Global（`global.amazon.ergo-1.0`） |
@@ -57,7 +57,7 @@ Amazon Ergo-1.0 をめぐる構成では、重み・配信・ログ・ツール�
 
 ```mermaid
 flowchart TD
-    weights["公開重み<br/>Hugging Face Amazon-FMR/Ergo"]
+    weights["オープンウェイト<br/>Hugging Face Amazon-FMR/Ergo"]
     license["ライセンス<br/>Amazon Ergo Open-Weights License"]
     selfhost["自前実行<br/>SGLang または vLLM"]
     sagemaker["SageMaker AI<br/>微調整とホスト"]
@@ -131,7 +131,7 @@ Hugging Face のモデルカード自体も、初回正答率では最も強い�
 - **ZDR と不正利用検知の関係**: モデルカードと About Amazon はプロンプトと出力を保存せず学習に使わない（ZDR / ZOA）と説明する一方、What's New は「ZDR と ZOA は自動の不正利用検知に従う」と付記しています。[abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html) は Bedrock 全般について限定的な保存・レビューの可能性を書き（30 日保管の名指し対象に Ergo は無いものの、非保存の証明ではない）、[data retention](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) にも Ergo の名は未掲載です。また、ZDR は AWS 側の非保存の主張であり、顧客が invocation logging を有効にすれば顧客アカウント内に全文が残ります
 - **単一リージョン固定（In-Region）は非対応**: Bedrock でベース ID `amazon.ergo-1.0` を In-Region 呼び出しすると 400 エラーになります。東京（`ap-northeast-1`）と大阪（`ap-northeast-3`）は Global プロファイルの呼び出し元に含まれますが、Global は EU や Asia Pacific を含む有効リージョンへルーティングされうるため、東京から呼ぶと処理が日本国外へ出ます（香港 `ap-east-1` や中東の一部リージョンは Global 非対応）
 - **US Geo の宛先表記の差**: What's New は US クロスリージョンが `us-east-1`、`us-west-2`、`us-west-1`、`us-east-2` の 4 リージョン間を通ると書く一方、モデルカードの Geo US 表は 4 送信元すべての宛先を `us-east-2`（Ohio）のみとしています。現行経路は送信元リージョンから `GetInferenceProfile` API で確認するようモデルカード自身が案内しています
-- **公開重みと Bedrock 配信バイトの同一性**: 2026 年 12 月 2 日時点で Hugging Face リポジトリの git コミットは `5700ec7df58ec686f71aff5705e640c03aa530f9` でしたが、AWS がそのコミットを Bedrock に載せているという公式文書はありません。Bedrock が MXFP4 / MXFP8 / BF16 のどれを配信しているかもモデルカードに記載がなく、知識カットオフにも 1 か月差（May 2026 vs June 2026）があります。公開ファイルを検査できることと、API 応答がそのバイト列から生成されていることを確認することは別問題です
+- **オープンウェイトと Bedrock 配信バイトの同一性**: 2026 年 12 月 2 日時点で Hugging Face リポジトリの git コミットは `5700ec7df58ec686f71aff5705e640c03aa530f9` でしたが、AWS がそのコミットを Bedrock に載せているという公式文書はありません。Bedrock が MXFP4 / MXFP8 / BF16 のどれを配信しているかもモデルカードに記載がなく、知識カットオフにも 1 か月差（May 2026 vs June 2026）があります。公開ファイルを検査できることと、API 応答がそのバイト列から生成されていることを確認することは別問題です
 
 ### ライセンス・IP 補償・契約上の未確認事項
 
@@ -142,7 +142,7 @@ Hugging Face のモデルカード自体も、初回正答率では最も強い�
   - 無保証（AS IS）であり、非侵害の保証も否認
   - 18 歳未満非対象。EU AI Act 第 6 条の高リスク・禁止行為向けではないとの Amazon 自己申告（規制当局の認定文ではない）。重大な決定には人間の監督を要求
   - 契約主体は EEA・スイス・英国が Amazon Media EU S.à r.l.、それ以外が Amazon.com Services LLC（苦情先は `gpai-models@amazon.com`）
-- **Service Terms 50.11 との区別**: [AWS Service Terms](https://aws.amazon.com/service-terms/) 50.11 は AI Services 経由の重み抽出や学習データ再現を禁じていますが、これはサービス経由の抽出に関する規定であり、ライセンスに従って Hugging Face から公開重みをダウンロードする行為とは別です
+- **Service Terms 50.11 との区別**: [AWS Service Terms](https://aws.amazon.com/service-terms/) 50.11 は AI Services 経由の重み抽出や学習データ再現を禁じていますが、これはサービス経由の抽出に関する規定であり、ライセンスに従って Hugging Face からオープンウェイトをダウンロードする行為とは別です
 - **IP 補償の記載差**: What's New は Bedrock 上の一般提供（GA）Amazon モデルの出力について Ergo を含めて知的財産（IP）補償を提供するとしています。しかし、2026 年 12 月 2 日に確認した Service Terms（Last Updated November 30, 2026）の 50.10 補償対象一覧には Amazon Ergo が掲載されていません。掲載されるまで契約上の補償対象として確定扱いしない方が安全です。オープンウェイトのライセンス側には補償条項がなく、限定プレビューである Turbo が一般提供補償の対象に含まれる旨の記載もありません
 - **クォータ・SLA・ライフサイクル**: 公開ドキュメント（[quotas](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html) / [Service Quotas Bedrock](https://docs.aws.amazon.com/general/latest/gr/bedrock.html)）に Ergo 固有の RPM・TPM・同時接続数の数値はありません。Ergo 固有の SLA もなく、一般の [Bedrock SLA](https://aws.amazon.com/bedrock/sla/)（Last Updated October 4, 2023、Availability エラーは 500、月間稼働率 99.9% 未満で 10%・99.0% 未満で 25%・95.0% 未満で 100% クレジット）にも Ergo の名は載っていません。[model lifecycle](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html) の一般方針（2026-09-07 以降のモデルで、提供終了前の移行期間にあたる Legacy 期間は 6 か月または 45 日、多くは 6 か月）にも Ergo 名と後継 ID は未記載です
 - **モダリティとセキュリティ**: テキスト専用のため、画面や図を読み取るエージェント用途にはそのまま使えません。なお、2026 年 12 月 2 日時点で NVD CVE API 2.0 の `keywordSearch=Amazon Ergo` は 0 件ですが、これは将来の脆弱性が無いことを意味しません
@@ -155,7 +155,7 @@ Hugging Face のモデルカード自体も、初回正答率では最も強い�
 2. **入出力データの保管主体は誰か**
 3. **トークンあたり活性 55B（全体 1.1T / 最小 626 GB）の計算費用を誰が持つか**
 
-| 基準 | Bedrock（外部 API） | 公開重みをクラウドで自前サーブ | 閉域での自前実行 |
+| 基準 | Bedrock（外部 API） | オープンウェイトをクラウドで自前サーブ | 閉域での自前実行 |
 |---|---|---|---|
 | 検査できるもの | 公開リポジトリのファイルのみ（配信バイトの同一性照合手順はなし） | ダウンロードしたチェックポイント実体 | 同左（持ち出したファイル実体） |
 | 保管の既定 | ZDR / ZOA を主張しつつ自動不正利用検知が関与。顧客がログ有効化すれば顧客側へ保存 | About Amazon はランタイムデータ保護を顧客責任と明記 | 同左（顧客がログ保管主体） |
