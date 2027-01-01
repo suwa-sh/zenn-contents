@@ -1,0 +1,56 @@
+source:
+  title: "arc42で設計判断の理由を残す方法を注文APIの再送処理で考える"
+  url: null
+  path: "notes/zenn/articles/arc42_20270101.md"
+  primary:
+    - title: "arc42"
+      url: "https://arc42.org/"
+    - title: "arc42 テンプレートの全12節"
+      url: "https://arc42.org/overview/"
+    - title: "第9節の設計判断と記録形式"
+      url: "https://docs.arc42.org/section-9/"
+    - title: "第10節の品質シナリオ"
+      url: "https://docs.arc42.org/section-10/"
+  retrieved_at: "2027-01-02"
+archetype:
+  primary: architecture
+  secondary: [decision]
+one_liner: "この記事は、arc42（設計を記録する型）で再送と再購入を分け、合格条件までたどります。"
+key_points:
+  - claim: "再送では、送信前に発行した同じ値を使います。"
+    evidence: "特徴は設計作業と記録先を分けて考えられること"
+    status: fact
+  - claim: "同じ商品の再購入では、新しい値を発行します。"
+    evidence: "特徴は設計作業と記録先を分けて考えられること"
+    status: fact
+  - claim: "注文登録は、購入者とこの識別値の組を一意にします。"
+    evidence: "第9節で方式を選んだ理由を残す"
+    status: fact
+  - claim: "登録済みで内容が一致すれば、既存の注文番号を返します。"
+    evidence: "第6節で再送時の分岐を示す"
+    status: fact
+  - claim: "注文内容だけで重複を判定すると、正当な再購入まで止まります。"
+    evidence: "第9節で方式を選んだ理由を残す / 第10節で合格条件を決める"
+    status: fact
+mental_models:
+  - type: behavior
+    key_message: "同じ識別値の再送は既存の注文へ、新しい値は別の注文へ進む"
+    reason_needed: "再送と再購入で注文数が分かれる流れを1枚で示すため"
+example:
+  description: "確定後に応答が失われ、同じ値と内容で再送したときの合格条件は、同じ番号が返り注文が1件のままであることです。同じ値で数量を変えて送ったときの合格条件は、競合が通知され、既存の数量も注文数も変わらないことです。新しい値で同じ内容を送ったときの合格条件は、別の番号が返り注文が2件になることです。"
+  hypothetical: false
+  evidence: "第10節で合格条件を決める"
+applicability:
+  - "応答消失の再送と、同じ商品の再購入を分けて設計するときです。"
+  - "設計判断を、合格条件までたどるときです。"
+decision_criteria:
+  - "画面の再読み込みで識別値が消えないか確認しましたか。"
+  - "同じ値で内容が違うとき、競合を返すと決まっていますか。"
+limitations:
+  - "注文APIと識別値は、記事の架空の例です。"
+  - "画面の再読み込みで値が消えると、一意制約をすり抜けます。"
+  - "再読み込みで識別値が消える扱いが決まるまで、注文が増える危険が残ります。"
+  - "ボタン無効化は連打を防げますが、画面の外の再試行は残ります。"
+unknowns:
+  - "この設計例を実装してテストしたかは、記事からは分かりません。"
+reviewed: true

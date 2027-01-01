@@ -1,0 +1,66 @@
+type: structure
+title: "コンパスで4種類を選ぶ"
+message: "文の役割と、技能の習得か適用かで、4種類の文書が決まる"
+source: "notes/zenn/articles/diataxis_20270101.md"
+components:
+  - id: role
+    label: "文の役割"
+    meaning: "目の前の一文が行動を促すか、対象を記述するか"
+  - id: action
+    label: "行動を促す"
+    meaning: "読者に操作をさせる文"
+  - id: describe
+    label: "対象を記述する"
+    meaning: "対象がどうなっているかを書く文"
+  - id: tutorial
+    label: "チュートリアル"
+    meaning: "練習を通じて操作を身につけてもらう"
+  - id: howto
+    label: "ハウツーガイド"
+    meaning: "実際の作業を完了する手順を示す"
+  - id: explanation
+    label: "解説"
+    meaning: "設計の理由や選択肢を説明する"
+  - id: reference
+    label: "リファレンス"
+    meaning: "作業中に必要な仕様を引けるようにする"
+groups:
+  - id: doing
+    label: "手順を示す文書"
+    members: [tutorial, howto]
+  - id: knowing
+    label: "対象を記述する文書"
+    members: [explanation, reference]
+relationships:
+  - from: role
+    to: action
+    label: "行動"
+  - from: role
+    to: describe
+    label: "記述"
+  - from: action
+    to: tutorial
+    label: "習得"
+  - from: action
+    to: howto
+    label: "適用"
+  - from: describe
+    to: explanation
+    label: "習得"
+  - from: describe
+    to: reference
+    label: "適用"
+omitted:
+  - item: "同じ担当者の初日の練習と翌月の更新"
+    reason: "伝えたいこと（コンパスと4種類の対応）に関係しないため"
+  - item: "各ページの部品（練習データ、条件と分岐、列名、設計理由）"
+    reason: "文書の種類が決まったあとの中身であり、選び方の図には入れないため"
+  - item: "手順に残すか移すかの判断"
+    reason: "文書を選んだあとの編集判断であり、この図の1つのメッセージから外れるため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "Diátaxisとは: 読者の問いに合わせてチュートリアル、ハウツーガイド、リファレンス、解説を書き分ける"
+  - "4種類を見分けるコンパスの特徴: 行動を促すか記述するか、技能を身につけようとしているか仕事に使おうとしているか"
+  - "2つの問いと4つの構成要素: 行動×習得=チュートリアル、行動×適用=ハウツーガイド、記述×習得=解説、記述×適用=リファレンス"

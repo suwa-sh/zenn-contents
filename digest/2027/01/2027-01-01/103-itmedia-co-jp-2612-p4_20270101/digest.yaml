@@ -1,0 +1,58 @@
+source:
+  title: "パスキー対応103サイトを測った検査の母集団と確認項目"
+  url: null
+  path: "notes/zenn/articles/103-itmedia-co-jp-2612-p4_20270101.md"
+  primary:
+    - title: "The State of Passkeys: Studying the Adoption and Security of Passkeys on the Web"
+      url: "https://www.usenix.org/conference/usenixsecurity26/presentation/jannett"
+    - title: "Proceedings PDF"
+      url: "https://www.usenix.org/system/files/usenixsecurity26-jannett.pdf"
+    - title: "ITmedia NEWS（2026-12-30 再掲）"
+      url: "https://www.itmedia.co.jp/news/article/2612/30/2000004460/"
+  retrieved_at: "2027-01-02"
+archetype:
+  primary: research
+  secondary: [decision, architecture]
+one_liner: "この調査は、導入の件数と103件の試験結果を別の集まりに分けます。"
+key_points:
+  - claim: "導入の件数は、公開の対応一覧の872件です。"
+    evidence: "パスキー対応サイトの測定とは"
+    status: fact
+  - claim: "208件は、手で確認した独立実装です。"
+    evidence: "パスキー対応サイトの測定とは"
+    status: fact
+  - claim: "安全試験の103件では、サーバ側の検査をすべて通ったサイトはありません。"
+    evidence: "15種類の検査が数えた件数"
+    status: fact
+  - claim: "ほかの条件なしで、署名のビット反転を受理したのは5件です。"
+    evidence: "注意点 / 15種類の検査が数えた件数"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "導入の件数と103件の試験結果は別の確認項目"
+    reason_needed: "3つの母集団と、自社サーバで先に見る確認が別であることを1枚で示すため"
+example:
+  description: "872件から除外664件を引くと、208件です。"
+  hypothetical: false
+  evidence: "パスキー対応サイトの測定とは"
+applicability:
+  - "パスキー対応済みを、導入完了の表示にする前です。"
+  - "導入数と試験結果を、別の確認にするときです。"
+  - "自社のサーバで、最初に見る項目を決めるときです。"
+decision_criteria:
+  - "登録時の公開鍵で、署名を検証していますか。"
+  - "ログイン開始時の一度きりの値を、その回だけ受理していますか。"
+  - "呼び出し元が想定以外なら拒否していますか。"
+  - "識別するドメインの範囲が想定以外なら拒否していますか。"
+  - "パスキー識別子と利用者を、組で探していますか。"
+limitations:
+  - "103件は、メール確認などの追加確認なしで登録できたサイトに寄っています。"
+  - "872件は、対応以外を数えた分を含み、過大です。"
+  - "102件は、埋め込み呼び出しの検査で、汎用のクリックジャッキング対策が無い前提の件数です。"
+  - "57件は、クローン前提でカウンタを下げてもログインできた件数です。"
+  - "サイト名は、この調査から決まりません。"
+unknowns:
+  - "サイト名は論文にありません。"
+  - "Critical 18 と High 53 の重なりは、論文にありません。"
+  - "商用の認証サービスを同じ15検査にかけた結果は、文書確認の範囲にはありません。"
+reviewed: true

@@ -1,0 +1,55 @@
+source:
+  title: "Diátaxisで技術文書を書き分ける。CSV取り込みの手順に何を残すか"
+  url: null
+  path: "notes/zenn/articles/diataxis_20270101.md"
+  primary:
+    - title: "Diátaxis 公式ハンドブック"
+      url: "https://diataxis.fr/"
+    - title: "コンパスの2つの問い"
+      url: "https://diataxis.fr/compass/"
+    - title: "既存の文書を改善するワークフロー"
+      url: "https://diataxis.fr/how-to-use-diataxis/"
+  retrieved_at: "2027-01-02"
+archetype:
+  primary: governance
+  secondary: [decision]
+one_liner: "読者の問いで文書を4種類に分け、手順には判断に使う文だけ残します。"
+key_points:
+  - claim: "同じ機能でも、練習、作業手順、仕様、設計理由の文書を書き分けます。"
+    evidence: "Diátaxisとは"
+    status: fact
+  - claim: "2つの問いは、文が行動を促すか記述するかと、技能の習得か適用かを見ます。"
+    evidence: "4種類を見分けるコンパスの特徴"
+    status: fact
+  - claim: "手順の文を外すと、次の操作を判断できなくなる情報は残します。"
+    evidence: "読者の目的と文を結ぶ概念モデル"
+    status: fact
+  - claim: "照合するメールアドレスの列名は、手順に残します。"
+    evidence: "作業中の人に渡すハウツーガイド / まとめ"
+    status: fact
+  - claim: "重複の判定に氏名を使わない理由は、設計理由の文書へ移せます。"
+    evidence: "まとめ"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "文の役割と、技能の習得か適用かで、4種類の文書が決まる"
+    reason_needed: "コンパスの2つの問いと4種類の対応を1枚で示すため"
+example:
+  description: "月次のCSV取り込み手順の最後の文に、重複した行のうち削除してよい行を書き足します。メールアドレスが同じでも、既存の顧客と同一人物かは業務上の確認が必要です。"
+  hypothetical: false
+  evidence: "既存の手順書への導入"
+applicability:
+  - "手順書に説明と操作が混ざっているときです。"
+  - "同じ人が練習のあと実務で同じ機能を使うときです。"
+decision_criteria:
+  - "手順の文を外しても、次の操作を判断できますか。"
+  - "照合に使うメールアドレスの列名を手順に残していますか。"
+  - "メールアドレスの一致だけで同一人物と断定していませんか。"
+limitations:
+  - "具体例の顧客管理アプリは、説明用の架空のものです。"
+  - "4種類に分けても、仕様の誤りと手順の抜けは個別に点検します。"
+  - "自社サイトの参考にする公開用設定では、2027年1月1日時点で日本語を選べません。"
+  - "日本語版を案内するときは、開発中の版だと明記します。"
+unknowns:
+  - "公開用設定が日本語を含める時期は、記事からは決まりません。"
+reviewed: true

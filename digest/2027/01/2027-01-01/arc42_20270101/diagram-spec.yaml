@@ -1,0 +1,60 @@
+type: behavior
+title: "再送と再購入の分岐"
+message: "同じ識別値の再送は既存の注文へ、新しい値は別の注文へ進む"
+source: "notes/zenn/articles/arc42_20270101.md"
+components:
+  - id: screen
+    label: "購入画面"
+    meaning: "送信前に識別値を発行し、再送では同じ値を使う"
+  - id: api
+    label: "注文API"
+    meaning: "識別値で登録を試し、登録済みなら内容を照合する"
+  - id: db
+    label: "注文データベース"
+    meaning: "購入者と識別値の組を一意に保つ"
+  - id: same_order
+    label: "既存の注文番号"
+    meaning: "内容が一致した再送へ返す番号"
+  - id: conflict
+    label: "キーの競合"
+    meaning: "同じ値で内容が違うときに通知する"
+  - id: new_order
+    label: "新しい注文"
+    meaning: "新しい識別値の再購入を別件として受け付ける"
+relationships:
+  - from: screen
+    to: api
+    label: "同じ値で再送"
+  - from: api
+    to: db
+    label: "登録を試行"
+  - from: db
+    to: api
+    label: "登録済み"
+  - from: api
+    to: same_order
+    label: "内容が一致"
+  - from: api
+    to: conflict
+    label: "内容が異なる"
+  - from: screen
+    to: api
+    label: "新しい値で再購入"
+  - from: api
+    to: new_order
+    label: "別件として受付"
+omitted:
+  - item: "arc42の12節の一覧とC4の3段階の図"
+    reason: "伝えたいこと（再送と再購入の分岐）に関係しないため"
+  - item: "テンプレートの取得手順と版の確認"
+    reason: "判断の入口に不要な詳細のため"
+  - item: "品質目標から合格条件までの文書のたどり方"
+    reason: "1枚では再送と再購入の分岐を優先するため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "特徴は設計作業と記録先を分けて考えられること: 画面は最初の送信前にキーを発行し、再送時には同じ値を使う。同じ商品をもう一度買うときは新しいキーを発行する"
+  - "第6節で再送時の分岐を示す: 同じキーで再送し、登録済みなら初回受付時の内容を取得する。内容が一致すれば注文番号を返し、異なればキーの競合を通知する"
+  - "第9節で方式を選んだ理由を残す: 購入者と受付キーの組を一意にし、登録済みなら注文内容を照合する。注文内容だけで重複を判定すると、同じ商品を同じ条件で買い直せない"
+  - "第10節で合格条件を決める: 同じキーと内容で再送すると同じ番号が返り注文は1件。新しいキーで注文すると異なる番号が返り注文は計2件"
