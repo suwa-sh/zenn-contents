@@ -1,0 +1,61 @@
+type: structure
+title: "照合の相手を先に固定する"
+message: "正しいと数える集計は、書き換える前の参照との一致だけを数える"
+source: "notes/zenn/articles/zenn-dev-kensaurus-p3_20270102.md"
+components:
+  - id: snapshot
+    label: "書き換える前の写し"
+    meaning: "人のファイル名を、ファイル名を書き換える前に写す"
+  - id: statement
+    label: "読んでおらず紙の金額と示せた明細"
+    meaning: "このモデルが読んでおらず、紙の金額だと別の記録で示せた銀行やカードの明細"
+  - id: read
+    label: "モデルが返した金額"
+    meaning: "モデルが返す読取値。正しさの相手には使わない"
+  - id: pair
+    label: "照合"
+    meaning: "固定した参照と数値を並べる"
+  - id: effect
+    label: "正しいと数える集計"
+    meaning: "上流の参照と一致した対だけを分母に入れる"
+  - id: roundtrip
+    label: "表示が同じかの記録"
+    meaning: "表示用の名前と読取が同じかを見る。正しいと数える集計には入れない"
+groups:
+  - id: upstream
+    label: "書き換える前の参照"
+    members: [snapshot, statement]
+  - id: after
+    label: "読み取ったあと"
+    members: [read, pair, effect, roundtrip]
+relationships:
+  - from: snapshot
+    to: pair
+    label: "参照"
+  - from: statement
+    to: pair
+    label: "参照"
+  - from: read
+    to: pair
+    label: "数値"
+  - from: pair
+    to: effect
+    label: "一致した対"
+  - from: read
+    to: roundtrip
+    label: "表示が同じか"
+omitted:
+  - item: "書き写しと数値の食い違い、再実行の不一致、別実装との差分"
+    reason: "失敗の検出であり、伝えたいこと（効きの分母に入れる対）に関係しないため"
+  - item: "桁が1つ多い候補の印付け"
+    reason: "一括承認から外す運用であり、照合相手の固定とは別のため"
+  - item: "税込経理と税抜経理の差、警告の飛ばし"
+    reason: "明細を最終正解としない限界であり、この図の1メッセージに入らないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "記帳の下書きでは成果物を先に分ける: 検算入力は、改名の前に写した人のファイル名か、このモデルの読取を経由していない明細"
+  - "記帳の下書きでは成果物を先に分ける: 効きの集計に入れるのは、参照がこのモデルより上流にあり、アプリが書き換えていない対だけ"
+  - "記帳の下書きでは成果物を先に分ける: 付け直し後の名前と読取の一致は、付け直しの往復にし、読取の効きの分母には入れない"
+  - "記帳の下書きでは成果物を先に分ける: 読取値は、正しさを見るときの相手（参照）には使わない"

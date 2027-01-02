@@ -1,0 +1,60 @@
+type: structure
+title: "収集オフでも残った別送信"
+message: "公開の送信処理は収集オフで待ち行列を作らないが、報告された差分は別送信で出た"
+source: "notes/zenn/articles/codex-desktop-git-github-p1_20270102.md"
+components:
+  - id: desktop
+    label: "Codex Desktop"
+    meaning: "作業用の送信と差分の送信の二つの出口を持つ"
+  - id: infer
+    label: "作業の送信"
+    meaning: "作業の文脈を送る。印に同じ作業の識別子と収集状態がある"
+  - id: post
+    label: "差分の送信"
+    meaning: "報告されたイベント名は codex_turn_diff_event"
+  - id: gate
+    label: "公開の送信処理"
+    meaning: "収集設定が false なら待ち行列を作らない"
+  - id: train
+    label: "訓練オフ"
+    meaning: "モデル改善への利用を止める。送信停止の確認ではない"
+groups:
+  - id: reported
+    label: "報告された経路"
+    members: [post]
+  - id: public
+    label: "公開ソースの経路"
+    members: [gate]
+relationships:
+  - from: desktop
+    to: infer
+    label: "作業"
+  - from: desktop
+    to: post
+    label: "別送信"
+  - from: infer
+    to: post
+    label: "同じ作業"
+    style: dashed
+  - from: gate
+    to: infer
+    label: "収集状態を写す"
+omitted:
+  - item: "4本の試験表、バイト数、gitignore 対照"
+    reason: "伝えたいこと（二つの出口とゲートの分離）に関係しない詳細のため"
+  - item: "Tibo の削除日程、公開 main のコミット検索"
+    reason: "図の関係ではなく、時点の未確認事項のため"
+  - item: "明示 OTLP、Statsig、turn/diff/updated"
+    reason: "今回の差分送信のゲートではないため"
+  - item: "5月の fingerprint と PR #21601 / #22180"
+    reason: "収集オンなら生 diff が公開仕様だった、という読みの材料にしないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "Codex DesktopのGit差分計測とは: 報告された計測はイベント名 codex_turn_diff_event の POST。通常の推論リクエストにはヘッダ x-codex-turn-metadata が付く"
+  - "Codex DesktopのGit差分計測とは: 公開されている Rust の analytics クライアントは、analytics_enabled != Some(false) のときだけキューを作る"
+  - "Codex DesktopのGit差分計測とは: 推論メタデータの analytics_enabled には is_enabled() の結果を載せる"
+  - "Codex DesktopのGit差分計測とは: 点線は、報告者が二つの turn_id の一致を確認した対応。その2ターンは、後の試験表で推論ヘッダが false の行"
+  - "確認で混ぜない境界: 学習オフはモデル改善に使わない。送信停止の確認項目にしない"
+  - "4本の試験は同じ条件ではない: 同一ターンで推論側が analytics_enabled: false だったのは後の2行。4本とも HTTP 200"

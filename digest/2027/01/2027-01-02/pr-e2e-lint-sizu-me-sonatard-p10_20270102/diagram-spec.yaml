@@ -1,0 +1,47 @@
+type: structure
+title: "引用するときに分ける3層"
+message: "足さなかったもの、厚くして速くしたもの、足したものを分ける"
+source: "notes/zenn/articles/pr-e2e-lint-sizu-me-sonatard-p10_20270102.md"
+components:
+  - id: not_added
+    label: "足さなかったもの"
+    meaning: "AI利用の標準手順と専任の基盤チーム"
+  - id: thickened
+    label: "厚くして速くしたもの"
+    meaning: "既存のE2EとLint"
+  - id: added
+    label: "足したもの"
+    meaning: "E2E通過後の自動マージと危険度判定"
+  - id: cite
+    label: "引用する文"
+    meaning: "1文を3つに割る"
+groups:
+  - id: layers
+    label: "Stackの2026年"
+    members: [not_added, thickened, added]
+relationships:
+  - from: not_added
+    to: cite
+    label: "分ける"
+  - from: thickened
+    to: cite
+    label: "分ける"
+  - from: added
+    to: cite
+    label: "分ける"
+omitted:
+  - item: "1人1日5PRとリリース回数"
+    reason: "伝えたいこと（引用を3層に分ける）に関係しないため"
+  - item: "E2E件数と所要時間"
+    reason: "自己申告の数値であり、3層の関係に不要なため"
+  - item: "Starleyのマージ後修復"
+    reason: "反対側のやり方であり、Stackの3層の図に入れないため"
+  - item: "Usecaseの6段"
+    reason: "検査の中身の詳細であり、引用の分け方に関係しないため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "引用するときに分ける3つの層: 自分の文章にこの事例を置くときは、1文を3つに割ります。足さなかったもの、厚くして速くしたもの、足したもの"
+  - "引用するときに分ける3つの層: 図にするなら、足さなかったもの、厚くして速くしたもの、足したものの3層だけにします"
+  - "まとめ: 引用するときは、足さなかったもの、厚くして速くしたもの、足したものの3つに割ります"

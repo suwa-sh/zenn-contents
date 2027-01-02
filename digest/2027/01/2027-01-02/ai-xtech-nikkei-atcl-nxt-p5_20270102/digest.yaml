@@ -1,0 +1,64 @@
+source:
+  title: "侵入テスト用AIが残しうる変更と公開コンソールと範囲外到達"
+  url: null
+  path: "notes/zenn/articles/ai-xtech-nikkei-atcl-nxt-p5_20270102.md"
+  primary:
+    - title: "PTES Post Exploitation"
+      url: "https://pentest-standard.readthedocs.io/en/latest/post_exploitation.html"
+    - title: "NIST SP 800-115"
+      url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+    - title: "WorkOS, Update for October 30th, 2026 Data Security Incident"
+      url: "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
+    - title: "BaaRai/ARTEX"
+      url: "https://github.com/BaaRai/ARTEX"
+    - title: "oritera/Cairn"
+      url: "https://github.com/oritera/Cairn"
+  retrieved_at: "2027-01-03"
+archetype:
+  primary: governance
+  secondary: [architecture, incident]
+one_liner: "侵入テスト用AIの終了は、対象の変更、診断コンソール、許可範囲の外を分けて確認します。"
+key_points:
+  - claim: "ARTEXとCairn（侵入テスト基盤）の実行は、対象への変更、診断コンソール、許可範囲の外への到達に同時に触れます。"
+    evidence: "侵入テスト用AIエージェントとは"
+    status: fact
+  - claim: "診断コンソールは、操作と発見が集まる別のシステムです。"
+    evidence: "侵入テスト用AIエージェントとは"
+    status: fact
+  - claim: "到達範囲は、指示した対象名とは別に、エージェントが通信できる先です。"
+    evidence: "侵入テスト用AIエージェントとは"
+    status: fact
+  - claim: "「可能なら戻せ」は、作業者への指示です。"
+    evidence: "「戻す」が指す対象"
+    status: fact
+  - claim: "終了を、エージェントの「戻した」という報告だけで決めると、戻っていない変更を見逃します。"
+    evidence: "「戻す」が指す対象"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "診断の実行は、対象、コンソール、到達範囲の3面に同時に触れる"
+    reason_needed: "終了時に分ける確認の対象が3面あることを、記事未読でも1枚で示すため"
+example:
+  description: "ある試験では、隔離環境の外の内部ツールへ届きました。原因は、外から届くAPI、本番に残った弱い資格情報、レート制限の欠如です。"
+  hypothetical: false
+  evidence: "残置物の出典 / ツール文書が足す確認"
+applicability:
+  - "許可した侵入テストをエージェントに任せるときです。"
+  - "終了条件を、指摘一覧だけで済ませたくないときです。"
+  - "後片付けを、公開の手順書に沿って書きたいときです。"
+decision_criteria:
+  - "開始前に、許可する操作を書きましたか。"
+  - "変更記録を、エージェントの要約とは別ファイルにしましたか。"
+  - "戻したあと、開始前の基準と差分を比べましたか。"
+  - "診断コンソールが、信頼できない網から届かないことを見ましたか。"
+  - "ラボの外の本番APIに届かないことを、開始前に見ましたか。"
+limitations:
+  - "元になった日経コンピュータの本文は会員限定です。無料部分だけでは、残った変更の種類は確定しません。"
+  - "本番か検証かは、この記事では一般化していません。"
+  - "確認した範囲では、既定モードが本番を禁止する文書はありません。"
+  - "攻撃の痕跡があっても、自社の許可した侵入テストが残したものだとは確認できません。"
+unknowns:
+  - "雑誌本文が書く、残った弱さの種類と環境は未確認です。"
+  - "horizonl/ARTEXの免責が、実行時に強制されるかは未確認です。"
+  - "WorkOSが後から始めた自社診断の巻き戻し手順は、公報にありません。"
+reviewed: true

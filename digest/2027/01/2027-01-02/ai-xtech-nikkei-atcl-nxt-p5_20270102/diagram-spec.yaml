@@ -1,0 +1,65 @@
+type: structure
+title: "診断が同時に触れる3つの面"
+message: "診断の実行は、対象、コンソール、到達範囲の3面に同時に触れる"
+source: "notes/zenn/articles/ai-xtech-nikkei-atcl-nxt-p5_20270102.md"
+components:
+  - id: run
+    label: "診断エージェントの実行"
+    meaning: "許可した侵入テストをエージェントが進める"
+  - id: target
+    label: "対象システム"
+    meaning: "試験してよい対象"
+  - id: console
+    label: "診断コンソール"
+    meaning: "操作と発見が集まる別のシステム"
+  - id: reach
+    label: "到達できるネットワーク"
+    meaning: "エージェントが通信できる先"
+  - id: change
+    label: "アカウント、鍵、設定、追加ファイル"
+    meaning: "対象に残りうる変更"
+  - id: panel
+    label: "操作画面と発見した秘密情報"
+    meaning: "コンソール側に集まりうるもの"
+  - id: outside
+    label: "許可範囲の外のシステム"
+    meaning: "プロンプトの対象名とは別に届きうる先"
+groups:
+  - id: surfaces
+    label: "終了時に分ける3面"
+    members: [target, console, reach]
+relationships:
+  - from: run
+    to: target
+    label: "触れる"
+  - from: run
+    to: console
+    label: "触れる"
+  - from: run
+    to: reach
+    label: "触れる"
+  - from: target
+    to: change
+    label: "残りうる"
+  - from: console
+    to: panel
+    label: "集まりうる"
+  - from: reach
+    to: outside
+    label: "届きうる"
+omitted:
+  - item: "ARTEXとCairnの内部の作業分解"
+    reason: "伝えたいこと（実行が3面に同時に触れる）に関係しないため"
+  - item: "CTFモードが外すペース制御"
+    reason: "終了時の3面の確認に関係しないため"
+  - item: "PTESとNISTの後始末の条文"
+    reason: "図ではなく本文の判断節で扱うため"
+  - item: "雑誌の無料リードと件数"
+    reason: "3面の関係を示す図に不要なため"
+layout:
+  direction: top-to-bottom
+  aspect_ratio: "16:9"
+evidence:
+  - "侵入テスト用AIエージェントとは: 診断が終わりに残りうるものは、対象システム、診断コンソール、到達できるネットワークの3つに分かれる"
+  - "同節の図: 対象へはアカウント、鍵、設定、追加したファイル。コンソールへは操作画面と見つかった秘密情報。到達範囲へは許可した範囲の外のシステム"
+  - "同節: 到達範囲は、プロンプトに書いた対象名とは別に、エージェントが通信できる先"

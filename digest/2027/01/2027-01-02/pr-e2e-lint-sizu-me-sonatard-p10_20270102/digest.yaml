@@ -1,0 +1,62 @@
+source:
+  title: "工程はほぼそのままで1人1日5PR。受け皿は既存のE2EとLint"
+  url: null
+  path: "notes/zenn/articles/pr-e2e-lint-sizu-me-sonatard-p10_20270102.md"
+  primary:
+    - title: "株式会社Stackの2026年開発体制の振り返り"
+      url: "https://sizu.me/sonatard/posts/w8wxxzo2cmm3"
+    - title: "株式会社Stackの2025年開発体制の振り返り"
+      url: "https://sizu.me/sonatard/posts/soh8rdb01iex"
+    - title: "DORA’s software delivery performance metrics"
+      url: "https://dora.dev/guides/dora-metrics/"
+    - title: "レビューがボトルネックならマージ後に修復すればいいじゃない"
+      url: "https://blog.starley.co.jp/repair-after-merge"
+  retrieved_at: "2027-01-03"
+archetype:
+  primary: decision
+  secondary: [governance]
+one_liner: "株式会社Stackの2026年は、人間の工程を足さず、検査の種類はE2EとLintのままです。"
+key_points:
+  - claim: "変更はPRにし、LintとE2Eを通し、通ったあとステージングと本番のPRを自動マージします。"
+    evidence: "株式会社Stackの2026年開発体制とは"
+    status: fact
+  - claim: "2026年に足さなかったのは、AI利用の標準手順と専任の基盤チームです。"
+    evidence: "引用するときに分ける3つの層"
+    status: fact
+  - claim: "E2Eは件数を増やし、検査の所要時間を縮めています。"
+    evidence: "引用するときに分ける3つの層"
+    status: fact
+  - claim: "足したのは、ステージングと本番のPRの自動マージと、危険度の判定です。"
+    evidence: "引用するときに分ける3つの層"
+    status: fact
+  - claim: "1人1日5PRは、小売基盤Philの2026年12月現在の本人平均です。"
+    evidence: "注意点"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "引用する文は、足さなかったもの、厚くして速くしたもの、足したものに分ける"
+    reason_needed: "事例を引用するときの3層を1枚で示すため"
+example:
+  description: "引用するときは、足さなかったもの、厚くして速くしたもの、足したものの3層に割ります。"
+  hypothetical: false
+  evidence: "引用するときに分ける3つの層"
+applicability:
+  - "この事例を自分の文章に置くときです。"
+  - "他社のPR本数と並べる前です。"
+decision_criteria:
+  - "5PRの人数や対象範囲を確かめましたか。"
+  - "本数と速さを分けて見ていますか。"
+  - "引用を3つの層に分けていますか。"
+  - "危険度の判定結果の使い道を見ましたか。"
+  - "マージ後に直すやり方も見ていますか。"
+limitations:
+  - "5PRなどの件数と所要時間は、自己申告です。"
+  - "5PRの人数や対象範囲は、非公開です。"
+  - "PRの本数からは、届けた速さは読めません。"
+  - "変更失敗率と障害件数は不明です。"
+  - "危険度の判定結果の使い道は不明です。"
+unknowns:
+  - "5PRの分母の人数、営業日か暦日か、botのPRを含むかは決まりません。"
+  - "危険度の判定結果を、マージやリリースのどこで使うかは書いていません。"
+  - "リリース1日平均5回が、本番の切り替えかステージングを含むかは決まりません。"
+reviewed: true

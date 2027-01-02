@@ -1,0 +1,67 @@
+type: structure
+title: "仕様の共有と説明し返しは別"
+message: "仕様の共有範囲と、居ない読み手の説明し返しを分ける"
+source: "notes/zenn/articles/zenn-dev-bur-ai-understanding-p7_20270102.md"
+components:
+  - id: specs
+    label: "仕様の文書"
+    meaning: "何を作るかと、どう進めるかを書く文書"
+  - id: shared
+    label: "作るものと進め方"
+    meaning: "仕様の文書が共有できる範囲"
+  - id: why
+    label: "選んだ理由"
+    meaning: "なぜその設計か、失敗した試作、捨てた代替"
+  - id: outsider
+    label: "居ない読み手"
+    meaning: "会話に居ない人、またはチャット履歴を持たないエージェント"
+  - id: three
+    label: "3点の説明"
+    meaning: "採った案、負けた代替とその理由、衝突する制約の勝者"
+  - id: done
+    label: "引き継ぎ完了"
+    meaning: "3点を言えたときの、その決定の引き継ぎ"
+  - id: open
+    label: "引き継ぎ未了"
+    meaning: "3点を言えないときの、その決定の引き継ぎ"
+groups:
+  - id: share
+    label: "共有できる"
+    members: [shared]
+  - id: leftover
+    label: "残りやすい"
+    members: [why]
+relationships:
+  - from: specs
+    to: shared
+    label: "共有する"
+  - from: specs
+    to: why
+    label: "必須欄の外"
+  - from: outsider
+    to: three
+    label: "文書だけから言う"
+  - from: why
+    to: three
+    label: "対象"
+  - from: three
+    to: done
+    label: "言えた"
+  - from: three
+    to: open
+    label: "言えない"
+omitted:
+  - item: "DIKUWの5段とAckoff再録の区別"
+    reason: "伝えたいこと（共有範囲と説明し返しの分離）に関係しないため"
+  - item: "Kiro、Spec Kit、Nygard、MADRの欄の比較表"
+    reason: "必須欄の外に理由が残る、という1つの主張に足りるため"
+  - item: "TechDoctorの試行結果とテンプレート比較の合成点"
+    reason: "図の主張は引き継ぎ検査に限るため"
+layout:
+  direction: left-to-right
+  aspect_ratio: "16:9"
+evidence:
+  - "理解負債とは: 3セットが共有できると書く範囲は、何を作るかと、どう開発を進めるか"
+  - "理解負債とは: 落ちやすい中身は、なぜその設計を選んだか、何を試して失敗したか、なぜ代替案を採用しなかったか"
+  - "会話に居なかった人に3点を言わせる: 会話に居ない人、またはチャット履歴を持たないエージェントが、リポジトリの文書だけから3点を言えること。言えなければ引き継ぎは未了"
+  - "仕様を共有しても理解までは渡るか: ファイルがあることは、別の人が意図を説明できることとは別の条件"

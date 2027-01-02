@@ -1,0 +1,62 @@
+source:
+  title: "仕様を揃えたあとに残る理解負債を説明し返しで検査する"
+  url: null
+  path: "notes/zenn/articles/zenn-dev-bur-ai-understanding-p7_20270102.md"
+  primary:
+    - title: "bur（au-aii）「AI時代の理解負債 — DIKUWモデルで考える開発の引き継ぎ」"
+      url: "https://zenn.dev/bur/articles/ai-understanding-debt-dikuw"
+    - title: "Ackoff, R. L. 再録抜粋 From Data to Wisdom"
+      url: "https://faculty.ung.edu/kmelton/Documents/DataWisdom.pdf"
+    - title: "Nygard, M. Documenting Architecture Decisions"
+      url: "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+    - title: "MADR adr-template.md"
+      url: "https://raw.githubusercontent.com/adr/madr/develop/template/adr-template.md"
+  retrieved_at: "2027-01-03"
+archetype:
+  primary: governance
+  secondary: [decision]
+one_liner: "仕様を揃えても理解は渡らず、居ない人が文書だけから採った案と負けた理由と勝つ制約を言えるかで検査します。"
+key_points:
+  - claim: "仕様の文書が共有する範囲は、何を作るかと、どう進めるかです。"
+    evidence: "理解負債とは"
+    status: fact
+  - claim: "なぜ選んだか、何を試して失敗したか、代替を捨てた理由は、仕様の3セットの必須欄の外に残りやすいです。"
+    evidence: "理解負債とは / 項目ごとの所在"
+    status: fact
+  - claim: "居ない読み手は、文書だけから採った案と代替1つの負けた理由と勝つ制約を言います。言えなければ、その決定の引き継ぎは未了です。"
+    evidence: "会話に居なかった人に3点を言わせる"
+    status: fact
+  - claim: "いま採っている決定と、試して失敗した記録は分けます。失敗の記録を、いつも参照する決まりにはしません。"
+    evidence: "現行の意図と失敗の履歴を分ける"
+    status: fact
+  - claim: "記録の欄が増えることと、理解が移ったことは別です。"
+    evidence: "現行の意図と失敗の履歴を分ける / テンプレート比較の読み方"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "仕様の共有範囲と、居ない読み手の説明し返しを分ける"
+    reason_needed: "ファイルが揃うことと、理由を言えることが別条件だと1枚で示すため"
+example:
+  description: "架空の決定では、読み手は保存先にデータベースを採ったと言います。ファイル保存は運用の手間で負けた、とも言います。期限と速さでは、期限が勝つと言います。"
+  hypothetical: true
+  evidence: ""
+applicability:
+  - "仕様文書を揃えたあと、設計の引き継ぎを確かめたいときです。"
+  - "新しいメンバーやエージェントへ、重要な決定を渡すときです。"
+  - "記録の欄が増えても、説明できるかを見たいときです。"
+decision_criteria:
+  - "重要な決定を1件に絞りましたか。"
+  - "居なかった読み手が、文書だけから採った案を言えましたか。"
+  - "負けた代替を1つと、その理由を文書だけから言えましたか。"
+  - "衝突する制約のどちらが勝つか、文書だけから言えましたか。"
+  - "試して失敗した記録を、いつも参照する決まりから分けましたか。"
+limitations:
+  - "理解の速度や手戻りの測定値は、この記事にありません。"
+  - "要点を言えても、新しい案件で設計の理由を使えるかは測っていません。"
+  - "採った案と負けた理由と勝つ制約を言えることは、価値判断が共有された証明ではありません。"
+  - "要点を言えても新しい案件で使えない研究が出たら、新しい案件への適用を検査に足します。"
+  - "前後比較が、3点を言えることと引き継ぎ成果は無関係だと示したら、検査を完了条件から外します。"
+unknowns:
+  - "要点を言えても新しい案件では意図を使えない、という偽陽性を測った研究は、根拠に含まれていません。"
+  - "採った案と負けた理由と勝つ制約を言えることと、引き継ぎ成果の前後比較は、根拠に含まれていません。"
+reviewed: true

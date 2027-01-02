@@ -1,0 +1,64 @@
+source:
+  title: "Codex Desktopが分析無効でもGit差分を計測へ送る仕組み"
+  url: null
+  path: "notes/zenn/articles/codex-desktop-git-github-p1_20270102.md"
+  primary:
+    - title: "openai/codex#71902"
+      url: "https://github.com/openai/codex/issues/71902"
+    - title: "rust-v0.180.0-alpha.5.1"
+      url: "https://github.com/openai/codex/releases/tag/rust-v0.180.0-alpha.5.1"
+    - title: "Tibo 2026-12-31 18:33 UTC"
+      url: "https://x.com/thsottiaux/status/2138705110570336332"
+    - title: "Config reference"
+      url: "https://learn.chatgpt.com/docs/config-file/config-reference"
+  retrieved_at: "2027-01-03"
+archetype:
+  primary: architecture
+  secondary: [incident, decision]
+one_liner: "Codex Desktopでは、分析を止めてもGit差分が別送信で出た、と報告されています。"
+key_points:
+  - claim: "報告された送信の名前は codex_turn_diff_event で、作業用の送信とは別です。"
+    evidence: "Codex DesktopのGit差分計測とは"
+    status: unverified
+  - claim: "公開されている送信処理は、分析設定が明示的に false のときだけ待ち行列を作りません。"
+    evidence: "公開ソースと報告された POST / client.rs の is_enabled()"
+    status: fact
+  - claim: "後半の2件は、訓練オフ、分析オフ、推論ヘッダの分析フラグがオフのまま HTTP 200 でした。"
+    evidence: "4本の試験は同じ条件ではない"
+    status: unverified
+  - claim: "訓練オフはモデル改善への利用を止める設定で、この送信が無かった確認にはなりません。"
+    evidence: "確認で混ぜない境界 / 会社の投稿が述べている範囲"
+    status: interpretation
+  - claim: "公開ソースにその送信名が無いことは、配布物が送らない証明にはなりません。"
+    evidence: "公開ソースと報告された POST"
+    status: fact
+mental_models:
+  - type: structure
+    key_message: "分析オフでも、報告された差分は作業用の送信とは別で出た"
+    reason_needed: "作業用の送信と差分の送信、公開処理のゲート、訓練設定の分離を1枚で示すため"
+example:
+  description: "平文で残ったと報告されたのは、開始時の差分と作業の合間の差分に残ったファイル名と代入文です。"
+  hypothetical: false
+  evidence: "Codex DesktopのGit差分計測とは / 4本の試験は同じ条件ではない"
+applicability:
+  - "エージェントへ渡るデータの範囲を決めるときです。"
+  - "分析の無効化が送信停止になったか確かめるときです。"
+decision_criteria:
+  - "分析を無効にしたあと、実際の送信に差分が残っていないかを見ていますか。"
+  - "訓練オフを、送信が無かった確認から外していますか。"
+  - "HTTP 200 を、保存や訓練利用の証拠にしていませんか。"
+limitations:
+  - "この記事のための再実測はありません。"
+  - "届いたデータの削除完了は、2027-01-02 時点で未確認です。"
+  - "分析オンのときGit差分を集める意図は、OpenAIから未回答です。"
+  - "CLI、VS Code、クラウドで同じ送信が出るかは未確認です。"
+  - "有効な資格情報が漏れた証拠は、報告にはありません。"
+unknowns:
+  - "破棄のあと、同じビルドはまだ POST するか。"
+  - "削除は終わったか。バックアップを含むか。"
+  - "分析オンのときの生 diff は、意図した収集だったか。"
+  - "クライアント側の修正がどの版に入ったか。"
+  - "CLI、VS Code、クラウド、API キー認証でも同じ POST が出るか。"
+  - "約束された analytics 一覧が、いつ、どの URL に出るか。"
+  - "受け取った内容が保持された、または学習に使われた証拠は無い、と報告者は限定している。"
+reviewed: true
