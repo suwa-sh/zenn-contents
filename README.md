@@ -7,10 +7,11 @@
 | 2025-05-07 | [n8nガイド](books/n8n-guide_202505/) | n8n, ワークフロー自動化, ローコード, API連携, 業務効率課 |
 | 2025-04-28 | [TBMガイド](books/tbm-guide_202504/) | tbm, costmanagement, データ分析, visualization |
 
-## Articles: 下書き (870)
+## Articles: 下書き (871)
 
 | create date | title | topics |
 |-------------|-------|--------|
+| 2027-01-02 | [🧾 領収書の検算が一致しても、正解が同じ読取のコピーだった](articles/zenn-dev-kensaurus-p3_20270102.md) | LLM, OCR, Testing, Bookkeeping |
 | 2027-01-01 | [🔐 パスキー対応103サイトを測った検査の母集団と確認項目](articles/103-itmedia-co-jp-2612-p4_20270101.md) | WebAuthn, Passkey, Security, FIDO2 |
 | 2027-01-01 | [🧭 Diátaxisで技術文書を書き分ける。CSV取り込みの手順に何を残すか](articles/diataxis_20270101.md) | Diataxis, Documentation, TechnicalWriting |
 | 2026-12-31 | [🔎 合格率はどちらも70%。LLMの返信の合否が変わった14件をEvalsで追う](articles/evals-how-to-know-whether-an-ai_20261231.md) | LLM, AI, テスト, RAG |
